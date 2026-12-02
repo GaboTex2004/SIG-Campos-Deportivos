@@ -1,0 +1,38 @@
+name: sig-deportivo-uagrm
+services:
+  frontend:
+    build: ./Frontend
+    ports:
+      - "${FRONTEND_PORT:-5173}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/healthz"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+  backend:
+    build: ./Backend
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-}
+      APP_ENV: ${APP_ENV:-development}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+  gis:
+    build: ./GIS
+    profiles: ["tools"]
+    volumes:
+      - ./GIS/data:/app/data
+      - ./GIS/cartography:/app/cartography
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-}
+# Compose creates a dedicated project network. No local database.

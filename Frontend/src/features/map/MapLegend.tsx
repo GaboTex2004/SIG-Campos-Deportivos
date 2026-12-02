@@ -1,0 +1,1 @@
+export default function MapLegend(){return <div className="legend"><span className="swatch"/> Infraestructura deportiva <small>WGS84 · EPSG:4326</small></div>}

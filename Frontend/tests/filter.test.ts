@@ -1,0 +1,2 @@
+import {test,expect} from 'vitest';import {filterSports} from '../src/shared/utils/filter';import type {SportsFeature} from '../src/features/sports/sports.types';
+test('filters share one result set and handle accents',()=>{const f:SportsFeature={type:'Feature',geometry:{type:'Point',coordinates:[0,0]},properties:{codigo:'FIXTURE',nombre:'Técnica',sede:'TEST',tipo:'TEST'}};expect(filterSports([f],'tecnica','TEST','TEST')).toEqual([f]);expect(filterSports([f],'','OTHER','')).toEqual([])});

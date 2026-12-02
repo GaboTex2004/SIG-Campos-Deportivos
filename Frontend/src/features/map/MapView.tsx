@@ -1,0 +1,6 @@
+// Map container pattern adapted from fastapi-with-postgis (MIT).
+import {useEffect} from 'react'; import {MapContainer,TileLayer,useMap,LayersControl} from 'react-leaflet'; import L from 'leaflet'; import MapLayers from './MapLayers'; import type {SportsFeature} from '../sports/sports.types';
+function Fit({features,selected}:{features:SportsFeature[];selected:SportsFeature|null}){const map=useMap();useEffect(()=>{const items=selected?[selected]:features;if(items.length){const bounds=L.geoJSON(items).getBounds();if(bounds.isValid())map.fitBounds(bounds,{padding:[35,35],maxZoom:18});}},[features,selected,map]);return null;}
+export default function MapView({features,selected,onSelect}:{features:SportsFeature[];selected:SportsFeature|null;onSelect:(f:SportsFeature)=>void}){
+ return <MapContainer center={[-17.775,-63.19]} zoom={14} className="map" preferCanvas><TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"/><LayersControl position="topright"><LayersControl.Overlay checked name="Instalaciones deportivas"><MapLayers features={features} onSelect={onSelect}/></LayersControl.Overlay></LayersControl><Fit features={features} selected={selected}/></MapContainer>;
+}

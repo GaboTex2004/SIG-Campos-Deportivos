@@ -1,0 +1,12 @@
+{
+  "status": "blocked",
+  "topology_valid": null,
+  "reason": "Shapely unavailable; dependency installation denied by network permissions",
+  "sha256": "c1524f394f9afe4201c2c13a3832183c9f323d57499bc30b7d893e4b1a126fe6",
+  "total": 515,
+  "geometry_types": {
+    "Polygon": 507,
+    "Point": 7,
+    "LineString": 1
+  }
+}

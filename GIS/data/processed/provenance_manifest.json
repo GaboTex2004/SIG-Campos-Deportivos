@@ -1,0 +1,6431 @@
+{
+  "source_sha256": "c1524f394f9afe4201c2c13a3832183c9f323d57499bc30b7d893e4b1a126fe6",
+  "source_metadata": {
+    "type": "FeatureCollection",
+    "generator": "overpass-turbo",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.",
+    "timestamp": "2026-12-02T19:49:17Z"
+  },
+  "topology_status": "not_executed_missing_shapely",
+  "records": [
+    {
+      "osm_id": "way/85949380",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer"
+      ],
+      "original_tags": {
+        "@id": "way/85949380",
+        "addr:country": "BO",
+        "leisure": "pitch",
+        "sport": "soccer",
+        "surface": "grass"
+      }
+    },
+    {
+      "osm_id": "way/141021761",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer"
+      ],
+      "original_tags": {
+        "@id": "way/141021761",
+        "leisure": "pitch",
+        "sport": "soccer"
+      }
+    },
+    {
+      "osm_id": "way/250692718",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer"
+      ],
+      "original_tags": {
+        "@id": "way/250692718",
+        "leisure": "pitch",
+        "sport": "soccer",
+        "surface": "grass"
+      }
+    },
+    {
+      "osm_id": "way/250729700",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer",
+        "basketball"
+      ],
+      "original_tags": {
+        "@id": "way/250729700",
+        "leisure": "pitch",
+        "sport": "soccer;basketball",
+        "surface": "concrete"
+      }
+    },
+    {
+      "osm_id": "way/303656591",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer"
+      ],
+      "original_tags": {
+        "@id": "way/303656591",
+        "leisure": "pitch",
+        "sport": "soccer"
+      }
+    },
+    {
+      "osm_id": "way/310141580",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer",
+        "basketball",
+        "volleyball"
+      ],
+      "original_tags": {
+        "@id": "way/310141580",
+        "building": "unknown",
+        "leisure": "sports_centre",
+        "name": "Cancha Municipal",
+        "operator": "gobierno",
+        "operator:type": "government",
+        "sport": "soccer;basketball;volleyball"
+      }
+    },
+    {
+      "osm_id": "way/310183794",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer"
+      ],
+      "original_tags": {
+        "@id": "way/310183794",
+        "access": "customers",
+        "leisure": "pitch",
+        "sport": "soccer",
+        "surface": "grass"
+      }
+    },
+    {
+      "osm_id": "way/315893186",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer"
+      ],
+      "original_tags": {
+        "@id": "way/315893186",
+        "access": "customers",
+        "leisure": "pitch",
+        "lit": "yes",
+        "sport": "soccer",
+        "surface": "artificial_turf"
+      }
+    },
+    {
+      "osm_id": "way/343845914",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "multi"
+      ],
+      "original_tags": {
+        "@id": "way/343845914",
+        "leisure": "pitch",
+        "sport": "multi",
+        "surface": "concrete"
+      }
+    },
+    {
+      "osm_id": "way/343845915",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "multi"
+      ],
+      "original_tags": {
+        "@id": "way/343845915",
+        "leisure": "pitch",
+        "sport": "multi",
+        "surface": "concrete"
+      }
+    },
+    {
+      "osm_id": "way/343845916",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "multi"
+      ],
+      "original_tags": {
+        "@id": "way/343845916",
+        "leisure": "pitch",
+        "sport": "multi",
+        "surface": "concrete"
+      }
+    },
+    {
+      "osm_id": "way/350693389",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer",
+        "basketball"
+      ],
+      "original_tags": {
+        "@id": "way/350693389",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "soccer;basketball"
+      }
+    },
+    {
+      "osm_id": "way/350967816",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer",
+        "basketball"
+      ],
+      "original_tags": {
+        "@id": "way/350967816",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "soccer;basketball"
+      }
+    },
+    {
+      "osm_id": "way/350967817",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/350967817",
+        "leisure": "pitch",
+        "source": "Bing"
+      }
+    },
+    {
+      "osm_id": "way/350967822",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer"
+      ],
+      "original_tags": {
+        "@id": "way/350967822",
+        "access": "customers",
+        "leisure": "pitch",
+        "lit": "no",
+        "source": "Bing",
+        "sport": "soccer",
+        "surface": "grass"
+      }
+    },
+    {
+      "osm_id": "way/350967824",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer",
+        "basketball"
+      ],
+      "original_tags": {
+        "@id": "way/350967824",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "soccer;basketball"
+      }
+    },
+    {
+      "osm_id": "way/352313092",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer",
+        "basketball"
+      ],
+      "original_tags": {
+        "@id": "way/352313092",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "soccer;basketball"
+      }
+    },
+    {
+      "osm_id": "way/352313104",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer"
+      ],
+      "original_tags": {
+        "@id": "way/352313104",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "soccer"
+      }
+    },
+    {
+      "osm_id": "way/352313108",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer"
+      ],
+      "original_tags": {
+        "@id": "way/352313108",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "soccer"
+      }
+    },
+    {
+      "osm_id": "way/352313112",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "multi"
+      ],
+      "original_tags": {
+        "@id": "way/352313112",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "multi",
+        "surface": "concrete"
+      }
+    },
+    {
+      "osm_id": "way/376674286",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer"
+      ],
+      "original_tags": {
+        "@id": "way/376674286",
+        "leisure": "pitch",
+        "source": "bing",
+        "sport": "soccer"
+      }
+    },
+    {
+      "osm_id": "way/381398124",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "tennis"
+      ],
+      "original_tags": {
+        "@id": "way/381398124",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "tennis"
+      }
+    },
+    {
+      "osm_id": "way/381398128",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer"
+      ],
+      "original_tags": {
+        "@id": "way/381398128",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "soccer"
+      }
+    },
+    {
+      "osm_id": "way/381398134",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/381398134",
+        "leisure": "pitch",
+        "source": "Bing"
+      }
+    },
+    {
+      "osm_id": "way/381403213",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer",
+        "basketball"
+      ],
+      "original_tags": {
+        "@id": "way/381403213",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "soccer;basketball"
+      }
+    },
+    {
+      "osm_id": "way/381412492",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer",
+        "basketball",
+        "multi"
+      ],
+      "original_tags": {
+        "@id": "way/381412492",
+        "access": "yes",
+        "leisure": "pitch",
+        "name": "Cancha Polifuncional",
+        "sport": "soccer;basketball;multi",
+        "surface": "artificial_turf"
+      }
+    },
+    {
+      "osm_id": "way/381412495",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer"
+      ],
+      "original_tags": {
+        "@id": "way/381412495",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "soccer"
+      }
+    },
+    {
+      "osm_id": "way/384020151",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "multi"
+      ],
+      "original_tags": {
+        "@id": "way/384020151",
+        "access": "yes",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "multi",
+        "surface": "concrete"
+      }
+    },
+    {
+      "osm_id": "way/384020152",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "multi"
+      ],
+      "original_tags": {
+        "@id": "way/384020152",
+        "access": "yes",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "multi",
+        "surface": "concrete"
+      }
+    },
+    {
+      "osm_id": "way/384020153",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer"
+      ],
+      "original_tags": {
+        "@id": "way/384020153",
+        "access": "yes",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "soccer",
+        "surface": "grass"
+      }
+    },
+    {
+      "osm_id": "way/390611625",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer",
+        "basketball"
+      ],
+      "original_tags": {
+        "@id": "way/390611625",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "soccer;basketball"
+      }
+    },
+    {
+      "osm_id": "way/392071692",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "multi"
+      ],
+      "original_tags": {
+        "@id": "way/392071692",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "multi"
+      }
+    },
+    {
+      "osm_id": "way/396403219",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "multi"
+      ],
+      "original_tags": {
+        "@id": "way/396403219",
+        "leisure": "sports_centre",
+        "name": "Complejo Gilberto Menacho",
+        "source": "Bing",
+        "sport": "multi"
+      }
+    },
+    {
+      "osm_id": "way/397184012",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer",
+        "basketball"
+      ],
+      "original_tags": {
+        "@id": "way/397184012",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "soccer;basketball"
+      }
+    },
+    {
+      "osm_id": "way/397184013",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "multi"
+      ],
+      "original_tags": {
+        "@id": "way/397184013",
+        "access": "yes",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "multi",
+        "surface": "concrete"
+      }
+    },
+    {
+      "osm_id": "way/397184014",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer"
+      ],
+      "original_tags": {
+        "@id": "way/397184014",
+        "access": "private",
+        "leisure": "pitch",
+        "lit": "no",
+        "source": "Bing;local knowledge",
+        "sport": "soccer",
+        "surface": "grass"
+      }
+    },
+    {
+      "osm_id": "way/397184195",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer"
+      ],
+      "original_tags": {
+        "@id": "way/397184195",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "soccer"
+      }
+    },
+    {
+      "osm_id": "way/397184413",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer",
+        "basketball"
+      ],
+      "original_tags": {
+        "@id": "way/397184413",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "soccer;basketball"
+      }
+    },
+    {
+      "osm_id": "way/397184414",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/397184414",
+        "addr:city": "Santa Cruz de la Sierra",
+        "barrier": "yes",
+        "leisure": "sports_centre",
+        "name": "Club de Tenis Santa Cruz"
+      }
+    },
+    {
+      "osm_id": "way/402187470",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer",
+        "basketball"
+      ],
+      "original_tags": {
+        "@id": "way/402187470",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "soccer;basketball"
+      }
+    },
+    {
+      "osm_id": "way/402745824",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer",
+        "basketball"
+      ],
+      "original_tags": {
+        "@id": "way/402745824",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "soccer;basketball"
+      }
+    },
+    {
+      "osm_id": "way/402748425",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer",
+        "basketball"
+      ],
+      "original_tags": {
+        "@id": "way/402748425",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "soccer;basketball"
+      }
+    },
+    {
+      "osm_id": "way/402748426",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer",
+        "basketball"
+      ],
+      "original_tags": {
+        "@id": "way/402748426",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "soccer;basketball"
+      }
+    },
+    {
+      "osm_id": "way/402748427",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer",
+        "basketball"
+      ],
+      "original_tags": {
+        "@id": "way/402748427",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "soccer;basketball"
+      }
+    },
+    {
+      "osm_id": "way/402748428",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer",
+        "basketball"
+      ],
+      "original_tags": {
+        "@id": "way/402748428",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "soccer;basketball"
+      }
+    },
+    {
+      "osm_id": "way/403860284",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer",
+        "basketball"
+      ],
+      "original_tags": {
+        "@id": "way/403860284",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "soccer;basketball"
+      }
+    },
+    {
+      "osm_id": "way/403860285",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "tennis"
+      ],
+      "original_tags": {
+        "@id": "way/403860285",
+        "access": "customers",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "tennis"
+      }
+    },
+    {
+      "osm_id": "way/403957510",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer"
+      ],
+      "original_tags": {
+        "@id": "way/403957510",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "soccer",
+        "surface": "artificial_turf"
+      }
+    },
+    {
+      "osm_id": "way/403957511",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer"
+      ],
+      "original_tags": {
+        "@id": "way/403957511",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "soccer",
+        "surface": "artificial_turf"
+      }
+    },
+    {
+      "osm_id": "way/403957514",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer"
+      ],
+      "original_tags": {
+        "@id": "way/403957514",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "soccer",
+        "surface": "artificial_turf"
+      }
+    },
+    {
+      "osm_id": "way/403959028",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer",
+        "basketball"
+      ],
+      "original_tags": {
+        "@id": "way/403959028",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "soccer;basketball"
+      }
+    },
+    {
+      "osm_id": "way/403959029",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer",
+        "basketball"
+      ],
+      "original_tags": {
+        "@id": "way/403959029",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "soccer;basketball"
+      }
+    },
+    {
+      "osm_id": "way/403959030",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer"
+      ],
+      "original_tags": {
+        "@id": "way/403959030",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "soccer"
+      }
+    },
+    {
+      "osm_id": "way/403959031",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer"
+      ],
+      "original_tags": {
+        "@id": "way/403959031",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "soccer"
+      }
+    },
+    {
+      "osm_id": "way/403959032",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer",
+        "basketball"
+      ],
+      "original_tags": {
+        "@id": "way/403959032",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "soccer;basketball"
+      }
+    },
+    {
+      "osm_id": "way/404171109",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer",
+        "basketball"
+      ],
+      "original_tags": {
+        "@id": "way/404171109",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "soccer;basketball"
+      }
+    },
+    {
+      "osm_id": "way/404171110",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer",
+        "basketball"
+      ],
+      "original_tags": {
+        "@id": "way/404171110",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "soccer;basketball"
+      }
+    },
+    {
+      "osm_id": "way/404539215",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "multi"
+      ],
+      "original_tags": {
+        "@id": "way/404539215",
+        "access": "yes",
+        "leisure": "pitch",
+        "name": "Cancha Polifuncional Barrio Faremafu",
+        "source": "Bing",
+        "sport": "multi",
+        "surface": "concrete"
+      }
+    },
+    {
+      "osm_id": "way/405681355",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer",
+        "basketball"
+      ],
+      "original_tags": {
+        "@id": "way/405681355",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "soccer;basketball"
+      }
+    },
+    {
+      "osm_id": "way/406208207",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer",
+        "basketball"
+      ],
+      "original_tags": {
+        "@id": "way/406208207",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "soccer;basketball"
+      }
+    },
+    {
+      "osm_id": "way/406776972",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/406776972",
+        "leisure": "pitch",
+        "source": "Bing"
+      }
+    },
+    {
+      "osm_id": "way/406778931",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "tennis"
+      ],
+      "original_tags": {
+        "@id": "way/406778931",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "tennis",
+        "surface": "clay"
+      }
+    },
+    {
+      "osm_id": "way/406778932",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer",
+        "basketball"
+      ],
+      "original_tags": {
+        "@id": "way/406778932",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "soccer;basketball"
+      }
+    },
+    {
+      "osm_id": "way/406778933",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "tennis"
+      ],
+      "original_tags": {
+        "@id": "way/406778933",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "tennis",
+        "surface": "concrete"
+      }
+    },
+    {
+      "osm_id": "way/406778934",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "tennis"
+      ],
+      "original_tags": {
+        "@id": "way/406778934",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "tennis",
+        "surface": "clay"
+      }
+    },
+    {
+      "osm_id": "way/406778935",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer",
+        "basketball"
+      ],
+      "original_tags": {
+        "@id": "way/406778935",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "soccer;basketball"
+      }
+    },
+    {
+      "osm_id": "way/406778936",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "tennis"
+      ],
+      "original_tags": {
+        "@id": "way/406778936",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "tennis",
+        "surface": "clay"
+      }
+    },
+    {
+      "osm_id": "way/406778937",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer",
+        "basketball"
+      ],
+      "original_tags": {
+        "@id": "way/406778937",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "soccer;basketball"
+      }
+    },
+    {
+      "osm_id": "way/406778938",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "tennis"
+      ],
+      "original_tags": {
+        "@id": "way/406778938",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "tennis",
+        "surface": "clay"
+      }
+    },
+    {
+      "osm_id": "way/406778939",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "tennis"
+      ],
+      "original_tags": {
+        "@id": "way/406778939",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "tennis",
+        "surface": "clay"
+      }
+    },
+    {
+      "osm_id": "way/406778940",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "tennis"
+      ],
+      "original_tags": {
+        "@id": "way/406778940",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "tennis",
+        "surface": "clay"
+      }
+    },
+    {
+      "osm_id": "way/406778941",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "tennis"
+      ],
+      "original_tags": {
+        "@id": "way/406778941",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "tennis",
+        "surface": "clay"
+      }
+    },
+    {
+      "osm_id": "way/406778942",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "tennis"
+      ],
+      "original_tags": {
+        "@id": "way/406778942",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "tennis",
+        "surface": "clay"
+      }
+    },
+    {
+      "osm_id": "way/406778943",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer"
+      ],
+      "original_tags": {
+        "@id": "way/406778943",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "soccer"
+      }
+    },
+    {
+      "osm_id": "way/406778944",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer",
+        "basketball"
+      ],
+      "original_tags": {
+        "@id": "way/406778944",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "soccer;basketball"
+      }
+    },
+    {
+      "osm_id": "way/406778945",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "tennis"
+      ],
+      "original_tags": {
+        "@id": "way/406778945",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "tennis",
+        "surface": "clay"
+      }
+    },
+    {
+      "osm_id": "way/406779679",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "tennis"
+      ],
+      "original_tags": {
+        "@id": "way/406779679",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "tennis",
+        "surface": "clay"
+      }
+    },
+    {
+      "osm_id": "way/406779681",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "racquet"
+      ],
+      "original_tags": {
+        "@id": "way/406779681",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "racquet"
+      }
+    },
+    {
+      "osm_id": "way/406779682",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "tennis"
+      ],
+      "original_tags": {
+        "@id": "way/406779682",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "tennis",
+        "surface": "clay"
+      }
+    },
+    {
+      "osm_id": "way/406779683",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "tennis"
+      ],
+      "original_tags": {
+        "@id": "way/406779683",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "tennis",
+        "surface": "clay"
+      }
+    },
+    {
+      "osm_id": "way/406779684",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "tennis"
+      ],
+      "original_tags": {
+        "@id": "way/406779684",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "tennis",
+        "surface": "clay"
+      }
+    },
+    {
+      "osm_id": "way/406779685",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "tennis"
+      ],
+      "original_tags": {
+        "@id": "way/406779685",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "tennis",
+        "surface": "clay"
+      }
+    },
+    {
+      "osm_id": "way/406779686",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "tennis"
+      ],
+      "original_tags": {
+        "@id": "way/406779686",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "tennis",
+        "surface": "clay"
+      }
+    },
+    {
+      "osm_id": "way/406779687",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "tennis"
+      ],
+      "original_tags": {
+        "@id": "way/406779687",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "tennis",
+        "surface": "clay"
+      }
+    },
+    {
+      "osm_id": "way/406779688",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "racquet"
+      ],
+      "original_tags": {
+        "@id": "way/406779688",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "racquet"
+      }
+    },
+    {
+      "osm_id": "way/406779689",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "tennis"
+      ],
+      "original_tags": {
+        "@id": "way/406779689",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "tennis",
+        "surface": "clay"
+      }
+    },
+    {
+      "osm_id": "way/406779690",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "tennis"
+      ],
+      "original_tags": {
+        "@id": "way/406779690",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "tennis",
+        "surface": "clay"
+      }
+    },
+    {
+      "osm_id": "way/406779691",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "tennis"
+      ],
+      "original_tags": {
+        "@id": "way/406779691",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "tennis",
+        "surface": "clay"
+      }
+    },
+    {
+      "osm_id": "way/406779692",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "tennis"
+      ],
+      "original_tags": {
+        "@id": "way/406779692",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "tennis",
+        "surface": "clay"
+      }
+    },
+    {
+      "osm_id": "way/406779693",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "tennis"
+      ],
+      "original_tags": {
+        "@id": "way/406779693",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "tennis",
+        "surface": "clay"
+      }
+    },
+    {
+      "osm_id": "way/406779694",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "tennis"
+      ],
+      "original_tags": {
+        "@id": "way/406779694",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "tennis",
+        "surface": "clay"
+      }
+    },
+    {
+      "osm_id": "way/406779695",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "tennis"
+      ],
+      "original_tags": {
+        "@id": "way/406779695",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "tennis",
+        "surface": "clay"
+      }
+    },
+    {
+      "osm_id": "way/406779696",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "tennis"
+      ],
+      "original_tags": {
+        "@id": "way/406779696",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "tennis",
+        "surface": "clay"
+      }
+    },
+    {
+      "osm_id": "way/406779697",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "tennis"
+      ],
+      "original_tags": {
+        "@id": "way/406779697",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "tennis",
+        "surface": "clay"
+      }
+    },
+    {
+      "osm_id": "way/407972120",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer",
+        "basketball"
+      ],
+      "original_tags": {
+        "@id": "way/407972120",
+        "leisure": "pitch",
+        "source": "Bing",
+        "sport": "soccer;basketball"
+      }
+    },
+    {
+      "osm_id": "way/408436593",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer",
+        "basketball"
+      ],
+      "original_tags": {
+        "@id": "way/408436593",
+        "leisure": "pitch",
+        "sport": "soccer;basketball"
+      }
+    },
+    {
+      "osm_id": "way/408580174",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/408580174",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/408588189",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/408588189",
+        "leisure": "swimming_pool",
+        "source": "Reconocimiento cartográfico por KG 2016."
+      }
+    },
+    {
+      "osm_id": "way/409458729",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/409458729",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/409465020",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/409465020",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/410580331",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer"
+      ],
+      "original_tags": {
+        "@id": "way/410580331",
+        "addr:city": "Santa Cruz de la Sierra",
+        "addr:street": "Calle Nicaragua",
+        "leisure": "pitch",
+        "source": "Reconocimiento cartográfico de campo 2016 por KG",
+        "sport": "soccer"
+      }
+    },
+    {
+      "osm_id": "way/411725382",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "multi"
+      ],
+      "original_tags": {
+        "@id": "way/411725382",
+        "addr:city": "Santa Cruz de la Sierra",
+        "addr:street": "Avenida Marcelo Terceros Bánzer",
+        "building": "yes",
+        "leisure": "sports_centre",
+        "sport": "multi"
+      }
+    },
+    {
+      "osm_id": "way/411727712",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/411727712",
+        "leisure": "pitch"
+      }
+    },
+    {
+      "osm_id": "way/411906681",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer"
+      ],
+      "original_tags": {
+        "@id": "way/411906681",
+        "access": "private",
+        "leisure": "pitch",
+        "sport": "soccer"
+      }
+    },
+    {
+      "osm_id": "way/413254847",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer",
+        "basketball"
+      ],
+      "original_tags": {
+        "@id": "way/413254847",
+        "leisure": "pitch",
+        "sport": "soccer;basketball"
+      }
+    },
+    {
+      "osm_id": "way/413276987",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "multi"
+      ],
+      "original_tags": {
+        "@id": "way/413276987",
+        "access": "permissive",
+        "leisure": "pitch",
+        "sport": "multi",
+        "surface": "concrete"
+      }
+    },
+    {
+      "osm_id": "way/413276988",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "multi"
+      ],
+      "original_tags": {
+        "@id": "way/413276988",
+        "addr:city": "Santa Cruz de la Sierra",
+        "building": "yes",
+        "leisure": "sports_centre",
+        "sport": "multi"
+      }
+    },
+    {
+      "osm_id": "way/413278270",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer"
+      ],
+      "original_tags": {
+        "@id": "way/413278270",
+        "leisure": "pitch",
+        "sport": "soccer"
+      }
+    },
+    {
+      "osm_id": "way/414806368",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "multi"
+      ],
+      "original_tags": {
+        "@id": "way/414806368",
+        "addr:city": "Santa Cruz de la Sierra",
+        "building": "roof",
+        "leisure": "sports_centre",
+        "sport": "multi"
+      }
+    },
+    {
+      "osm_id": "way/420035427",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer"
+      ],
+      "original_tags": {
+        "@id": "way/420035427",
+        "leisure": "pitch",
+        "source": "Geoinquietos SC",
+        "sport": "soccer"
+      }
+    },
+    {
+      "osm_id": "way/420037500",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer"
+      ],
+      "original_tags": {
+        "@id": "way/420037500",
+        "leisure": "pitch",
+        "sport": "soccer"
+      }
+    },
+    {
+      "osm_id": "way/420037501",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer"
+      ],
+      "original_tags": {
+        "@id": "way/420037501",
+        "access": "private",
+        "leisure": "pitch",
+        "sport": "soccer",
+        "surface": "grass"
+      }
+    },
+    {
+      "osm_id": "way/420037502",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer"
+      ],
+      "original_tags": {
+        "@id": "way/420037502",
+        "access": "private",
+        "leisure": "pitch",
+        "sport": "soccer",
+        "surface": "grass"
+      }
+    },
+    {
+      "osm_id": "way/437658592",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/437658592",
+        "building": "yes",
+        "leisure": "sports_centre",
+        "name": "Megatlon by Premier Fitness Club",
+        "source": "Reconocimiento cartográfico por KG 2016."
+      }
+    },
+    {
+      "osm_id": "way/440415614",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/440415614",
+        "building": "yes",
+        "leisure": "sports_centre",
+        "name": "McGym",
+        "source": "Reconocimiento cartográfico de campo 2016 por KG."
+      }
+    },
+    {
+      "osm_id": "way/440828949",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/440828949",
+        "leisure": "swimming_pool",
+        "source": "Reconocimiento cartográfico por KG 2016."
+      }
+    },
+    {
+      "osm_id": "way/441475065",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/441475065",
+        "building": "yes",
+        "leisure": "sports_centre",
+        "source": "Reconocimiento cartográfico de campo 2016 por KG."
+      }
+    },
+    {
+      "osm_id": "way/441481462",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/441481462",
+        "building": "yes",
+        "leisure": "sports_centre",
+        "name": "Planet Center Gym",
+        "source": "Reconocimiento cartográfico de campo 2016 por KG."
+      }
+    },
+    {
+      "osm_id": "way/441653645",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "basketball"
+      ],
+      "original_tags": {
+        "@id": "way/441653645",
+        "leisure": "pitch",
+        "source": "Reconocimiento cartográfico 2016 por KG.",
+        "sport": "basketball"
+      }
+    },
+    {
+      "osm_id": "way/442476030",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/442476030",
+        "building": "yes",
+        "leisure": "sports_centre",
+        "name": "Reyes Club Atletico",
+        "source": "Actualizaciones en Bolivia. Reconocimiento cartográfico por KG 2016"
+      }
+    },
+    {
+      "osm_id": "way/442482719",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/442482719",
+        "addr:street": "Avenida Marcelo Terceros Bánzer",
+        "building": "yes",
+        "leisure": "sports_centre",
+        "name": "Nitro Gym",
+        "source": "Reconocimiento cartográfico de campo 2016 por KG"
+      }
+    },
+    {
+      "osm_id": "way/442485088",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/442485088",
+        "addr:street": "Avenida Marcelo Terceros Bánzer",
+        "building": "yes",
+        "leisure": "sports_centre",
+        "name": "Body",
+        "source": "Reconocimiento cartográfico de campo 2016 por KG"
+      }
+    },
+    {
+      "osm_id": "way/442840380",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "fitness"
+      ],
+      "original_tags": {
+        "@id": "way/442840380",
+        "addr:city": "Santa Cruz de la Sierra",
+        "addr:street": "Avenida Busch",
+        "building": "yes",
+        "leisure": "sports_centre",
+        "name": "Fitness Good Life",
+        "source": "Reconocimiento cartográfico por KG 2016",
+        "sport": "fitness"
+      }
+    },
+    {
+      "osm_id": "way/449507848",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer"
+      ],
+      "original_tags": {
+        "@id": "way/449507848",
+        "leisure": "pitch",
+        "sport": "soccer"
+      }
+    },
+    {
+      "osm_id": "way/449507849",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer"
+      ],
+      "original_tags": {
+        "@id": "way/449507849",
+        "leisure": "pitch",
+        "sport": "soccer"
+      }
+    },
+    {
+      "osm_id": "way/449507850",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer"
+      ],
+      "original_tags": {
+        "@id": "way/449507850",
+        "leisure": "pitch",
+        "sport": "soccer"
+      }
+    },
+    {
+      "osm_id": "way/482752370",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "padel"
+      ],
+      "original_tags": {
+        "@id": "way/482752370",
+        "access": "private",
+        "leisure": "sports_centre",
+        "sport": "padel"
+      }
+    },
+    {
+      "osm_id": "way/504880328",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/504880328",
+        "access": "customers",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/514825173",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer",
+        "basketball",
+        "volleyball"
+      ],
+      "original_tags": {
+        "@id": "way/514825173",
+        "leisure": "pitch",
+        "sport": "soccer;basketball;volleyball"
+      }
+    },
+    {
+      "osm_id": "way/514825176",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer"
+      ],
+      "original_tags": {
+        "@id": "way/514825176",
+        "leisure": "pitch",
+        "sport": "soccer"
+      }
+    },
+    {
+      "osm_id": "way/563559836",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "multi"
+      ],
+      "original_tags": {
+        "@id": "way/563559836",
+        "access": "yes",
+        "leisure": "pitch",
+        "sport": "multi",
+        "surface": "concrete"
+      }
+    },
+    {
+      "osm_id": "way/576077688",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer"
+      ],
+      "original_tags": {
+        "@id": "way/576077688",
+        "leisure": "pitch",
+        "lit": "yes",
+        "sport": "soccer",
+        "surface": "artificial_turf"
+      }
+    },
+    {
+      "osm_id": "way/674812978",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "multi"
+      ],
+      "original_tags": {
+        "@id": "way/674812978",
+        "access": "yes",
+        "leisure": "pitch",
+        "sport": "multi",
+        "surface": "concrete"
+      }
+    },
+    {
+      "osm_id": "way/1066958458",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "multi"
+      ],
+      "original_tags": {
+        "@id": "way/1066958458",
+        "access": "yes",
+        "leisure": "pitch",
+        "sport": "multi",
+        "surface": "concrete"
+      }
+    },
+    {
+      "osm_id": "way/1207866423",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1207866423",
+        "access": "customers",
+        "leisure": "swimming_pool",
+        "lit": "yes",
+        "location": "outdoor"
+      }
+    },
+    {
+      "osm_id": "way/1207866424",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1207866424",
+        "access": "customers",
+        "leisure": "swimming_pool",
+        "lit": "yes",
+        "location": "outdoor"
+      }
+    },
+    {
+      "osm_id": "way/1207869393",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1207869393",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1210825959",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "basketball"
+      ],
+      "original_tags": {
+        "@id": "way/1210825959",
+        "leisure": "pitch",
+        "sport": "basketball"
+      }
+    },
+    {
+      "osm_id": "way/1210825968",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "basketball"
+      ],
+      "original_tags": {
+        "@id": "way/1210825968",
+        "layer": "1",
+        "leisure": "pitch",
+        "sport": "basketball"
+      }
+    },
+    {
+      "osm_id": "way/1210825969",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "basketball"
+      ],
+      "original_tags": {
+        "@id": "way/1210825969",
+        "layer": "1",
+        "leisure": "pitch",
+        "sport": "basketball"
+      }
+    },
+    {
+      "osm_id": "way/1210826005",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "basketball"
+      ],
+      "original_tags": {
+        "@id": "way/1210826005",
+        "leisure": "pitch",
+        "sport": "basketball"
+      }
+    },
+    {
+      "osm_id": "way/1296733173",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer"
+      ],
+      "original_tags": {
+        "@id": "way/1296733173",
+        "leisure": "pitch",
+        "name": "Show Gol Santa Cruz",
+        "sport": "soccer",
+        "surface": "artificial_turf"
+      }
+    },
+    {
+      "osm_id": "way/1361582559",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361582559",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361582560",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361582560",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361584012",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361584012",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361955516",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361955516",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963571",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963571",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963572",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963572",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963573",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963573",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963574",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963574",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963575",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963575",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963576",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963576",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963577",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963577",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963578",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963578",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963579",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963579",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963580",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963580",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963581",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963581",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963582",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963582",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963583",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963583",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963584",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963584",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963585",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963585",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963586",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963586",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963587",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963587",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963588",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963588",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963589",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963589",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963590",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963590",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963591",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963591",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963592",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963592",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963593",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963593",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963594",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963594",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963595",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963595",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963596",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963596",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963597",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963597",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963598",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963598",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963599",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963599",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963600",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963600",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963601",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963601",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963602",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963602",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963603",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963603",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963604",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963604",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963605",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963605",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963606",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963606",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963607",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963607",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963608",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963608",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963609",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963609",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963610",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963610",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963611",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963611",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963612",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963612",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963613",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963613",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963614",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963614",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963615",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963615",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963616",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963616",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963617",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963617",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963618",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963618",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963619",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963619",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963620",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963620",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963621",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963621",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963622",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963622",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963623",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963623",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963624",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963624",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963625",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963625",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963626",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963626",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963627",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963627",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963628",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963628",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963629",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963629",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963630",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963630",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963631",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963631",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963632",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963632",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963633",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963633",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963634",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963634",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963635",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963635",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963636",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963636",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963637",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963637",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361963638",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361963638",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361964065",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361964065",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361964066",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361964066",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361964067",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361964067",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361964068",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361964068",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361964069",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361964069",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361964070",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361964070",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361964071",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361964071",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361964072",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361964072",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361964073",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361964073",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361964074",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361964074",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361965064",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361965064",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361965065",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361965065",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361965066",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361965066",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361965067",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361965067",
+        "access": "private",
+        "leisure": "swimming_pool",
+        "location": "outdoor"
+      }
+    },
+    {
+      "osm_id": "way/1361965068",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361965068",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361965069",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361965069",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361965070",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361965070",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361965071",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361965071",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361965072",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361965072",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361965073",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361965073",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361965074",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361965074",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361965075",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361965075",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361965076",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361965076",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361965077",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361965077",
+        "leisure": "swimming_pool",
+        "name": "Plaza Comité Cívico Femenino"
+      }
+    },
+    {
+      "osm_id": "way/1361965078",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361965078",
+        "access": "private",
+        "leisure": "swimming_pool",
+        "location": "outdoor"
+      }
+    },
+    {
+      "osm_id": "way/1361965079",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361965079",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361965080",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361965080",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361965081",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361965081",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361965082",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361965082",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361965083",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361965083",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361965084",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361965084",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361965085",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361965085",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361965086",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361965086",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361965087",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361965087",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361965088",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361965088",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361965089",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361965089",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361967267",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361967267",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361967268",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361967268",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361967269",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361967269",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361967270",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361967270",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361967271",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361967271",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361967272",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361967272",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361967274",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361967274",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361967275",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361967275",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361967276",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361967276",
+        "access": "private",
+        "leisure": "swimming_pool",
+        "location": "outdoor"
+      }
+    },
+    {
+      "osm_id": "way/1361967277",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361967277",
+        "access": "private",
+        "leisure": "swimming_pool",
+        "location": "outdoor"
+      }
+    },
+    {
+      "osm_id": "way/1361967278",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361967278",
+        "access": "private",
+        "leisure": "swimming_pool",
+        "location": "outdoor"
+      }
+    },
+    {
+      "osm_id": "way/1361967279",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361967279",
+        "access": "private",
+        "leisure": "swimming_pool",
+        "location": "roof"
+      }
+    },
+    {
+      "osm_id": "way/1361967280",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361967280",
+        "access": "private",
+        "leisure": "swimming_pool",
+        "location": "outdoor"
+      }
+    },
+    {
+      "osm_id": "way/1361967281",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361967281",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361967282",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361967282",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361967283",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361967283",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1361967284",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1361967284",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362025258",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362025258",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362025259",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362025259",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362025260",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362025260",
+        "access": "private",
+        "leisure": "swimming_pool",
+        "location": "outdoor"
+      }
+    },
+    {
+      "osm_id": "way/1362025261",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362025261",
+        "access": "private",
+        "leisure": "swimming_pool",
+        "location": "outdoor"
+      }
+    },
+    {
+      "osm_id": "way/1362025262",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362025262",
+        "access": "private",
+        "leisure": "swimming_pool",
+        "location": "outdoor"
+      }
+    },
+    {
+      "osm_id": "way/1362025263",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362025263",
+        "access": "private",
+        "leisure": "swimming_pool",
+        "location": "outdoor"
+      }
+    },
+    {
+      "osm_id": "way/1362025264",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362025264",
+        "access": "private",
+        "leisure": "swimming_pool",
+        "location": "outdoor"
+      }
+    },
+    {
+      "osm_id": "way/1362025265",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362025265",
+        "access": "private",
+        "leisure": "swimming_pool",
+        "location": "outdoor"
+      }
+    },
+    {
+      "osm_id": "way/1362025266",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362025266",
+        "access": "private",
+        "leisure": "swimming_pool",
+        "location": "outdoor"
+      }
+    },
+    {
+      "osm_id": "way/1362025267",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362025267",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362025268",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362025268",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362025269",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362025269",
+        "access": "private",
+        "leisure": "swimming_pool",
+        "location": "outdoor"
+      }
+    },
+    {
+      "osm_id": "way/1362025270",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362025270",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362025271",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362025271",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362025272",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362025272",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362025273",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362025273",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362025274",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362025274",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362025275",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362025275",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362025276",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362025276",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362025277",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362025277",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362025278",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362025278",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362025279",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362025279",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362025280",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362025280",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362025281",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362025281",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362025282",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362025282",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362025283",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362025283",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362025284",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362025284",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362025285",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362025285",
+        "access": "private",
+        "leisure": "swimming_pool",
+        "location": "outdoor"
+      }
+    },
+    {
+      "osm_id": "way/1362025286",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362025286",
+        "access": "private",
+        "leisure": "swimming_pool",
+        "location": "outdoor"
+      }
+    },
+    {
+      "osm_id": "way/1362025287",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362025287",
+        "access": "private",
+        "leisure": "swimming_pool",
+        "location": "outdoor"
+      }
+    },
+    {
+      "osm_id": "way/1362025288",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362025288",
+        "access": "private",
+        "leisure": "swimming_pool",
+        "location": "outdoor"
+      }
+    },
+    {
+      "osm_id": "way/1362025289",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362025289",
+        "access": "private",
+        "leisure": "swimming_pool",
+        "location": "outdoor"
+      }
+    },
+    {
+      "osm_id": "way/1362025290",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362025290",
+        "access": "private",
+        "leisure": "swimming_pool",
+        "location": "outdoor"
+      }
+    },
+    {
+      "osm_id": "way/1362025291",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362025291",
+        "access": "private",
+        "leisure": "swimming_pool",
+        "location": "outdoor"
+      }
+    },
+    {
+      "osm_id": "way/1362025292",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362025292",
+        "access": "private",
+        "leisure": "swimming_pool",
+        "location": "outdoor"
+      }
+    },
+    {
+      "osm_id": "way/1362025293",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362025293",
+        "access": "private",
+        "leisure": "swimming_pool",
+        "location": "outdoor"
+      }
+    },
+    {
+      "osm_id": "way/1362025294",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362025294",
+        "access": "private",
+        "leisure": "swimming_pool",
+        "location": "roof"
+      }
+    },
+    {
+      "osm_id": "way/1362025319",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362025319",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362027475",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362027475",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362027476",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362027476",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362027477",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362027477",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362027478",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362027478",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362027479",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362027479",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362027480",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362027480",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362027481",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362027481",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362027482",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362027482",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362027483",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362027483",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362027484",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362027484",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362027485",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362027485",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362027486",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362027486",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362027487",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362027487",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362027488",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362027488",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362027489",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362027489",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362027490",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362027490",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362027491",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362027491",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362027492",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362027492",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362027493",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362027493",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362027494",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362027494",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362027495",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362027495",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362027496",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362027496",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362027497",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362027497",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362027498",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362027498",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362027499",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362027499",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362027500",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362027500",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362027501",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362027501",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362027502",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362027502",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362027503",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362027503",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362027504",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362027504",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362027505",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362027505",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362027506",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362027506",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362027507",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362027507",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362027508",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362027508",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362027509",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362027509",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362027510",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362027510",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362027511",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362027511",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362027512",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362027512",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362028246",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362028246",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362028247",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362028247",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362028248",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362028248",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362028249",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362028249",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362028250",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362028250",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362028251",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362028251",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362028252",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362028252",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362028253",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362028253",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1362028254",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1362028254",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1363832279",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1363832279",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1363832280",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1363832280",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1363832281",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1363832281",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1363832282",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1363832282",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1363832283",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1363832283",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1363832284",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1363832284",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1363832285",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1363832285",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1363832286",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1363832286",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1363832287",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1363832287",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1363832288",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1363832288",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1363832289",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1363832289",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1363832290",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1363832290",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1363834248",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1363834248",
+        "access": "private",
+        "leisure": "swimming_pool",
+        "location": "outdoor"
+      }
+    },
+    {
+      "osm_id": "way/1363834249",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1363834249",
+        "access": "private",
+        "leisure": "swimming_pool",
+        "location": "outdoor"
+      }
+    },
+    {
+      "osm_id": "way/1363834250",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1363834250",
+        "access": "private",
+        "leisure": "swimming_pool",
+        "location": "outdoor"
+      }
+    },
+    {
+      "osm_id": "way/1363834251",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1363834251",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1363834252",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1363834252",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1363834253",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1363834253",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1363834254",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1363834254",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1363834255",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1363834255",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1363834256",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1363834256",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1363834257",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1363834257",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1363834258",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1363834258",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1363834259",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1363834259",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1363834260",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1363834260",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1363834261",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1363834261",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1363834262",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1363834262",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1363834263",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1363834263",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1363834264",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1363834264",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1363834265",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1363834265",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1363834266",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1363834266",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1363834267",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1363834267",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1363834268",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1363834268",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1363834269",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1363834269",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1363834270",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1363834270",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1363834271",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1363834271",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1363834272",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1363834272",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1363834273",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1363834273",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1363834274",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1363834274",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1363834275",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1363834275",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1363834276",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1363834276",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1363834277",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1363834277",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1363834278",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1363834278",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1363834279",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1363834279",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1363834280",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1363834280",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1363834281",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1363834281",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1363834282",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1363834282",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1363834514",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1363834514",
+        "access": "private",
+        "leisure": "swimming_pool",
+        "location": "outdoor"
+      }
+    },
+    {
+      "osm_id": "way/1364035282",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1364035282",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1364035283",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1364035283",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1364037278",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1364037278",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1364037279",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1364037279",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1364037280",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1364037280",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1364037281",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1364037281",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365026508",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365026508",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365026509",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365026509",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365026510",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365026510",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365026511",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365026511",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365026521",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365026521",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365026522",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365026522",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365026564",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365026564",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365026565",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365026565",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365030418",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365030418",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365030419",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365030419",
+        "access": "private",
+        "leisure": "swimming_pool",
+        "location": "roof"
+      }
+    },
+    {
+      "osm_id": "way/1365030420",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365030420",
+        "access": "private",
+        "leisure": "swimming_pool",
+        "location": "outdoor"
+      }
+    },
+    {
+      "osm_id": "way/1365030421",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365030421",
+        "access": "private",
+        "leisure": "swimming_pool",
+        "location": "outdoor"
+      }
+    },
+    {
+      "osm_id": "way/1365030422",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365030422",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365030423",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365030423",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365030425",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365030425",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365030426",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365030426",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365030427",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365030427",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365030428",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365030428",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365030429",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365030429",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365030430",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365030430",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365030431",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365030431",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365030432",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365030432",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365030433",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365030433",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365030434",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365030434",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365030435",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365030435",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365030436",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365030436",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365030437",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365030437",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365030438",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365030438",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365030439",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365030439",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365030444",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365030444",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365030445",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365030445",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365030446",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365030446",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365030447",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365030447",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365030448",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365030448",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365030449",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365030449",
+        "access": "private",
+        "leisure": "swimming_pool",
+        "location": "outdoor"
+      }
+    },
+    {
+      "osm_id": "way/1365032021",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365032021",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365032022",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365032022",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365032023",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365032023",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365032024",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365032024",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365032025",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365032025",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365032026",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365032026",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365032027",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365032027",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365032028",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365032028",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365032029",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365032029",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365034367",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365034367",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365034368",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365034368",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365034369",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365034369",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365035166",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365035166",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365035167",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365035167",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365035168",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365035168",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365035169",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365035169",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365035170",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365035170",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365035171",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365035171",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365035172",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365035172",
+        "access": "private",
+        "leisure": "swimming_pool",
+        "location": "outdoor"
+      }
+    },
+    {
+      "osm_id": "way/1365035173",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365035173",
+        "access": "private",
+        "leisure": "swimming_pool",
+        "location": "outdoor"
+      }
+    },
+    {
+      "osm_id": "way/1365035174",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365035174",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365035175",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365035175",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365035762",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365035762",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365035763",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365035763",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365035764",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365035764",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365035765",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365035765",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365035766",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365035766",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365037391",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365037391",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365037392",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365037392",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365037393",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365037393",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365037394",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365037394",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365037395",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365037395",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365037396",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365037396",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365037397",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365037397",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365037398",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365037398",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365037399",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365037399",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365037400",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365037400",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365037401",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365037401",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365037402",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365037402",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365037403",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365037403",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365037404",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365037404",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365037405",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365037405",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365037406",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365037406",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365037407",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365037407",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365037408",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365037408",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365037409",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365037409",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365037410",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365037410",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365037411",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365037411",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365037413",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365037413",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365037414",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365037414",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365037415",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365037415",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1365037416",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1365037416",
+        "leisure": "swimming_pool"
+      }
+    },
+    {
+      "osm_id": "way/1369762337",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "running"
+      ],
+      "original_tags": {
+        "@id": "way/1369762337",
+        "leisure": "track",
+        "sport": "running"
+      }
+    },
+    {
+      "osm_id": "way/1369762339",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "soccer"
+      ],
+      "original_tags": {
+        "@id": "way/1369762339",
+        "leisure": "pitch",
+        "sport": "soccer"
+      }
+    },
+    {
+      "osm_id": "way/1528553496",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1528553496",
+        "access": "private",
+        "leisure": "swimming_pool",
+        "lit": "no",
+        "location": "outdoor",
+        "swimming_pool": "personal"
+      }
+    },
+    {
+      "osm_id": "way/1531474862",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1531474862",
+        "access": "private",
+        "leisure": "swimming_pool",
+        "location": "outdoor"
+      }
+    },
+    {
+      "osm_id": "way/1531474877",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1531474877",
+        "access": "private",
+        "leisure": "swimming_pool",
+        "location": "outdoor"
+      }
+    },
+    {
+      "osm_id": "way/1563658648",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1563658648",
+        "access": "private",
+        "leisure": "swimming_pool",
+        "location": "outdoor"
+      }
+    },
+    {
+      "osm_id": "way/1564712163",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "way/1564712163",
+        "leisure": "sports_centre",
+        "name": "Top Pádel Equipetrol"
+      }
+    },
+    {
+      "osm_id": "way/1564712167",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "padel"
+      ],
+      "original_tags": {
+        "@id": "way/1564712167",
+        "leisure": "pitch",
+        "sport": "padel"
+      }
+    },
+    {
+      "osm_id": "way/1564712168",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "padel"
+      ],
+      "original_tags": {
+        "@id": "way/1564712168",
+        "leisure": "pitch",
+        "sport": "padel"
+      }
+    },
+    {
+      "osm_id": "way/1564712169",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "padel"
+      ],
+      "original_tags": {
+        "@id": "way/1564712169",
+        "leisure": "pitch",
+        "sport": "padel"
+      }
+    },
+    {
+      "osm_id": "way/1564712170",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "padel"
+      ],
+      "original_tags": {
+        "@id": "way/1564712170",
+        "leisure": "pitch",
+        "sport": "padel"
+      }
+    },
+    {
+      "osm_id": "way/1564712172",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "padel"
+      ],
+      "original_tags": {
+        "@id": "way/1564712172",
+        "leisure": "pitch",
+        "sport": "padel"
+      }
+    },
+    {
+      "osm_id": "way/1564712173",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "padel"
+      ],
+      "original_tags": {
+        "@id": "way/1564712173",
+        "leisure": "pitch",
+        "sport": "padel"
+      }
+    },
+    {
+      "osm_id": "way/1564712174",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "padel"
+      ],
+      "original_tags": {
+        "@id": "way/1564712174",
+        "leisure": "pitch",
+        "sport": "padel"
+      }
+    },
+    {
+      "osm_id": "way/1369762338",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [
+        "running"
+      ],
+      "original_tags": {
+        "@id": "way/1369762338",
+        "leisure": "track",
+        "sport": "running"
+      }
+    },
+    {
+      "osm_id": "node/1847356987",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "node/1847356987",
+        "leisure": "sports_centre",
+        "name": "Club de Tenis Santa Cruz"
+      }
+    },
+    {
+      "osm_id": "node/4062511758",
+      "status": "pendiente",
+      "candidate": true,
+      "reason": "Indicio nominal u operador; requiere evidencia institucional y verificación",
+      "sports": [
+        "multi"
+      ],
+      "original_tags": {
+        "@id": "node/4062511758",
+        "leisure": "stadium",
+        "name": "Estadio Universitario",
+        "operator": "UAGRM",
+        "source": "survey",
+        "sport": "multi",
+        "university": "yes"
+      }
+    },
+    {
+      "osm_id": "node/4394960607",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "node/4394960607",
+        "addr:city": "Santa Cruz de la Sierra",
+        "addr:street": "Calle 21 de Mayo",
+        "fixme": "name",
+        "leisure": "sports_centre"
+      }
+    },
+    {
+      "osm_id": "node/4399781798",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "node/4399781798",
+        "leisure": "sports_centre",
+        "name": "Zumba",
+        "source": "Reconocimiento cartográfico de campo 2016 por KG."
+      }
+    },
+    {
+      "osm_id": "node/4401381764",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "node/4401381764",
+        "addr:city": "Santa Cruz de la Sierra",
+        "addr:housenumber": "609-D",
+        "addr:street": "Aroma",
+        "leisure": "sports_centre",
+        "name": "Televentas Panama Gym",
+        "source": "Reconocimiento cartográfico de campo 2016 por KG"
+      }
+    },
+    {
+      "osm_id": "node/4405104917",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "node/4405104917",
+        "addr:street": "Ichilo",
+        "leisure": "sports_centre",
+        "name": "Sportfitness Gym"
+      }
+    },
+    {
+      "osm_id": "node/12513799501",
+      "status": "pendiente",
+      "candidate": false,
+      "reason": "Sin evidencia suficiente de pertenencia universitaria",
+      "sports": [],
+      "original_tags": {
+        "@id": "node/12513799501",
+        "internet_access": "wlan",
+        "leisure": "fitness_station",
+        "name": "Gym Fit Sport"
+      }
+    }
+  ]
+}

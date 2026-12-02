@@ -1,0 +1,44 @@
+{
+  "type": "FeatureCollection",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.",
+  "timestamp": "2026-12-02T19:49:17Z",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "node/4062511758",
+      "properties": {
+        "@id": "node/4062511758",
+        "leisure": "stadium",
+        "name": "Estadio Universitario",
+        "operator": "UAGRM",
+        "source": "survey",
+        "sport": "multi",
+        "university": "yes",
+        "_review": {
+          "status": "pendiente",
+          "candidate": true,
+          "reason": "Indicio nominal u operador; requiere evidencia institucional y verificación",
+          "sports": [
+            "multi"
+          ],
+          "original_tags": {
+            "@id": "node/4062511758",
+            "leisure": "stadium",
+            "name": "Estadio Universitario",
+            "operator": "UAGRM",
+            "source": "survey",
+            "sport": "multi",
+            "university": "yes"
+          }
+        }
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1983508,
+          -17.773989
+        ]
+      }
+    }
+  ]
+}

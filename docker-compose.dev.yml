@@ -1,0 +1,14 @@
+services:
+  frontend:
+    build:
+      context: ./Frontend
+      target: build
+    command: npm run dev -- --host 0.0.0.0 --port 80
+    volumes:
+      - ./Frontend/src:/app/src
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1/').then(r=>{if(!r.ok)process.exit(1)})"]
+  backend:
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    volumes:
+      - ./Backend/app:/app/app

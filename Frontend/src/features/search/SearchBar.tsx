@@ -1,0 +1,1 @@
+export default function SearchBar({value,onChange}:{value:string;onChange:(s:string)=>void}){return <label>Buscar instalación<input value={value} onChange={e=>onChange(e.target.value)} placeholder="Nombre de la instalación"/></label>}
