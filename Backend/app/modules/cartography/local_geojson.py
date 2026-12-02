@@ -5,6 +5,7 @@ Diferencia estrictamente instalaciones confirmadas, candidatos pendientes y desc
 """
 
 import json
+import re
 import unicodedata
 from pathlib import Path
 from fastapi import HTTPException
@@ -20,6 +21,46 @@ SEDE_CODE_HINTS = (
     ("museo", "MUSEO"),
 )
 
+SEDE_SYNONYMS = {
+    "CU": ("cu", "ciudad universitaria", "ciudadela universitaria"),
+    "CAMPUS": ("campus", "campus universitario"),
+    "VALLECITO": ("vallecito", "el vallecito"),
+    "MUSEO": ("museo",),
+}
+
+SPORT_LABELS_ES = {
+    "soccer": "fútbol",
+    "basketball": "básquet",
+    "volleyball": "voleibol",
+    "multi": "multideportivo",
+    "tennis": "tenis",
+    "padel": "pádel",
+    "running": "atletismo",
+    "fitness": "ejercicio",
+    "racquet": "raquetbol",
+}
+
+CATEGORY_BY_LEISURE = {
+    "pitch": ("CANCHA", "Cancha deportiva"),
+    "swimming_pool": ("PISCINA", "Piscina"),
+    "stadium": ("ESTADIO", "Estadio"),
+    "sports_centre": ("CENTRO_DEPORTIVO", "Centro deportivo"),
+    "track": ("PISTA", "Pista deportiva"),
+    "fitness_station": ("ESTACION_FITNESS", "Estación de ejercicio"),
+}
+
+SEARCH_SYNONYMS = {
+    "soccer": ("futbol", "soccer"),
+    "basketball": ("basquet", "basquetbol", "baloncesto", "basketball"),
+    "swimming_pool": ("piscina", "natacion", "swimming_pool", "swimming"),
+    "volleyball": ("voleibol", "voley", "volleyball"),
+    "multi": ("multi", "multideportivo", "polifuncional", "cancha multiple"),
+    "stadium": ("estadio", "stadium"),
+    "tennis": ("tenis", "tennis"),
+    "running": ("atletismo", "pista de atletismo", "running", "track"),
+    "fitness": ("ejercicio", "entrenamiento", "fitness"),
+}
+
 LAYER_DEFAULT_COLORS = {
     "area": "#1A7F37",
     "edificio": "#1D4ED8",
@@ -31,13 +72,13 @@ LAYER_DEFAULT_COLORS = {
 
 
 def _norm(value: str) -> str:
-    return (
+    cleaned = (
         unicodedata.normalize("NFD", value or "")
         .encode("ascii", "ignore")
         .decode("ascii")
         .lower()
-        .strip()
     )
+    return re.sub(r"\s+", " ", cleaned).strip()
 
 
 def _infer_sede_code(name: str | None) -> str | None:
@@ -48,6 +89,44 @@ def _infer_sede_code(name: str | None) -> str | None:
         if hint in low:
             return code
     return None
+
+
+def _parse_sports(sport_raw: str | None) -> list[str]:
+    if not sport_raw:
+        return []
+    out = []
+    for part in str(sport_raw).split(";"):
+        s = part.strip().lower()
+        if s and s not in out:
+            out.append(s)
+    return out
+
+
+def _candidate_descriptive_label(leisure: str | None, sports: list[str], registered_name: str | None) -> str:
+    if registered_name:
+        return registered_name
+    if leisure == "swimming_pool":
+        return "Piscina — candidato OSM"
+    if leisure == "stadium":
+        return "Estadio — candidato OSM"
+    if leisure == "sports_centre":
+        return "Centro deportivo — candidato OSM"
+    if leisure == "track":
+        return "Pista deportiva — candidato OSM"
+    if leisure == "fitness_station":
+        return "Estación de ejercicio — candidato OSM"
+    if leisure == "pitch":
+        if len(sports) == 1:
+            sp = sports[0]
+            if sp == "multi":
+                return "Cancha multideportiva — candidato OSM"
+            sp_es = SPORT_LABELS_ES.get(sp, sp)
+            return f"Cancha de {sp_es} — candidato OSM"
+        if len(sports) > 1:
+            sp_list = ", ".join(SPORT_LABELS_ES.get(s, s) for s in sports)
+            return f"Cancha múltiple ({sp_list}) — candidato OSM"
+        return "Cancha deportiva — candidato OSM"
+    return "Instalación deportiva — candidato OSM"
 
 
 def _read_json(path: Path):
@@ -89,9 +168,41 @@ def _intersects_bbox(geom: dict, bbox_tuple: tuple[float, float, float, float]) 
     return not (fb[2] < west or fb[0] > east or fb[3] < south or fb[1] > north)
 
 
+def _search_corpus(props: dict) -> str:
+    parts = [
+        props.get("nombre") or "",
+        props.get("nombre_registrado") or "",
+        props.get("codigo") or "",
+        props.get("osm_id") or "",
+        props.get("tipo") or "",
+        props.get("tipo_nombre") or "",
+        props.get("categoria") or "",
+        props.get("categoria_nombre") or "",
+        props.get("sede") or "",
+        props.get("sede_nombre") or "",
+        props.get("boundary_ref") or "",
+        props.get("sport") or "",
+        props.get("leisure") or "",
+        props.get("operator") or "",
+        props.get("material") or "",
+        " ".join(props.get("alias") or []),
+    ]
+    sede = props.get("sede")
+    if sede in SEDE_SYNONYMS:
+        parts.extend(SEDE_SYNONYMS[sede])
+    for sp in props.get("sports") or []:
+        parts.append(sp)
+        if sp in SEARCH_SYNONYMS:
+            parts.extend(SEARCH_SYNONYMS[sp])
+    leisure = props.get("leisure")
+    if leisure in SEARCH_SYNONYMS:
+        parts.extend(SEARCH_SYNONYMS[leisure])
+    return _norm(" ".join(str(x) for x in parts if x))
+
+
 def _filter_features(features: list[dict], filters: Filters) -> list[dict]:
     bbox_tuple = parse_bbox(filters.bbox)
-    query = _norm(filters.q)
+    tokens = [t for t in _norm(filters.q).split(" ") if t]
     out = []
     for f in features:
         p = f.get("properties", {})
@@ -99,25 +210,9 @@ def _filter_features(features: list[dict], filters: Filters) -> list[dict]:
             continue
         if filters.tipo and (p.get("tipo") or "") != filters.tipo:
             continue
-        if query:
-            haystack = _norm(
-                " ".join(
-                    str(v)
-                    for v in (
-                        p.get("nombre") or "",
-                        p.get("codigo") or "",
-                        p.get("osm_id") or "",
-                        p.get("tipo") or "",
-                        p.get("tipo_nombre") or "",
-                        p.get("sede") or "",
-                        p.get("sede_nombre") or "",
-                        p.get("boundary_ref") or "",
-                        p.get("sport") or "",
-                        p.get("leisure") or "",
-                    )
-                )
-            )
-            if query not in haystack:
+        if tokens:
+            corpus = _search_corpus(p)
+            if not all(tok in corpus for tok in tokens):
                 continue
         if bbox_tuple and not _intersects_bbox(f.get("geometry", {}), bbox_tuple):
             continue
@@ -169,6 +264,10 @@ def _load_confirmed_by_layer(root: Path) -> dict[str, list[dict]]:
         if layer not in grouped:
             continue
         codigo = norm.get("codigo") or rev.get("codigo") or props.get("@id") or feat.get("id")
+        osm_id = rev.get("osm_origin") or props.get("@id")
+        tipo_code = norm.get("tipo_propuesto") or rev.get("tipo") or (
+            "EDIFICIO_DEPORTIVO" if layer == "edificio" else None
+        )
         grouped[layer].append(
             {
                 "type": "Feature",
@@ -177,11 +276,30 @@ def _load_confirmed_by_layer(root: Path) -> dict[str, list[dict]]:
                 "properties": {
                     "layer": layer,
                     "estado_verificacion": "confirmado",
+                    "es_nombre_oficial": True,
                     "codigo": str(codigo),
-                    "osm_id": rev.get("osm_origin") or props.get("@id"),
+                    "osm_id": osm_id,
+                    "osm_url": (
+                        f"https://www.openstreetmap.org/{osm_id}"
+                        if isinstance(osm_id, str) and re.fullmatch(r"(node|way|relation)/[0-9]+", osm_id)
+                        else None
+                    ),
+                    "geom_type": feat["geometry"]["type"],
                     "nombre": norm.get("nombre") or rev.get("nombre") or props.get("name"),
+                    "nombre_registrado": norm.get("nombre") or rev.get("nombre") or props.get("name"),
                     "sede": norm.get("sede") or rev.get("sede"),
-                    "tipo": norm.get("tipo_propuesto") or rev.get("tipo") or ("EDIFICIO_DEPORTIVO" if layer == "edificio" else None),
+                    "tipo": tipo_code,
+                    "categoria": "DEPORTIVO" if layer in {"area", "edificio"} else layer.upper(),
+                    "categoria_nombre": (
+                        "Campo deportivo"
+                        if layer == "area"
+                        else "Edificio deportivo"
+                        if layer == "edificio"
+                        else "Acceso / Punto"
+                        if layer == "punto_interes"
+                        else "Sendero / Vía"
+                    ),
+                    "sports": _parse_sports(props.get("sport")),
                     "color": LAYER_DEFAULT_COLORS[layer],
                     "material": norm.get("material") or rev.get("material"),
                     "superficie": norm.get("material") or rev.get("material"),
@@ -193,6 +311,7 @@ def _load_confirmed_by_layer(root: Path) -> dict[str, list[dict]]:
                     "techado": norm.get("techado"),
                     "nota": norm.get("nota") or rev.get("notes"),
                     "area_m2": norm.get("area_m2"),
+                    "area_m2_preliminar": norm.get("area_m2_preliminar"),
                     "longitud_m": norm.get("longitud_m"),
                     "verificado_en": rev.get("verified_at"),
                     "evidencia": rev.get("evidence"),
@@ -226,7 +345,11 @@ def _load_pending_candidates(root: Path, review_statuses: dict[str, str]) -> tup
         osm_id = p.get("osm_id") or p.get("@id") or feat.get("id")
         if not osm_id or osm_id in by_osm_id:
             continue
-        status = review_statuses.get(osm_id) or p.get("review_status") or p.get("_review", {}).get("status", "pendiente")
+        status = (
+            review_statuses.get(osm_id)
+            or p.get("review_status")
+            or p.get("_review", {}).get("status", "pendiente")
+        )
         if status == "descartado":
             discarded_count += 1
             continue
@@ -235,10 +358,19 @@ def _load_pending_candidates(root: Path, review_statuses: dict[str, str]) -> tup
 
         boundary_ref = p.get("boundary_ref")
         sede_code = _infer_sede_code(boundary_ref)
-        sport = p.get("sport")
         leisure = p.get("leisure")
-        tipo_label = sport or leisure or "CANDIDATO_OSM"
-        nombre = p.get("name") or f"Candidato OSM ({leisure or 'deportivo'})"
+        sport_raw = p.get("sport")
+        sports = _parse_sports(sport_raw)
+        cat_code, cat_label = CATEGORY_BY_LEISURE.get(
+            leisure or "", ("OTRO_DEPORTIVO", "Instalación deportiva")
+        )
+        registered_name = p.get("name") or None
+        display_name = _candidate_descriptive_label(leisure, sports, registered_name)
+        geom_type = feat.get("geometry", {}).get("type")
+        area_prelim = p.get("area_m2_preliminar")
+        # Strictly null for points/lines — never 0 m²
+        if geom_type not in {"Polygon", "MultiPolygon"}:
+            area_prelim = None
 
         by_osm_id[osm_id] = {
             "type": "Feature",
@@ -247,20 +379,32 @@ def _load_pending_candidates(root: Path, review_statuses: dict[str, str]) -> tup
             "properties": {
                 "layer": "candidato_pendiente",
                 "estado_verificacion": "pendiente",
+                "es_nombre_oficial": False,
                 "codigo": str(osm_id),
                 "osm_id": str(osm_id),
-                "nombre": nombre,
+                "osm_url": p.get("osm_url") or f"https://www.openstreetmap.org/{osm_id}",
+                "geom_type": geom_type,
+                "nombre": display_name,
+                "nombre_registrado": registered_name,
                 "sede": sede_code,
                 "sede_nombre": boundary_ref,
-                "tipo": str(tipo_label).upper().replace(";", "_"),
-                "tipo_nombre": f"{leisure or 'deportivo'}{f' ({sport})' if sport else ''}",
+                "categoria": cat_code,
+                "categoria_nombre": cat_label,
+                "tipo": cat_code,
+                "tipo_nombre": cat_label,
+                "sports": sports,
+                "sports_es": [SPORT_LABELS_ES.get(s, s) for s in sports],
                 "color": LAYER_DEFAULT_COLORS["candidato_pendiente"],
                 "leisure": leisure,
-                "sport": sport,
+                "sport": sport_raw,
+                "building": p.get("building"),
                 "material": p.get("surface"),
                 "acceso": p.get("access"),
                 "operator": p.get("operator"),
                 "source": p.get("source"),
+                "source_file": p.get("source_file"),
+                "area_m2_preliminar": area_prelim,
+                "area_metodo": p.get("area_metodo") if area_prelim is not None else None,
                 "spatial_rel": p.get("spatial_rel") or "nominal",
                 "distance_m": p.get("distance_m"),
                 "boundary_ref": boundary_ref,
@@ -290,11 +434,17 @@ def _load_candidate_boundaries(root: Path) -> list[dict]:
                 "properties": {
                     "layer": "limite_candidato",
                     "estado_verificacion": "candidato_no_oficial",
+                    "es_nombre_oficial": False,
                     "codigo": sede_code,
                     "osm_id": str(osm_id),
+                    "osm_url": f"https://www.openstreetmap.org/{osm_id}",
+                    "geom_type": feat.get("geometry", {}).get("type"),
                     "nombre": name,
+                    "nombre_registrado": name,
                     "sede": sede_code,
                     "sede_nombre": name,
+                    "categoria": "LIMITE_CANDIDATO",
+                    "categoria_nombre": "Límite universitario candidato (OSM)",
                     "tipo": "LIMITE_CANDIDATO",
                     "tipo_nombre": "Límite universitario candidato (OSM)",
                     "color": LAYER_DEFAULT_COLORS["limite_candidato"],
@@ -355,14 +505,11 @@ def local_list_sedes() -> dict:
     _ensure_some_gis_data_exists(root)
     boundaries = _load_candidate_boundaries(root)
     items = []
-    seen = set()
     for b in boundaries:
         p = b["properties"]
-        code = p["codigo"]
-        seen.add(code)
         items.append(
             {
-                "codigo": code,
+                "codigo": p["codigo"],
                 "nombre": p["nombre"],
                 "tipo": "limite_candidato_osm",
                 "osm_id": p["osm_id"],

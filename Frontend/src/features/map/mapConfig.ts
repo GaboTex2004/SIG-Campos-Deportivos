@@ -1,4 +1,5 @@
 import type { LayerKind, LegendItem, SportsFeature } from '../sports/sports.types';
+import { featureKey } from '../../shared/utils/filter';
 
 export const DEFAULT_TILE_URL =
   'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
@@ -108,11 +109,11 @@ export function styleForFeature(
   if (layerKind === 'candidato_pendiente') {
     return {
       color: isSelected ? '#92400E' : color,
-      fillColor: '#F59E0B',
-      weight: isSelected ? 3.5 : 2.2,
+      fillColor: isSelected ? '#EA580C' : '#F59E0B',
+      weight: isSelected ? 4 : 2.2,
       opacity: 0.95,
-      fillOpacity: isSelected ? 0.45 : 0.25,
-      dashArray: '6 4',
+      fillOpacity: isSelected ? 0.52 : 0.25,
+      dashArray: isSelected ? undefined : '6 4',
     };
   }
   if (layerKind === 'via') {
@@ -137,4 +138,60 @@ export function styleForFeature(
     weight: isSelected ? 3.5 : 2.5,
     fillOpacity: isSelected ? 0.48 : 0.32,
   };
+}
+
+export type ViewportCommandPayload =
+  | { kind: 'selected'; feature: SportsFeature }
+  | { kind: 'sede'; bbox: [number, number, number, number] }
+  | { kind: 'all_sedes'; bboxes: [number, number, number, number][] }
+  | {
+      kind: 'filtered';
+      features: SportsFeature[];
+      boundaries: SportsFeature[];
+    };
+
+export type ViewportCommand = ViewportCommandPayload & { seq: number };
+
+/**
+ * Computes rendered feature groups guaranteeing ZERO duplicate rendering of any geometry.
+ * If the pending layer is visible, a selected pending candidate is rendered only once inside
+ * that layer. Only when the pending layer is hidden is the selected pending feature rendered
+ * as an isolated highlight.
+ */
+export function selectRenderedPending(
+  pendingFeatures: SportsFeature[],
+  showPendingLayer: boolean,
+  selected: SportsFeature | null
+): { layerFeatures: SportsFeature[]; isolatedSelected: SportsFeature | null } {
+  if (showPendingLayer) {
+    return { layerFeatures: pendingFeatures, isolatedSelected: null };
+  }
+  if (selected && selected.properties.layer === 'candidato_pendiente') {
+    return { layerFeatures: [], isolatedSelected: selected };
+  }
+  return { layerFeatures: [], isolatedSelected: null };
+}
+
+export function collectRenderedKeys(
+  layers: Record<LayerKind, SportsFeature[]>,
+  boundaries: SportsFeature[],
+  showPendingLayer: boolean,
+  showBoundariesLayer: boolean,
+  selected: SportsFeature | null
+): string[] {
+  const keys: string[] = [];
+  for (const lyr of ['area', 'edificio', 'punto_interes', 'via'] as LayerKind[]) {
+    for (const f of layers[lyr]) keys.push(featureKey(f));
+  }
+  if (showBoundariesLayer) {
+    for (const b of boundaries) keys.push(featureKey(b));
+  }
+  const { layerFeatures, isolatedSelected } = selectRenderedPending(
+    layers.candidato_pendiente,
+    showPendingLayer,
+    selected
+  );
+  for (const f of layerFeatures) keys.push(featureKey(f));
+  if (isolatedSelected) keys.push(featureKey(isolatedSelected));
+  return keys;
 }

@@ -68,7 +68,7 @@ def _merge_review(feature, review_entry, nominal_candidate):
         p["_review"] = {
             "status": "pendiente",
             "candidate": nominal_candidate,
-            "entity_type": "edificio" if p.get("building") else "area",
+            "entity_type": "area",
             "evidence": None,
             "verified_at": None,
             "notes": None,

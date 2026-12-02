@@ -3,7 +3,7 @@ services:
   frontend:
     build: ./Frontend
     ports:
-      - "${FRONTEND_PORT:-5173}:80"
+      - "${BIND_HOST:-127.0.0.1}:${FRONTEND_PORT:-5173}:80"
     depends_on:
       backend:
         condition: service_healthy
@@ -16,7 +16,7 @@ services:
   backend:
     build: ./Backend
     ports:
-      - "${BACKEND_PORT:-8000}:8000"
+      - "${BIND_HOST:-127.0.0.1}:${BACKEND_PORT:-8000}:8000"
     volumes:
       - ./GIS/data:/gis-data:ro
     environment:
@@ -40,4 +40,5 @@ services:
     environment:
       DATABASE_URL: ${DATABASE_URL:-}
 # Compose creates a dedicated project network. No local database.
-# In production (APP_ENV=production), DATA_SOURCE=geojson is blocked by backend and GIS files are never exposed.
+# Defaults bind to 127.0.0.1 so local development/candidates are not exposed to external LANs.
+# In production (APP_ENV=production), DATA_SOURCE=geojson is strictly blocked by backend.

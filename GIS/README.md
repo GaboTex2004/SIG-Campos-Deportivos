@@ -5,7 +5,8 @@ Ejecutar desde `Proyecto/` con `docker compose run --rm gis python scripts/<coma
 ## Orden de ejecución
 
 1. `validate.py` — Calcula SHA-256, valida coordenadas WGS84, anillos cerrados, duplicados OSM y validez topológica OGC con Shapely (sin reparar silenciosamente).
-2. `spatial_select.py` — Selección espacial frente a `data/raw/boundaries/limites_universitarios_osm_raw.geojson` (candidatos no oficiales en `EPSG:4326`), diferenciando `contenido`, `intersectado`, `cercano` y `exterior` en `EPSG:32720` sin confirmar propiedad ni modificar `review_manifest.json`.
+2. `extract_vallecito.py` — Extracción puntual Overpass para el entorno de UAGRM El Vallecito (`way/352339564`, bbox `-17.703,-63.152,-17.692,-63.138`) guardada aparte en `data/raw/vallecito/campos_deportivos_vallecito_raw.geojson` sin modificar el raw original.
+3. `spatial_select.py` — Carga fuentes crudas deduplicadas por `@id`, valida `EPSG:4326` y topología de límites candidatos (`data/raw/boundaries/limites_universitarios_osm_raw.geojson`), calcula `area_m2_preliminar` en `EPSG:32720` solo para polígonos (`null` para puntos), clasifica en `contenido`, `intersectado`, `cercano` y `exterior` sin confirmar propiedad ni modificar `review_manifest.json` ni clasificar automáticamente `sports_centre` como edificio.
 3. `review.py init` / `set` / `import-csv` / `import-geojson` / `prepare-qgis` — Gestiona revisiones humanas persistentes en `data/review/review_manifest.json`, digitalizaciones manuales de QGIS/ArcMap (ver `data/review/GUIA_DIGITALIZACION_MANUAL.md` y `data/review/plantilla_digitalizacion_grupo18.csv`) y capas de trabajo + previsualización HTTP interna con `https://tile.openstreetmap.org/{z}/{x}/{y}.png`.
 4. `classify.py` — Combina validación OSM con `review_manifest.json` **sin sobrescribir revisiones humanas** y genera `classified.geojson`, `candidates.geojson`, `confirmed.geojson`, `discarded.geojson`, `rejected.geojson` y `provenance_manifest.json`.
 5. `transform.py` — Promueve `Polygon -> MultiPolygon` preservando agujeros, calcula `area_m2` / `longitud_m` con `WGS84 Geod` únicamente sobre registros confirmados (nunca sobre puntos) y genera `transformed_pending.geojson` y `transformed_confirmed.geojson`.
@@ -19,8 +20,9 @@ docker compose run --rm -p 127.0.0.1:8085:8085 gis python -m http.server 8085 --
 # Abrir: http://127.0.0.1:8085/preview_candidatos_trabajo.html
 ```
 
-## Estado verificado
+## Estado verificado (cierre Día 1)
 
-- Raw inmutable (`data/raw/campos_deportivos_osm_raw.geojson`): 515 elementos válidos OGC (507 `Polygon`, 7 `Point`, 1 `LineString`, 0 inválidos, 0 duplicados).
-- 515 pendientes, 1 candidato nominal (`node/4062511758`), 0 confirmados, 0 descartados.
-- Guía del plano final ArcMap/QGIS disponible en `cartography/GUIA_PLANO_FINAL.md`.
+- Raw principal inmutable (`data/raw/campos_deportivos_osm_raw.geojson`, SHA-256 `c1524f394f9afe4201c2c13a3832183c9f323d57499bc30b7d893e4b1a126fe6`): 515 elementos válidos OGC (507 `Polygon`, 7 `Point`, 1 `LineString`, 0 inválidos, 0 duplicados).
+- Extracción complementaria El Vallecito (`data/raw/vallecito/campos_deportivos_vallecito_raw.geojson`, SHA-256 `892930c39916ccd48a77109c922509608531ff30d5197a63e1fa7886796fe55a`): 19 elementos OSM (0 duplicados con el raw principal; **534 totales**).
+- Selección espacial real (3 límites candidatos OSM): **26 candidatos espaciales** (`13 contenido`, `0 intersectado`, `13 cercano` <= 150 m, `508 exterior`; 21 de Campus/CU + 5 de El Vallecito), **0 confirmados**, **0 descartados**.
+- Auditoría de duplicados y solapamientos en `../Docs/AUDITORIA_DUPLICADOS_GIS.md`; guía del plano final ArcMap/QGIS en `cartography/GUIA_PLANO_FINAL.md`.

@@ -12,7 +12,7 @@ export default function SearchBar({
         type="search"
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        placeholder="Nombre, código o tipo"
+        placeholder="Fútbol, básquet, CU, way/1210825968…"
       />
     </label>
   );

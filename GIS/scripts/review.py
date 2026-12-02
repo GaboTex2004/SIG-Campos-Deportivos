@@ -582,7 +582,7 @@ def prepare_qgis_work(
                 "osm_geom_type": f["geometry"]["type"],
                 "candidate": "S" if p["candidate"] else "N",
                 "status": "pendiente",
-                "entity_type": "edificio" if p.get("building") else "area",
+                "entity_type": "area",
                 "codigo": "",
                 "nombre": p.get("name") or "",
                 "sede": "",

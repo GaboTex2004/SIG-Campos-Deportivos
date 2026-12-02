@@ -1,0 +1,19 @@
+{
+  "status": "completed",
+  "extracted_at_utc": "2026-12-02T23:24:45Z",
+  "endpoint": "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+  "target_boundary": "way/352339564 (UAGRM El Vallecito)",
+  "bbox_epsg4326": {
+    "south": -17.703,
+    "west": -63.152,
+    "north": -17.692,
+    "east": -63.138
+  },
+  "query_file": "data/raw/vallecito/overpass_query.overpassql",
+  "output_file": "data/raw/vallecito/campos_deportivos_vallecito_raw.geojson",
+  "sha256": "892930c39916ccd48a77109c922509608531ff30d5197a63e1fa7886796fe55a",
+  "features_extracted": 19,
+  "osm_timestamp": "2026-12-02T23:25:36Z",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.",
+  "note": "Elementos deportivos extraídos de OpenStreetMap como candidatos pendientes de verificación; no confirmados como UAGRM."
+}

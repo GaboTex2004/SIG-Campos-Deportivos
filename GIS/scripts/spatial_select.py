@@ -6,6 +6,8 @@ IMPORTANTE:
 - La contención, intersección o cercanía espacial sirve únicamente para priorizar la
   revisión humana en QGIS/ArcMap; JAMÁS confirma automáticamente propiedad UAGRM ni
   modifica GIS/data/review/review_manifest.json.
+- Calcula area_m2_preliminar en EPSG:32720 únicamente sobre Polygon/MultiPolygon
+  (nunca sobre Point ni LineString; los puntos conservan null).
 """
 
 import argparse
@@ -17,13 +19,16 @@ from pathlib import Path
 
 from common import (
     BOUNDARIES_RAW,
+    DEFAULT_METRIC_EPSG,
     PROCESSED_DIR,
     QGIS_WORK_DIR,
     RAW,
     REVIEW_MANIFEST,
+    VALLECITO_RAW,
     collection,
     digest,
     issues,
+    load_deduplicated_sports_sources,
     load_review_manifest,
     read,
     validate_crs_epsg4326,
@@ -32,7 +37,6 @@ from common import (
 )
 
 DEFAULT_BUFFER_M = 150.0
-DEFAULT_METRIC_EPSG = 32720  # WGS 84 / UTM zone 20S (Santa Cruz de la Sierra, Bolivia)
 
 
 def load_and_validate_boundaries(boundaries_path: Path):
@@ -85,6 +89,7 @@ def run_spatial_selection(
     sports_path: Path = RAW,
     boundaries_path: Path = BOUNDARIES_RAW,
     *,
+    extra_sports_paths: list[Path] | None = None,
     buffer_m: float = DEFAULT_BUFFER_M,
     metric_epsg: int = DEFAULT_METRIC_EPSG,
     manifest_path: Path = REVIEW_MANIFEST,
@@ -98,13 +103,9 @@ def run_spatial_selection(
     if buffer_m < 0:
         raise ValueError("buffer_m debe ser mayor o igual a 0")
 
-    sports_data = read(sports_path)
-    if sports_data.get("type") != "FeatureCollection" or not isinstance(
-        sports_data.get("features"), list
-    ):
-        raise ValueError("El archivo deportivo debe ser un GeoJSON FeatureCollection")
-    validate_crs_epsg4326(sports_data)
-
+    sports_header, combined_sports, sources_meta = load_deduplicated_sports_sources(
+        sports_path, extra_sports_paths
+    )
     _, boundaries = load_and_validate_boundaries(boundaries_path)
     manifest = load_review_manifest(manifest_path)
     human_reviews = manifest.get("reviews", {})
@@ -119,14 +120,22 @@ def run_spatial_selection(
     candidates_out = []
     invalid_sports = []
 
-    for idx, original in enumerate(sports_data["features"]):
+    for idx, (original, source_file) in enumerate(combined_sports):
         errs = issues(original, allow_survey_id=False)
         if errs:
             invalid_sports.append({"index": idx, "osm_id": original.get("id"), "errors": errs})
             continue
 
+        geom_type = original["geometry"]["type"]
         geom_wgs = shape(original["geometry"])
         geom_m = shapely_transform(to_metric, geom_wgs)
+
+        # Preliminary metric area ONLY on Polygon/MultiPolygon; never fabricate 0 m² on Points/Lines
+        area_prelim = (
+            round(float(abs(geom_m.area)), 2)
+            if geom_type in {"Polygon", "MultiPolygon"}
+            else None
+        )
 
         contained_by = []
         intersected_by = []
@@ -174,6 +183,8 @@ def run_spatial_selection(
             "id": original.get("id", osm_id),
             "properties": {
                 "osm_id": osm_id,
+                "osm_url": f"https://www.openstreetmap.org/{osm_id}" if osm_id else None,
+                "geom_type": geom_type,
                 "name": p.get("name"),
                 "leisure": p.get("leisure"),
                 "sport": p.get("sport"),
@@ -182,6 +193,9 @@ def run_spatial_selection(
                 "operator": p.get("operator"),
                 "building": p.get("building"),
                 "source": p.get("source"),
+                "source_file": source_file,
+                "area_m2_preliminar": area_prelim,
+                "area_metodo": f"EPSG:{metric_epsg} (preliminar)" if area_prelim is not None else None,
                 "spatial_rel": relation,
                 "distance_m": distance_m,
                 "boundary_ref": "; ".join(matched),
@@ -197,18 +211,21 @@ def run_spatial_selection(
 
     work_dir = Path(work_dir)
     work_dir.mkdir(parents=True, exist_ok=True)
-    write(work_dir / "spatial_candidates_work.geojson", collection(candidates_out, sports_data))
-    write(work_dir / "spatial_all_classified_work.geojson", collection(all_out, sports_data))
+    write(work_dir / "spatial_candidates_work.geojson", collection(candidates_out, sports_header))
+    write(work_dir / "spatial_all_classified_work.geojson", collection(all_out, sports_header))
 
     csv_fields = [
         "record_id",
         "spatial_rel",
         "distance_m",
         "boundary_ref",
+        "area_m2_preliminar",
         "osm_name",
         "osm_leisure",
         "osm_sport",
+        "osm_building",
         "osm_geom_type",
+        "source_file",
         "status",
         "entity_type",
         "codigo",
@@ -233,19 +250,29 @@ def run_spatial_selection(
         for feat in candidates_out:
             pr = feat["properties"]
             rev = human_reviews.get(pr["osm_id"], {})
+            # Do NOT auto-classify sports_centre or building=unknown as edificio without human evidence
+            suggested_entity = rev.get("entity_type") or (
+                "punto_interes"
+                if feat["geometry"]["type"] == "Point"
+                else "via"
+                if feat["geometry"]["type"] == "LineString"
+                else "area"
+            )
             w.writerow(
                 {
                     "record_id": pr["osm_id"],
                     "spatial_rel": pr["spatial_rel"],
                     "distance_m": pr["distance_m"],
                     "boundary_ref": pr["boundary_ref"],
+                    "area_m2_preliminar": "" if pr["area_m2_preliminar"] is None else pr["area_m2_preliminar"],
                     "osm_name": pr.get("name") or "",
                     "osm_leisure": pr.get("leisure") or "",
                     "osm_sport": pr.get("sport") or "",
+                    "osm_building": pr.get("building") or "",
                     "osm_geom_type": feat["geometry"]["type"],
+                    "source_file": pr.get("source_file") or "",
                     "status": rev.get("status", "pendiente"),
-                    "entity_type": rev.get("entity_type")
-                    or ("edificio" if pr.get("building") else "area"),
+                    "entity_type": suggested_entity,
                     "codigo": rev.get("codigo") or "",
                     "nombre": rev.get("nombre") or pr.get("name") or "",
                     "sede": rev.get("sede") or "",
@@ -266,9 +293,11 @@ def run_spatial_selection(
         "status": "completed",
         "crs": "EPSG:4326",
         "metric_epsg": f"EPSG:{metric_epsg}",
+        "area_method": f"EPSG:{metric_epsg} (preliminar solo para polígonos; puntos sin superficie)",
         "buffer_m": buffer_m,
         "source_path": str(Path(sports_path).as_posix()),
         "source_sha256": digest(sports_path),
+        "sources": sources_meta,
         "boundaries_path": str(Path(boundaries_path).as_posix()),
         "boundaries_sha256": digest(boundaries_path),
         "boundaries_count": len(boundaries),
@@ -306,6 +335,18 @@ def main():
         )
     )
     parser.add_argument("--input", type=Path, default=RAW)
+    parser.add_argument(
+        "--extra-input",
+        action="append",
+        type=Path,
+        default=None,
+        help="Fuentes GeoJSON deportivas adicionales (por defecto incluye Vallecito si existe).",
+    )
+    parser.add_argument(
+        "--no-extra",
+        action="store_true",
+        help="Evaluar únicamente el archivo principal sin cargar extracciones adicionales.",
+    )
     parser.add_argument("--boundaries", type=Path, default=BOUNDARIES_RAW)
     parser.add_argument("--buffer-m", type=float, default=DEFAULT_BUFFER_M)
     parser.add_argument("--metric-epsg", type=int, default=DEFAULT_METRIC_EPSG)
@@ -330,9 +371,17 @@ def main():
         )
         raise SystemExit(1)
 
+    extra = []
+    if not args.no_extra:
+        if args.extra_input:
+            extra.extend(args.extra_input)
+        elif VALLECITO_RAW.exists():
+            extra.append(VALLECITO_RAW)
+
     report = run_spatial_selection(
         args.input,
         args.boundaries,
+        extra_sports_paths=extra,
         buffer_m=args.buffer_m,
         metric_epsg=args.metric_epsg,
         manifest_path=args.review_manifest,

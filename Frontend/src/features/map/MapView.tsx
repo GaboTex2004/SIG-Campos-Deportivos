@@ -9,57 +9,73 @@ import {
 } from 'react-leaflet';
 import L from 'leaflet';
 import MapLayers from './MapLayers';
-import { resolveTileConfig } from './mapConfig';
+import {
+  resolveTileConfig,
+  selectRenderedPending,
+  type ViewportCommand,
+} from './mapConfig';
+import { featureKey } from '../../shared/utils/filter';
 import type { LayerKind, SportsFeature } from '../sports/sports.types';
 
-function FitController({
-  features,
-  boundaries,
-  selected,
-  focusBbox,
-  focusTick,
-}: {
-  features: SportsFeature[];
-  boundaries: SportsFeature[];
-  selected: SportsFeature | null;
-  focusBbox: [number, number, number, number] | null;
-  focusTick: number;
-}) {
+function ViewportController({ command }: { command: ViewportCommand | null }) {
   const map = useMap();
 
   useEffect(() => {
-    if (!focusBbox) return;
-    const [west, south, east, north] = focusBbox;
-    map.fitBounds(
-      [
-        [south, west],
-        [north, east],
-      ],
-      { padding: [30, 30], maxZoom: 17 }
-    );
-  }, [focusBbox, focusTick, map]);
+    if (!command) return;
 
-  useEffect(() => {
-    if (selected) {
-      if (selected.geometry.type === 'Point') {
-        const [lon, lat] = selected.geometry.coordinates;
+    if (command.kind === 'selected') {
+      const f = command.feature;
+      if (f.geometry.type === 'Point') {
+        const [lon, lat] = f.geometry.coordinates;
         map.setView([lat, lon], 18);
         return;
       }
-      const bounds = L.geoJSON(selected).getBounds();
+      const bounds = L.geoJSON(f).getBounds();
       if (bounds.isValid()) {
         map.fitBounds(bounds, { padding: [45, 45], maxZoom: 18 });
       }
       return;
     }
-    const target = features.length > 0 ? features : boundaries;
-    if (target.length > 0) {
-      const bounds = L.geoJSON(target).getBounds();
-      if (bounds.isValid()) {
-        map.fitBounds(bounds, { padding: [35, 35], maxZoom: 17 });
+
+    if (command.kind === 'sede') {
+      const [west, south, east, north] = command.bbox;
+      map.fitBounds(
+        [
+          [south, west],
+          [north, east],
+        ],
+        { padding: [30, 30], maxZoom: 17 }
+      );
+      return;
+    }
+
+    if (command.kind === 'all_sedes') {
+      if (command.bboxes.length === 0) return;
+      const west = Math.min(...command.bboxes.map((b) => b[0]));
+      const south = Math.min(...command.bboxes.map((b) => b[1]));
+      const east = Math.max(...command.bboxes.map((b) => b[2]));
+      const north = Math.max(...command.bboxes.map((b) => b[3]));
+      map.fitBounds(
+        [
+          [south, west],
+          [north, east],
+        ],
+        { padding: [30, 30], maxZoom: 16 }
+      );
+      return;
+    }
+
+    if (command.kind === 'filtered') {
+      const target =
+        command.features.length > 0 ? command.features : command.boundaries;
+      if (target.length > 0) {
+        const bounds = L.geoJSON(target).getBounds();
+        if (bounds.isValid()) {
+          map.fitBounds(bounds, { padding: [35, 35], maxZoom: 17 });
+        }
       }
     }
-  }, [features, boundaries, selected, map]);
+  }, [command, map]);
 
   return null;
 }
@@ -67,29 +83,38 @@ function FitController({
 type MapViewProps = {
   layers: Record<LayerKind, SportsFeature[]>;
   boundaries: SportsFeature[];
-  confirmedFeatures: SportsFeature[];
   isLocalMode: boolean;
+  showPendingLayer: boolean;
+  showBoundariesLayer: boolean;
   selected: SportsFeature | null;
-  focusBbox: [number, number, number, number] | null;
-  focusTick: number;
+  viewportCommand: ViewportCommand | null;
   onSelect: (feature: SportsFeature) => void;
 };
 
 export default function MapView({
   layers,
   boundaries,
-  confirmedFeatures,
   isLocalMode,
+  showPendingLayer,
+  showBoundariesLayer,
   selected,
-  focusBbox,
-  focusTick,
+  viewportCommand,
   onSelect,
 }: MapViewProps) {
   const [tileError, setTileError] = useState(false);
-  const selectedCode = selected?.properties.codigo ?? null;
+  const selectedKey = selected ? featureKey(selected) : null;
   const tile = resolveTileConfig(
     (import.meta as unknown as { env?: Record<string, string | undefined> }).env
   );
+
+  // Guarantees zero duplicate rendering of any pending/selected geometry
+  const { layerFeatures: pendingToRender, isolatedSelected } = isLocalMode
+    ? selectRenderedPending(
+        layers.candidato_pendiente,
+        showPendingLayer,
+        selected
+      )
+    : { layerFeatures: [], isolatedSelected: null };
 
   return (
     <div className="map-shell">
@@ -120,7 +145,7 @@ export default function MapView({
               <MapLayers
                 features={layers.area}
                 layerKind="area"
-                selectedCode={selectedCode}
+                selectedKey={selectedKey}
                 onSelect={onSelect}
               />
             </LayerGroup>
@@ -130,7 +155,7 @@ export default function MapView({
               <MapLayers
                 features={layers.edificio}
                 layerKind="edificio"
-                selectedCode={selectedCode}
+                selectedKey={selectedKey}
                 onSelect={onSelect}
               />
             </LayerGroup>
@@ -140,7 +165,7 @@ export default function MapView({
               <MapLayers
                 features={layers.punto_interes}
                 layerKind="punto_interes"
-                selectedCode={selectedCode}
+                selectedKey={selectedKey}
                 onSelect={onSelect}
               />
             </LayerGroup>
@@ -150,57 +175,41 @@ export default function MapView({
               <MapLayers
                 features={layers.via}
                 layerKind="via"
-                selectedCode={selectedCode}
+                selectedKey={selectedKey}
                 onSelect={onSelect}
               />
             </LayerGroup>
           </LayersControl.Overlay>
-          {isLocalMode && (
-            <LayersControl.Overlay
-              checked
-              name="Límites universitarios candidatos (OSM)"
-            >
-              <LayerGroup>
-                <MapLayers
-                  features={boundaries}
-                  layerKind="limite_candidato"
-                  selectedCode={selectedCode}
-                  onSelect={onSelect}
-                />
-              </LayerGroup>
-            </LayersControl.Overlay>
-          )}
-          {isLocalMode && (
-            <LayersControl.Overlay
-              checked={false}
-              name="Candidatos deportivos pendientes (sin verificar)"
-            >
-              <LayerGroup>
-                <MapLayers
-                  features={layers.candidato_pendiente}
-                  layerKind="candidato_pendiente"
-                  selectedCode={selectedCode}
-                  onSelect={onSelect}
-                />
-              </LayerGroup>
-            </LayersControl.Overlay>
-          )}
         </LayersControl>
-        {isLocalMode && selected?.properties.layer === 'candidato_pendiente' && (
+
+        {isLocalMode && showBoundariesLayer && boundaries.length > 0 && (
           <MapLayers
-            features={[selected]}
-            layerKind="candidato_pendiente"
-            selectedCode={selectedCode}
+            features={boundaries}
+            layerKind="limite_candidato"
+            selectedKey={selectedKey}
             onSelect={onSelect}
           />
         )}
-        <FitController
-          features={confirmedFeatures}
-          boundaries={boundaries}
-          selected={selected}
-          focusBbox={focusBbox}
-          focusTick={focusTick}
-        />
+
+        {isLocalMode && pendingToRender.length > 0 && (
+          <MapLayers
+            features={pendingToRender}
+            layerKind="candidato_pendiente"
+            selectedKey={selectedKey}
+            onSelect={onSelect}
+          />
+        )}
+
+        {isLocalMode && isolatedSelected && (
+          <MapLayers
+            features={[isolatedSelected]}
+            layerKind="candidato_pendiente"
+            selectedKey={selectedKey}
+            onSelect={onSelect}
+          />
+        )}
+
+        <ViewportController command={viewportCommand} />
       </MapContainer>
     </div>
   );

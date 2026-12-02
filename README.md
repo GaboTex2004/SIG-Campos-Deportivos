@@ -2,17 +2,18 @@
 
 Grupo 18 · INF442-SA. Aplicación académica pública de lectura; no es una publicación institucional oficial.
 
-## Estado real (verificado 2026-12-02)
+## Estado real (cierre Día 1 — 2026-12-02)
 
-- **Docker y ejecución local:** Operativos. `Frontend/package-lock.json` existe; los contenedores `frontend` (`:5173`) y `backend` (`:8000`) construyen, inician saludables y el proxy Nginx `/api` funciona.
-- **Pipeline GIS (perfil `tools`):** Construido y ejecutado con Shapely 2.0.6, GeoPandas 1.0.1 y PyProj 3.7.0. Los 515 elementos OSM crudos pasaron validación topológica OGC (507 `Polygon`, 7 `Point`, 1 `LineString`, 0 duplicados, 0 inválidos).
-- **Revisión humana:** Implementada mediante `GIS/scripts/review.py` y almacenamiento independiente en `GIS/data/review/review_manifest.json` (no se sobrescribe al reejecutar `classify.py`). Capas de trabajo QGIS/ArcMap y previsualización interna separadas de datos confirmados.
-- **Supabase Cloud:** Conexión TLS de solo lectura verificada (`PostgreSQL 17.12`, `SELECT 1` exitoso) y **PostGIS ya está habilitado** (`GET /api/health/db` devuelve `status: "ok"`, `postgis: true`, `schema: "pending"`). El esquema `public` aún tiene **0 tablas** porque falta recibir y autorizar el SQL común oficial del Grupo 2 (ver `Database/DIAGNOSTICO_SCHEMA_PENDIENTE.md`).
-- **Selección espacial real ejecutada:** `GIS/data/raw/boundaries/limites_universitarios_osm_raw.geojson` (3 límites candidatos OSM: `way/165843591` Campus Universitario, `way/326801503` Ciudadela Universitaria y `way/352339564` UAGRM El Vallecito) produjo **21 candidatos espaciales** (`11 contenido`, `0 intersectado`, `10 cercano` <= 150 m, `494 exterior`, `0 confirmados`). Nota de cobertura: el GeoJSON deportivo original cubre completamente Campus y Ciudadela, pero **NO cubre El Vallecito** (`way/352339564`), por lo que requiere una extracción deportiva adicional en Overpass.
-- **Modo de trabajo local (`DATA_SOURCE=geojson`):** Implementado en el backend con volumen Docker de solo lectura (`./GIS/data:/gis-data:ro`), deshabilitado por defecto (`DATA_SOURCE=postgis`) y bloqueado en producción (`APP_ENV=production`). Permite visualizar en `http://localhost:5173` los límites universitarios candidatos y los 21 candidatos pendientes diferenciados claramente de las instalaciones confirmadas.
-- **Datos universitarios:** 515 pendientes, 1 candidato nominal (`node/4062511758` — Estadio Universitario, geometría `Point`), 0 confirmados, 0 descartados. No se publican datos sin verificación ni evidencia.
+- **Docker y ejecución local:** Operativos con un único comando (`docker compose up -d --build`). Puertos vinculados por defecto a `127.0.0.1` (`BIND_HOST=127.0.0.1`) para evitar exposición innecesaria en redes externas. Ver guía rápida para compañeros en `Docs/GUIA_COMPANEROS.md` o ejecutar `.\iniciar-local.ps1`.
+- **Pipeline GIS (perfil `tools`):** Construido y ejecutado con Shapely 2.0.6, GeoPandas 1.0.1 y PyProj 3.7.0.
+  - Fuente original intacta (`campos_deportivos_osm_raw.geojson`, SHA-256 `c1524f394f9afe4201c2c13a3832183c9f323d57499bc30b7d893e4b1a126fe6`): 515 elementos válidos OGC.
+  - Extracción complementaria de **UAGRM El Vallecito** (`GIS/data/raw/vallecito/campos_deportivos_vallecito_raw.geojson`, SHA-256 `892930c39916ccd48a77109c922509608531ff30d5197a63e1fa7886796fe55a`): 19 elementos OSM sin duplicados respecto a la fuente original (total deduplicado: **534 elementos**).
+  - **Selección espacial real:** sobre 3 límites candidatos OSM (`way/165843591` Campus, `way/326801503` Ciudadela, `way/352339564` El Vallecito) → **26 candidatos espaciales** (`13 contenido`, `0 intersectado`, `13 cercano` <= 150 m, `508 exterior`; 21 de Campus/CU + 5 de El Vallecito), con `area_m2_preliminar` calculada en `EPSG:32720` solo sobre polígonos (`null` para puntos). Ver auditoría geométrica de duplicados en `Docs/AUDITORIA_DUPLICADOS_GIS.md`.
+- **Modo de trabajo local (`DATA_SOURCE=geojson`) vs. definitivo (`DATA_SOURCE=postgis`):** `postgis` es el modo predeterminado; `geojson` es explícito para desarrollo local (bloqueado automáticamente en `APP_ENV=production`) y funciona sin credenciales de Supabase. Búsqueda bilingüe ES/EN con equivalencias deportivas, filtros facetados, centrado unificado por sede y fichas con OSM ID, superficie preliminar y enlace a OpenStreetMap.
+- **Supabase Cloud:** Conexión TLS de solo lectura verificada (`PostgreSQL 17.12`) y **PostGIS ya está habilitado** (`GET /api/health/db` devuelve `status: "ok"`, `postgis: true`, `schema: "pending"`). Faltan únicamente las tablas del SQL común oficial del Grupo 2 (`public` tiene 0 tablas; `SCHEMA_PENDING` sigue activo).
+- **Datos universitarios:** **0 confirmados** con evidencia, **26 candidatos espaciales pendientes** (`534` OSM totales), **0 descartados**.
 
-Ver detalle completo en `Docs/ESTADO_IMPLEMENTACION.md` y guía de continuidad en `AGENTS.md`.
+Ver además: `Docs/RESUMEN_PROYECTO.md`, `Docs/GUIA_COMPANEROS.md`, `Docs/PENDIENTES_ENTREGA.md`, `Docs/AUDITORIA_DUPLICADOS_GIS.md`, `Docs/ESTADO_IMPLEMENTACION.md` y `AGENTS.md`.
 
 ## Arquitectura y estructura
 

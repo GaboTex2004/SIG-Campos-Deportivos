@@ -6,6 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data/raw/campos_deportivos_osm_raw.geojson"
+VALLECITO_RAW = ROOT / "data/raw/vallecito/campos_deportivos_vallecito_raw.geojson"
 BOUNDARIES_RAW = ROOT / "data/raw/boundaries/limites_universitarios_osm_raw.geojson"
 PROCESSED_DIR = ROOT / "data/processed"
 REJECTED_DIR = ROOT / "data/rejected"
@@ -35,6 +36,8 @@ ACCEPTED_EPSG4326_CRS = {
     "OGC:CRS84",
     "CRS84",
 }
+
+DEFAULT_METRIC_EPSG = 32720  # WGS 84 / UTM zone 20S (Santa Cruz de la Sierra, Bolivia)
 
 
 def read(path):
@@ -108,7 +111,9 @@ def validate_geometry_dict(geom: dict, allowed_types=None):
     allowed = allowed_types or {"Point", "LineString", "Polygon", "MultiPolygon"}
     try:
         if not isinstance(geom, dict) or geom.get("type") not in allowed:
-            raise ValueError(f"Tipo geométrico no soportado: {geom.get('type') if isinstance(geom, dict) else type(geom).__name__}")
+            raise ValueError(
+                f"Tipo geométrico no soportado: {geom.get('type') if isinstance(geom, dict) else type(geom).__name__}"
+            )
         for p in positions(geom["coordinates"]):
             if (
                 len(p) < 2
@@ -157,6 +162,68 @@ def issues(feature, allow_survey_id: bool = False):
     except (ValueError, KeyError, TypeError, IndexError) as e:
         errors.append(str(e))
     return errors
+
+
+def preliminary_area_m2(geom_dict: dict, metric_epsg: int = DEFAULT_METRIC_EPSG) -> float | None:
+    """Computes reproducible preliminary area in m² (EPSG:32720) ONLY for Polygon/MultiPolygon.
+
+    Returns None for Point/LineString (never fabricates 0 m² for points).
+    """
+    if not isinstance(geom_dict, dict) or geom_dict.get("type") not in {"Polygon", "MultiPolygon"}:
+        return None
+    from pyproj import Transformer
+    from shapely.geometry import shape
+    from shapely.ops import transform as shapely_transform
+
+    to_metric = Transformer.from_crs("EPSG:4326", f"EPSG:{metric_epsg}", always_xy=True).transform
+    geom_m = shapely_transform(to_metric, shape(geom_dict))
+    return round(float(abs(geom_m.area)), 2)
+
+
+def load_deduplicated_sports_sources(primary_path: Path, extra_paths: list[Path] | None = None):
+    """Loads primary + optional extra raw sports GeoJSONs without duplicating OSM type/id."""
+    paths = [Path(primary_path)]
+    for ep in extra_paths or []:
+        p = Path(ep)
+        if p.exists() and p.resolve() != Path(primary_path).resolve():
+            paths.append(p)
+
+    combined_features = []
+    seen_ids = set()
+    sources_meta = []
+    primary_header = {}
+
+    for idx, p in enumerate(paths):
+        data = read(p)
+        if data.get("type") != "FeatureCollection" or not isinstance(data.get("features"), list):
+            raise ValueError(f"Se requiere GeoJSON FeatureCollection: {p}")
+        validate_crs_epsg4326(data)
+        if idx == 0:
+            primary_header = data
+        added = 0
+        duplicates_skipped = 0
+        rel_name = str(p.relative_to(ROOT).as_posix()) if p.is_relative_to(ROOT) else p.name
+        for feat in data["features"]:
+            osm_id = feat.get("properties", {}).get("@id") or feat.get("id")
+            if osm_id and osm_id in seen_ids:
+                duplicates_skipped += 1
+                continue
+            if osm_id:
+                seen_ids.add(osm_id)
+            combined_features.append((feat, rel_name))
+            added += 1
+        sources_meta.append(
+            {
+                "path": rel_name,
+                "sha256": digest(p),
+                "total_in_file": len(data["features"]),
+                "added": added,
+                "duplicates_skipped": duplicates_skipped,
+                "timestamp": data.get("timestamp"),
+            }
+        )
+
+    return primary_header, combined_features, sources_meta
 
 
 def load_review_manifest(path=REVIEW_MANIFEST):

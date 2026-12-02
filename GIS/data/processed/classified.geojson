@@ -351,7 +351,7 @@
         "_review": {
           "status": "pendiente",
           "candidate": false,
-          "entity_type": "edificio",
+          "entity_type": "area",
           "evidence": null,
           "verified_at": null,
           "notes": null,
@@ -6276,7 +6276,7 @@
         "_review": {
           "status": "pendiente",
           "candidate": false,
-          "entity_type": "edificio",
+          "entity_type": "area",
           "evidence": null,
           "verified_at": null,
           "notes": null,
@@ -6577,7 +6577,7 @@
         "_review": {
           "status": "pendiente",
           "candidate": false,
-          "entity_type": "edificio",
+          "entity_type": "area",
           "evidence": null,
           "verified_at": null,
           "notes": null,
@@ -6695,7 +6695,7 @@
         "_review": {
           "status": "pendiente",
           "candidate": false,
-          "entity_type": "edificio",
+          "entity_type": "area",
           "evidence": null,
           "verified_at": null,
           "notes": null,
@@ -6994,7 +6994,7 @@
         "_review": {
           "status": "pendiente",
           "candidate": false,
-          "entity_type": "edificio",
+          "entity_type": "area",
           "evidence": null,
           "verified_at": null,
           "notes": null,
@@ -7069,7 +7069,7 @@
         "_review": {
           "status": "pendiente",
           "candidate": false,
-          "entity_type": "edificio",
+          "entity_type": "area",
           "evidence": null,
           "verified_at": null,
           "notes": null,
@@ -7178,7 +7178,7 @@
         "_review": {
           "status": "pendiente",
           "candidate": false,
-          "entity_type": "edificio",
+          "entity_type": "area",
           "evidence": null,
           "verified_at": null,
           "notes": null,
@@ -7236,7 +7236,7 @@
         "_review": {
           "status": "pendiente",
           "candidate": false,
-          "entity_type": "edificio",
+          "entity_type": "area",
           "evidence": null,
           "verified_at": null,
           "notes": null,
@@ -7354,7 +7354,7 @@
         "_review": {
           "status": "pendiente",
           "candidate": false,
-          "entity_type": "edificio",
+          "entity_type": "area",
           "evidence": null,
           "verified_at": null,
           "notes": null,
@@ -7426,7 +7426,7 @@
         "_review": {
           "status": "pendiente",
           "candidate": false,
-          "entity_type": "edificio",
+          "entity_type": "area",
           "evidence": null,
           "verified_at": null,
           "notes": null,
@@ -7511,7 +7511,7 @@
         "_review": {
           "status": "pendiente",
           "candidate": false,
-          "entity_type": "edificio",
+          "entity_type": "area",
           "evidence": null,
           "verified_at": null,
           "notes": null,
@@ -7578,7 +7578,7 @@
         "_review": {
           "status": "pendiente",
           "candidate": false,
-          "entity_type": "edificio",
+          "entity_type": "area",
           "evidence": null,
           "verified_at": null,
           "notes": null,

@@ -8,6 +8,8 @@
       "id": "way/250692718",
       "properties": {
         "osm_id": "way/250692718",
+        "osm_url": "https://www.openstreetmap.org/way/250692718",
+        "geom_type": "Polygon",
         "name": null,
         "leisure": "pitch",
         "sport": "soccer",
@@ -16,6 +18,9 @@
         "operator": null,
         "building": null,
         "source": null,
+        "source_file": "data/raw/campos_deportivos_osm_raw.geojson",
+        "area_m2_preliminar": 7122.07,
+        "area_metodo": "EPSG:32720 (preliminar)",
         "spatial_rel": "contenido",
         "distance_m": 0.0,
         "boundary_ref": "Ciudadela Universitaria UAGRM",
@@ -56,6 +61,8 @@
       "id": "way/250729700",
       "properties": {
         "osm_id": "way/250729700",
+        "osm_url": "https://www.openstreetmap.org/way/250729700",
+        "geom_type": "Polygon",
         "name": null,
         "leisure": "pitch",
         "sport": "soccer;basketball",
@@ -64,6 +71,9 @@
         "operator": null,
         "building": null,
         "source": null,
+        "source_file": "data/raw/campos_deportivos_osm_raw.geojson",
+        "area_m2_preliminar": 1004.02,
+        "area_metodo": "EPSG:32720 (preliminar)",
         "spatial_rel": "contenido",
         "distance_m": 0.0,
         "boundary_ref": "Ciudadela Universitaria UAGRM",
@@ -104,6 +114,8 @@
       "id": "way/310141580",
       "properties": {
         "osm_id": "way/310141580",
+        "osm_url": "https://www.openstreetmap.org/way/310141580",
+        "geom_type": "Polygon",
         "name": "Cancha Municipal",
         "leisure": "sports_centre",
         "sport": "soccer;basketball;volleyball",
@@ -112,6 +124,9 @@
         "operator": "gobierno",
         "building": "unknown",
         "source": null,
+        "source_file": "data/raw/campos_deportivos_osm_raw.geojson",
+        "area_m2_preliminar": 1554.19,
+        "area_metodo": "EPSG:32720 (preliminar)",
         "spatial_rel": "contenido",
         "distance_m": 0.0,
         "boundary_ref": "Campus Universitario Universidad Autónoma Gabriel René Moreno",
@@ -188,6 +203,8 @@
       "id": "way/310183794",
       "properties": {
         "osm_id": "way/310183794",
+        "osm_url": "https://www.openstreetmap.org/way/310183794",
+        "geom_type": "Polygon",
         "name": null,
         "leisure": "pitch",
         "sport": "soccer",
@@ -196,6 +213,9 @@
         "operator": null,
         "building": null,
         "source": null,
+        "source_file": "data/raw/campos_deportivos_osm_raw.geojson",
+        "area_m2_preliminar": 5939.85,
+        "area_metodo": "EPSG:32720 (preliminar)",
         "spatial_rel": "contenido",
         "distance_m": 0.0,
         "boundary_ref": "Campus Universitario Universidad Autónoma Gabriel René Moreno",
@@ -236,6 +256,8 @@
       "id": "way/315893186",
       "properties": {
         "osm_id": "way/315893186",
+        "osm_url": "https://www.openstreetmap.org/way/315893186",
+        "geom_type": "Polygon",
         "name": null,
         "leisure": "pitch",
         "sport": "soccer",
@@ -244,6 +266,9 @@
         "operator": null,
         "building": null,
         "source": null,
+        "source_file": "data/raw/campos_deportivos_osm_raw.geojson",
+        "area_m2_preliminar": 1892.64,
+        "area_metodo": "EPSG:32720 (preliminar)",
         "spatial_rel": "contenido",
         "distance_m": 0.0,
         "boundary_ref": "Ciudadela Universitaria UAGRM",
@@ -288,6 +313,8 @@
       "id": "way/403957510",
       "properties": {
         "osm_id": "way/403957510",
+        "osm_url": "https://www.openstreetmap.org/way/403957510",
+        "geom_type": "Polygon",
         "name": null,
         "leisure": "pitch",
         "sport": "soccer",
@@ -296,6 +323,9 @@
         "operator": null,
         "building": null,
         "source": "Bing",
+        "source_file": "data/raw/campos_deportivos_osm_raw.geojson",
+        "area_m2_preliminar": 519.73,
+        "area_metodo": "EPSG:32720 (preliminar)",
         "spatial_rel": "cercano",
         "distance_m": 65.86,
         "boundary_ref": "Ciudadela Universitaria UAGRM",
@@ -336,6 +366,8 @@
       "id": "way/403957511",
       "properties": {
         "osm_id": "way/403957511",
+        "osm_url": "https://www.openstreetmap.org/way/403957511",
+        "geom_type": "Polygon",
         "name": null,
         "leisure": "pitch",
         "sport": "soccer",
@@ -344,6 +376,9 @@
         "operator": null,
         "building": null,
         "source": "Bing",
+        "source_file": "data/raw/campos_deportivos_osm_raw.geojson",
+        "area_m2_preliminar": 478.17,
+        "area_metodo": "EPSG:32720 (preliminar)",
         "spatial_rel": "cercano",
         "distance_m": 36.96,
         "boundary_ref": "Ciudadela Universitaria UAGRM",
@@ -384,6 +419,8 @@
       "id": "way/403957514",
       "properties": {
         "osm_id": "way/403957514",
+        "osm_url": "https://www.openstreetmap.org/way/403957514",
+        "geom_type": "Polygon",
         "name": null,
         "leisure": "pitch",
         "sport": "soccer",
@@ -392,6 +429,9 @@
         "operator": null,
         "building": null,
         "source": "Bing",
+        "source_file": "data/raw/campos_deportivos_osm_raw.geojson",
+        "area_m2_preliminar": 675.32,
+        "area_metodo": "EPSG:32720 (preliminar)",
         "spatial_rel": "cercano",
         "distance_m": 69.42,
         "boundary_ref": "Ciudadela Universitaria UAGRM",
@@ -432,6 +472,8 @@
       "id": "way/410580331",
       "properties": {
         "osm_id": "way/410580331",
+        "osm_url": "https://www.openstreetmap.org/way/410580331",
+        "geom_type": "Polygon",
         "name": null,
         "leisure": "pitch",
         "sport": "soccer",
@@ -440,6 +482,9 @@
         "operator": null,
         "building": null,
         "source": "Reconocimiento cartográfico de campo 2016 por KG",
+        "source_file": "data/raw/campos_deportivos_osm_raw.geojson",
+        "area_m2_preliminar": 353.39,
+        "area_metodo": "EPSG:32720 (preliminar)",
         "spatial_rel": "cercano",
         "distance_m": 111.44,
         "boundary_ref": "Campus Universitario Universidad Autónoma Gabriel René Moreno",
@@ -480,6 +525,8 @@
       "id": "way/576077688",
       "properties": {
         "osm_id": "way/576077688",
+        "osm_url": "https://www.openstreetmap.org/way/576077688",
+        "geom_type": "Polygon",
         "name": null,
         "leisure": "pitch",
         "sport": "soccer",
@@ -488,6 +535,9 @@
         "operator": null,
         "building": null,
         "source": null,
+        "source_file": "data/raw/campos_deportivos_osm_raw.geojson",
+        "area_m2_preliminar": 1323.06,
+        "area_metodo": "EPSG:32720 (preliminar)",
         "spatial_rel": "contenido",
         "distance_m": 0.0,
         "boundary_ref": "Ciudadela Universitaria UAGRM",
@@ -528,6 +578,8 @@
       "id": "way/1210825959",
       "properties": {
         "osm_id": "way/1210825959",
+        "osm_url": "https://www.openstreetmap.org/way/1210825959",
+        "geom_type": "Polygon",
         "name": null,
         "leisure": "pitch",
         "sport": "basketball",
@@ -536,6 +588,9 @@
         "operator": null,
         "building": null,
         "source": null,
+        "source_file": "data/raw/campos_deportivos_osm_raw.geojson",
+        "area_m2_preliminar": 596.43,
+        "area_metodo": "EPSG:32720 (preliminar)",
         "spatial_rel": "contenido",
         "distance_m": 0.0,
         "boundary_ref": "Ciudadela Universitaria UAGRM",
@@ -576,6 +631,8 @@
       "id": "way/1210825968",
       "properties": {
         "osm_id": "way/1210825968",
+        "osm_url": "https://www.openstreetmap.org/way/1210825968",
+        "geom_type": "Polygon",
         "name": null,
         "leisure": "pitch",
         "sport": "basketball",
@@ -584,6 +641,9 @@
         "operator": null,
         "building": null,
         "source": null,
+        "source_file": "data/raw/campos_deportivos_osm_raw.geojson",
+        "area_m2_preliminar": 1175.94,
+        "area_metodo": "EPSG:32720 (preliminar)",
         "spatial_rel": "contenido",
         "distance_m": 0.0,
         "boundary_ref": "Ciudadela Universitaria UAGRM",
@@ -624,6 +684,8 @@
       "id": "way/1210825969",
       "properties": {
         "osm_id": "way/1210825969",
+        "osm_url": "https://www.openstreetmap.org/way/1210825969",
+        "geom_type": "Polygon",
         "name": null,
         "leisure": "pitch",
         "sport": "basketball",
@@ -632,6 +694,9 @@
         "operator": null,
         "building": null,
         "source": null,
+        "source_file": "data/raw/campos_deportivos_osm_raw.geojson",
+        "area_m2_preliminar": 1175.94,
+        "area_metodo": "EPSG:32720 (preliminar)",
         "spatial_rel": "contenido",
         "distance_m": 0.0,
         "boundary_ref": "Ciudadela Universitaria UAGRM",
@@ -672,6 +737,8 @@
       "id": "way/1210826005",
       "properties": {
         "osm_id": "way/1210826005",
+        "osm_url": "https://www.openstreetmap.org/way/1210826005",
+        "geom_type": "Polygon",
         "name": null,
         "leisure": "pitch",
         "sport": "basketball",
@@ -680,6 +747,9 @@
         "operator": null,
         "building": null,
         "source": null,
+        "source_file": "data/raw/campos_deportivos_osm_raw.geojson",
+        "area_m2_preliminar": 475.66,
+        "area_metodo": "EPSG:32720 (preliminar)",
         "spatial_rel": "contenido",
         "distance_m": 0.0,
         "boundary_ref": "Ciudadela Universitaria UAGRM",
@@ -720,6 +790,8 @@
       "id": "way/1361963593",
       "properties": {
         "osm_id": "way/1361963593",
+        "osm_url": "https://www.openstreetmap.org/way/1361963593",
+        "geom_type": "Polygon",
         "name": null,
         "leisure": "swimming_pool",
         "sport": null,
@@ -728,6 +800,9 @@
         "operator": null,
         "building": null,
         "source": null,
+        "source_file": "data/raw/campos_deportivos_osm_raw.geojson",
+        "area_m2_preliminar": 14.86,
+        "area_metodo": "EPSG:32720 (preliminar)",
         "spatial_rel": "cercano",
         "distance_m": 142.81,
         "boundary_ref": "Ciudadela Universitaria UAGRM",
@@ -768,6 +843,8 @@
       "id": "way/1362027509",
       "properties": {
         "osm_id": "way/1362027509",
+        "osm_url": "https://www.openstreetmap.org/way/1362027509",
+        "geom_type": "Polygon",
         "name": null,
         "leisure": "swimming_pool",
         "sport": null,
@@ -776,6 +853,9 @@
         "operator": null,
         "building": null,
         "source": null,
+        "source_file": "data/raw/campos_deportivos_osm_raw.geojson",
+        "area_m2_preliminar": 30.35,
+        "area_metodo": "EPSG:32720 (preliminar)",
         "spatial_rel": "cercano",
         "distance_m": 106.62,
         "boundary_ref": "Ciudadela Universitaria UAGRM",
@@ -836,6 +916,8 @@
       "id": "way/1362027510",
       "properties": {
         "osm_id": "way/1362027510",
+        "osm_url": "https://www.openstreetmap.org/way/1362027510",
+        "geom_type": "Polygon",
         "name": null,
         "leisure": "swimming_pool",
         "sport": null,
@@ -844,6 +926,9 @@
         "operator": null,
         "building": null,
         "source": null,
+        "source_file": "data/raw/campos_deportivos_osm_raw.geojson",
+        "area_m2_preliminar": 56.34,
+        "area_metodo": "EPSG:32720 (preliminar)",
         "spatial_rel": "cercano",
         "distance_m": 127.6,
         "boundary_ref": "Ciudadela Universitaria UAGRM",
@@ -904,6 +989,8 @@
       "id": "way/1362027511",
       "properties": {
         "osm_id": "way/1362027511",
+        "osm_url": "https://www.openstreetmap.org/way/1362027511",
+        "geom_type": "Polygon",
         "name": null,
         "leisure": "swimming_pool",
         "sport": null,
@@ -912,6 +999,9 @@
         "operator": null,
         "building": null,
         "source": null,
+        "source_file": "data/raw/campos_deportivos_osm_raw.geojson",
+        "area_m2_preliminar": 10.51,
+        "area_metodo": "EPSG:32720 (preliminar)",
         "spatial_rel": "cercano",
         "distance_m": 111.7,
         "boundary_ref": "Ciudadela Universitaria UAGRM",
@@ -952,6 +1042,8 @@
       "id": "way/1362027512",
       "properties": {
         "osm_id": "way/1362027512",
+        "osm_url": "https://www.openstreetmap.org/way/1362027512",
+        "geom_type": "Polygon",
         "name": null,
         "leisure": "swimming_pool",
         "sport": null,
@@ -960,6 +1052,9 @@
         "operator": null,
         "building": null,
         "source": null,
+        "source_file": "data/raw/campos_deportivos_osm_raw.geojson",
+        "area_m2_preliminar": 31.33,
+        "area_metodo": "EPSG:32720 (preliminar)",
         "spatial_rel": "cercano",
         "distance_m": 99.97,
         "boundary_ref": "Ciudadela Universitaria UAGRM",
@@ -1000,6 +1095,8 @@
       "id": "way/1363832285",
       "properties": {
         "osm_id": "way/1363832285",
+        "osm_url": "https://www.openstreetmap.org/way/1363832285",
+        "geom_type": "Polygon",
         "name": null,
         "leisure": "swimming_pool",
         "sport": null,
@@ -1008,6 +1105,9 @@
         "operator": null,
         "building": null,
         "source": null,
+        "source_file": "data/raw/campos_deportivos_osm_raw.geojson",
+        "area_m2_preliminar": 35.3,
+        "area_metodo": "EPSG:32720 (preliminar)",
         "spatial_rel": "cercano",
         "distance_m": 30.44,
         "boundary_ref": "Ciudadela Universitaria UAGRM",
@@ -1048,6 +1148,8 @@
       "id": "node/4062511758",
       "properties": {
         "osm_id": "node/4062511758",
+        "osm_url": "https://www.openstreetmap.org/node/4062511758",
+        "geom_type": "Point",
         "name": "Estadio Universitario",
         "leisure": "stadium",
         "sport": "multi",
@@ -1056,6 +1158,9 @@
         "operator": "UAGRM",
         "building": null,
         "source": "survey",
+        "source_file": "data/raw/campos_deportivos_osm_raw.geojson",
+        "area_m2_preliminar": null,
+        "area_metodo": null,
         "spatial_rel": "contenido",
         "distance_m": 0.0,
         "boundary_ref": "Ciudadela Universitaria UAGRM",
@@ -1068,6 +1173,307 @@
         "coordinates": [
           -63.1983508,
           -17.773989
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/490056682",
+      "properties": {
+        "osm_id": "way/490056682",
+        "osm_url": "https://www.openstreetmap.org/way/490056682",
+        "geom_type": "Polygon",
+        "name": null,
+        "leisure": "pitch",
+        "sport": "soccer",
+        "surface": null,
+        "access": null,
+        "operator": null,
+        "building": null,
+        "source": null,
+        "source_file": "data/raw/vallecito/campos_deportivos_vallecito_raw.geojson",
+        "area_m2_preliminar": 6816.61,
+        "area_metodo": "EPSG:32720 (preliminar)",
+        "spatial_rel": "contenido",
+        "distance_m": 0.0,
+        "boundary_ref": "UAGRM El Vallecito",
+        "review_status": "pendiente",
+        "ownership_confirmed": false,
+        "boundaries_status": "candidato_no_oficial"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -63.1465308,
+              -17.6986328
+            ],
+            [
+              -63.1465183,
+              -17.6992415
+            ],
+            [
+              -63.1455641,
+              -17.6992237
+            ],
+            [
+              -63.1455766,
+              -17.698615
+            ],
+            [
+              -63.1465308,
+              -17.6986328
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1098340800",
+      "properties": {
+        "osm_id": "way/1098340800",
+        "osm_url": "https://www.openstreetmap.org/way/1098340800",
+        "geom_type": "Polygon",
+        "name": null,
+        "leisure": "sports_centre",
+        "sport": "multi",
+        "surface": null,
+        "access": null,
+        "operator": null,
+        "building": "yes",
+        "source": null,
+        "source_file": "data/raw/vallecito/campos_deportivos_vallecito_raw.geojson",
+        "area_m2_preliminar": 1661.66,
+        "area_metodo": "EPSG:32720 (preliminar)",
+        "spatial_rel": "contenido",
+        "distance_m": 0.0,
+        "boundary_ref": "UAGRM El Vallecito",
+        "review_status": "pendiente",
+        "ownership_confirmed": false,
+        "boundaries_status": "candidato_no_oficial"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -63.1474016,
+              -17.6967084
+            ],
+            [
+              -63.1472562,
+              -17.6965188
+            ],
+            [
+              -63.1471618,
+              -17.6964823
+            ],
+            [
+              -63.147098,
+              -17.6964848
+            ],
+            [
+              -63.1470291,
+              -17.6965237
+            ],
+            [
+              -63.1469857,
+              -17.6965869
+            ],
+            [
+              -63.1469755,
+              -17.6966525
+            ],
+            [
+              -63.1469908,
+              -17.6967254
+            ],
+            [
+              -63.1471899,
+              -17.6969369
+            ],
+            [
+              -63.1472664,
+              -17.6969442
+            ],
+            [
+              -63.1473327,
+              -17.6969321
+            ],
+            [
+              -63.1474068,
+              -17.6968616
+            ],
+            [
+              -63.1474246,
+              -17.6967813
+            ],
+            [
+              -63.1474016,
+              -17.6967084
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1371898120",
+      "properties": {
+        "osm_id": "way/1371898120",
+        "osm_url": "https://www.openstreetmap.org/way/1371898120",
+        "geom_type": "Polygon",
+        "name": null,
+        "leisure": "pitch",
+        "sport": "soccer",
+        "surface": null,
+        "access": null,
+        "operator": null,
+        "building": null,
+        "source": null,
+        "source_file": "data/raw/vallecito/campos_deportivos_vallecito_raw.geojson",
+        "area_m2_preliminar": 7265.57,
+        "area_metodo": "EPSG:32720 (preliminar)",
+        "spatial_rel": "cercano",
+        "distance_m": 125.71,
+        "boundary_ref": "UAGRM El Vallecito",
+        "review_status": "pendiente",
+        "ownership_confirmed": false,
+        "boundaries_status": "candidato_no_oficial"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -63.1478588,
+              -17.6937066
+            ],
+            [
+              -63.1468754,
+              -17.6936381
+            ],
+            [
+              -63.1468273,
+              -17.6942645
+            ],
+            [
+              -63.1478107,
+              -17.694333
+            ],
+            [
+              -63.1478588,
+              -17.6937066
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1371898121",
+      "properties": {
+        "osm_id": "way/1371898121",
+        "osm_url": "https://www.openstreetmap.org/way/1371898121",
+        "geom_type": "Polygon",
+        "name": null,
+        "leisure": "pitch",
+        "sport": "multi",
+        "surface": null,
+        "access": null,
+        "operator": null,
+        "building": null,
+        "source": null,
+        "source_file": "data/raw/vallecito/campos_deportivos_vallecito_raw.geojson",
+        "area_m2_preliminar": 557.3,
+        "area_metodo": "EPSG:32720 (preliminar)",
+        "spatial_rel": "cercano",
+        "distance_m": 116.0,
+        "boundary_ref": "UAGRM El Vallecito",
+        "review_status": "pendiente",
+        "ownership_confirmed": false,
+        "boundaries_status": "candidato_no_oficial"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -63.1476836,
+              -17.694629
+            ],
+            [
+              -63.1473778,
+              -17.694621
+            ],
+            [
+              -63.1473734,
+              -17.6947763
+            ],
+            [
+              -63.1476791,
+              -17.6947842
+            ],
+            [
+              -63.1476836,
+              -17.694629
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1371898122",
+      "properties": {
+        "osm_id": "way/1371898122",
+        "osm_url": "https://www.openstreetmap.org/way/1371898122",
+        "geom_type": "Polygon",
+        "name": null,
+        "leisure": "pitch",
+        "sport": "multi",
+        "surface": null,
+        "access": null,
+        "operator": null,
+        "building": null,
+        "source": null,
+        "source_file": "data/raw/vallecito/campos_deportivos_vallecito_raw.geojson",
+        "area_m2_preliminar": 539.08,
+        "area_metodo": "EPSG:32720 (preliminar)",
+        "spatial_rel": "cercano",
+        "distance_m": 99.45,
+        "boundary_ref": "UAGRM El Vallecito",
+        "review_status": "pendiente",
+        "ownership_confirmed": false,
+        "boundaries_status": "candidato_no_oficial"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -63.1476761,
+              -17.6948637
+            ],
+            [
+              -63.1473727,
+              -17.6948584
+            ],
+            [
+              -63.1473698,
+              -17.6950098
+            ],
+            [
+              -63.1476732,
+              -17.6950151
+            ],
+            [
+              -63.1476761,
+              -17.6948637
+            ]
+          ]
         ]
       }
     }

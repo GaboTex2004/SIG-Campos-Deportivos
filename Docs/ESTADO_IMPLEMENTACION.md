@@ -20,10 +20,12 @@
   - Conexión TLS operativa (`SELECT 1` exitoso, `default_transaction_read_only=on`).
   - PostgreSQL `17.12` con **PostGIS habilitado** (`GET /api/health/db` → `status: "ok"`, `postgis: true`, `schema: "pending"`).
   - Esquema `public` con **0 tablas** (`SCHEMA_PENDING` sigue bloqueando consultas de datos). Informe detallado en `Database/DIAGNOSTICO_SCHEMA_PENDIENTE.md`.
-- **Selección espacial real y modo local (`DATA_SOURCE=geojson`):**
-  - Ejecutado `spatial_select.py --buffer-m 150` sobre `limites_universitarios_osm_raw.geojson` (SHA-256 `f2ebf9652740a3056a43c09f4638ff8158bfc710b54d58ad09a2f871f015dcb7`, 3 polígonos válidos): **11 `contenido`**, **0 `intersectado`**, **10 `cercano`**, **494 `exterior`** (**21 candidatos espaciales**, `0 confirmados`).
-  - Cobertura verificada: `way/165843591` (Campus) y `way/326801503` (Ciudadela) cubiertos completamente; `way/352339564` (El Vallecito) fuera de extensión (requiere nueva extracción deportiva Overpass).
-  - Modo local explícito (`DATA_SOURCE=geojson`, por defecto `postgis`, bloqueado en `APP_ENV=production`) con volumen solo lectura `./GIS/data:/gis-data:ro`. Frontend muestra indicador de modo local, límites candidatos, capa de candidatos pendientes deshabilitada por defecto con simbología diferenciada, botones para centrar por sede, contadores separados y fichas con OSM ID + procedencia.
+- **Selección espacial real, El Vallecito, superficies preliminares y modo local (cierre Día 1):**
+  - **Extracción El Vallecito (`scripts/extract_vallecito.py`):** ejecutada contra Overpass (`maps.mail.ru` mirror) para bbox `(-17.703, -63.152, -17.692, -63.138)` → `GIS/data/raw/vallecito/campos_deportivos_vallecito_raw.geojson` (`19` elementos OSM, SHA-256 `892930c39916ccd48a77109c922509608531ff30d5197a63e1fa7886796fe55a`), conservando intacto el raw original (`515` elementos, SHA-256 `c1524f394f9afe4201c2c13a3832183c9f323d57499bc30b7d893e4b1a126fe6`).
+  - **Selección espacial deduplicada (`spatial_select.py --buffer-m 150`):** sobre 534 elementos OSM (0 duplicados, 0 inválidos) y 3 límites candidatos (`way/165843591` Campus, `way/326801503` Ciudadela, `way/352339564` El Vallecito) → **26 candidatos espaciales** (`13 contenido`, `0 intersectado`, `13 cercano`, `508 exterior`; 21 Campus/CU + 5 El Vallecito). Calcula `area_m2_preliminar` en `EPSG:32720` solo sobre polígonos (`null` para puntos) y no autoclasifica `sports_centre` como edificio.
+  - **Auditoría de duplicados (`Docs/AUDITORIA_DUPLICADOS_GIS.md`):** confirmó que `way/1210825968` y `way/1210825969` son dos canchas paralelas contiguas distintas (`0.0 m²` de intersección, `9.61 m` de separación, `1175.94 m²` cada una), que `way/250692718` (`7122.07 m²`) cubre al punto `node/4062511758` (*Estadio Universitario*), y que `way/310141580` (*Cancha Municipal*, `operator=gobierno`, `building=unknown`) requiere verificación institucional.
+  - **Búsqueda, filtros y mapa (`Frontend/`):** diccionario bilingüe ES/EN centralizado (`searchDictionary.ts`), búsqueda multi-palabra sin colisión entre Campus y Ciudad Universitaria, filtros facetados por sede/deporte/categoría/capa/estado, controlador único de viewport sin zoom inesperado ni geometrías duplicadas, tabla y fichas con OSM ID, superficie preliminar y enlace a OpenStreetMap.
+  - **Seguridad y despliegue para compañeros:** puertos Docker vinculados por defecto a `127.0.0.1` (`BIND_HOST=127.0.0.1`), guía `Docs/GUIA_COMPANEROS.md`, script `iniciar-local.ps1`, `Docs/RESUMEN_PROYECTO.md` y `Docs/PENDIENTES_ENTREGA.md`.
 - **Backend (`Backend/`):**
   - `GET /api/health/db` informa estado real de PostGIS (`true`) y tablas faltantes (`schema: "pending"`, `missing_tables: [...]`).
   - Repositorios parametrizados PostGIS preparados y probados con sesión simulada para `/api/areas`, `/api/areas/{codigo}`, `/api/edificios`, `/api/puntos-interes`, `/api/vias`, `/api/sedes`, `/api/catalogos`, `/api/leyenda` y `/api/mapa/geojson`.
@@ -35,18 +37,21 @@
   - Leyenda dinámica con colores del catálogo común, filtros por capa/sede/tipo/texto sincronizados con mapa, tabla y ficha, centrado de mapa al seleccionar filas y atribución OpenStreetMap preservada.
   - Pruebas Frontend (`vitest run`): aprobadas.
 
-## 2. Conteos reales actuales (OSM + revisión)
+## 2. Conteos reales actuales (OSM + selección espacial + revisión)
 
 | Categoría | Cantidad |
 |---|---:|
-| Total OSM raw | 515 |
-| Válidos OGC (Shapely) | 515 |
-| Rechazados por geometría/duplicado | 0 |
-| Candidatos nominales UAGRM pendientes | 1 (`node/4062511758`, Estadio Universitario — `Point`) |
-| Pendientes totales | 515 |
+| Total OSM raw original (Campus / CU / entorno central) | 515 |
+| Total OSM extracción El Vallecito | 19 |
+| Total deduplicado evaluado (0 duplicados, 0 inválidos OGC) | 534 |
+| Límites universitarios candidatos (OSM no oficiales) | 3 (`way/165843591`, `way/326801503`, `way/352339564`) |
+| Candidatos espaciales totales (`contenido` + `cercano` <= 150 m) | 26 (21 Campus/CU + 5 El Vallecito) |
+| Candidatos `contenido` | 13 (11 Campus/CU + 2 El Vallecito) |
+| Candidatos `intersectado` | 0 |
+| Candidatos `cercano` (<= 150 m) | 13 (10 Campus/CU + 3 El Vallecito) |
+| Elementos `exterior` | 508 |
 | Confirmados con evidencia | 0 |
 | Descartados | 0 |
-| Levantamientos manuales agregados | 0 |
 
 ## 3. Bloqueadores y trabajo pendiente
 

@@ -6,8 +6,19 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from classify import classify, run_classify
-from common import RAW, collection, digest, read, write
+from common import (
+    BOUNDARIES_RAW,
+    RAW,
+    VALLECITO_RAW,
+    collection,
+    digest,
+    load_deduplicated_sports_sources,
+    preliminary_area_m2,
+    read,
+    write,
+)
 from export_data import LAYER_SPECS, export
+from extract_vallecito import build_overpass_query, overpass_json_to_geojson
 from import_data import dry_run
 from review import (
     DEFAULT_PREVIEW_TILE_URL,
@@ -617,3 +628,90 @@ def test_csv_review_import(tmp_path):
     count = import_reviews_csv(csv_path, manifest_file)
     assert count == 1
     assert read(manifest_file)["reviews"]["way/999"]["status"] == "descartado"
+
+
+def test_preliminary_areas_and_duplicate_audit_on_real_osm():
+    raw = read(RAW)
+    by_id = {f["properties"]["@id"]: f for f in raw["features"]}
+
+    # Verify exact reproducible EPSG:32720 preliminary areas on real geometries
+    assert preliminary_area_m2(by_id["way/250692718"]["geometry"]) == 7122.07
+    assert preliminary_area_m2(by_id["way/1210825968"]["geometry"]) == 1175.94
+    assert preliminary_area_m2(by_id["way/1210825969"]["geometry"]) == 1175.94
+    # Point must NEVER receive 0 m² — strictly None
+    assert preliminary_area_m2(by_id["node/4062511758"]["geometry"]) is None
+
+    # Verify way/1210825968 and way/1210825969 are distinct non-overlapping polygons
+    from shapely.geometry import shape
+
+    g1 = shape(by_id["way/1210825968"]["geometry"])
+    g2 = shape(by_id["way/1210825969"]["geometry"])
+    assert not g1.equals(g2)
+    assert g1.intersection(g2).area == 0.0
+
+
+def test_multi_source_deduplication_and_overpass_converter(tmp_path):
+    outer = [
+        [-63.145, -17.698],
+        [-63.144, -17.698],
+        [-63.144, -17.697],
+        [-63.145, -17.697],
+        [-63.145, -17.698],
+    ]
+    src1 = tmp_path / "src1.geojson"
+    src2 = tmp_path / "src2.geojson"
+    write(src1, collection([fixture_poly([outer], "way/1"), fixture_poly([outer], "way/2")], {}))
+    write(src2, collection([fixture_poly([outer], "way/2"), fixture_poly([outer], "way/3")], {}))
+
+    _, combined, meta = load_deduplicated_sports_sources(src1, [src2])
+    assert len(combined) == 3
+    assert meta[1]["duplicates_skipped"] == 1
+
+    # Verify Overpass query and JSON->GeoJSON converter
+    q = build_overpass_query()
+    assert "-17.703,-63.152,-17.692,-63.138" in q
+    assert 'leisure"="pitch"' in q
+    gj = overpass_json_to_geojson(
+        {
+            "elements": [
+                {
+                    "type": "node",
+                    "id": 42,
+                    "lat": -17.698,
+                    "lon": -63.145,
+                    "tags": {"leisure": "pitch", "sport": "soccer"},
+                }
+            ]
+        },
+        "2026-12-02T00:00:00Z",
+    )
+    assert len(gj["features"]) == 1
+    assert gj["features"][0]["properties"]["@id"] == "node/42"
+
+    # Real regression: original 21 candidates (without extra sources)
+    if BOUNDARIES_RAW.exists():
+        rep_orig = run_spatial_selection(
+            RAW,
+            BOUNDARIES_RAW,
+            extra_sports_paths=[],
+            manifest_path=tmp_path / "m.json",
+            work_dir=tmp_path / "w_orig",
+            report_path=tmp_path / "r_orig.json",
+        )
+        assert rep_orig["counts"]["contenido"] == 11
+        assert rep_orig["counts"]["cercano"] == 10
+        assert rep_orig["spatial_candidates_total"] == 21
+
+        # With El Vallecito raw if extracted
+        if VALLECITO_RAW.exists():
+            rep_all = run_spatial_selection(
+                RAW,
+                BOUNDARIES_RAW,
+                extra_sports_paths=[VALLECITO_RAW],
+                manifest_path=tmp_path / "m.json",
+                work_dir=tmp_path / "w_all",
+                report_path=tmp_path / "r_all.json",
+            )
+            assert rep_all["spatial_candidates_total"] >= 21
+            assert rep_all["total_sports_evaluated"] == 515 + len(read(VALLECITO_RAW)["features"])
+

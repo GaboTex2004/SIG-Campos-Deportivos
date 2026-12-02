@@ -4,11 +4,13 @@ from copy import deepcopy
 from pathlib import Path
 
 from common import (
+    DEFAULT_METRIC_EPSG,
     PROCESSED_DIR,
     REJECTED_DIR,
     ROOT,
     collection,
     issues,
+    preliminary_area_m2,
     read,
     write,
 )
@@ -83,15 +85,14 @@ def transform(feature):
             entity_type = "punto_interes"
         elif geom_type == "LineString":
             entity_type = "via"
-        elif tags.get("building"):
-            entity_type = "edificio"
         else:
             entity_type = "area"
 
+    area_prelim = preliminary_area_m2(f["geometry"], DEFAULT_METRIC_EPSG)
     area_m2 = None
     longitud_m = None
     if status == "confirmado":
-        # Only compute geodesic area/length on verified real polygons/lines; never on points!
+        # Only compute official geodesic area/length on verified real polygons/lines; never on points!
         if geom_type == "MultiPolygon":
             area_m2 = _geodesic_area_m2(f["geometry"])
             changes.append("area_m2 calculada con WGS84 Geod")
@@ -120,6 +121,8 @@ def transform(feature):
         "nota": review.get("notes"),
         "grupo_id": 18,
         "area_m2": area_m2,
+        "area_m2_preliminar": area_prelim,
+        "area_metodo_preliminar": f"EPSG:{DEFAULT_METRIC_EPSG}" if area_prelim is not None else None,
         "longitud_m": longitud_m,
         "crs": "EPSG:4326",
         "osm_origin": review.get("osm_origin") or tags.get("@id"),

@@ -17,7 +17,7 @@ Extensión del GeoJSON deportivo original (`campos_deportivos_osm_raw.geojson`):
 |---|---|---|---|---|
 | Campus Universitario UAGRM | `way/165843591` | `-63.193373, -17.779753, -63.190086, -17.775013` | Sí (completo) | Revisar candidatos en campo / QGIS |
 | Ciudadela Universitaria UAGRM | `way/326801503` | `-63.198996, -17.779098, -63.192464, -17.772815` | Sí (completo) | Revisar candidatos en campo / QGIS |
-| UAGRM El Vallecito | `way/352339564` | `-63.149119, -17.700379, -63.140924, -17.695069` | **No (fuera de extensión)** | **Requiere nueva extracción deportiva Overpass** (ej. bbox `-17.703,-63.152,-17.692,-63.138`) |
+| UAGRM El Vallecito | `way/352339564` | `-63.149119, -17.700379, -63.140924, -17.695069` | **No** (fuera de extensión original) | Extracción complementaria ejecutada en `GIS/data/raw/vallecito/campos_deportivos_vallecito_raw.geojson` (19 OSM; **5 candidatos**: 2 `contenido` + 3 `cercano`) |
 
 ## Comando de ejecución (desde `Proyecto/`)
 

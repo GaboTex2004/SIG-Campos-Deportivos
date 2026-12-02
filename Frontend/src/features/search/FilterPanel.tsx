@@ -1,4 +1,5 @@
 import type { LayerKind } from '../sports/sports.types';
+import type { FacetOption } from '../../shared/utils/filter';
 
 const BASE_LAYER_LABELS: { value: LayerKind; label: string }[] = [
   { value: 'area', label: 'Campos deportivos confirmados' },
@@ -9,27 +10,39 @@ const BASE_LAYER_LABELS: { value: LayerKind; label: string }[] = [
 
 type FilterPanelProps = {
   layer: LayerKind | '';
+  status: '' | 'confirmado' | 'pendiente';
   sede: string;
-  tipo: string;
+  categoria: string;
+  sport: string;
   isLocalMode: boolean;
-  sedes: { codigo: string; nombre?: string }[];
-  tipos: { codigo: string; nombre?: string }[];
+  sedes: FacetOption[];
+  categories: FacetOption[];
+  sports: FacetOption[];
+  notice?: string | null;
   onLayer: (layer: LayerKind | '') => void;
+  onStatus: (status: '' | 'confirmado' | 'pendiente') => void;
   onSede: (sede: string) => void;
-  onTipo: (tipo: string) => void;
+  onCategoria: (categoria: string) => void;
+  onSport: (sport: string) => void;
   onClear: () => void;
 };
 
 export default function FilterPanel({
   layer,
+  status,
   sede,
-  tipo,
+  categoria,
+  sport,
   isLocalMode,
   sedes,
-  tipos,
+  categories,
+  sports,
+  notice,
   onLayer,
+  onStatus,
   onSede,
-  onTipo,
+  onCategoria,
+  onSport,
   onClear,
 }: FilterPanelProps) {
   const layerOptions = isLocalMode
@@ -45,6 +58,42 @@ export default function FilterPanel({
   return (
     <>
       <label>
+        Sede / Recinto
+        <select value={sede} onChange={(e) => onSede(e.target.value)}>
+          <option value="">Todas las sedes</option>
+          {sedes.map((s) => (
+            <option key={s.code} value={s.code}>
+              {s.label} ({s.count})
+            </option>
+          ))}
+        </select>
+      </label>
+
+      <label>
+        Deporte practicado
+        <select value={sport} onChange={(e) => onSport(e.target.value)}>
+          <option value="">Todos los deportes</option>
+          {sports.map((sp) => (
+            <option key={sp.code} value={sp.code}>
+              {sp.label} ({sp.count})
+            </option>
+          ))}
+        </select>
+      </label>
+
+      <label>
+        Categoría de instalación
+        <select value={categoria} onChange={(e) => onCategoria(e.target.value)}>
+          <option value="">Todas las categorías</option>
+          {categories.map((c) => (
+            <option key={c.code} value={c.code}>
+              {c.label} ({c.count})
+            </option>
+          ))}
+        </select>
+      </label>
+
+      <label>
         Capa geográfica
         <select
           value={layer}
@@ -58,28 +107,29 @@ export default function FilterPanel({
           ))}
         </select>
       </label>
-      <label>
-        Sede / Recinto
-        <select value={sede} onChange={(e) => onSede(e.target.value)}>
-          <option value="">Todas las sedes</option>
-          {sedes.map((s) => (
-            <option key={s.codigo} value={s.codigo}>
-              {s.nombre ? `${s.codigo} — ${s.nombre}` : s.codigo}
-            </option>
-          ))}
-        </select>
-      </label>
-      <label>
-        Categoría / Tipo
-        <select value={tipo} onChange={(e) => onTipo(e.target.value)}>
-          <option value="">Todas las categorías</option>
-          {tipos.map((t) => (
-            <option key={t.codigo} value={t.codigo}>
-              {t.nombre || t.codigo}
-            </option>
-          ))}
-        </select>
-      </label>
+
+      {isLocalMode && (
+        <label>
+          Estado de verificación
+          <select
+            value={status}
+            onChange={(e) =>
+              onStatus(e.target.value as '' | 'confirmado' | 'pendiente')
+            }
+          >
+            <option value="">Todos los estados</option>
+            <option value="confirmado">Solo confirmados</option>
+            <option value="pendiente">Solo candidatos pendientes</option>
+          </select>
+        </label>
+      )}
+
+      {notice && (
+        <p role="status" className="filter-notice">
+          {notice}
+        </p>
+      )}
+
       <button type="button" onClick={onClear}>
         Limpiar filtros
       </button>

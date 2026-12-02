@@ -1,29 +1,31 @@
 import { GeoJSON } from 'react-leaflet';
 import L from 'leaflet';
 import { DEFAULT_COLORS, styleForFeature } from './mapConfig';
+import { featureKey } from '../../shared/utils/filter';
 import type { LayerKind, SportsFeature } from '../sports/sports.types';
 
 type MapLayersProps = {
   features: SportsFeature[];
   layerKind: LayerKind;
-  selectedCode?: string | null;
+  selectedKey?: string | null;
   onSelect: (feature: SportsFeature) => void;
 };
 
 export default function MapLayers({
   features,
   layerKind,
-  selectedCode,
+  selectedKey,
   onSelect,
 }: MapLayersProps) {
   return (
     <>
       {features.map((f) => {
-        const isSelected = selectedCode === f.properties.codigo;
+        const key = featureKey(f);
+        const isSelected = selectedKey === key;
         const color = f.properties.color || DEFAULT_COLORS[layerKind];
         return (
           <GeoJSON
-            key={`${layerKind}-${f.properties.codigo}-${isSelected ? 'sel' : 'base'}-${JSON.stringify(f.geometry)}`}
+            key={`${key}-${isSelected ? 'sel' : 'base'}`}
             data={f}
             style={() => styleForFeature(f, layerKind, isSelected)}
             pointToLayer={(_, latlng) =>
@@ -31,9 +33,12 @@ export default function MapLayers({
                 radius: isSelected ? 10 : layerKind === 'candidato_pendiente' ? 8 : 7,
                 color: isSelected ? '#0F172A' : color,
                 fillColor: layerKind === 'candidato_pendiente' ? '#F59E0B' : color,
-                fillOpacity: 0.85,
+                fillOpacity: 0.88,
                 weight: isSelected ? 3 : 2,
-                dashArray: layerKind === 'candidato_pendiente' ? '3 2' : undefined,
+                dashArray:
+                  layerKind === 'candidato_pendiente' && !isSelected
+                    ? '3 2'
+                    : undefined,
               })
             }
             onEachFeature={(_, layer) => {
@@ -43,9 +48,9 @@ export default function MapLayers({
               const sub = document.createElement('div');
               const parts = [
                 f.properties.osm_id || f.properties.codigo,
-                f.properties.tipo_nombre || f.properties.tipo,
+                f.properties.categoria_nombre || f.properties.tipo_nombre || f.properties.tipo,
                 layerKind === 'candidato_pendiente'
-                  ? 'PENDIENTE (no oficial)'
+                  ? 'PENDIENTE (candidato OSM)'
                   : layerKind === 'limite_candidato'
                     ? 'LÍMITE CANDIDATO (OSM)'
                     : null,

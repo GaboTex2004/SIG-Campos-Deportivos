@@ -1,17 +1,17 @@
 ﻿record_id,osm_name,osm_leisure,osm_sport,osm_geom_type,candidate,status,entity_type,codigo,nombre,sede,tipo,material,acceso,evidence,verified_at,notes,reviewer,osm_origin,geometry_file,grupo_id
 node/4062511758,Estadio Universitario,stadium,multi,Point,S,pendiente,area,,Estadio Universitario,,,,,,,,,node/4062511758,,18
-way/310141580,Cancha Municipal,sports_centre,soccer;basketball;volleyball,Polygon,N,pendiente,edificio,,Cancha Municipal,,,,,,,,,way/310141580,,18
+way/310141580,Cancha Municipal,sports_centre,soccer;basketball;volleyball,Polygon,N,pendiente,area,,Cancha Municipal,,,,,,,,,way/310141580,,18
 way/381412492,Cancha Polifuncional,pitch,soccer;basketball;multi,Polygon,N,pendiente,area,,Cancha Polifuncional,,,,,,,,,way/381412492,,18
 way/396403219,Complejo Gilberto Menacho,sports_centre,multi,Polygon,N,pendiente,area,,Complejo Gilberto Menacho,,,,,,,,,way/396403219,,18
 way/397184414,Club de Tenis Santa Cruz,sports_centre,,Polygon,N,pendiente,area,,Club de Tenis Santa Cruz,,,,,,,,,way/397184414,,18
 way/404539215,Cancha Polifuncional Barrio Faremafu,pitch,multi,Polygon,N,pendiente,area,,Cancha Polifuncional Barrio Faremafu,,,,,,,,,way/404539215,,18
-way/437658592,Megatlon by Premier Fitness Club,sports_centre,,Polygon,N,pendiente,edificio,,Megatlon by Premier Fitness Club,,,,,,,,,way/437658592,,18
-way/440415614,McGym,sports_centre,,Polygon,N,pendiente,edificio,,McGym,,,,,,,,,way/440415614,,18
-way/441481462,Planet Center Gym,sports_centre,,Polygon,N,pendiente,edificio,,Planet Center Gym,,,,,,,,,way/441481462,,18
-way/442476030,Reyes Club Atletico,sports_centre,,Polygon,N,pendiente,edificio,,Reyes Club Atletico,,,,,,,,,way/442476030,,18
-way/442482719,Nitro Gym,sports_centre,,Polygon,N,pendiente,edificio,,Nitro Gym,,,,,,,,,way/442482719,,18
-way/442485088,Body,sports_centre,,Polygon,N,pendiente,edificio,,Body,,,,,,,,,way/442485088,,18
-way/442840380,Fitness Good Life,sports_centre,fitness,Polygon,N,pendiente,edificio,,Fitness Good Life,,,,,,,,,way/442840380,,18
+way/437658592,Megatlon by Premier Fitness Club,sports_centre,,Polygon,N,pendiente,area,,Megatlon by Premier Fitness Club,,,,,,,,,way/437658592,,18
+way/440415614,McGym,sports_centre,,Polygon,N,pendiente,area,,McGym,,,,,,,,,way/440415614,,18
+way/441481462,Planet Center Gym,sports_centre,,Polygon,N,pendiente,area,,Planet Center Gym,,,,,,,,,way/441481462,,18
+way/442476030,Reyes Club Atletico,sports_centre,,Polygon,N,pendiente,area,,Reyes Club Atletico,,,,,,,,,way/442476030,,18
+way/442482719,Nitro Gym,sports_centre,,Polygon,N,pendiente,area,,Nitro Gym,,,,,,,,,way/442482719,,18
+way/442485088,Body,sports_centre,,Polygon,N,pendiente,area,,Body,,,,,,,,,way/442485088,,18
+way/442840380,Fitness Good Life,sports_centre,fitness,Polygon,N,pendiente,area,,Fitness Good Life,,,,,,,,,way/442840380,,18
 way/1296733173,Show Gol Santa Cruz,pitch,soccer,Polygon,N,pendiente,area,,Show Gol Santa Cruz,,,,,,,,,way/1296733173,,18
 way/1361965077,Plaza Comité Cívico Femenino,swimming_pool,,Polygon,N,pendiente,area,,Plaza Comité Cívico Femenino,,,,,,,,,way/1361965077,,18
 way/1564712163,Top Pádel Equipetrol,sports_centre,,Polygon,N,pendiente,area,,Top Pádel Equipetrol,,,,,,,,,way/1564712163,,18

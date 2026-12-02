@@ -530,10 +530,19 @@ def test_local_geojson_mode_separation_filters_and_missing_files(tmp_path):
             cand_ids = [f["properties"]["osm_id"] for f in bundle["layers"]["candidatos_pendientes"]["features"]]
             assert cand_ids == ["way/111"]  # way/999 excluded!
 
-            # Text filter works in local mode
+            # Text filter works in local mode (including bilingual Spanish/English and OSM IDs)
             filtered = c.get("/api/mapa/geojson?q=Pendiente").json()
             assert len(filtered["layers"]["areas"]["features"]) == 0
             assert len(filtered["layers"]["candidatos_pendientes"]["features"]) == 1
+            filtered_es = c.get("/api/mapa/geojson?q=fútbol").json()
+            assert len(filtered_es["layers"]["candidatos_pendientes"]["features"]) == 1
+            filtered_id = c.get("/api/mapa/geojson?q=111").json()
+            assert len(filtered_id["layers"]["candidatos_pendientes"]["features"]) == 1
+
+            # Descriptive label & null area check for points
+            cand_props = bundle["layers"]["candidatos_pendientes"]["features"][0]["properties"]
+            assert cand_props["es_nombre_oficial"] is False
+            assert cand_props["osm_url"] == "https://www.openstreetmap.org/way/111"
 
             # 3) Local geojson mode MUST be forbidden in production!
             settings.app_env = "production"
