@@ -1,0 +1,9 @@
+{
+  "mode": "dry-run",
+  "rows": 0,
+  "by_layer": {},
+  "eligible": false,
+  "error_count": 0,
+  "errors": [],
+  "blocker": "SQL común oficial del grupo 2 no instalado en Supabase (public tiene 0 tablas y PostGIS no está habilitado); adaptador transaccional --execute permanece bloqueado."
+}

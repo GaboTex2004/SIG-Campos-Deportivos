@@ -1,24 +1,126 @@
 import argparse
-from common import *
+import json
+from collections import Counter
+from pathlib import Path
+
+from common import (
+    CODE_RE,
+    PROCESSED_DIR,
+    ROOT,
+    VALID_ENTITY_TYPES,
+    issues,
+    read,
+    write,
+)
+
+ENTITY_REQUIRED_GEOM = {
+    "area": "MultiPolygon",
+    "edificio": "MultiPolygon",
+    "punto_interes": "Point",
+    "via": "LineString",
+}
+
 
 def dry_run(data):
-    errors=[];codes=set()
-    for f in data.get("features",[]):
-        p=f.get("properties",{});n=p.get("_normalized",{});review=p.get("_review",{})
-        errors.extend(issues(f))
-        code=n.get("codigo")
-        if not code or not re.fullmatch(r"[A-Z0-9-]+",code): errors.append("Código común requerido")
-        if code in codes: errors.append("Código repetido")
-        codes.add(code)
-        if review.get("status")!="confirmado" or not review.get("evidence"): errors.append("Evidencia de pertenencia ausente")
-        if not n.get("sede") or not n.get("tipo_propuesto"): errors.append("Resolver FK por códigos de sede/tipo")
-        if n.get("grupo_id")!=18: errors.append("Autoría incorrecta")
-    return {"mode":"dry-run","rows":len(data.get("features",[])),"eligible":not errors and bool(data.get("features")),"errors":errors,"blocker":"SQL común no recibido; adaptador transaccional deshabilitado"}
+    errors = []
+    codes_by_layer = {layer: set() for layer in VALID_ENTITY_TYPES}
+    layer_counts = Counter()
 
-if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--input",type=Path,default=ROOT/"data/processed/transformed_pending.geojson");p.add_argument("--execute",action="store_true");a=p.parse_args()
-    if a.execute: raise SystemExit("IMPORTACIÓN BLOQUEADA: falta SQL común y adaptador revisado; no se abrió conexión.")
-    report=dry_run(read(a.input));write(ROOT/"data/processed/import_dry_run.json",report);print(json.dumps({"mode":"dry-run","rows":report["rows"],"eligible":report["eligible"],"blocker":report["blocker"]}))
-# Once the official contract is received: resolve FKs by code inside engine.begin(),
-# upsert by codigo, persist provenance atomically, rollback on any failure.
-# No guessed INSERT statements or remote execution exist in this phase.
+    for idx, f in enumerate(data.get("features", [])):
+        p = f.get("properties", {})
+        n = p.get("_normalized", {})
+        review = p.get("_review", {})
+        rec_id = p.get("@id", f"index:{idx}")
+
+        geom_errors = issues(f, allow_survey_id=True)
+        for e in geom_errors:
+            errors.append(f"[{rec_id}] {e}")
+
+        entity_type = n.get("entity_type") or review.get("entity_type") or "area"
+        if entity_type not in VALID_ENTITY_TYPES:
+            errors.append(f"[{rec_id}] Tipo de entidad inválido: {entity_type}")
+            continue
+        layer_counts[entity_type] += 1
+
+        expected_geom = ENTITY_REQUIRED_GEOM[entity_type]
+        actual_geom = f.get("geometry", {}).get("type")
+        if actual_geom != expected_geom:
+            errors.append(
+                f"[{rec_id}] Entidad {entity_type} requiere {expected_geom} (recibido: {actual_geom})"
+            )
+
+        code = n.get("codigo")
+        if not code or not CODE_RE.fullmatch(code):
+            errors.append(f"[{rec_id}] Código común requerido (mayúsculas, números y guiones)")
+        elif code in codes_by_layer[entity_type]:
+            errors.append(f"[{rec_id}] Código repetido en capa {entity_type}: {code}")
+        else:
+            codes_by_layer[entity_type].add(code)
+
+        if review.get("status") != "confirmado" or not review.get("evidence"):
+            errors.append(f"[{rec_id}] Evidencia de pertenencia confirmada ausente")
+        if not review.get("verified_at"):
+            errors.append(f"[{rec_id}] Fecha de verificación (verified_at) ausente")
+
+        if not n.get("sede"):
+            errors.append(f"[{rec_id}] Resolver FK por código de sede obligatorio")
+        if entity_type in {"area", "punto_interes", "via"} and not n.get("tipo_propuesto"):
+            errors.append(f"[{rec_id}] Resolver FK por código de tipo obligatorio para {entity_type}")
+        if entity_type == "edificio" and not n.get("uso"):
+            errors.append(f"[{rec_id}] Campo uso obligatorio para edificio")
+        if n.get("grupo_id") != 18:
+            errors.append(f"[{rec_id}] Autoría incorrecta (se requiere grupo_id=18)")
+
+    rows = len(data.get("features", []))
+    return {
+        "mode": "dry-run",
+        "rows": rows,
+        "by_layer": dict(layer_counts),
+        "eligible": not errors and rows > 0,
+        "error_count": len(errors),
+        "errors": errors,
+        "blocker": (
+            "SQL común oficial del grupo 2 no instalado en Supabase (public tiene 0 tablas y PostGIS no está habilitado); "
+            "adaptador transaccional --execute permanece bloqueado."
+        ),
+    }
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(
+        description="Preflight dry-run de importación GIS al modelo común SIG UAGRM."
+    )
+    p.add_argument(
+        "--input",
+        type=Path,
+        default=PROCESSED_DIR / "transformed_confirmed.geojson",
+    )
+    p.add_argument("--execute", action="store_true")
+    a = p.parse_args()
+    if a.execute:
+        raise SystemExit(
+            "IMPORTACIÓN BLOQUEADA: falta instalar/validar el SQL común oficial en Supabase y autorización expresa; no se abrió conexión."
+        )
+    target_input = a.input
+    if not target_input.exists() and target_input == PROCESSED_DIR / "transformed_confirmed.geojson":
+        target_input = PROCESSED_DIR / "transformed_pending.geojson"
+    report = dry_run(read(target_input))
+    write(PROCESSED_DIR / "import_dry_run.json", report)
+    print(
+        json.dumps(
+            {
+                "mode": report["mode"],
+                "input": str(target_input),
+                "rows": report["rows"],
+                "by_layer": report["by_layer"],
+                "eligible": report["eligible"],
+                "error_count": report["error_count"],
+                "blocker": report["blocker"],
+            },
+            ensure_ascii=False,
+        )
+    )
+# Once the official common SQL contract is installed and validated in Supabase:
+# resolve FKs by codigo inside engine.begin(), enforce grupo_id=18, upsert by codigo
+# per entity table (area, edificio, punto_interes, via), persist provenance atomically,
+# and rollback on any validation or DB failure.

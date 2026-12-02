@@ -1,12 +1,19 @@
 {
-  "status": "blocked",
-  "topology_valid": null,
-  "reason": "Shapely unavailable; dependency installation denied by network permissions",
   "sha256": "c1524f394f9afe4201c2c13a3832183c9f323d57499bc30b7d893e4b1a126fe6",
   "total": 515,
+  "valid": 515,
+  "invalid": 0,
   "geometry_types": {
     "Polygon": 507,
-    "Point": 7,
-    "LineString": 1
+    "LineString": 1,
+    "Point": 7
+  },
+  "duplicate_ids": [],
+  "errors": [],
+  "source": {
+    "type": "FeatureCollection",
+    "generator": "overpass-turbo",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.",
+    "timestamp": "2026-12-02T19:49:17Z"
   }
 }

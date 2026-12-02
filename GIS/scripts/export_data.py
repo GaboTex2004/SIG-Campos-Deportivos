@@ -1,27 +1,333 @@
-import argparse,csv
-from common import *
+"""Exportación académica separada por capa (area, edificio, punto_interes, via) en GeoJSON, CSV y Shapefile (EPSG:4326)."""
 
-def export(data, target, fmt):
-    features=data["features"]
-    if any(f["properties"].get("_review",{}).get("status")!="confirmado" or not f["properties"]["_review"].get("evidence") for f in features): raise ValueError("Exportación académica requiere pertenencia confirmada y evidencia")
-    target=Path(target);target.mkdir(parents=True,exist_ok=True)
-    if fmt=="geojson": write(target/"areas.geojson",data)
-    else:
-        rows=[]
-        for f in features:
-            if issues(f) or f["geometry"]["type"]!="MultiPolygon": raise ValueError("area requiere MultiPolygon válido")
-            p=f["properties"];n=p["_normalized"]
-            if not n.get("codigo") or not n.get("sede"): raise ValueError("Código y sede obligatorios")
-            rows.append({"CODIGO":n["codigo"],"TIPO":n.get("tipo_propuesto"),"NOMBRE":n.get("nombre"),"SEDE":n["sede"],"UNIDAD":None,"MATERIAL":n.get("material"),"CAPACIDAD":None,"ACCESO":n.get("acceso"),"NOTA":None,"VERIFICADO":p["_review"].get("verified_at"),"GRUPO":18})
-        if fmt=="csv":
-            fields=["CODIGO","TIPO","NOMBRE","SEDE","UNIDAD","MATERIAL","CAPACIDAD","ACCESO","NOTA","VERIFICADO","GRUPO"]
-            with (target/"areas.csv").open("w",encoding="utf-8-sig",newline="") as file:
-                w=csv.DictWriter(file,fieldnames=fields);w.writeheader();w.writerows(rows)
-        elif rows:
+import argparse
+import csv
+import json
+from pathlib import Path
+
+from common import (
+    CODE_RE,
+    PROCESSED_DIR,
+    RAW,
+    ROOT,
+    VALID_ENTITY_TYPES,
+    collection,
+    digest,
+    issues,
+    read,
+    write,
+)
+
+LAYER_SPECS = {
+    "area": {
+        "filename": "areas",
+        "geom_type": "MultiPolygon",
+        "fields": [
+            "CODIGO",
+            "TIPO",
+            "NOMBRE",
+            "SEDE",
+            "UNIDAD",
+            "MATERIAL",
+            "CAPACIDAD",
+            "ACCESO",
+            "NOTA",
+            "VERIFICADO",
+            "GRUPO",
+        ],
+    },
+    "edificio": {
+        "filename": "edificios",
+        "geom_type": "MultiPolygon",
+        "fields": [
+            "CODIGO",
+            "NOMBRE",
+            "ALIAS",
+            "SEDE",
+            "USO",
+            "PISOS",
+            "ASCENSOR",
+            "DESCRIP",
+            "GRUPO",
+        ],
+    },
+    "punto_interes": {
+        "filename": "puntos_interes",
+        "geom_type": "Point",
+        "fields": [
+            "CODIGO",
+            "TIPO",
+            "NOMBRE",
+            "EDIFICIO",
+            "SEDE",
+            "PISO",
+            "ACCESIBLE",
+            "NOTA",
+            "EXT_AGENTE",
+            "EXT_KG",
+            "EXT_VENCE",
+            "VERIFICADO",
+            "GRUPO",
+        ],
+    },
+    "via": {
+        "filename": "vias",
+        "geom_type": "LineString",
+        "fields": [
+            "CODIGO",
+            "TIPO",
+            "NOMBRE",
+            "SEDE",
+            "SUPERFICIE",
+            "TECHADO",
+            "ACCESIBLE",
+            "VERIFICADO",
+            "GRUPO",
+        ],
+    },
+}
+
+
+def _bool_sn(value):
+    if value is None:
+        return None
+    return "S" if bool(value) else "N"
+
+
+def _row_for_layer(layer: str, feature: dict) -> dict:
+    p = feature["properties"]
+    n = p.get("_normalized", {})
+    rev = p.get("_review", {})
+
+    codigo = n.get("codigo") or rev.get("codigo")
+    sede = n.get("sede") or rev.get("sede")
+    if not codigo or not CODE_RE.fullmatch(codigo):
+        raise ValueError(f"Código común obligatorio y válido en capa {layer}")
+    if not sede or not CODE_RE.fullmatch(sede):
+        raise ValueError(f"Código de sede obligatorio y válido en capa {layer}")
+
+    nombre = n.get("nombre") or rev.get("nombre") or p.get("name")
+    tipo = n.get("tipo_propuesto") or rev.get("tipo")
+    verificado = rev.get("verified_at")
+    nota = n.get("nota") or rev.get("notes")
+
+    if layer == "area":
+        if not tipo:
+            raise ValueError(f"TIPO obligatorio en capa area ({codigo})")
+        return {
+            "CODIGO": codigo,
+            "TIPO": tipo,
+            "NOMBRE": nombre,
+            "SEDE": sede,
+            "UNIDAD": n.get("unidad"),
+            "MATERIAL": n.get("material"),
+            "CAPACIDAD": n.get("capacidad"),
+            "ACCESO": n.get("acceso"),
+            "NOTA": nota,
+            "VERIFICADO": verificado,
+            "GRUPO": 18,
+        }
+    if layer == "edificio":
+        return {
+            "CODIGO": codigo,
+            "NOMBRE": nombre,
+            "ALIAS": ";".join(n.get("alias", [])) if isinstance(n.get("alias"), list) else n.get("alias"),
+            "SEDE": sede,
+            "USO": n.get("uso") or "deportivo",
+            "PISOS": n.get("pisos"),
+            "ASCENSOR": _bool_sn(n.get("ascensor")),
+            "DESCRIP": nota,
+            "GRUPO": 18,
+        }
+    if layer == "punto_interes":
+        if not tipo:
+            raise ValueError(f"TIPO obligatorio en capa punto_interes ({codigo})")
+        return {
+            "CODIGO": codigo,
+            "TIPO": tipo,
+            "NOMBRE": nombre,
+            "EDIFICIO": n.get("edificio"),
+            "SEDE": sede,
+            "PISO": n.get("piso"),
+            "ACCESIBLE": _bool_sn(n.get("accesible")),
+            "NOTA": nota,
+            "EXT_AGENTE": n.get("extintor_agente"),
+            "EXT_KG": n.get("extintor_kg"),
+            "EXT_VENCE": n.get("extintor_vence"),
+            "VERIFICADO": verificado,
+            "GRUPO": 18,
+        }
+    if layer == "via":
+        if not tipo:
+            raise ValueError(f"TIPO obligatorio en capa via ({codigo})")
+        return {
+            "CODIGO": codigo,
+            "TIPO": tipo,
+            "NOMBRE": nombre,
+            "SEDE": sede,
+            "SUPERFICIE": n.get("material"),
+            "TECHADO": _bool_sn(n.get("techado")),
+            "ACCESIBLE": _bool_sn(n.get("accesible")),
+            "VERIFICADO": verificado,
+            "GRUPO": 18,
+        }
+    raise ValueError(f"Capa no soportada: {layer}")
+
+
+def _validate_confirmed_features(features: list):
+    for f in features:
+        rev = f.get("properties", {}).get("_review", {})
+        if rev.get("status") != "confirmado" or not rev.get("evidence"):
+            raise ValueError(
+                "Exportación académica requiere pertenencia confirmada y evidencia documentada"
+            )
+        errs = issues(f, allow_survey_id=True)
+        if errs:
+            raise ValueError(f"Geometría/feature inválido en exportación: {'; '.join(errs)}")
+
+
+def export(data, target, fmt="all", layer="all"):
+    features = data.get("features", [])
+    if not features:
+        raise ValueError(
+            "No existen instalaciones confirmadas con evidencia; no se declara una exportación vacía como entrega completa."
+        )
+    _validate_confirmed_features(features)
+
+    # Verify all shapefile column names respect the 10-char DBF limit
+    for spec in LAYER_SPECS.values():
+        assert all(len(col) <= 10 for col in spec["fields"])
+
+    selected_layers = (
+        sorted(VALID_ENTITY_TYPES) if layer == "all" else [layer]
+    )
+    selected_formats = (
+        ["geojson", "csv", "shapefile"] if fmt == "all" else [fmt]
+    )
+
+    by_layer = {k: [] for k in VALID_ENTITY_TYPES}
+    for f in features:
+        p = f["properties"]
+        et = p.get("_normalized", {}).get("entity_type") or p.get("_review", {}).get("entity_type") or "area"
+        if et not in VALID_ENTITY_TYPES:
+            raise ValueError(f"Tipo de entidad inválido: {et}")
+        by_layer[et].append(f)
+
+    target = Path(target)
+    target.mkdir(parents=True, exist_ok=True)
+    exported_files = []
+    exported_counts = {}
+
+    for lyr in selected_layers:
+        lyr_features = by_layer[lyr]
+        if not lyr_features:
+            exported_counts[lyr] = 0
+            continue
+        spec = LAYER_SPECS[lyr]
+        expected_geom = spec["geom_type"]
+        rows = []
+        for f in lyr_features:
+            if f["geometry"]["type"] != expected_geom:
+                raise ValueError(
+                    f"Capa {lyr} requiere geometría {expected_geom} (recibido: {f['geometry']['type']})"
+                )
+            rows.append(_row_for_layer(lyr, f))
+
+        base = spec["filename"]
+        exported_counts[lyr] = len(lyr_features)
+
+        if "geojson" in selected_formats:
+            out_gj = target / f"{base}.geojson"
+            write(out_gj, collection(lyr_features, data))
+            exported_files.append(str(out_gj.name))
+
+        if "csv" in selected_formats:
+            out_csv = target / f"{base}.csv"
+            with out_csv.open("w", encoding="utf-8-sig", newline="") as fh:
+                w = csv.DictWriter(fh, fieldnames=spec["fields"])
+                w.writeheader()
+                w.writerows(rows)
+            exported_files.append(str(out_csv.name))
+
+        if "shapefile" in selected_formats:
             import geopandas as gpd
             from shapely.geometry import shape
-            gpd.GeoDataFrame(rows,geometry=[shape(f["geometry"]) for f in features],crs="EPSG:4326").to_file(target/"areas.shp",engine="pyogrio",encoding="UTF-8")
-        else: raise ValueError("No hay polígonos confirmados para Shapefile")
-    write(target/"export_provenance.json",{"crs":"EPSG:4326","source_sha256":digest(RAW),"copyright":data.get("copyright"),"records":[{"osm_id":f["properties"].get("@id"),"properties":f["properties"]} for f in features]})
-if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--input",type=Path,default=ROOT/"data/processed/confirmed.geojson");p.add_argument("--format",choices=["geojson","csv","shapefile"],default="geojson");a=p.parse_args();export(read(a.input),ROOT/"cartography/exports",a.format)
+
+            out_shp = target / f"{base}.shp"
+            gdf = gpd.GeoDataFrame(
+                rows,
+                geometry=[shape(f["geometry"]) for f in lyr_features],
+                crs="EPSG:4326",
+            )
+            gdf.to_file(out_shp, engine="pyogrio", encoding="UTF-8")
+            exported_files.append(str(out_shp.name))
+
+    if not any(exported_counts.values()):
+        raise ValueError(
+            f"No hay elementos confirmados para la capa solicitada ({layer})."
+        )
+
+    provenance = {
+        "status": "exported",
+        "crs": "EPSG:4326",
+        "source_sha256": digest(RAW) if RAW.exists() else None,
+        "copyright": data.get("copyright", "OpenStreetMap contributors, ODbL"),
+        "counts_by_layer": exported_counts,
+        "files": exported_files,
+        "records": [
+            {
+                "record_id": f["properties"].get("@id"),
+                "entity_type": f["properties"].get("_normalized", {}).get("entity_type")
+                or f["properties"].get("_review", {}).get("entity_type"),
+                "codigo": f["properties"].get("_normalized", {}).get("codigo"),
+                "review": f["properties"].get("_review"),
+            }
+            for f in features
+        ],
+    }
+    write(target / "export_provenance.json", provenance)
+    return provenance
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(
+        description="Exportación académica separada por capa (GeoJSON, CSV, Shapefile EPSG:4326)."
+    )
+    p.add_argument(
+        "--input",
+        type=Path,
+        default=PROCESSED_DIR / "transformed_confirmed.geojson",
+    )
+    p.add_argument(
+        "--layer",
+        choices=["all", "area", "edificio", "punto_interes", "via"],
+        default="all",
+    )
+    p.add_argument(
+        "--format",
+        choices=["all", "geojson", "csv", "shapefile"],
+        default="all",
+    )
+    p.add_argument(
+        "--output",
+        type=Path,
+        default=ROOT / "cartography/exports",
+    )
+    a = p.parse_args()
+    input_path = a.input
+    if not input_path.exists() and input_path == PROCESSED_DIR / "transformed_confirmed.geojson":
+        input_path = PROCESSED_DIR / "confirmed.geojson"
+    try:
+        result = export(read(input_path), a.output, a.format, a.layer)
+        print(json.dumps(result, ensure_ascii=False))
+    except ValueError as exc:
+        print(
+            json.dumps(
+                {
+                    "status": "blocked_no_confirmed_data",
+                    "message": str(exc),
+                },
+                ensure_ascii=False,
+            )
+        )
+        raise SystemExit(1)

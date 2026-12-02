@@ -1,1 +1,76 @@
-export default function FilterPanel({sede,tipo,sedes,tipos,onSede,onTipo,onClear}:{sede:string;tipo:string;sedes:string[];tipos:string[];onSede:(s:string)=>void;onTipo:(s:string)=>void;onClear:()=>void}){return <><label>Sede<select value={sede} onChange={e=>onSede(e.target.value)}><option value="">Todas las sedes</option>{sedes.map(s=><option key={s}>{s}</option>)}</select></label><label>Categoría deportiva<select value={tipo} onChange={e=>onTipo(e.target.value)}><option value="">Todas las categorías</option>{tipos.map(s=><option key={s}>{s}</option>)}</select></label><button onClick={onClear}>Limpiar filtros</button></>}
+import type { LayerKind } from '../sports/sports.types';
+
+const LAYER_LABELS: { value: LayerKind; label: string }[] = [
+  { value: 'area', label: 'Campos deportivos' },
+  { value: 'edificio', label: 'Edificios deportivos' },
+  { value: 'punto_interes', label: 'Accesos y puntos de interés' },
+  { value: 'via', label: 'Senderos y vías' },
+];
+
+type FilterPanelProps = {
+  layer: LayerKind | '';
+  sede: string;
+  tipo: string;
+  sedes: { codigo: string; nombre?: string }[];
+  tipos: { codigo: string; nombre?: string }[];
+  onLayer: (layer: LayerKind | '') => void;
+  onSede: (sede: string) => void;
+  onTipo: (tipo: string) => void;
+  onClear: () => void;
+};
+
+export default function FilterPanel({
+  layer,
+  sede,
+  tipo,
+  sedes,
+  tipos,
+  onLayer,
+  onSede,
+  onTipo,
+  onClear,
+}: FilterPanelProps) {
+  return (
+    <>
+      <label>
+        Capa geográfica
+        <select
+          value={layer}
+          onChange={(e) => onLayer(e.target.value as LayerKind | '')}
+        >
+          <option value="">Todas las capas</option>
+          {LAYER_LABELS.map((item) => (
+            <option key={item.value} value={item.value}>
+              {item.label}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label>
+        Sede
+        <select value={sede} onChange={(e) => onSede(e.target.value)}>
+          <option value="">Todas las sedes</option>
+          {sedes.map((s) => (
+            <option key={s.codigo} value={s.codigo}>
+              {s.nombre ? `${s.codigo} — ${s.nombre}` : s.codigo}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label>
+        Categoría / Tipo
+        <select value={tipo} onChange={(e) => onTipo(e.target.value)}>
+          <option value="">Todas las categorías</option>
+          {tipos.map((t) => (
+            <option key={t.codigo} value={t.codigo}>
+              {t.nombre || t.codigo}
+            </option>
+          ))}
+        </select>
+      </label>
+      <button type="button" onClick={onClear}>
+        Limpiar filtros
+      </button>
+    </>
+  );
+}

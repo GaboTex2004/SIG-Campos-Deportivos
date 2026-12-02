@@ -1,63 +1,85 @@
 # SIG Deportivo UAGRM
+
 Grupo 18 · INF442-SA. Aplicación académica pública de lectura; no es una publicación institucional oficial.
 
-## Estado real
-Se implementaron fuentes de interfaz, API modular, CLI GIS y configuración Docker. **Esta entrega aún no cumple todos los criterios de ejecución**: el entorno de trabajo denegó acceso a Docker y a los registros npm/PyPI. Falta generar package-lock.json, instalar dependencias y validar build, navegador y topología. Ver Docs/ESTADO_IMPLEMENTACION.md. No hay instalaciones universitarias confirmadas publicadas.
+## Estado real (verificado 2026-12-02)
+
+- **Docker y ejecución local:** Operativos. `Frontend/package-lock.json` existe; los contenedores `frontend` (`:5173`) y `backend` (`:8000`) construyen, inician saludables y el proxy Nginx `/api` funciona.
+- **Pipeline GIS (perfil `tools`):** Construido y ejecutado con Shapely 2.0.6, GeoPandas 1.0.1 y PyProj 3.7.0. Los 515 elementos OSM crudos pasaron validación topológica OGC (507 `Polygon`, 7 `Point`, 1 `LineString`, 0 duplicados, 0 inválidos).
+- **Revisión humana:** Implementada mediante `GIS/scripts/review.py` y almacenamiento independiente en `GIS/data/review/review_manifest.json` (no se sobrescribe al reejecutar `classify.py`). Capas de trabajo QGIS/ArcMap y previsualización interna separadas de datos confirmados.
+- **Supabase Cloud:** Conexión TLS de solo lectura verificada (`PostgreSQL 17.12`, `SELECT 1` exitoso). Sin embargo, el esquema `public` tiene **0 tablas** y la extensión **PostGIS (3.3.7 disponible) aún no está habilitada**; falta recibir y autorizar el SQL común oficial del Grupo 2 (ver `Database/DIAGNOSTICO_SCHEMA_PENDIENTE.md`).
+- **Datos universitarios:** 515 pendientes, 1 candidato nominal (`node/4062511758` — Estadio Universitario, geometría `Point`), 0 confirmados, 0 descartados. No se publican datos sin verificación ni evidencia.
+
+Ver detalle completo en `Docs/ESTADO_IMPLEMENTACION.md` y guía de continuidad en `AGENTS.md`.
 
 ## Arquitectura y estructura
-Frontend/ organiza React 18, TypeScript, Vite, Tailwind 3 y Leaflet/React Leaflet por features map, sports y search. Backend/ contiene un monolito FastAPI, core y módulos infrastructure, cartography, catalogs. GIS/ contiene CLI independientes y datos; Database/ reserva contrato común; Docs/ conserva auditoría y resultados. Nginx sirve frontend y proxy /api. Supabase PostgreSQL/PostGIS es externo. Dos servicios permanentes y GIS bajo perfil tools.
 
-## Requisitos y preparación
-Windows PowerShell y Docker Desktop con motor Linux accesible, Compose y conexión a registros de imágenes/paquetes. No necesita instalar Python ni Node en Windows. ArcMap/QGIS es externo.
-Desde la raíz del repositorio:
-```powershell
-cd Proyecto
-Copy-Item .env.example .env
-```
-DATABASE_URL puede quedar vacío; API devuelve DB_NOT_CONFIGURED. Cuando exista conexión autorizada, usar rol de lectura y TLS. SUPABASE_URL está reservado y no se usa. FRONTEND_PORT=5173, BACKEND_PORT=8000, APP_ENV=development, LOG_LEVEL=info. Nunca enviar credenciales ni usar VITE_ para secretos.
+- `Frontend/`: React 18, TypeScript, Vite 5, Tailwind CSS 3, Leaflet 1.9 / React Leaflet 4 y Lucide, organizado por features (`map`, `sports`, `search`). 4 capas independientes (campos deportivos, edificios deportivos, accesos/puntos de interés y senderos/vías), leyenda dinámica, filtros, tabla y ficha sincronizados.
+- `Backend/`: Monolito modular FastAPI (`core`, `modules/{infrastructure,cartography,catalogs}`). Solo lectura; consultas parametrizadas PostGIS listas pero bloqueadas con `503 SCHEMA_PENDING` hasta instalar y validar el SQL común.
+- `GIS/`: Herramientas CLI independientes (`validate.py`, `review.py`, `classify.py`, `transform.py`, `import_data.py`, `export_data.py`). Exportación separada por capa en GeoJSON, CSV y Shapefile (`EPSG:4326`).
+- `Database/`: Contrato pendiente y diagnóstico real de Supabase (`DIAGNOSTICO_SCHEMA_PENDIENTE.md`).
+- `Docs/`: Arquitectura, análisis OSM, requisitos SIG y estado real.
 
-**Paso pendiente excepcional de esta entrega:** package-lock.json no se pudo generar por bloqueo de red. Antes del primer build, generar el lock real mediante Node en Docker:
+## Ejecución con Docker
+
+Desde `Proyecto/`:
+
 ```powershell
-docker run --rm --mount "type=bind,source=$((Get-Location).Path)/Frontend,target=/app" -w /app node:24.12.0-alpine npm install --package-lock-only --ignore-scripts --no-audit --no-fund
-```
-Revisar y conservar ese archivo; no sustituir npm ci por resolución no fijada. Una vez disponible:
-```powershell
+# Verificar configuración Compose sin exponer secretos
+docker compose config --quiet
+
+# Levantar frontend y backend
 docker compose up -d --build
-```
-Esta es la ejecución normal con un comando. Actualmente no fue demostrada por el bloqueo del entorno.
-
-## URLs
-- http://localhost:5173 — interfaz.
-- http://localhost:5173/api/health — proxy.
-- http://localhost:8000/api/health — proceso HTTP.
-- http://localhost:8000/api/health/db — base, 503 esperado sin configuración.
-- http://localhost:8000/docs — Swagger.
-URLs previstas; no se verificaron accesibles en esta sesión. Si hay conflicto de puertos, ajustar FRONTEND_PORT/BACKEND_PORT en .env sin detener otros proyectos.
-
-## Desarrollo, logs y detención
-```powershell
-docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d --build
 docker compose ps
 docker compose logs --tail=100
+```
+
+### URLs verificadas
+
+- `http://localhost:5173` — interfaz web.
+- `http://localhost:5173/api/health` — proxy Nginx hacia backend (`200 OK`).
+- `http://localhost:8000/api/health` — salud del proceso HTTP (`200 OK`).
+- `http://localhost:8000/api/health/db` — salud DB + estado de PostGIS y tablas del modelo común (`200 OK`, `schema: "pending"`).
+- `http://localhost:8000/docs` — documentación Swagger/OpenAPI (`200 OK`).
+
+### Modo desarrollo y detención
+
+```powershell
+docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d --build
 docker compose down
 ```
-down afecta solo este proyecto Compose. El modo desarrollo monta src y app, conserva proxy Vite hacia backend y recarga.
 
-## GIS y pruebas
+## Pipeline GIS, revisión humana y pruebas
+
 ```powershell
+# Construir imagen GIS (perfil tools)
+docker compose --profile tools build gis
+
+# 1) Validación topológica y clasificación preservando revisiones humanas
 docker compose run --rm gis python scripts/validate.py
+docker compose run --rm gis python scripts/review.py init
 docker compose run --rm gis python scripts/classify.py
 docker compose run --rm gis python scripts/transform.py
+
+# 2) Preparar capas de trabajo para QGIS/ArcMap y previsualización interna (NO publicada)
+docker compose run --rm gis python scripts/review.py prepare-qgis
+
+# 3) Registrar una verificación real con evidencia (ejemplo)
+# docker compose run --rm gis python scripts/review.py set --id survey/CU-CANCHA01 --status confirmado --entity-type area --codigo CU-CANCHA01 --nombre "Cancha ..." --sede CU --tipo CANCHA_FUTBOL --evidence "Acta/foto campo G18" --verified-at 2026-12-03 --reviewer g18-rev1 --geometry-file data/review/digitized/cancha.geojson
+
+# 4) Preflight dry-run de importación y exportaciones académicas (solo confirmados)
 docker compose run --rm gis python scripts/import_data.py
-docker compose run --rm gis python scripts/export_data.py --format geojson
+docker compose run --rm gis python scripts/export_data.py --layer all --format all
+
+# 5) Suite completa de pruebas
 docker compose run --rm backend python -m pytest -q
 docker compose run --rm gis python -m pytest -q
 docker build --target build -t sig-deportivo-frontend-test ./Frontend
 docker run --rm sig-deportivo-frontend-test npm test
 ```
-La invocación explícita de gis activa ese servicio del perfil tools. También se puede añadir --profile tools antes de run. No se mantiene servidor GIS. Los resultados persisten mediante bind mounts.
 
-## Datos, bloqueos y licencias
-Raw canónico: GIS/data/raw/campos_deportivos_osm_raw.geojson. Hash conservado; datos OpenStreetMap ODbL. No se utiliza proximidad como prueba de pertenencia. Candidatos están separados de confirmed.geojson vacío. El mapa no lee datos pendientes.
-Faltan SQL común oficial, evidencias universitarias, perímetros confirmados y plano cartográfico final. No existen migraciones ni importación remota habilitadas. Endpoints de datos están registrados pero bloqueados con 503; nunca devuelven éxito vacío para esconder un fallo.
-Ver THIRD_PARTY_NOTICES.md y LICENSES/. No se realizaron commits/pushes.
+## Datos, bloqueadores y licencias
+
+- Raw canónico inmutable: `GIS/data/raw/campos_deportivos_osm_raw.geojson` (SHA-256 `c1524f394f9afe4201c2c13a3832183c9f323d57499bc30b7d893e4b1a126fe6`, datos OpenStreetMap ODbL).
+- Bloqueadores pendientes: SQL común oficial del Grupo 2, habilitación autorizada de PostGIS/esquema en Supabase, verificación de campo con evidencia y digitalización de polígonos UAGRM, y elaboración del plano final en ArcMap/QGIS (`GIS/cartography/GUIA_PLANO_FINAL.md`).
+- Licencias y atribuciones: ver `THIRD_PARTY_NOTICES.md` y `LICENSES/`.

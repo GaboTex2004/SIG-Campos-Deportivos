@@ -17,6 +17,14 @@
         "_review": {
           "status": "pendiente",
           "candidate": true,
+          "entity_type": "area",
+          "evidence": null,
+          "verified_at": null,
+          "notes": null,
+          "reviewer": null,
+          "osm_origin": "node/4062511758",
+          "source_type": "osm",
+          "geometry_source": "osm_raw",
           "reason": "Indicio nominal u operador; requiere evidencia institucional y verificación",
           "sports": [
             "multi"

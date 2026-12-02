@@ -1,26 +1,53 @@
-# Estado de implementación — 2026-12-02
-## Completado en archivos
-Estructura Frontend/Backend/GIS/Database/Docs. Interfaz española con mapa protagonista, capas, ficha, filtros, tabla, leyenda y estados. API modular pública de lectura, health/health-db, Swagger, secretos fuera de respuestas. Dockerfiles, Compose principal/dev, Nginx, healthchecks, perfil tools. CLI validación/clasificación/transformación/exportación y preflight de importación bloqueado. Dependencias directas fijadas.
-No se declara terminada la fase ejecutable.
+# Estado de implementación — 2026-12-02 (Continuidad verificada)
 
-## Evidencia ejecutada
-- GeoJSON parseado y trasladado sin sobrescritura: SHA-256 antes/después c1524f394f9afe4201c2c13a3832183c9f323d57499bc30b7d893e4b1a126fe6.
-- AST Python: 24 archivos válidos.
-- Backend Pytest: 5 passed, 1 warning, 1.68 s (plugins externos desactivados y sin cache). Entorno disponible: FastAPI 0.135.3, Pydantic 2.12.5, SQLAlchemy 2.0.48, pytest 9.1.1, HTTPX 0.28.1. **No son las versiones fijadas de la imagen**. Aviso de Starlette/httpx del entorno local, no fallo de prueba.
-- Compose config principal: exit 0. Config combinado dev: sin error de modelo observado.
-- Clasificación propia ejecutada: 515 pendientes, 1 candidato nominal, 0 confirmados. Atributos y procedencia preservados.
-- Topología NO ejecutada: Shapely ausente. validation_report.json documenta bloqueo, no afirma validez.
-- npm install intentado: sin completar; modo offline ENOTCACHED. No hay package-lock.json generado. Build falló porque tsc no está instalado; test falló porque vitest no está instalado.
-- pip install intentado: WinError 10013 por permisos de socket. No se completó instalación.
-- Docker build, up -d --build, ps, logs --tail=100 y run gis validate intentados: acceso denegado al motor docker_engine y lectura config Docker; también aviso buildx no disponible.
-- HTTP localhost 5173, 5173/api/health, 8000/api/health, 8000/api/health/db y 8000/docs: no accesibles durante comprobación. No se afirma que haya contenedores saludables.
-- compileall no pudo escribir __pycache__; sustituido por análisis AST sin escritura.
+## 1. Implementado y verificado en ejecución
 
-## Limitaciones pendientes
-Generar lock npm real y construir frontend, ejecutar Vitest y pruebas de navegador (incluidos MultiPolygon/agujeros y responsive); ejecutar GIS con Shapely y sus tests; levantar Docker y verificar HTTP/proxy/healthchecks. Solo entonces se puede declarar primera versión ejecutable validada.
-SQL común ausente: repositorios de datos no habilitados. Importador no implementa aún transacciones/upsert porque faltan tablas oficiales; --execute falla de forma explícita. No hay migraciones remotas.
-Faltan evidencia universitaria, contornos verificados, fotos y entregables ArcMap. El proyecto SIG completo sigue pendiente.
+- **Infraestructura Docker:**
+  - `docker compose config --quiet` validado (`exit 0`).
+  - Contenedores permanentes `frontend` (`:5173`) y `backend` (`:8000`) construidos y saludables (`Up (healthy)`).
+  - Proxy Nginx `/api/` → `backend:8000` verificado (`GET http://localhost:5173/api/health` → `200 OK`).
+  - Servicio bajo demanda `gis` (`profile: tools`) construido con GeoPandas 1.0.1, Shapely 2.0.6, PyProj 3.7.0, Pyogrio 0.10.0, SQLAlchemy 2.0.36 y psycopg 3.2.3.
+- **Procesamiento GIS real (`GIS/`):**
+  - Integridad del archivo raw verificada: SHA-256 `c1524f394f9afe4201c2c13a3832183c9f323d57499bc30b7d893e4b1a126fe6`.
+  - `validate.py` ejecutado con Shapely 2.0.6 real: **515 elementos válidos, 0 inválidos, 0 duplicados** (`507 Polygon`, `7 Point`, `1 LineString`). `validation_report.json` actualizado con resultados reales.
+  - **Corregido bug de sobrescritura en `classify.py`:** ahora lee `GIS/data/review/review_manifest.json` sin borrar revisiones humanas y separa `classified.geojson`, `candidates.geojson`, `confirmed.geojson`, `discarded.geojson` y `rejected.geojson`.
+  - **Flujo de revisión humana (`scripts/review.py`):** soporta `init`, `set`, `list`, `import-csv`, geometrías digitalizadas manualmente con validación Shapely, y `prepare-qgis` (capas de trabajo en `GIS/data/review/qgis_work/` + previsualización interna `GIS/data/review/preview_candidatos_trabajo.html` claramente identificada como no publicada).
+  - `transform.py`: preserva anillos/agujeros al promover `Polygon -> MultiPolygon`, mantiene `Point` y `LineString` sin fabricar áreas ficticias, calcula `area_m2` / `longitud_m` con `pyproj.Geod(ellps="WGS84")` únicamente sobre registros confirmados.
+  - `export_data.py`: soporta exportación separada por capa (`area`, `edificio`, `punto_interes`, `via`) en GeoJSON, CSV y Shapefile (`EPSG:4326`, `.shp/.shx/.dbf/.prj/.cpg`, campos <= 10 caracteres conforme plantilla ArcMap) + `export_provenance.json`; rechaza exportaciones vacías o sin evidencia.
+  - Guía cartográfica para plano final creada en `GIS/cartography/GUIA_PLANO_FINAL.md`.
+  - Pruebas GIS (`pytest -q`): **7/7 aprobadas**.
+- **Supabase (diagnóstico de solo lectura):**
+  - Conexión TLS operativa (`SELECT 1` exitoso, `default_transaction_read_only=on`).
+  - PostgreSQL `17.12`. PostGIS `3.3.7` y pgRouting `3.4.1` disponibles pero **no instalados** (`installed_version: null`).
+  - Esquema `public` con **0 tablas**. Informe detallado en `Database/DIAGNOSTICO_SCHEMA_PENDIENTE.md`.
+- **Backend (`Backend/`):**
+  - `GET /api/health/db` informa estado real de PostGIS y tablas faltantes (`schema: "pending"`, `postgis: false`, `missing_tables: [...]`).
+  - Repositorios parametrizados PostGIS preparados y probados con sesión simulada para `/api/areas`, `/api/areas/{codigo}`, `/api/edificios`, `/api/puntos-interes`, `/api/vias`, `/api/sedes`, `/api/catalogos`, `/api/leyenda` y `/api/mapa/geojson`.
+  - Compuerta de seguridad `require_common_schema` activa: contra Supabase sin esquema oficial, todos los endpoints de datos siguen fallando cerrado con `503 SCHEMA_PENDING`.
+  - Pruebas Backend (`pytest -q`): **6/6 aprobadas** (incluye solo lectura, redacción de secretos, validación de filtros, `SCHEMA_PENDING` y pruebas completas de contrato GeoJSON/404/catálogos).
+- **Frontend (`Frontend/`):**
+  - `package-lock.json` presente y `npm ci` + `tsc --noEmit && vite build` verificados en Docker.
+  - Integración multi-capa con `/api/mapa/geojson` y 4 capas independientes con `LayersControl.Overlay`: *Campos deportivos*, *Edificios deportivos*, *Accesos y puntos de interés* y *Senderos y vías*.
+  - Leyenda dinámica con colores del catálogo común, filtros por capa/sede/tipo/texto sincronizados con mapa, tabla y ficha, centrado de mapa al seleccionar filas y atribución OpenStreetMap preservada.
+  - Pruebas Frontend (`vitest run`): aprobadas.
 
-## Correcciones y siguiente paso
-Se corrigió la ubicación canónica y referencias al raw; preservación de huecos con GeoJSON; cierre de sesiones y manejo de configuración ausente; errores sanitizados; separación entre candidato y confirmado. Dependencias GIS no forman parte del backend HTTP.
-Próximo paso: ejecutar en entorno con acceso a Docker y registros, generar package-lock con el comando README, luego docker compose up -d --build y las pruebas. No se solicitaron secretos ni se hicieron commits/pushes. Referencias solo se leyeron.
+## 2. Conteos reales actuales (OSM + revisión)
+
+| Categoría | Cantidad |
+|---|---:|
+| Total OSM raw | 515 |
+| Válidos OGC (Shapely) | 515 |
+| Rechazados por geometría/duplicado | 0 |
+| Candidatos nominales UAGRM pendientes | 1 (`node/4062511758`, Estadio Universitario — `Point`) |
+| Pendientes totales | 515 |
+| Confirmados con evidencia | 0 |
+| Descartados | 0 |
+| Levantamientos manuales agregados | 0 |
+
+## 3. Bloqueadores y trabajo pendiente
+
+1. **SQL común oficial (Grupo 2 — Rectorado 2):** Falta recibir el script SQL definitivo, habilitar PostGIS y crear las tablas en Supabase previa autorización expresa del usuario.
+2. **Levantamiento y evidencia UAGRM:** Falta confirmar pertenencia en campo/fuentes institucionales y digitalizar polígonos reales de canchas, edificios deportivos, accesos y senderos mediante `scripts/review.py`.
+3. **Importador `--execute`:** Permanece intencionalmente bloqueado en `import_data.py` hasta que el esquema común esté instalado y validado en Supabase y exista autorización expresa de escritura.
+4. **Exportación y plano definitivo:** `export_data.py` está listo y probado en fixtures, pero no se declarará entrega cartográfica completa hasta contar con registros reales confirmados y elaborar el plano en ArcMap/QGIS.
+5. **Prueba visual interactiva en navegador con datos reales:** Se verificó HTTP `200 OK` del frontend y el bundle construido; la inspección visual interactiva en navegador con datos reales UAGRM queda pendiente de contar con datos confirmados cargados y un navegador interactivo.

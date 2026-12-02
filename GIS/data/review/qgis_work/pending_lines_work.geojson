@@ -1,0 +1,46 @@
+{
+  "type": "FeatureCollection",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.",
+  "timestamp": "2026-12-02T19:49:17Z",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "way/1369762338",
+      "properties": {
+        "osm_id": "way/1369762338",
+        "name": null,
+        "leisure": "track",
+        "sport": "running",
+        "surface": null,
+        "access": null,
+        "operator": null,
+        "building": null,
+        "source": null,
+        "status": "pendiente",
+        "candidate": false,
+        "reason": "Sin evidencia suficiente de pertenencia universitaria"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -63.1881599,
+            -17.76948
+          ],
+          [
+            -63.188068,
+            -17.7697772
+          ],
+          [
+            -63.1877982,
+            -17.7706288
+          ],
+          [
+            -63.1877326,
+            -17.7708119
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "type": "FeatureCollection",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.",
+  "timestamp": "2026-12-02T19:49:17Z",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "node/1847356987",
+      "properties": {
+        "osm_id": "node/1847356987",
+        "name": "Club de Tenis Santa Cruz",
+        "leisure": "sports_centre",
+        "sport": null,
+        "surface": null,
+        "access": null,
+        "operator": null,
+        "building": null,
+        "source": null,
+        "status": "pendiente",
+        "candidate": false,
+        "reason": "Sin evidencia suficiente de pertenencia universitaria"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1984511,
+          -17.7813541
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4062511758",
+      "properties": {
+        "osm_id": "node/4062511758",
+        "name": "Estadio Universitario",
+        "leisure": "stadium",
+        "sport": "multi",
+        "surface": null,
+        "access": null,
+        "operator": "UAGRM",
+        "building": null,
+        "source": "survey",
+        "status": "pendiente",
+        "candidate": true,
+        "reason": "Indicio nominal u operador; requiere evidencia institucional y verificación"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1983508,
+          -17.773989
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4394960607",
+      "properties": {
+        "osm_id": "node/4394960607",
+        "name": null,
+        "leisure": "sports_centre",
+        "sport": null,
+        "surface": null,
+        "access": null,
+        "operator": null,
+        "building": null,
+        "source": null,
+        "status": "pendiente",
+        "candidate": false,
+        "reason": "Sin evidencia suficiente de pertenencia universitaria"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.183756,
+          -17.7834071
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4399781798",
+      "properties": {
+        "osm_id": "node/4399781798",
+        "name": "Zumba",
+        "leisure": "sports_centre",
+        "sport": null,
+        "surface": null,
+        "access": null,
+        "operator": null,
+        "building": null,
+        "source": "Reconocimiento cartográfico de campo 2016 por KG.",
+        "status": "pendiente",
+        "candidate": false,
+        "reason": "Sin evidencia suficiente de pertenencia universitaria"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1983627,
+          -17.760372
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4401381764",
+      "properties": {
+        "osm_id": "node/4401381764",
+        "name": "Televentas Panama Gym",
+        "leisure": "sports_centre",
+        "sport": null,
+        "surface": null,
+        "access": null,
+        "operator": null,
+        "building": null,
+        "source": "Reconocimiento cartográfico de campo 2016 por KG",
+        "status": "pendiente",
+        "candidate": false,
+        "reason": "Sin evidencia suficiente de pertenencia universitaria"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1797341,
+          -17.7766694
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4405104917",
+      "properties": {
+        "osm_id": "node/4405104917",
+        "name": "Sportfitness Gym",
+        "leisure": "sports_centre",
+        "sport": null,
+        "surface": null,
+        "access": null,
+        "operator": null,
+        "building": null,
+        "source": null,
+        "status": "pendiente",
+        "candidate": false,
+        "reason": "Sin evidencia suficiente de pertenencia universitaria"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1901152,
+          -17.7835015
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12513799501",
+      "properties": {
+        "osm_id": "node/12513799501",
+        "name": "Gym Fit Sport",
+        "leisure": "fitness_station",
+        "sport": null,
+        "surface": null,
+        "access": null,
+        "operator": null,
+        "building": null,
+        "source": null,
+        "status": "pendiente",
+        "candidate": false,
+        "reason": "Sin evidencia suficiente de pertenencia universitaria"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1816543,
+          -17.7727546
+        ]
+      }
+    }
+  ]
+}
