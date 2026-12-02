@@ -17,8 +17,12 @@ services:
     build: ./Backend
     ports:
       - "${BACKEND_PORT:-8000}:8000"
+    volumes:
+      - ./GIS/data:/gis-data:ro
     environment:
       DATABASE_URL: ${DATABASE_URL:-}
+      DATA_SOURCE: ${DATA_SOURCE:-postgis}
+      GIS_DATA_DIR: /gis-data
       APP_ENV: ${APP_ENV:-development}
       LOG_LEVEL: ${LOG_LEVEL:-info}
     restart: unless-stopped
@@ -36,3 +40,4 @@ services:
     environment:
       DATABASE_URL: ${DATABASE_URL:-}
 # Compose creates a dedicated project network. No local database.
+# In production (APP_ENV=production), DATA_SOURCE=geojson is blocked by backend and GIS files are never exposed.

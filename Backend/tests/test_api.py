@@ -5,7 +5,7 @@ from pydantic import SecretStr
 import pytest
 
 from app.core.config import settings
-from app.core.database import REQUIRED_COMMON_TABLES, engine, get_db
+from app.core.database import REQUIRED_COMMON_TABLES, engine, get_db, get_optional_db
 from app.main import app
 
 
@@ -288,6 +288,7 @@ def test_invalid_configuration_redacted():
 
 def test_routes_validation_and_schema_pending():
     app.dependency_overrides[get_db] = lambda: PendingSchemaSession()
+    app.dependency_overrides[get_optional_db] = lambda: PendingSchemaSession()
     try:
         with TestClient(app) as c:
             db_r = c.get("/api/health/db")
@@ -324,6 +325,7 @@ def test_routes_validation_and_schema_pending():
 def test_ready_schema_geojson_and_catalogs():
     session = ReadySchemaSession()
     app.dependency_overrides[get_db] = lambda: session
+    app.dependency_overrides[get_optional_db] = lambda: session
     try:
         with TestClient(app) as c:
             assert c.get("/api/health/db").json()["schema"] == "ready"
@@ -359,8 +361,187 @@ def test_ready_schema_geojson_and_catalogs():
             assert len(c.get("/api/leyenda").json()["items"]) >= 4
 
             bundle = c.get("/api/mapa/geojson").json()
+            assert bundle["mode"] == "postgis"
             assert set(bundle["layers"].keys()) == {"areas", "edificios", "puntos_interes", "vias"}
+            assert "candidatos_pendientes" not in bundle["layers"]
             assert len(bundle["sedes"]) == 1
             assert len(bundle["leyenda"]) >= 4
     finally:
         app.dependency_overrides.clear()
+
+
+def test_local_geojson_mode_separation_filters_and_missing_files(tmp_path):
+    prev_source = settings.data_source
+    prev_env = settings.app_env
+    prev_dir = settings.gis_data_dir
+    try:
+        settings.data_source = "geojson"
+        settings.app_env = "development"
+
+        # 1) Missing files must return controlled 503 GIS_FILES_MISSING
+        empty_dir = tmp_path / "empty_gis"
+        empty_dir.mkdir()
+        settings.gis_data_dir = str(empty_dir)
+        with TestClient(app) as c:
+            r = c.get("/api/mapa/geojson")
+            assert r.status_code == 503
+            assert r.json()["detail"]["code"] == "GIS_FILES_MISSING"
+
+        # 2) Valid GIS derived files: 1 confirmed area, 1 pending candidate, 1 discarded candidate, 1 boundary
+        gis_dir = tmp_path / "gis_data"
+        (gis_dir / "processed").mkdir(parents=True)
+        (gis_dir / "review/qgis_work").mkdir(parents=True)
+        (gis_dir / "raw/boundaries").mkdir(parents=True)
+
+        (gis_dir / "processed/transformed_confirmed.geojson").write_text(
+            json.dumps(
+                {
+                    "type": "FeatureCollection",
+                    "features": [
+                        {
+                            "type": "Feature",
+                            "id": "survey/CU-CANCHA01",
+                            "properties": {
+                                "@id": "survey/CU-CANCHA01",
+                                "_review": {
+                                    "status": "confirmado",
+                                    "entity_type": "area",
+                                    "codigo": "CU-CANCHA01",
+                                    "evidence": "Acta fixture",
+                                    "verified_at": "2026-12-02",
+                                    "source_type": "manual_survey",
+                                },
+                                "_normalized": {
+                                    "entity_type": "area",
+                                    "codigo": "CU-CANCHA01",
+                                    "nombre": "Cancha Confirmada",
+                                    "sede": "CU",
+                                    "tipo_propuesto": "CANCHA_FUTBOL",
+                                    "material": "cesped_natural",
+                                    "acceso": "publico",
+                                    "area_m2": 5000.0,
+                                    "grupo_id": 18,
+                                },
+                            },
+                            "geometry": {
+                                "type": "MultiPolygon",
+                                "coordinates": [
+                                    [[[-63.195, -17.775], [-63.194, -17.775], [-63.194, -17.774], [-63.195, -17.774], [-63.195, -17.775]]]
+                                ],
+                            },
+                        }
+                    ],
+                }
+            ),
+            encoding="utf-8",
+        )
+        (gis_dir / "review/review_manifest.json").write_text(
+            json.dumps(
+                {
+                    "schema_version": 1,
+                    "reviews": {
+                        "way/999": {"status": "descartado", "notes": "Privada"},
+                    },
+                }
+            ),
+            encoding="utf-8",
+        )
+        (gis_dir / "review/qgis_work/spatial_candidates_work.geojson").write_text(
+            json.dumps(
+                {
+                    "type": "FeatureCollection",
+                    "features": [
+                        {
+                            "type": "Feature",
+                            "id": "way/111",
+                            "properties": {
+                                "osm_id": "way/111",
+                                "name": "Cancha Pendiente OSM",
+                                "leisure": "pitch",
+                                "sport": "soccer",
+                                "spatial_rel": "contenido",
+                                "distance_m": 0.0,
+                                "boundary_ref": "Ciudadela Universitaria UAGRM",
+                                "review_status": "pendiente",
+                            },
+                            "geometry": {
+                                "type": "Polygon",
+                                "coordinates": [[[-63.196, -17.776], [-63.1955, -17.776], [-63.1955, -17.7755], [-63.196, -17.7755], [-63.196, -17.776]]],
+                            },
+                        },
+                        {
+                            "type": "Feature",
+                            "id": "way/999",
+                            "properties": {
+                                "osm_id": "way/999",
+                                "name": "Piscina Descartada",
+                                "leisure": "swimming_pool",
+                                "spatial_rel": "cercano",
+                                "distance_m": 45.0,
+                                "boundary_ref": "Ciudadela Universitaria UAGRM",
+                                "review_status": "pendiente",
+                            },
+                            "geometry": {
+                                "type": "Polygon",
+                                "coordinates": [[[-63.197, -17.776], [-63.1965, -17.776], [-63.1965, -17.7755], [-63.197, -17.7755], [-63.197, -17.776]]],
+                            },
+                        },
+                    ],
+                }
+            ),
+            encoding="utf-8",
+        )
+        (gis_dir / "raw/boundaries/limites_universitarios_osm_raw.geojson").write_text(
+            json.dumps(
+                {
+                    "type": "FeatureCollection",
+                    "features": [
+                        {
+                            "type": "Feature",
+                            "id": "way/326801503",
+                            "properties": {"@id": "way/326801503", "name": "Ciudadela Universitaria UAGRM"},
+                            "geometry": {
+                                "type": "Polygon",
+                                "coordinates": [[[-63.199, -17.779], [-63.192, -17.779], [-63.192, -17.772], [-63.199, -17.772], [-63.199, -17.779]]],
+                            },
+                        }
+                    ],
+                }
+            ),
+            encoding="utf-8",
+        )
+
+        settings.gis_data_dir = str(gis_dir)
+        with TestClient(app) as c:
+            assert c.get("/api/health").json()["data_source"] == "geojson"
+
+            # Official /api/areas returns ONLY confirmed (never pending or discarded)
+            r_areas = c.get("/api/areas")
+            assert r_areas.status_code == 200
+            assert [f["properties"]["codigo"] for f in r_areas.json()["features"]] == ["CU-CANCHA01"]
+
+            # Bundle differentiates confirmed, pending candidates (excluding discarded), and boundaries
+            bundle = c.get("/api/mapa/geojson").json()
+            assert bundle["mode"] == "local_geojson"
+            assert bundle["counts"]["confirmed"] == 1
+            assert bundle["counts"]["pending_candidates"] == 1
+            assert bundle["counts"]["discarded_excluded"] == 1
+            assert bundle["counts"]["boundaries"] == 1
+            cand_ids = [f["properties"]["osm_id"] for f in bundle["layers"]["candidatos_pendientes"]["features"]]
+            assert cand_ids == ["way/111"]  # way/999 excluded!
+
+            # Text filter works in local mode
+            filtered = c.get("/api/mapa/geojson?q=Pendiente").json()
+            assert len(filtered["layers"]["areas"]["features"]) == 0
+            assert len(filtered["layers"]["candidatos_pendientes"]["features"]) == 1
+
+            # 3) Local geojson mode MUST be forbidden in production!
+            settings.app_env = "production"
+            r_prod = c.get("/api/mapa/geojson")
+            assert r_prod.status_code == 503
+            assert r_prod.json()["detail"]["code"] == "LOCAL_MODE_FORBIDDEN_IN_PROD"
+            assert c.get("/api/areas").status_code == 503
+    finally:
+        settings.data_source = prev_source
+        settings.app_env = prev_env
+        settings.gis_data_dir = prev_dir

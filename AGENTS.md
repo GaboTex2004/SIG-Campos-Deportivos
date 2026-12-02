@@ -47,9 +47,13 @@ docker compose run --rm gis python scripts/validate.py
 docker compose run --rm gis python scripts/review.py init
 docker compose run --rm gis python scripts/classify.py
 docker compose run --rm gis python scripts/transform.py
+docker compose run --rm gis python scripts/spatial_select.py --buffer-m 150
 docker compose run --rm gis python scripts/review.py prepare-qgis
 docker compose run --rm gis python scripts/import_data.py
 docker compose run --rm gis python scripts/export_data.py --layer all --format all
+
+# Previsualización HTTP local de candidatos (bajo demanda, sin servicio permanente)
+docker compose run --rm -p 127.0.0.1:8085:8085 gis python -m http.server 8085 --bind 0.0.0.0 --directory data/review
 
 # Pruebas automatizadas
 docker compose run --rm backend python -m pytest -q
@@ -76,11 +80,13 @@ docker run --rm sig-deportivo-frontend-test npm test
 - **Implementado y probado:**
   - Docker Compose (`frontend` + `backend` saludables, proxy Nginx `/api`, `gis` perfil `tools`).
   - Pipeline GIS completo con Shapely 2.0.6, GeoPandas 1.0.1, PyProj 3.7.0 (`validate.py`, `review.py`, `classify.py`, `transform.py`, `import_data.py` dry-run, `export_data.py` 4 capas × 3 formatos).
-  - Flujo de revisión humana (`review_manifest.json`, CLI `review.py`, capas de trabajo QGIS/ArcMap y previsualización interna de candidatos no publicada).
+  - Flujo de revisión humana (`review_manifest.json`, CLI `review.py` con `set`/`import-csv`/`import-geojson`, plantilla `plantilla_digitalizacion_grupo18.csv`, capas de trabajo QGIS/ArcMap y previsualización HTTP interna con URL oficial `tile.openstreetmap.org`).
+  - Herramienta de selección espacial universitaria (`spatial_select.py`) ejecutada sobre `GIS/data/raw/boundaries/limites_universitarios_osm_raw.geojson` (3 recintos OSM: `way/165843591`, `way/326801503`, `way/352339564`; resultado real: 11 `contenido`, 0 `intersectado`, 10 `cercano`, 494 `exterior` = 21 candidatos espaciales). El Vallecito (`way/352339564`) queda fuera del bbox deportivo original y requiere extracción Overpass adicional.
+  - Modo de trabajo local (`DATA_SOURCE=geojson`, default `postgis`, bloqueado en `APP_ENV=production`) en Backend (`app/modules/cartography/local_geojson.py`) leyendo `./GIS/data:/gis-data:ro` y Frontend con banner local, botones de centrado por sede, contadores separados (confirmados vs. candidatos), capa de límites candidatos y capa de candidatos pendientes deshabilitada por defecto.
   - Backend FastAPI de lectura con contratos y consultas parametrizadas PostGIS para `/areas`, `/areas/{codigo}`, `/edificios`, `/puntos-interes`, `/vias`, `/sedes`, `/catalogos`, `/leyenda`, `/mapa/geojson`, bloqueadas automáticamente por `require_common_schema` cuando falta el esquema.
-  - Frontend integrado con 4 capas independientes (`Campos deportivos`, `Edificios deportivos`, `Accesos y puntos de interés`, `Senderos y vías`), leyenda dinámica, filtros sincronizados con mapa/tabla/ficha y manejo de errores.
+  - Frontend integrado con 4 capas independientes (`Campos deportivos`, `Edificios deportivos`, `Accesos y puntos de interés`, `Senderos y vías`), mapa base configurable (`https://tile.openstreetmap.org/{z}/{x}/{y}.png`) con manejo visual de errores de teselas, leyenda dinámica, filtros sincronizados con mapa/tabla/ficha y manejo de errores.
 - **Pendiente / Bloqueado:**
-  - SQL común oficial del Grupo 2 (Rectorado 2) no recibido ni instalado en Supabase (`public` tiene 0 tablas; PostGIS 3.3.7 disponible pero no habilitado).
+  - SQL común oficial del Grupo 2 (Rectorado 2) no recibido ni instalado en Supabase (`PostGIS` ya está habilitado — `postgis: true` en `/api/health/db`, pero `public` tiene 0 tablas; `SCHEMA_PENDING` sigue activo).
   - Verificación en campo, evidencia institucional y digitalización de perímetros reales UAGRM (actualmente 0 confirmados).
   - Adaptador de escritura transaccional `--execute` en `import_data.py` (bloqueado hasta recibir SQL oficial y autorización expresa).
   - Plano cartográfico definitivo en ArcMap/QGIS (guía lista en `GIS/cartography/GUIA_PLANO_FINAL.md`).

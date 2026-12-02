@@ -2,6 +2,7 @@ from fastapi import FastAPI, Depends
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from sqlalchemy.orm import Session
+from app.core.config import settings
 from app.core.database import get_db, inspect_schema
 from app.modules.infrastructure.router import router as infrastructure
 from app.modules.cartography.router import router as cartography
@@ -34,7 +35,11 @@ async def validation_error(request, exc):
 
 @app.get("/api/health", tags=["Estado"])
 def health():
-    return {"status": "ok", "service": "backend"}
+    return {
+        "status": "ok",
+        "service": "backend",
+        "data_source": settings.data_source,
+    }
 
 
 @app.get("/api/health/db", tags=["Estado"])

@@ -1,0 +1,22 @@
+﻿record_id,spatial_rel,distance_m,boundary_ref,osm_name,osm_leisure,osm_sport,osm_geom_type,status,entity_type,codigo,nombre,sede,tipo,material,acceso,evidence,verified_at,notes,reviewer,osm_origin,geometry_file,grupo_id
+way/250692718,contenido,0.0,Ciudadela Universitaria UAGRM,,pitch,soccer,Polygon,pendiente,area,,,,,,,,,,,way/250692718,,18
+way/250729700,contenido,0.0,Ciudadela Universitaria UAGRM,,pitch,soccer;basketball,Polygon,pendiente,area,,,,,,,,,,,way/250729700,,18
+way/310141580,contenido,0.0,Campus Universitario Universidad Autónoma Gabriel René Moreno,Cancha Municipal,sports_centre,soccer;basketball;volleyball,Polygon,pendiente,edificio,,Cancha Municipal,,,,,,,,,way/310141580,,18
+way/310183794,contenido,0.0,Campus Universitario Universidad Autónoma Gabriel René Moreno,,pitch,soccer,Polygon,pendiente,area,,,,,,,,,,,way/310183794,,18
+way/315893186,contenido,0.0,Ciudadela Universitaria UAGRM,,pitch,soccer,Polygon,pendiente,area,,,,,,,,,,,way/315893186,,18
+way/403957510,cercano,65.86,Ciudadela Universitaria UAGRM,,pitch,soccer,Polygon,pendiente,area,,,,,,,,,,,way/403957510,,18
+way/403957511,cercano,36.96,Ciudadela Universitaria UAGRM,,pitch,soccer,Polygon,pendiente,area,,,,,,,,,,,way/403957511,,18
+way/403957514,cercano,69.42,Ciudadela Universitaria UAGRM,,pitch,soccer,Polygon,pendiente,area,,,,,,,,,,,way/403957514,,18
+way/410580331,cercano,111.44,Campus Universitario Universidad Autónoma Gabriel René Moreno,,pitch,soccer,Polygon,pendiente,area,,,,,,,,,,,way/410580331,,18
+way/576077688,contenido,0.0,Ciudadela Universitaria UAGRM,,pitch,soccer,Polygon,pendiente,area,,,,,,,,,,,way/576077688,,18
+way/1210825959,contenido,0.0,Ciudadela Universitaria UAGRM,,pitch,basketball,Polygon,pendiente,area,,,,,,,,,,,way/1210825959,,18
+way/1210825968,contenido,0.0,Ciudadela Universitaria UAGRM,,pitch,basketball,Polygon,pendiente,area,,,,,,,,,,,way/1210825968,,18
+way/1210825969,contenido,0.0,Ciudadela Universitaria UAGRM,,pitch,basketball,Polygon,pendiente,area,,,,,,,,,,,way/1210825969,,18
+way/1210826005,contenido,0.0,Ciudadela Universitaria UAGRM,,pitch,basketball,Polygon,pendiente,area,,,,,,,,,,,way/1210826005,,18
+way/1361963593,cercano,142.81,Ciudadela Universitaria UAGRM,,swimming_pool,,Polygon,pendiente,area,,,,,,,,,,,way/1361963593,,18
+way/1362027509,cercano,106.62,Ciudadela Universitaria UAGRM,,swimming_pool,,Polygon,pendiente,area,,,,,,,,,,,way/1362027509,,18
+way/1362027510,cercano,127.6,Ciudadela Universitaria UAGRM,,swimming_pool,,Polygon,pendiente,area,,,,,,,,,,,way/1362027510,,18
+way/1362027511,cercano,111.7,Ciudadela Universitaria UAGRM,,swimming_pool,,Polygon,pendiente,area,,,,,,,,,,,way/1362027511,,18
+way/1362027512,cercano,99.97,Ciudadela Universitaria UAGRM,,swimming_pool,,Polygon,pendiente,area,,,,,,,,,,,way/1362027512,,18
+way/1363832285,cercano,30.44,Ciudadela Universitaria UAGRM,,swimming_pool,,Polygon,pendiente,area,,,,,,,,,,,way/1363832285,,18
+node/4062511758,contenido,0.0,Ciudadela Universitaria UAGRM,Estadio Universitario,stadium,multi,Point,pendiente,area,,Estadio Universitario,,,,,,,,,node/4062511758,,18

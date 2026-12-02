@@ -1,13 +1,37 @@
 import type { LayerKind, LegendItem, SportsFeature } from '../sports/sports.types';
 
+export const DEFAULT_TILE_URL =
+  'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+
 export const OSM_ATTRIBUTION =
   '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+
+export type TileConfig = {
+  url: string;
+  attribution: string;
+  maxZoom: number;
+};
+
+export function resolveTileConfig(env?: {
+  VITE_TILE_URL?: string;
+  VITE_TILE_ATTRIBUTION?: string;
+}): TileConfig {
+  const customUrl = env?.VITE_TILE_URL?.trim();
+  const customAttr = env?.VITE_TILE_ATTRIBUTION?.trim();
+  return {
+    url: customUrl || DEFAULT_TILE_URL,
+    attribution: customAttr || OSM_ATTRIBUTION,
+    maxZoom: 19,
+  };
+}
 
 export const DEFAULT_COLORS: Record<LayerKind, string> = {
   area: '#1A7F37',
   edificio: '#1D4ED8',
   punto_interes: '#24292F',
   via: '#A0522D',
+  candidato_pendiente: '#D97706',
+  limite_candidato: '#6D28D9',
 };
 
 export const DEFAULT_LEGEND: LegendItem[] = [
@@ -46,6 +70,12 @@ export const STATUS_MESSAGES: Record<string, string> = {
     'La configuración de la base de datos necesita revisión.',
   SCHEMA_PENDING:
     'El esquema común está pendiente de instalación en Supabase. Las capas oficiales aún no están disponibles.',
+  GIS_FILES_MISSING:
+    'No se encontraron archivos derivados GIS para el modo local. Ejecuta el pipeline GIS primero.',
+  GIS_FILES_INVALID:
+    'Un archivo derivado GIS local no pudo leerse correctamente.',
+  LOCAL_MODE_FORBIDDEN_IN_PROD:
+    'El modo de trabajo local GeoJSON está deshabilitado en producción.',
   SERVER_ERROR: 'Error del servidor. Intenta nuevamente.',
   NETWORK_ERROR: 'No se pudo conectar con el servidor.',
 };
@@ -65,6 +95,26 @@ export function styleForFeature(
   isSelected: boolean
 ): VectorStyle {
   const color = feature.properties.color || DEFAULT_COLORS[layerKind];
+  if (layerKind === 'limite_candidato') {
+    return {
+      color: isSelected ? '#4C1D95' : color,
+      fillColor: '#8B5CF6',
+      weight: isSelected ? 3.5 : 2.5,
+      opacity: 0.9,
+      fillOpacity: isSelected ? 0.14 : 0.07,
+      dashArray: '8 6',
+    };
+  }
+  if (layerKind === 'candidato_pendiente') {
+    return {
+      color: isSelected ? '#92400E' : color,
+      fillColor: '#F59E0B',
+      weight: isSelected ? 3.5 : 2.2,
+      opacity: 0.95,
+      fillOpacity: isSelected ? 0.45 : 0.25,
+      dashArray: '6 4',
+    };
+  }
   if (layerKind === 'via') {
     return {
       color,
@@ -84,7 +134,7 @@ export function styleForFeature(
   return {
     color: isSelected ? '#0F172A' : color,
     fillColor: color,
-    weight: isSelected ? 3.5 : 2,
-    fillOpacity: isSelected ? 0.45 : 0.28,
+    weight: isSelected ? 3.5 : 2.5,
+    fillOpacity: isSelected ? 0.48 : 0.32,
   };
 }

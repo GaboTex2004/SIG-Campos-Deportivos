@@ -2,8 +2,10 @@ import { describe, expect, test } from 'vitest';
 import { filterSports, groupByLayer } from '../src/shared/utils/filter';
 import {
   DEFAULT_LEGEND,
+  DEFAULT_TILE_URL,
   OSM_ATTRIBUTION,
   STATUS_MESSAGES,
+  resolveTileConfig,
   styleForFeature,
 } from '../src/features/map/mapConfig';
 import { ApiError } from '../src/shared/api/client';
@@ -145,11 +147,46 @@ describe('SIG Deportivo Frontend core logic', () => {
     const viaStyle = styleForFeature(sampleFeatures[3], 'via', false);
     expect(viaStyle.color).toBe('#A0522D');
     expect(viaStyle.dashArray).toBe('6 4');
+
+    // Distinct symbology for pending candidates and candidate boundaries
+    const pendingFeature: SportsFeature = {
+      type: 'Feature',
+      geometry: { type: 'Point', coordinates: [-63.198, -17.774] },
+      properties: {
+        layer: 'candidato_pendiente',
+        codigo: 'node/4062511758',
+        osm_id: 'node/4062511758',
+        nombre: 'Estadio Universitario',
+        sede: 'CU',
+      },
+    };
+    const pendingStyle = styleForFeature(pendingFeature, 'candidato_pendiente', false);
+    expect(pendingStyle.color).toBe('#D97706');
+    expect(pendingStyle.dashArray).toBe('6 4');
+    expect(pendingStyle.color).not.toBe(areaStyle.color);
+
+    const boundaryStyle = styleForFeature(pendingFeature, 'limite_candidato', false);
+    expect(boundaryStyle.color).toBe('#6D28D9');
+    expect(boundaryStyle.dashArray).toBe('8 6');
+
+    // Search matches OSM ID
+    expect(filterSports([...sampleFeatures, pendingFeature], 'node/4062511758', '', '')).toEqual([
+      pendingFeature,
+    ]);
   });
 
   test('preserves OpenStreetMap attribution, error messages, and 4-layer legend fallback', () => {
     expect(OSM_ATTRIBUTION).toContain('OpenStreetMap');
     expect(OSM_ATTRIBUTION).toContain('openstreetmap.org/copyright');
+    expect(DEFAULT_TILE_URL).toBe('https://tile.openstreetmap.org/{z}/{x}/{y}.png');
+    const defaultTile = resolveTileConfig({});
+    expect(defaultTile.url).toBe('https://tile.openstreetmap.org/{z}/{x}/{y}.png');
+    const customTile = resolveTileConfig({
+      VITE_TILE_URL: 'https://tiles.example.org/{z}/{x}/{y}.png',
+      VITE_TILE_ATTRIBUTION: 'Custom Provider',
+    });
+    expect(customTile.url).toBe('https://tiles.example.org/{z}/{x}/{y}.png');
+    expect(customTile.attribution).toBe('Custom Provider');
     expect(DEFAULT_LEGEND.map((l) => l.capa)).toEqual([
       'area',
       'edificio',

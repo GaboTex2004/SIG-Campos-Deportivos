@@ -1,10 +1,12 @@
 import type { LayerKind, SportsFeature } from './sports.types';
 
 const LAYER_TITLES: Record<LayerKind, string> = {
-  area: 'CAMPO DEPORTIVO',
-  edificio: 'EDIFICIO DEPORTIVO',
+  area: 'CAMPO DEPORTIVO CONFIRMADO',
+  edificio: 'EDIFICIO DEPORTIVO CONFIRMADO',
   punto_interes: 'ACCESO / PUNTO DE INTERÉS',
   via: 'SENDERO / VÍA DE ACCESO',
+  candidato_pendiente: 'CANDIDATO PENDIENTE DE REVISIÓN (LOCAL)',
+  limite_candidato: 'LÍMITE UNIVERSITARIO CANDIDATO (OSM)',
 };
 
 function formatBool(v?: boolean) {
@@ -22,8 +24,8 @@ export default function SportsDetails({
       <section>
         <h2>Explora el mapa</h2>
         <p>
-          Selecciona una instalación del mapa o de la tabla para consultar su
-          ficha técnica y centrar su ubicación.
+          Selecciona una instalación, límite o candidato del mapa o de la tabla
+          para consultar su ficha técnica y procedencia.
         </p>
       </section>
     );
@@ -31,14 +33,38 @@ export default function SportsDetails({
 
   const p = feature.properties;
   const layer = p.layer || 'area';
+  const isPending =
+    layer === 'candidato_pendiente' || p.estado_verificacion === 'pendiente';
+  const isBoundary = layer === 'limite_candidato';
 
   const rows: [string, string | undefined][] = [
-    ['Código', p.codigo],
-    ['Sede', p.sede_nombre ? `${p.sede} — ${p.sede_nombre}` : p.sede],
+    ['Estado', isPending ? 'Pendiente de verificación (NO oficial)' : isBoundary ? 'Límite candidato (no oficial)' : 'Confirmado'],
+    ['Código / ID', p.codigo],
+    ['Identificador OSM', p.osm_id],
+    ['Procedencia', p.procedencia],
+    ['Sede / Recinto', p.sede_nombre ? `${p.sede || ''} — ${p.sede_nombre}`.replace(/^ — /, '') : p.sede],
     ['Tipo', p.tipo_nombre || p.tipo],
   ];
 
-  if (layer === 'area') {
+  if (layer === 'candidato_pendiente') {
+    rows.push(
+      ['Relación espacial', p.spatial_rel],
+      [
+        'Distancia al límite',
+        p.distance_m != null ? `${p.distance_m.toLocaleString('es-BO')} m` : undefined,
+      ],
+      ['Límite candidato', p.boundary_ref],
+      ['Etiqueta OSM leisure', p.leisure],
+      ['Etiqueta OSM sport', p.sport],
+      ['Operador OSM', p.operator],
+      ['Fuente OSM', p.source]
+    );
+  } else if (layer === 'limite_candidato') {
+    rows.push([
+      'Extensión (bbox)',
+      p.bbox ? p.bbox.join(', ') : undefined,
+    ]);
+  } else if (layer === 'area') {
     rows.push(
       ['Material', p.material],
       ['Acceso', p.verificado_en ? p.acceso : 'Pendiente de verificación'],
@@ -46,7 +72,8 @@ export default function SportsDetails({
         'Superficie',
         p.area_m2 != null ? `${p.area_m2.toLocaleString('es-BO')} m²` : undefined,
       ],
-      ['Verificado', p.verificado_en]
+      ['Verificado', p.verificado_en],
+      ['Evidencia', p.evidencia]
     );
   } else if (layer === 'edificio') {
     rows.push(
@@ -83,15 +110,19 @@ export default function SportsDetails({
 
   return (
     <section aria-label="Ficha de infraestructura">
-      <small>{LAYER_TITLES[layer]}</small>
+      <div className={`detail-pill ${isPending ? 'pill-pending' : isBoundary ? 'pill-boundary' : 'pill-confirmed'}`}>
+        {LAYER_TITLES[layer]}
+      </div>
       <h2>{p.nombre || p.codigo || 'No registrado'}</h2>
       <dl>
-        {rows.map(([label, value]) => (
-          <div key={label}>
-            <dt>{label}</dt>
-            <dd>{value || 'No registrado'}</dd>
-          </div>
-        ))}
+        {rows
+          .filter(([, value]) => value !== undefined && value !== '')
+          .map(([label, value]) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
       </dl>
       {p.fotos
         ?.filter((url) => url.startsWith('https://'))

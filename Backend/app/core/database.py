@@ -4,7 +4,7 @@ from sqlalchemy import create_engine, text
 from sqlalchemy.engine import make_url
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import SQLAlchemyError
-from app.core.config import settings
+from app.core.config import settings, use_local_geojson
 from app.core.errors import unavailable
 
 REQUIRED_COMMON_TABLES = (
@@ -50,6 +50,13 @@ def get_db():
             yield session
     except SQLAlchemyError:
         unavailable("DB_UNAVAILABLE", "No se pudo conectar o consultar la base de datos.")
+
+
+def get_optional_db():
+    if use_local_geojson():
+        yield None
+        return
+    yield from get_db()
 
 
 def inspect_schema(db: Session, required_tables: tuple[str, ...] = REQUIRED_COMMON_TABLES) -> dict:

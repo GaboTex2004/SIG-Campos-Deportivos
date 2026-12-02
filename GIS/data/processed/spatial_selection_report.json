@@ -1,0 +1,29 @@
+{
+  "status": "completed",
+  "crs": "EPSG:4326",
+  "metric_epsg": "EPSG:32720",
+  "buffer_m": 150.0,
+  "source_path": "/app/data/raw/campos_deportivos_osm_raw.geojson",
+  "source_sha256": "c1524f394f9afe4201c2c13a3832183c9f323d57499bc30b7d893e4b1a126fe6",
+  "boundaries_path": "/app/data/raw/boundaries/limites_universitarios_osm_raw.geojson",
+  "boundaries_sha256": "f2ebf9652740a3056a43c09f4638ff8158bfc710b54d58ad09a2f871f015dcb7",
+  "boundaries_count": 3,
+  "boundaries_status": "candidato_no_oficial",
+  "total_sports_evaluated": 515,
+  "invalid_sports_skipped": 0,
+  "counts": {
+    "contenido": 11,
+    "intersectado": 0,
+    "cercano": 10,
+    "exterior": 494
+  },
+  "spatial_candidates_total": 21,
+  "human_reviews_preserved": 0,
+  "auto_confirmed": 0,
+  "warning": "Los límites son candidatos OSM no oficiales. La selección espacial NO confirma pertenencia a la UAGRM; cada candidato requiere verificación y evidencia en review_manifest.json.",
+  "outputs": {
+    "candidates_geojson": "/app/data/review/qgis_work/spatial_candidates_work.geojson",
+    "all_classified_geojson": "/app/data/review/qgis_work/spatial_all_classified_work.geojson",
+    "review_csv": "/app/data/review/qgis_work/spatial_candidates_review.csv"
+  }
+}

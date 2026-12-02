@@ -186,13 +186,31 @@ def list_vias(db: Session, filters: Filters) -> dict:
 
 def get_map_geojson(db: Session, filters: Filters) -> dict:
     require_common_schema(db)
+    areas = list_areas(db, filters)
+    edificios = list_edificios(db, filters)
+    puntos = list_puntos_interes(db, filters)
+    vias = list_vias(db, filters)
+    confirmed_total = (
+        len(areas["features"])
+        + len(edificios["features"])
+        + len(puntos["features"])
+        + len(vias["features"])
+    )
     return {
         "crs": "EPSG:4326",
+        "mode": "postgis",
+        "data_source": "postgis",
+        "counts": {
+            "confirmed": confirmed_total,
+            "pending_candidates": 0,
+            "discarded_excluded": 0,
+            "boundaries": 0,
+        },
         "layers": {
-            "areas": list_areas(db, filters),
-            "edificios": list_edificios(db, filters),
-            "puntos_interes": list_puntos_interes(db, filters),
-            "vias": list_vias(db, filters),
+            "areas": areas,
+            "edificios": edificios,
+            "puntos_interes": puntos,
+            "vias": vias,
         },
         "sedes": list_sedes(db)["items"],
         "leyenda": list_leyenda(db)["items"],

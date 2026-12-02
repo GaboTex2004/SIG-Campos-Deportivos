@@ -6,6 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data/raw/campos_deportivos_osm_raw.geojson"
+BOUNDARIES_RAW = ROOT / "data/raw/boundaries/limites_universitarios_osm_raw.geojson"
 PROCESSED_DIR = ROOT / "data/processed"
 REJECTED_DIR = ROOT / "data/rejected"
 REVIEW_DIR = ROOT / "data/review"
@@ -25,6 +26,14 @@ EXPECTED_GEOM_TYPES = {
     "edificio": {"MultiPolygon", "Polygon"},
     "punto_interes": {"Point"},
     "via": {"LineString"},
+}
+
+ACCEPTED_EPSG4326_CRS = {
+    "EPSG:4326",
+    "urn:ogc:def:crs:OGC:1.3:CRS84",
+    "urn:ogc:def:crs:EPSG::4326",
+    "OGC:CRS84",
+    "CRS84",
 }
 
 
@@ -64,6 +73,23 @@ def positions(coords):
             yield from positions(item)
 
 
+def validate_crs_epsg4326(data: dict):
+    """RFC 7946 GeoJSON defaults to WGS84 (EPSG:4326). Reject any explicit non-WGS84 CRS."""
+    crs = data.get("crs")
+    if crs is None:
+        return "EPSG:4326"
+    if isinstance(crs, str):
+        if crs.strip() in ACCEPTED_EPSG4326_CRS:
+            return "EPSG:4326"
+        raise ValueError(f"CRS no compatible con EPSG:4326: {crs}")
+    if isinstance(crs, dict):
+        name = crs.get("properties", {}).get("name", "")
+        if isinstance(name, str) and name.strip() in ACCEPTED_EPSG4326_CRS:
+            return "EPSG:4326"
+        raise ValueError(f"CRS explícito incompatible con EPSG:4326: {name or crs}")
+    raise ValueError("Propiedad crs inválida; se requiere EPSG:4326")
+
+
 def valid_record_id(record_id: str, allow_survey_id: bool = False) -> bool:
     if not isinstance(record_id, str):
         return False
@@ -74,29 +100,15 @@ def valid_record_id(record_id: str, allow_survey_id: bool = False) -> bool:
     return False
 
 
-def issues(feature, allow_survey_id: bool = False):
+def validate_geometry_dict(geom: dict, allowed_types=None):
     from shapely.geometry import shape
     from shapely.validation import explain_validity
 
     errors = []
+    allowed = allowed_types or {"Point", "LineString", "Polygon", "MultiPolygon"}
     try:
-        if feature.get("type") != "Feature" or not isinstance(
-            feature.get("properties"), dict
-        ):
-            raise ValueError("Feature inválido")
-        record_id = feature["properties"].get("@id")
-        if not valid_record_id(record_id, allow_survey_id=allow_survey_id):
-            errors.append("Identificador OSM/levantamiento ausente o inválido")
-        if feature.get("id", record_id) != record_id:
-            errors.append("id y @id no coinciden")
-        geom = feature["geometry"]
-        if not isinstance(geom, dict) or geom.get("type") not in {
-            "Point",
-            "LineString",
-            "Polygon",
-            "MultiPolygon",
-        }:
-            raise ValueError("Tipo no soportado")
+        if not isinstance(geom, dict) or geom.get("type") not in allowed:
+            raise ValueError(f"Tipo geométrico no soportado: {geom.get('type') if isinstance(geom, dict) else type(geom).__name__}")
         for p in positions(geom["coordinates"]):
             if (
                 len(p) < 2
@@ -108,7 +120,7 @@ def issues(feature, allow_survey_id: bool = False):
                 )
                 or not (-180 <= p[0] <= 180 and -90 <= p[1] <= 90)
             ):
-                errors.append("Coordenada fuera de rango")
+                errors.append("Coordenada fuera de rango WGS84 (EPSG:4326)")
                 break
         rings = (
             geom["coordinates"]
@@ -124,6 +136,24 @@ def issues(feature, allow_survey_id: bool = False):
             errors.append("Geometría vacía")
         if not g.is_valid:
             errors.append(explain_validity(g))
+    except (ValueError, KeyError, TypeError, IndexError) as e:
+        errors.append(str(e))
+    return errors
+
+
+def issues(feature, allow_survey_id: bool = False):
+    errors = []
+    try:
+        if feature.get("type") != "Feature" or not isinstance(
+            feature.get("properties"), dict
+        ):
+            raise ValueError("Feature inválido")
+        record_id = feature["properties"].get("@id")
+        if not valid_record_id(record_id, allow_survey_id=allow_survey_id):
+            errors.append("Identificador OSM/levantamiento ausente o inválido")
+        if feature.get("id", record_id) != record_id:
+            errors.append("id y @id no coinciden")
+        errors.extend(validate_geometry_dict(feature["geometry"]))
     except (ValueError, KeyError, TypeError, IndexError) as e:
         errors.append(str(e))
     return errors

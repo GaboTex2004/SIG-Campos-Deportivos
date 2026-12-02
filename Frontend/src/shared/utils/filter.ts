@@ -26,8 +26,14 @@ export function filterSports(
     const haystack = [
       p.nombre || '',
       p.codigo || '',
+      p.osm_id || '',
+      p.tipo || '',
       p.tipo_nombre || '',
+      p.sede || '',
       p.sede_nombre || '',
+      p.boundary_ref || '',
+      p.sport || '',
+      p.leisure || '',
       ...(p.alias || []),
     ]
       .map(normalizeText)
@@ -42,6 +48,8 @@ export function groupByLayer(features: SportsFeature[]): Record<LayerKind, Sport
     edificio: [],
     punto_interes: [],
     via: [],
+    candidato_pendiente: [],
+    limite_candidato: [],
   };
   for (const f of features) {
     const layer = f.properties.layer || 'area';

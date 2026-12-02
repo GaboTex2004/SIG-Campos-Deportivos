@@ -18,10 +18,14 @@
   - Pruebas GIS (`pytest -q`): **7/7 aprobadas**.
 - **Supabase (diagnóstico de solo lectura):**
   - Conexión TLS operativa (`SELECT 1` exitoso, `default_transaction_read_only=on`).
-  - PostgreSQL `17.12`. PostGIS `3.3.7` y pgRouting `3.4.1` disponibles pero **no instalados** (`installed_version: null`).
-  - Esquema `public` con **0 tablas**. Informe detallado en `Database/DIAGNOSTICO_SCHEMA_PENDIENTE.md`.
+  - PostgreSQL `17.12` con **PostGIS habilitado** (`GET /api/health/db` → `status: "ok"`, `postgis: true`, `schema: "pending"`).
+  - Esquema `public` con **0 tablas** (`SCHEMA_PENDING` sigue bloqueando consultas de datos). Informe detallado en `Database/DIAGNOSTICO_SCHEMA_PENDIENTE.md`.
+- **Selección espacial real y modo local (`DATA_SOURCE=geojson`):**
+  - Ejecutado `spatial_select.py --buffer-m 150` sobre `limites_universitarios_osm_raw.geojson` (SHA-256 `f2ebf9652740a3056a43c09f4638ff8158bfc710b54d58ad09a2f871f015dcb7`, 3 polígonos válidos): **11 `contenido`**, **0 `intersectado`**, **10 `cercano`**, **494 `exterior`** (**21 candidatos espaciales**, `0 confirmados`).
+  - Cobertura verificada: `way/165843591` (Campus) y `way/326801503` (Ciudadela) cubiertos completamente; `way/352339564` (El Vallecito) fuera de extensión (requiere nueva extracción deportiva Overpass).
+  - Modo local explícito (`DATA_SOURCE=geojson`, por defecto `postgis`, bloqueado en `APP_ENV=production`) con volumen solo lectura `./GIS/data:/gis-data:ro`. Frontend muestra indicador de modo local, límites candidatos, capa de candidatos pendientes deshabilitada por defecto con simbología diferenciada, botones para centrar por sede, contadores separados y fichas con OSM ID + procedencia.
 - **Backend (`Backend/`):**
-  - `GET /api/health/db` informa estado real de PostGIS y tablas faltantes (`schema: "pending"`, `postgis: false`, `missing_tables: [...]`).
+  - `GET /api/health/db` informa estado real de PostGIS (`true`) y tablas faltantes (`schema: "pending"`, `missing_tables: [...]`).
   - Repositorios parametrizados PostGIS preparados y probados con sesión simulada para `/api/areas`, `/api/areas/{codigo}`, `/api/edificios`, `/api/puntos-interes`, `/api/vias`, `/api/sedes`, `/api/catalogos`, `/api/leyenda` y `/api/mapa/geojson`.
   - Compuerta de seguridad `require_common_schema` activa: contra Supabase sin esquema oficial, todos los endpoints de datos siguen fallando cerrado con `503 SCHEMA_PENDING`.
   - Pruebas Backend (`pytest -q`): **6/6 aprobadas** (incluye solo lectura, redacción de secretos, validación de filtros, `SCHEMA_PENDING` y pruebas completas de contrato GeoJSON/404/catálogos).
@@ -46,7 +50,7 @@
 
 ## 3. Bloqueadores y trabajo pendiente
 
-1. **SQL común oficial (Grupo 2 — Rectorado 2):** Falta recibir el script SQL definitivo, habilitar PostGIS y crear las tablas en Supabase previa autorización expresa del usuario.
+1. **SQL común oficial (Grupo 2 — Rectorado 2):** PostGIS ya está habilitado en Supabase; falta recibir el script SQL definitivo y crear las tablas en `public` previa autorización expresa del usuario.
 2. **Levantamiento y evidencia UAGRM:** Falta confirmar pertenencia en campo/fuentes institucionales y digitalizar polígonos reales de canchas, edificios deportivos, accesos y senderos mediante `scripts/review.py`.
 3. **Importador `--execute`:** Permanece intencionalmente bloqueado en `import_data.py` hasta que el esquema común esté instalado y validado en Supabase y exista autorización expresa de escritura.
 4. **Exportación y plano definitivo:** `export_data.py` está listo y probado en fixtures, pero no se declarará entrega cartográfica completa hasta contar con registros reales confirmados y elaborar el plano en ArcMap/QGIS.

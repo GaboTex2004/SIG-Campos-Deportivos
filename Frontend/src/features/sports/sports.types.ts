@@ -1,10 +1,18 @@
 import type { Feature, FeatureCollection, Geometry } from 'geojson';
 
-export type LayerKind = 'area' | 'edificio' | 'punto_interes' | 'via';
+export type LayerKind =
+  | 'area'
+  | 'edificio'
+  | 'punto_interes'
+  | 'via'
+  | 'candidato_pendiente'
+  | 'limite_candidato';
 
 export type SportsProperties = {
   layer?: LayerKind;
+  estado_verificacion?: 'confirmado' | 'pendiente' | 'candidato_no_oficial';
   codigo: string;
+  osm_id?: string;
   nombre?: string;
   alias?: string[];
   sede?: string;
@@ -29,6 +37,16 @@ export type SportsProperties = {
   area_m2?: number;
   longitud_m?: number;
   verificado_en?: string;
+  evidencia?: string;
+  procedencia?: string;
+  leisure?: string;
+  sport?: string;
+  operator?: string;
+  source?: string;
+  spatial_rel?: string;
+  distance_m?: number;
+  boundary_ref?: string;
+  bbox?: [number, number, number, number];
   grupo_id?: number;
   fotos?: string[];
 };
@@ -46,6 +64,9 @@ export type SedeItem = {
   municipio?: string;
   direccion?: string;
   area_m2?: number | null;
+  osm_id?: string;
+  estado?: string;
+  bbox?: [number, number, number, number] | null;
 };
 
 export type LegendItem = {
@@ -58,11 +79,22 @@ export type LegendItem = {
 
 export type MapLayersBundle = {
   crs: string;
+  mode?: 'postgis' | 'local_geojson';
+  data_source?: 'postgis' | 'geojson';
+  warning?: string;
+  counts?: {
+    confirmed: number;
+    pending_candidates: number;
+    discarded_excluded: number;
+    boundaries: number;
+  };
   layers: {
     areas: SportsCollection;
     edificios: SportsCollection;
     puntos_interes: SportsCollection;
     vias: SportsCollection;
+    candidatos_pendientes?: SportsCollection;
+    limites_candidatos?: SportsCollection;
   };
   sedes: SedeItem[];
   leyenda: LegendItem[];

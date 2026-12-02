@@ -10,7 +10,11 @@ export default function MapLegend({ items }: { items?: LegendItem[] }) {
           <span key={`${item.capa}-${item.categoria}`} className="legend-item">
             <span
               className={`swatch swatch-${item.capa}`}
-              style={{ backgroundColor: item.color }}
+              style={{
+                backgroundColor:
+                  item.capa === 'limite_candidato' ? 'transparent' : item.color,
+                borderColor: item.color,
+              }}
               aria-hidden="true"
             />
             {item.categoria.replace(/_/g, ' ')}

@@ -28,11 +28,12 @@ export default function MapLayers({
             style={() => styleForFeature(f, layerKind, isSelected)}
             pointToLayer={(_, latlng) =>
               L.circleMarker(latlng, {
-                radius: isSelected ? 9 : 7,
+                radius: isSelected ? 10 : layerKind === 'candidato_pendiente' ? 8 : 7,
                 color: isSelected ? '#0F172A' : color,
-                fillColor: color,
+                fillColor: layerKind === 'candidato_pendiente' ? '#F59E0B' : color,
                 fillOpacity: 0.85,
                 weight: isSelected ? 3 : 2,
+                dashArray: layerKind === 'candidato_pendiente' ? '3 2' : undefined,
               })
             }
             onEachFeature={(_, layer) => {
@@ -40,9 +41,16 @@ export default function MapLayers({
               const title = document.createElement('strong');
               title.textContent = f.properties.nombre || f.properties.codigo;
               const sub = document.createElement('div');
-              sub.textContent = [f.properties.codigo, f.properties.tipo_nombre || f.properties.tipo]
-                .filter(Boolean)
-                .join(' · ');
+              const parts = [
+                f.properties.osm_id || f.properties.codigo,
+                f.properties.tipo_nombre || f.properties.tipo,
+                layerKind === 'candidato_pendiente'
+                  ? 'PENDIENTE (no oficial)'
+                  : layerKind === 'limite_candidato'
+                    ? 'LÍMITE CANDIDATO (OSM)'
+                    : null,
+              ].filter(Boolean);
+              sub.textContent = parts.join(' · ');
               container.appendChild(title);
               container.appendChild(sub);
               layer.bindPopup(container);
