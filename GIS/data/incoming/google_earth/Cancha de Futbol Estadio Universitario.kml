@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2" xmlns:kml="http://www.opengis.net/kml/2.2" xmlns:atom="http://www.w3.org/2005/Atom">
+<Document>
+	<name>Cancha de Futbol Sede de la Universidad.kml</name>
+	<StyleMap id="m_ylw-pushpin">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#s_ylw-pushpin</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#s_ylw-pushpin_hl</styleUrl>
+		</Pair>
+	</StyleMap>
+	<Style id="s_ylw-pushpin">
+		<IconStyle>
+			<scale>1.1</scale>
+			<Icon>
+				<href>http://maps.google.com/mapfiles/kml/pushpin/ylw-pushpin.png</href>
+			</Icon>
+			<hotSpot x="20" y="2" xunits="pixels" yunits="pixels"/>
+		</IconStyle>
+	</Style>
+	<Style id="s_ylw-pushpin_hl">
+		<IconStyle>
+			<scale>1.3</scale>
+			<Icon>
+				<href>http://maps.google.com/mapfiles/kml/pushpin/ylw-pushpin.png</href>
+			</Icon>
+			<hotSpot x="20" y="2" xunits="pixels" yunits="pixels"/>
+		</IconStyle>
+	</Style>
+	<Placemark>
+		<name>Cancha de Futbol Sede de la Universidad</name>
+		<styleUrl>#m_ylw-pushpin</styleUrl>
+		<Polygon>
+			<tessellate>1</tessellate>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-63.19869527831698,-17.77351050255869,0 -63.19870303584717,-17.77376176508116,0 -63.19870608847803,-17.77392311530146,0 -63.19870763983228,-17.77398454316299,0 -63.19870361048686,-17.77405267753086,0 -63.19869824371566,-17.77413023200498,0 -63.19877963777114,-17.7741091881756,0 -63.19887658913142,-17.77410519208676,0 -63.19887927937444,-17.77439301197678,0 -63.19876280978365,-17.77439572397154,0 -63.19868944497004,-17.77440584992693,0 -63.19870860749717,-17.77449448142103,0 -63.1979924199167,-17.77449529467681,0 -63.19797689742738,-17.77435599563177,0 -63.19797083833237,-17.77422709309873,0 -63.19796710461367,-17.77408043294066,0 -63.19796479279789,-17.77397937043808,0 -63.19796550415649,-17.77383326641875,0 -63.19796185123685,-17.77370615427886,0 -63.19795917535919,-17.77359359849953,0 -63.19795776934006,-17.77354234403403,0 -63.19869527831698,-17.77351050255869,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+		<atom:link rel="app" href="https://www.google.com/earth/about/versions/#earth-pro" title="Google Earth Pro 7.3.7.1327"></atom:link>
+	</Placemark>
+</Document>
+</kml>

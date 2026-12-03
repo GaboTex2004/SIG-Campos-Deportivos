@@ -2,5 +2,1188 @@
   "schema_version": 1,
   "description": "Registro persistente de revisiones humanas del Grupo 18 (UAGRM). No se sobrescribe durante ejecuciones automáticas de classify.py.",
   "source_sha256": "c1524f394f9afe4201c2c13a3832183c9f323d57499bc30b7d893e4b1a126fe6",
-  "reviews": {}
+  "reviews": {
+    "survey/CAMPUS-CANCHA01": {
+      "record_id": "survey/CAMPUS-CANCHA01",
+      "source_type": "manual_survey",
+      "osm_origin": null,
+      "status": "confirmado",
+      "entity_type": "area",
+      "codigo": "CAMPUS-CANCHA01",
+      "nombre": "Cancha de Fútbol Campus",
+      "sede": "CAMPUS",
+      "tipo": "CANCHA_FUTBOL",
+      "material": null,
+      "acceso": null,
+      "uso": null,
+      "pisos": null,
+      "ascensor": null,
+      "accesible": null,
+      "techado": null,
+      "evidence": "Digitalización Google Earth Pro (Grupo 18), 2026-12-03",
+      "verified_at": "2026-12-03",
+      "notes": "Digitalizado por Grupo 18 en Google Earth Pro; perfil de cancha de fútbol del Campus. Archivo KML: Cancha de Futbol Campus.kml. Coincidencia OSM solo referencial: way/310183794 (la cercanía o coincidencia espacial no prueba pertenencia). Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
+      "reviewer": "g18-google-earth",
+      "grupo_id": 18,
+      "geometry_file": "data/review/digitized/survey_CAMPUS-CANCHA01.geojson",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.19232191077597,
+                -17.77642529308589
+              ],
+              [
+                -63.19224763500986,
+                -17.77686824897448
+              ],
+              [
+                -63.19209255208435,
+                -17.77683431364092
+              ],
+              [
+                -63.19193324683228,
+                -17.77682401251199
+              ],
+              [
+                -63.19177863380788,
+                -17.77679804118093
+              ],
+              [
+                -63.19169477996265,
+                -17.77677136831583
+              ],
+              [
+                -63.19155696811882,
+                -17.77674643690241
+              ],
+              [
+                -63.19145230347651,
+                -17.77672546565767
+              ],
+              [
+                -63.19141913655621,
+                -17.77672329062143
+              ],
+              [
+                -63.19146774245981,
+                -17.77631817747973
+              ],
+              [
+                -63.19159840388244,
+                -17.77632488306669
+              ],
+              [
+                -63.19177655239788,
+                -17.77633826248032
+              ],
+              [
+                -63.19192521870236,
+                -17.77636449660548
+              ],
+              [
+                -63.19193090605087,
+                -17.77636486647562
+              ],
+              [
+                -63.19194390966828,
+                -17.77636937878295
+              ],
+              [
+                -63.19213442832584,
+                -17.77639280827177
+              ],
+              [
+                -63.19221157698155,
+                -17.77640338917345
+              ],
+              [
+                -63.19232191077597,
+                -17.77642529308589
+              ]
+            ]
+          ]
+        ]
+      },
+      "updated_at": "2026-12-03T21:33:52Z"
+    },
+    "survey/CU-ESTADIO01": {
+      "record_id": "survey/CU-ESTADIO01",
+      "source_type": "manual_survey",
+      "osm_origin": "node/4062511758",
+      "status": "confirmado",
+      "entity_type": "area",
+      "codigo": "CU-ESTADIO01",
+      "nombre": "Cancha de Fútbol Estadio Universitario",
+      "sede": "CU",
+      "tipo": "ESTADIO",
+      "material": null,
+      "acceso": null,
+      "uso": null,
+      "pisos": null,
+      "ascensor": null,
+      "accesible": null,
+      "techado": null,
+      "evidence": "Digitalización Google Earth Pro (Grupo 18), 2026-12-03",
+      "verified_at": "2026-12-03",
+      "notes": "Huella digitalizada del estadio; el punto OSM node/4062511758 se usa solo como referencia. Archivo KML: Cancha de Futbol Estadio Universitario.kml. Coincidencia OSM solo referencial: way/250692718 (la cercanía o coincidencia espacial no prueba pertenencia). Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
+      "reviewer": "g18-google-earth",
+      "grupo_id": 18,
+      "geometry_file": "data/review/digitized/survey_CU-ESTADIO01.geojson",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.19869527831698,
+                -17.77351050255869
+              ],
+              [
+                -63.19870303584717,
+                -17.77376176508116
+              ],
+              [
+                -63.19870608847803,
+                -17.77392311530146
+              ],
+              [
+                -63.19870763983228,
+                -17.77398454316299
+              ],
+              [
+                -63.19870361048686,
+                -17.77405267753086
+              ],
+              [
+                -63.19869824371566,
+                -17.77413023200498
+              ],
+              [
+                -63.19877963777114,
+                -17.7741091881756
+              ],
+              [
+                -63.19887658913142,
+                -17.77410519208676
+              ],
+              [
+                -63.19887927937444,
+                -17.77439301197678
+              ],
+              [
+                -63.19876280978365,
+                -17.77439572397154
+              ],
+              [
+                -63.19868944497004,
+                -17.77440584992693
+              ],
+              [
+                -63.19870860749717,
+                -17.77449448142103
+              ],
+              [
+                -63.1979924199167,
+                -17.77449529467681
+              ],
+              [
+                -63.19797689742738,
+                -17.77435599563177
+              ],
+              [
+                -63.19797083833237,
+                -17.77422709309873
+              ],
+              [
+                -63.19796710461367,
+                -17.77408043294066
+              ],
+              [
+                -63.19796479279789,
+                -17.77397937043808
+              ],
+              [
+                -63.19796550415649,
+                -17.77383326641875
+              ],
+              [
+                -63.19796185123685,
+                -17.77370615427886
+              ],
+              [
+                -63.19795917535919,
+                -17.77359359849953
+              ],
+              [
+                -63.19795776934006,
+                -17.77354234403403
+              ],
+              [
+                -63.19869527831698,
+                -17.77351050255869
+              ]
+            ]
+          ]
+        ]
+      },
+      "updated_at": "2026-12-03T21:33:53Z"
+    },
+    "survey/CU-CANCHA01": {
+      "record_id": "survey/CU-CANCHA01",
+      "source_type": "manual_survey",
+      "osm_origin": null,
+      "status": "confirmado",
+      "entity_type": "area",
+      "codigo": "CU-CANCHA01",
+      "nombre": "Cancha de Futsal Arriba del Parqueo 2",
+      "sede": "CU",
+      "tipo": "CANCHA_MULTIPLE",
+      "material": null,
+      "acceso": null,
+      "uso": null,
+      "pisos": null,
+      "ascensor": null,
+      "accesible": null,
+      "techado": null,
+      "evidence": "Digitalización Google Earth Pro (Grupo 18), 2026-12-03",
+      "verified_at": "2026-12-03",
+      "notes": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Cancha de futsal Arriba del Parqueo 2.kml. Coincidencia OSM solo referencial: way/1210825969 (la cercanía o coincidencia espacial no prueba pertenencia). Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
+      "reviewer": "g18-google-earth",
+      "grupo_id": 18,
+      "geometry_file": "data/review/digitized/survey_CU-CANCHA01.geojson",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.19759018707766,
+                -17.77661982393549
+              ],
+              [
+                -63.19759897022521,
+                -17.77675457795607
+              ],
+              [
+                -63.1973326504587,
+                -17.77676612616415
+              ],
+              [
+                -63.19731712577267,
+                -17.77663086335278
+              ],
+              [
+                -63.19759018707766,
+                -17.77661982393549
+              ]
+            ]
+          ]
+        ]
+      },
+      "updated_at": "2026-12-03T21:33:53Z"
+    },
+    "survey/CU-CANCHA02": {
+      "record_id": "survey/CU-CANCHA02",
+      "source_type": "manual_survey",
+      "osm_origin": null,
+      "status": "confirmado",
+      "entity_type": "area",
+      "codigo": "CU-CANCHA02",
+      "nombre": "Cancha de Fútbol Sala Arriba del Parqueo 1",
+      "sede": "CU",
+      "tipo": "CANCHA_MULTIPLE",
+      "material": null,
+      "acceso": null,
+      "uso": null,
+      "pisos": null,
+      "ascensor": null,
+      "accesible": null,
+      "techado": null,
+      "evidence": "Digitalización Google Earth Pro (Grupo 18), 2026-12-03",
+      "verified_at": "2026-12-03",
+      "notes": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Cancha Futbol Sala arriba del parqueo 1.kml. Coincidencia OSM solo referencial: way/1210825968 (la cercanía o coincidencia espacial no prueba pertenencia). Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
+      "reviewer": "g18-google-earth",
+      "grupo_id": 18,
+      "geometry_file": "data/review/digitized/survey_CU-CANCHA02.geojson",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.19757261955326,
+                -17.77631139337263
+              ],
+              [
+                -63.19757692424277,
+                -17.77643521309466
+              ],
+              [
+                -63.19730253562842,
+                -17.77645426619723
+              ],
+              [
+                -63.19729931305611,
+                -17.77632812543176
+              ],
+              [
+                -63.19757261955326,
+                -17.77631139337263
+              ]
+            ]
+          ]
+        ]
+      },
+      "updated_at": "2026-12-03T21:33:53Z"
+    },
+    "survey/CU-CANCHA03": {
+      "record_id": "survey/CU-CANCHA03",
+      "source_type": "manual_survey",
+      "osm_origin": null,
+      "status": "confirmado",
+      "entity_type": "area",
+      "codigo": "CU-CANCHA03",
+      "nombre": "Cancha Polifuncional de Futsal y Básquetbol",
+      "sede": "CU",
+      "tipo": "CANCHA_MULTIPLE",
+      "material": null,
+      "acceso": null,
+      "uso": null,
+      "pisos": null,
+      "ascensor": null,
+      "accesible": null,
+      "techado": null,
+      "evidence": "Digitalización Google Earth Pro (Grupo 18), 2026-12-03",
+      "verified_at": "2026-12-03",
+      "notes": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Cancha Polifuncional de Futsal y Basketball.kml. Coincidencia OSM solo referencial: way/1210825959 (la cercanía o coincidencia espacial no prueba pertenencia). Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
+      "reviewer": "g18-google-earth",
+      "grupo_id": 18,
+      "geometry_file": "data/review/digitized/survey_CU-CANCHA03.geojson",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.19584705591527,
+                -17.77824693357127
+              ],
+              [
+                -63.19584868493811,
+                -17.77825092070022
+              ],
+              [
+                -63.19591095417459,
+                -17.77840097317583
+              ],
+              [
+                -63.19561882868008,
+                -17.77849281909295
+              ],
+              [
+                -63.19555258593294,
+                -17.77834843922902
+              ],
+              [
+                -63.19584705591527,
+                -17.77824693357127
+              ]
+            ]
+          ]
+        ]
+      },
+      "updated_at": "2026-12-03T21:33:53Z"
+    },
+    "survey/CU-CANCHA04": {
+      "record_id": "survey/CU-CANCHA04",
+      "source_type": "manual_survey",
+      "osm_origin": null,
+      "status": "confirmado",
+      "entity_type": "area",
+      "codigo": "CU-CANCHA04",
+      "nombre": "Cancha Polifuncional de Futsal y Básquetbol (2)",
+      "sede": "CU",
+      "tipo": "CANCHA_MULTIPLE",
+      "material": null,
+      "acceso": null,
+      "uso": null,
+      "pisos": null,
+      "ascensor": null,
+      "accesible": null,
+      "techado": null,
+      "evidence": "Digitalización Google Earth Pro (Grupo 18), 2026-12-03",
+      "verified_at": "2026-12-03",
+      "notes": "Digitalizado por Grupo 18 en Google Earth Pro; segunda cancha polifuncional. Archivo KML: Cancha Polifuncional de Futsal y de basketball.kml. Coincidencia OSM solo referencial: way/1210826005 (la cercanía o coincidencia espacial no prueba pertenencia). Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
+      "reviewer": "g18-google-earth",
+      "grupo_id": 18,
+      "geometry_file": "data/review/digitized/survey_CU-CANCHA04.geojson",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.19364843291996,
+                -17.77401157383945
+              ],
+              [
+                -63.19364356928071,
+                -17.77425461172905
+              ],
+              [
+                -63.19349741286639,
+                -17.77426168744031
+              ],
+              [
+                -63.19350180943135,
+                -17.77403790372599
+              ],
+              [
+                -63.19364843291996,
+                -17.77401157383945
+              ]
+            ]
+          ]
+        ]
+      },
+      "updated_at": "2026-12-03T21:33:53Z"
+    },
+    "survey/CU-CANCHA05": {
+      "record_id": "survey/CU-CANCHA05",
+      "source_type": "manual_survey",
+      "osm_origin": null,
+      "status": "confirmado",
+      "entity_type": "area",
+      "codigo": "CU-CANCHA05",
+      "nombre": "Cancha Sintética Facultad de Contaduría Pública",
+      "sede": "CU",
+      "tipo": "CANCHA_FUTBOL",
+      "material": "cesped_sintetico",
+      "acceso": null,
+      "uso": null,
+      "pisos": null,
+      "ascensor": null,
+      "accesible": null,
+      "techado": null,
+      "evidence": "Digitalización Google Earth Pro (Grupo 18), 2026-12-03",
+      "verified_at": "2026-12-03",
+      "notes": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Cancha Sintetica FAcultad de Contaduria Publica.kml. Coincidencia OSM solo referencial: way/315893186 (la cercanía o coincidencia espacial no prueba pertenencia). Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
+      "reviewer": "g18-google-earth",
+      "grupo_id": 18,
+      "geometry_file": "data/review/digitized/survey_CU-CANCHA05.geojson",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.19484965527143,
+                -17.77607182993494
+              ],
+              [
+                -63.1948795705033,
+                -17.77656097576326
+              ],
+              [
+                -63.1945197486463,
+                -17.77659464785843
+              ],
+              [
+                -63.19450865053889,
+                -17.77651212287322
+              ],
+              [
+                -63.19448719219124,
+                -17.77650520247042
+              ],
+              [
+                -63.19447268997865,
+                -17.77627329988655
+              ],
+              [
+                -63.19453119410435,
+                -17.77626216248098
+              ],
+              [
+                -63.19450317176994,
+                -17.77609031783148
+              ],
+              [
+                -63.19484965527143,
+                -17.77607182993494
+              ]
+            ]
+          ]
+        ]
+      },
+      "updated_at": "2026-12-03T21:33:53Z"
+    },
+    "survey/CU-CANCHA06": {
+      "record_id": "survey/CU-CANCHA06",
+      "source_type": "manual_survey",
+      "osm_origin": null,
+      "status": "confirmado",
+      "entity_type": "area",
+      "codigo": "CU-CANCHA06",
+      "nombre": "Cancha Sintética Facultad de Tecnología",
+      "sede": "CU",
+      "tipo": "CANCHA_FUTBOL",
+      "material": "cesped_sintetico",
+      "acceso": null,
+      "uso": null,
+      "pisos": null,
+      "ascensor": null,
+      "accesible": null,
+      "techado": null,
+      "evidence": "Digitalización Google Earth Pro (Grupo 18), 2026-12-03",
+      "verified_at": "2026-12-03",
+      "notes": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Cancha Sintetica Facultad de Tecnologia.kml. Coincidencia OSM solo referencial: way/250729700 (la cercanía o coincidencia espacial no prueba pertenencia). Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
+      "reviewer": "g18-google-earth",
+      "grupo_id": 18,
+      "geometry_file": "data/review/digitized/survey_CU-CANCHA06.geojson",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.19348402028993,
+                -17.77403673424347
+              ],
+              [
+                -63.19348924455688,
+                -17.77438792243167
+              ],
+              [
+                -63.19323628318838,
+                -17.77440245557099
+              ],
+              [
+                -63.19322767192875,
+                -17.77406084871282
+              ],
+              [
+                -63.19348402028993,
+                -17.77403673424347
+              ]
+            ]
+          ]
+        ]
+      },
+      "updated_at": "2026-12-03T21:33:53Z"
+    },
+    "survey/CU-CANCHA07": {
+      "record_id": "survey/CU-CANCHA07",
+      "source_type": "manual_survey",
+      "osm_origin": null,
+      "status": "confirmado",
+      "entity_type": "area",
+      "codigo": "CU-CANCHA07",
+      "nombre": "Cancha Sintética Facultad de Veterinaria",
+      "sede": "CU",
+      "tipo": "CANCHA_FUTBOL",
+      "material": "cesped_sintetico",
+      "acceso": null,
+      "uso": null,
+      "pisos": null,
+      "ascensor": null,
+      "accesible": null,
+      "techado": null,
+      "evidence": "Digitalización Google Earth Pro (Grupo 18), 2026-12-03",
+      "verified_at": "2026-12-03",
+      "notes": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Cancha Sintetica Facultad Veterinaria.kml. Coincidencia OSM solo referencial: way/576077688 (la cercanía o coincidencia espacial no prueba pertenencia). Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
+      "reviewer": "g18-google-earth",
+      "grupo_id": 18,
+      "geometry_file": "data/review/digitized/survey_CU-CANCHA07.geojson",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.19572295162666,
+                -17.7778218218027
+              ],
+              [
+                -63.19583357559272,
+                -17.77805725632463
+              ],
+              [
+                -63.19540977757501,
+                -17.77821580579173
+              ],
+              [
+                -63.19530041717436,
+                -17.77798324847722
+              ],
+              [
+                -63.19572295162666,
+                -17.7778218218027
+              ]
+            ]
+          ]
+        ]
+      },
+      "updated_at": "2026-12-03T21:33:53Z"
+    },
+    "survey/CU-GIM01": {
+      "record_id": "survey/CU-GIM01",
+      "source_type": "manual_survey",
+      "osm_origin": null,
+      "status": "confirmado",
+      "entity_type": "edificio",
+      "codigo": "CU-GIM01",
+      "nombre": "Gimnasio Universitario",
+      "sede": "CU",
+      "tipo": null,
+      "material": null,
+      "acceso": null,
+      "uso": "deportivo",
+      "pisos": null,
+      "ascensor": null,
+      "accesible": null,
+      "techado": null,
+      "evidence": "Digitalización Google Earth Pro (Grupo 18), 2026-12-03",
+      "verified_at": "2026-12-03",
+      "notes": "Digitalizado por Grupo 18; huella del gimnasio. Archivo KML: Gimnasio universitario.kml. Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
+      "reviewer": "g18-google-earth",
+      "grupo_id": 18,
+      "geometry_file": "data/review/digitized/survey_CU-GIM01.geojson",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.19867893467345,
+                -17.77613537498706
+              ],
+              [
+                -63.19870833302609,
+                -17.77650896868603
+              ],
+              [
+                -63.19855357036642,
+                -17.77652586268712
+              ],
+              [
+                -63.19852465104958,
+                -17.7761476082955
+              ],
+              [
+                -63.19859902773851,
+                -17.77613779654371
+              ],
+              [
+                -63.19863464233528,
+                -17.77613003530951
+              ],
+              [
+                -63.19867893467345,
+                -17.77613537498706
+              ]
+            ]
+          ]
+        ]
+      },
+      "updated_at": "2026-12-03T21:33:53Z"
+    },
+    "survey/CU-FITNESS01": {
+      "record_id": "survey/CU-FITNESS01",
+      "source_type": "manual_survey",
+      "osm_origin": null,
+      "status": "confirmado",
+      "entity_type": "area",
+      "codigo": "CU-FITNESS01",
+      "nombre": "Parque de Calistenia",
+      "sede": "CU",
+      "tipo": "ESTACION_FITNESS",
+      "material": null,
+      "acceso": null,
+      "uso": null,
+      "pisos": null,
+      "ascensor": null,
+      "accesible": null,
+      "techado": null,
+      "evidence": "Digitalización Google Earth Pro (Grupo 18), 2026-12-03",
+      "verified_at": "2026-12-03",
+      "notes": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Parque de Calistenia.kml. Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
+      "reviewer": "g18-google-earth",
+      "grupo_id": 18,
+      "geometry_file": "data/review/digitized/survey_CU-FITNESS01.geojson",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.19373234089037,
+                -17.77404225575243
+              ],
+              [
+                -63.19373475745942,
+                -17.77419170239315
+              ],
+              [
+                -63.19366630347631,
+                -17.77419236824369
+              ],
+              [
+                -63.19366064417486,
+                -17.77405758064895
+              ],
+              [
+                -63.19373234089037,
+                -17.77404225575243
+              ]
+            ]
+          ]
+        ]
+      },
+      "updated_at": "2026-12-03T21:33:53Z"
+    },
+    "survey/CU-FITNESS02": {
+      "record_id": "survey/CU-FITNESS02",
+      "source_type": "manual_survey",
+      "osm_origin": null,
+      "status": "confirmado",
+      "entity_type": "area",
+      "codigo": "CU-FITNESS02",
+      "nombre": "Parque de Calistenia 2",
+      "sede": "CU",
+      "tipo": "ESTACION_FITNESS",
+      "material": null,
+      "acceso": null,
+      "uso": null,
+      "pisos": null,
+      "ascensor": null,
+      "accesible": null,
+      "techado": null,
+      "evidence": "Digitalización Google Earth Pro (Grupo 18), 2026-12-03",
+      "verified_at": "2026-12-03",
+      "notes": "Digitalizado por Grupo 18 en Google Earth Pro; segunda estación de calistenia. Archivo KML: Parque de Calistenia2.kml. Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
+      "reviewer": "g18-google-earth",
+      "grupo_id": 18,
+      "geometry_file": "data/review/digitized/survey_CU-FITNESS02.geojson",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.19574391023277,
+                -17.77764390274316
+              ],
+              [
+                -63.19572319951551,
+                -17.77777177005254
+              ],
+              [
+                -63.19564767642952,
+                -17.77780023982467
+              ],
+              [
+                -63.19557614929783,
+                -17.77782568000858
+              ],
+              [
+                -63.19550683364733,
+                -17.77783653527402
+              ],
+              [
+                -63.1954918768572,
+                -17.77777519246071
+              ],
+              [
+                -63.19547723921411,
+                -17.77773123787358
+              ],
+              [
+                -63.19547006394926,
+                -17.7776992257319
+              ],
+              [
+                -63.1955530867899,
+                -17.77767806218457
+              ],
+              [
+                -63.19555551693892,
+                -17.77767772260942
+              ],
+              [
+                -63.19562942165745,
+                -17.77765905001415
+              ],
+              [
+                -63.19567260995035,
+                -17.77764926607281
+              ],
+              [
+                -63.19574391023277,
+                -17.77764390274316
+              ]
+            ]
+          ]
+        ]
+      },
+      "updated_at": "2026-12-03T21:33:53Z"
+    },
+    "survey/CAMPUS-POLI01": {
+      "record_id": "survey/CAMPUS-POLI01",
+      "source_type": "manual_survey",
+      "osm_origin": null,
+      "status": "confirmado",
+      "entity_type": "area",
+      "codigo": "CAMPUS-POLI01",
+      "nombre": "Polideportivo Facultad de Derecho",
+      "sede": "CAMPUS",
+      "tipo": "CENTRO_DEPORTIVO",
+      "material": null,
+      "acceso": null,
+      "uso": null,
+      "pisos": null,
+      "ascensor": null,
+      "accesible": null,
+      "techado": null,
+      "evidence": "Digitalización Google Earth Pro (Grupo 18), 2026-12-03",
+      "verified_at": "2026-12-03",
+      "notes": "Digitalizado por Grupo 18; clasificación provisional como área/centro deportivo. Confirmar si es edificio techado. Archivo KML: Polideportivo Facultad de Derecho.kml. Coincidencia OSM solo referencial: way/310141580 (la cercanía o coincidencia espacial no prueba pertenencia). OSM way/310141580 figura como 'Cancha Municipal' con operator=gobierno; el Grupo 18 declara que este polígono corresponde al Polideportivo de la Facultad de Derecho. Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
+      "reviewer": "g18-google-earth",
+      "grupo_id": 18,
+      "geometry_file": "data/review/digitized/survey_CAMPUS-POLI01.geojson",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.19262307420105,
+                -17.77704664008826
+              ],
+              [
+                -63.19268073994331,
+                -17.77704936683043
+              ],
+              [
+                -63.19272448797729,
+                -17.77706044367027
+              ],
+              [
+                -63.19276037648493,
+                -17.77708671991977
+              ],
+              [
+                -63.19277258351347,
+                -17.77711915051773
+              ],
+              [
+                -63.1927881185015,
+                -17.77715030396605
+              ],
+              [
+                -63.19280016410838,
+                -17.77718274669737
+              ],
+              [
+                -63.19280848561511,
+                -17.77721954419311
+              ],
+              [
+                -63.19283153728311,
+                -17.77729483256205
+              ],
+              [
+                -63.19283810800292,
+                -17.77733275692131
+              ],
+              [
+                -63.19283962639648,
+                -17.77735311550288
+              ],
+              [
+                -63.19284361495297,
+                -17.77740159509153
+              ],
+              [
+                -63.1928303994501,
+                -17.77744094444533
+              ],
+              [
+                -63.19280489179638,
+                -17.77747158528569
+              ],
+              [
+                -63.19277371737796,
+                -17.77749249680395
+              ],
+              [
+                -63.19274121028586,
+                -17.77751020180453
+              ],
+              [
+                -63.19268016907684,
+                -17.77751810552333
+              ],
+              [
+                -63.19263136553412,
+                -17.7775160953998
+              ],
+              [
+                -63.19258888606642,
+                -17.77749602755276
+              ],
+              [
+                -63.19256374538499,
+                -17.77748338349426
+              ],
+              [
+                -63.19253689557779,
+                -17.77745049250314
+              ],
+              [
+                -63.19252531911352,
+                -17.7774310590808
+              ],
+              [
+                -63.19251631975651,
+                -17.77739937152669
+              ],
+              [
+                -63.19250286988457,
+                -17.77736109402032
+              ],
+              [
+                -63.19249383071233,
+                -17.77732927979922
+              ],
+              [
+                -63.19248094582609,
+                -17.77728306689858
+              ],
+              [
+                -63.19246872555151,
+                -17.77724931832368
+              ],
+              [
+                -63.19246748443313,
+                -17.77722259627148
+              ],
+              [
+                -63.19246236541089,
+                -17.77720339934779
+              ],
+              [
+                -63.19245442613302,
+                -17.77717768904593
+              ],
+              [
+                -63.19247544123283,
+                -17.7771587114148
+              ],
+              [
+                -63.19248204381054,
+                -17.77713549655694
+              ],
+              [
+                -63.19249894187359,
+                -17.77710659887287
+              ],
+              [
+                -63.19252064066715,
+                -17.77708288800051
+              ],
+              [
+                -63.19254667627796,
+                -17.77706914052069
+              ],
+              [
+                -63.19258257938684,
+                -17.77705619690913
+              ],
+              [
+                -63.19262307420105,
+                -17.77704664008826
+              ]
+            ]
+          ]
+        ]
+      },
+      "updated_at": "2026-12-03T21:33:53Z"
+    },
+    "survey/CU-POLI01": {
+      "record_id": "survey/CU-POLI01",
+      "source_type": "manual_survey",
+      "osm_origin": null,
+      "status": "confirmado",
+      "entity_type": "edificio",
+      "codigo": "CU-POLI01",
+      "nombre": "Polideportivo UAGRM",
+      "sede": "CU",
+      "tipo": null,
+      "material": null,
+      "acceso": null,
+      "uso": "deportivo",
+      "pisos": null,
+      "ascensor": null,
+      "accesible": null,
+      "techado": null,
+      "evidence": "Digitalización Google Earth Pro (Grupo 18), 2026-12-03",
+      "verified_at": "2026-12-03",
+      "notes": "Digitalizado por Grupo 18; clasificación provisional como edificio/coliseo. Confirmar si es área abierta. Archivo KML: Polideportivo UAGRM.kml. Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
+      "reviewer": "g18-google-earth",
+      "grupo_id": 18,
+      "geometry_file": "data/review/digitized/survey_CU-POLI01.geojson",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.19781009132441,
+                -17.77337541275983
+              ],
+              [
+                -63.19786330703757,
+                -17.77367913963816
+              ],
+              [
+                -63.1978771388253,
+                -17.7739691845623
+              ],
+              [
+                -63.197818268166,
+                -17.77402653307902
+              ],
+              [
+                -63.19739990625911,
+                -17.77405841495074
+              ],
+              [
+                -63.1973867009663,
+                -17.77393440790556
+              ],
+              [
+                -63.19731370141891,
+                -17.77393801710572
+              ],
+              [
+                -63.19727731841686,
+                -17.7735720054562
+              ],
+              [
+                -63.19732025743088,
+                -17.77354764938291
+              ],
+              [
+                -63.19740287146644,
+                -17.77354301875351
+              ],
+              [
+                -63.19739096385436,
+                -17.77341209551311
+              ],
+              [
+                -63.19781009132441,
+                -17.77337541275983
+              ]
+            ]
+          ]
+        ]
+      },
+      "updated_at": "2026-12-03T21:33:53Z"
+    },
+    "survey/CAMPUS-CANCHA02": {
+      "record_id": "survey/CAMPUS-CANCHA02",
+      "source_type": "manual_survey",
+      "osm_origin": null,
+      "status": "confirmado",
+      "entity_type": "area",
+      "codigo": "CAMPUS-CANCHA02",
+      "nombre": "Polideportivo — Cancha de Fútbol Sala — Marcelo Quiroga",
+      "sede": "CAMPUS",
+      "tipo": "CANCHA_MULTIPLE",
+      "material": null,
+      "acceso": null,
+      "uso": null,
+      "pisos": null,
+      "ascensor": null,
+      "accesible": null,
+      "techado": null,
+      "evidence": "Digitalización Google Earth Pro (Grupo 18), 2026-12-03",
+      "verified_at": "2026-12-03",
+      "notes": "Digitalizado por Grupo 18; cancha de fútbol sala dentro del polideportivo. Archivo KML: Polideportivo-Cancha de Futbol sala- Marcelo Quiroga.kml. Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
+      "reviewer": "g18-google-earth",
+      "grupo_id": 18,
+      "geometry_file": "data/review/digitized/survey_CAMPUS-CANCHA02.geojson",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.19197826961689,
+                -17.77888114154696
+              ],
+              [
+                -63.19193657792164,
+                -17.77920885355856
+              ],
+              [
+                -63.19187925026946,
+                -17.77920988636682
+              ],
+              [
+                -63.19186185605965,
+                -17.77925413772692
+              ],
+              [
+                -63.1916765727084,
+                -17.77923081361126
+              ],
+              [
+                -63.19168642228836,
+                -17.7791799006559
+              ],
+              [
+                -63.19161308916542,
+                -17.77916808628273
+              ],
+              [
+                -63.19163978102404,
+                -17.77885647755831
+              ],
+              [
+                -63.19169727993494,
+                -17.77884778671397
+              ],
+              [
+                -63.19169916354902,
+                -17.77880672568917
+              ],
+              [
+                -63.19180084513009,
+                -17.77881358460025
+              ],
+              [
+                -63.19190808044881,
+                -17.77882660692259
+              ],
+              [
+                -63.19190766385931,
+                -17.7788671407593
+              ],
+              [
+                -63.19197826961689,
+                -17.77888114154696
+              ]
+            ]
+          ]
+        ]
+      },
+      "updated_at": "2026-12-03T21:33:53Z"
+    }
+  }
 }

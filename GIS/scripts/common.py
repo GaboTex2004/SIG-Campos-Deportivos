@@ -22,11 +22,14 @@ DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 VALID_STATUSES = {"pendiente", "confirmado", "descartado"}
 VALID_ENTITY_TYPES = {"area", "edificio", "punto_interes", "via"}
+# Decisión 2026-12-03: todas las capas confirmadas son polígonos.
+# Los candidatos OSM pendientes pueden conservar Point/LineString como referencia,
+# pero no se confirman ni se exportan sin una huella poligonal real.
 EXPECTED_GEOM_TYPES = {
     "area": {"MultiPolygon", "Polygon"},
     "edificio": {"MultiPolygon", "Polygon"},
-    "punto_interes": {"Point"},
-    "via": {"LineString"},
+    "punto_interes": {"MultiPolygon", "Polygon"},
+    "via": {"MultiPolygon", "Polygon"},
 }
 
 ACCEPTED_EPSG4326_CRS = {

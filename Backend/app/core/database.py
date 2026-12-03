@@ -7,7 +7,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from app.core.config import settings, use_local_geojson
 from app.core.errors import unavailable
 
-REQUIRED_COMMON_TABLES = (
+REQUIRED_SCHEMA_TABLES = (
     "sede",
     "area",
     "edificio",
@@ -59,7 +59,7 @@ def get_optional_db():
     yield from get_db()
 
 
-def inspect_schema(db: Session, required_tables: tuple[str, ...] = REQUIRED_COMMON_TABLES) -> dict:
+def inspect_schema(db: Session, required_tables: tuple[str, ...] = REQUIRED_SCHEMA_TABLES) -> dict:
     db.execute(text("SELECT 1"))
     ext_res = db.execute(
         text("SELECT 1 FROM pg_extension WHERE extname = 'postgis' LIMIT 1")
@@ -85,16 +85,16 @@ def schema_pending(db: Session):
     db.execute(text("SELECT 1"))
     unavailable(
         "SCHEMA_PENDING",
-        "SQL común pendiente de recepción y validación. Consultas de datos deshabilitadas.",
+        "Esquema propio pendiente de diseño e instalación. Consultas de datos deshabilitadas.",
     )
 
 
-def require_common_schema(
-    db: Session, required_tables: tuple[str, ...] = REQUIRED_COMMON_TABLES
+def require_schema(
+    db: Session, required_tables: tuple[str, ...] = REQUIRED_SCHEMA_TABLES
 ):
     info = inspect_schema(db, required_tables)
     if not info["ready"]:
         unavailable(
             "SCHEMA_PENDING",
-            "SQL común pendiente de instalación y validación en Supabase. Consultas de datos deshabilitadas.",
+            "Esquema propio pendiente de instalación y validación en Supabase. Consultas de datos deshabilitadas.",
         )

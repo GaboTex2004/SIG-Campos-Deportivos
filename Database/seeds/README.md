@@ -1,1 +1,1 @@
-Pendiente del SQL comun oficial. No ejecutar ni inventar esquema. Ver ../README.md.
+Los catálogos iniciales del esquema propio se cargan desde `../migrations/002_seed_catalogos.sql` (tipos de área, punto y vía; deportes; sedes). No hay geometrías ni registros deportivos inventados. Ver `../README.md`.

@@ -5,7 +5,7 @@ from pydantic import SecretStr
 import pytest
 
 from app.core.config import settings
-from app.core.database import REQUIRED_COMMON_TABLES, engine, get_db, get_optional_db
+from app.core.database import REQUIRED_SCHEMA_TABLES, engine, get_db, get_optional_db
 from app.main import app
 
 
@@ -50,7 +50,7 @@ class ReadySchemaSession:
         if "SELECT 1 FROM pg_extension" in sql:
             return FakeResult(scalar_val=1)
         if "information_schema.tables" in sql:
-            return FakeResult(rows=[(t,) for t in REQUIRED_COMMON_TABLES])
+            return FakeResult(rows=[(t,) for t in REQUIRED_SCHEMA_TABLES])
         if "FROM public.area a" in sql:
             if "WHERE a.codigo = :codigo" in sql:
                 if (params or {}).get("codigo") == "NO-EXISTE":
@@ -295,7 +295,7 @@ def test_routes_validation_and_schema_pending():
             assert db_r.status_code == 200
             assert db_r.json()["schema"] == "pending"
             assert db_r.json()["postgis"] is False
-            assert len(db_r.json()["missing_tables"]) == len(REQUIRED_COMMON_TABLES)
+            assert len(db_r.json()["missing_tables"]) == len(REQUIRED_SCHEMA_TABLES)
 
             assert c.get("/api/areas?bbox=nan,0,1,1").status_code == 422
             assert c.get("/api/areas?sede=DROP;TABLE").status_code == 422

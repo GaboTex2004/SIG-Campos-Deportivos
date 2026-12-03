@@ -4,7 +4,7 @@
 Docentes, estudiantes y visitantes de la **Universidad Autónoma Gabriel René Moreno (UAGRM)** necesitan ubicar con precisión las canchas abiertas, coliseos, gimnasios, accesos y senderos deportivos en sus distintos recintos universitarios (Campus Universitario, Ciudadela Universitaria, El Vallecito y demás sedes). Actualmente esa información está dispersa y no existe un inventario georreferenciado unificado ni un plano temático actualizado.
 
 ## ¿Qué es un SIG?
-Un **Sistema de Información Geográfica (SIG)** es un conjunto de datos georreferenciados, software y procedimientos que permite capturar, almacenar, validar, analizar y visualizar elementos del mundo real (polígonos de canchas, puntos de acceso, líneas de senderos) vinculados a sus atributos técnicos (nombre, sede, deporte, material, superficie real en metros cuadrados).
+Un **Sistema de Información Geográfica (SIG)** es un conjunto de datos georreferenciados, software y procedimientos que permite capturar, almacenar, validar, analizar y visualizar elementos del mundo real (polígonos de canchas, coliseos, accesos y senderos) vinculados a sus atributos técnicos (nombre, sede, deporte, material, superficie real en metros cuadrados). El esquema propio guarda todas las capas como polígonos.
 
 ## ¿Qué estamos desarrollando?
 Para la materia **Sistemas de Información Geográfica (INF442-SA, Grupo 18)** desarrollamos dos entregables integrados:
@@ -37,4 +37,4 @@ Para la materia **Sistemas de Información Geográfica (INF442-SA, Grupo 18)** d
 Ver instrucciones exactas paso a paso en `Docs/GUIA_COMPANEROS.md` o ejecutar `.\iniciar-local.ps1` desde la raíz del repositorio `Proyecto/`.
 
 ## ¿Qué queda pendiente para la entrega?
-Ver el detalle priorizado en `Docs/PENDIENTES_ENTREGA.md`: recibir e instalar el SQL común del Grupo 2 en Supabase, verificar en campo y digitalizar los campos deportivos UAGRM reales, habilitar/ejecutar la carga controlada a PostGIS, exportar los Shapefiles finales y armar el plano definitivo en ArcMap/QGIS.
+Ver el detalle priorizado en `Docs/ESPECIFICACIONES.md`: diseñar e instalar el esquema propio PostGIS, verificar en campo y digitalizar los campos deportivos UAGRM reales, habilitar/ejecutar la carga controlada, exportar los Shapefiles finales y armar el plano definitivo en ArcMap/QGIS.

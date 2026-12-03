@@ -1,5 +1,7 @@
 # Diagnóstico de Supabase y esquema común pendiente
 
+> **Nota de decisión (2026-12-03):** el proyecto **no dependerá del SQL común del Grupo 2**. Este documento se conserva como diagnóstico histórico de Supabase y como referencia del modelo propuesto; el Grupo 18 diseñará su propio esquema compatible con ArcGIS, con **todas las capas como `MultiPolygon`**. Ver `Docs/ESPECIFICACIONES.md` y `Database/migrations/001_sig_deportivo_schema.sql`.
+
 Fecha de verificación: 2026-12-02 (consultas de lectura únicamente, sin DDL ni escrituras remotas).
 
 ## 1. Estado real verificado en Supabase
@@ -12,7 +14,7 @@ Fecha de verificación: 2026-12-02 (consultas de lectura únicamente, sin DDL ni
 
 ## 2. Tablas y columnas requeridas por el modelo común (Rectorado 2, v1.0)
 
-Todas las tablas siguientes están **pendientes de creación** mediante el script SQL oficial del Grupo 2 (no incluido aún en el repositorio):
+Todas las tablas siguientes son **referencia del modelo propuesto**; el Grupo 18 definirá su esquema propio y podrá ajustar nombres, columnas y catálogos. No se depende del script SQL del Grupo 2:
 
 | Tabla | Estado en Supabase | Columnas clave requeridas por API/GIS |
 |---|---|---|
@@ -32,7 +34,7 @@ Todas las tablas siguientes están **pendientes de creación** mediante el scrip
 
 ## 3. Pasos bloqueados hasta recibir autorización y SQL oficial
 
-1. Recibir y versionar en `Database/migrations/` el SQL oficial completo del Grupo 2 (Rectorado 2).
+1. Diseñar y versionar en `Database/migrations/` el esquema propio del Grupo 18 (no se espera el SQL del Grupo 2).
 2. Con autorización expresa del usuario, habilitar PostGIS en Supabase (`CREATE EXTENSION IF NOT EXISTS postgis WITH SCHEMA extensions;`) y ejecutar el SQL oficial.
 3. Configurar un rol PostgreSQL de solo lectura para el Backend y un rol separado con permisos de escritura controlada para `GIS/scripts/import_data.py`.
 4. Verificar nombres exactos de columnas/vistas (`v_leyenda`, etc.) contra las consultas implementadas en el Backend.

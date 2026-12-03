@@ -1,5 +1,7 @@
 # Plan de implementación - dos días
 
+> **Nota (2026-12-03):** este plan es histórico. La parte de “conseguir SQL común” quedó reemplazada por el diseño de un **esquema propio compatible con ArcGIS**; la lista vigente está en `Docs/ESPECIFICACIONES.md`.
+
 Este plan no autoriza ni documenta implementación ya ejecutada. Supone 2 integrantes disponibles durante dos jornadas de 8-10 horas; 28-36 horas-persona incluyendo revisión y contingencia. Una sola persona tiene riesgo alto de incumplir. Repartir trabajo humano de datos/cartografía y aplicación tras acordar contrato; no esperar la interfaz para verificar terreno.
 
 | Orden/fase | Prioridad, esfuerzo | Trabajo y prueba de aceptación |

@@ -1,9 +1,12 @@
 {
   "mode": "dry-run",
-  "rows": 0,
-  "by_layer": {},
-  "eligible": false,
+  "rows": 15,
+  "by_layer": {
+    "area": 13,
+    "edificio": 2
+  },
+  "eligible": true,
   "error_count": 0,
   "errors": [],
-  "blocker": "SQL común oficial del grupo 2 no instalado en Supabase (public tiene 0 tablas y PostGIS no está habilitado); adaptador transaccional --execute permanece bloqueado."
+  "blocker": "Esquema propio pendiente de instalación en Supabase (public tiene 0 tablas; PostGIS ya está habilitado); adaptador transaccional --execute permanece bloqueado."
 }

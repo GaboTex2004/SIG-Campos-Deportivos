@@ -150,19 +150,22 @@ export default function SportsDetails({
       rows.push(
         ['Piso', p.piso != null ? String(p.piso) : 'No registrado'],
         ['Accesible', formatBool(p.accesible)],
+        ['Área de huella', formatNumber(p.area_m2, 'm²') || 'No registrado'],
         ['Nota', p.nota || 'No registrado'],
         ['Verificado', p.verificado_en || 'Pendiente de verificación']
       );
     } else if (layer === 'via') {
       rows.push(
         ['Superficie', formatMaterial(p.superficie || p.material) || 'No registrado'],
+        ['Área de huella', formatNumber(p.area_m2, 'm²') || 'No registrado'],
+        ['Perímetro', formatNumber(p.perimetro_m, 'm') || 'No registrado'],
+        ['Longitud del eje', formatNumber(p.longitud_m, 'm') || 'No registrado'],
         ['Techado', formatBool(p.techado)],
         ['Accesible', formatBool(p.accesible)],
-        ['Longitud', formatNumber(p.longitud_m, 'm') || 'No registrado'],
         ['Verificado', p.verificado_en || 'Pendiente de verificación']
       );
     }
-    rows.push(['Procedencia', p.procedencia || 'Modelo común SIG UAGRM (Grupo 18)']);
+    rows.push(['Procedencia', p.procedencia || 'Esquema propio SIG UAGRM (Grupo 18)']);
   }
 
   return (

@@ -2,7 +2,7 @@ import json
 from fastapi import HTTPException
 from sqlalchemy import text
 from sqlalchemy.orm import Session
-from app.core.database import require_common_schema
+from app.core.database import require_schema
 from .schemas import Filters, parse_bbox
 
 
@@ -59,10 +59,11 @@ def _area_feature_from_row(row, fotos: list[str] | None = None) -> dict:
 
 
 def list_areas(db: Session, filters: Filters) -> dict:
-    require_common_schema(db, ("area", "tipo_area", "sede"))
+    require_schema(db, ("area", "tipo_area", "sede"))
     params: dict = {}
     clauses = [
         "a.geom IS NOT NULL",
+        "a.verificado",
         "a.verificado_en IS NOT NULL",
         "ta.categoria = 'deportivo'",
     ]
@@ -114,7 +115,7 @@ def list_areas(db: Session, filters: Filters) -> dict:
 
 
 def get_area_by_code(db: Session, codigo: str) -> dict:
-    require_common_schema(db, ("area", "tipo_area", "sede"))
+    require_schema(db, ("area", "tipo_area", "sede"))
     sql = """
         SELECT
             a.id,
@@ -140,6 +141,7 @@ def get_area_by_code(db: Session, codigo: str) -> dict:
         LEFT JOIN public.sede s ON s.id = a.sede_id
         WHERE a.codigo = :codigo
           AND a.geom IS NOT NULL
+          AND a.verificado
           AND a.verificado_en IS NOT NULL
           AND ta.categoria = 'deportivo'
         LIMIT 1
@@ -157,9 +159,14 @@ def get_area_by_code(db: Session, codigo: str) -> dict:
 
 
 def list_edificios(db: Session, filters: Filters) -> dict:
-    require_common_schema(db, ("edificio", "sede"))
+    require_schema(db, ("edificio", "sede"))
     params: dict = {}
-    clauses = ["e.geom IS NOT NULL", "e.uso = 'deportivo'"]
+    clauses = [
+        "e.geom IS NOT NULL",
+        "e.verificado",
+        "e.verificado_en IS NOT NULL",
+        "e.uso = 'deportivo'",
+    ]
     if filters.q:
         params["q"] = f"%{filters.q.strip()}%"
         clauses.append(

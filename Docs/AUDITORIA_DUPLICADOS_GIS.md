@@ -37,7 +37,7 @@ Ambos polígonos presentan exactamente la misma superficie preliminar redondeada
 
 **Conclusión técnica:** Existe una relación espacial directa entre el punto nominal *Estadio Universitario* (`node/4062511758`) y la cancha de fútbol de césped (`way/250692718`, `7122.07 m²`). **Acción:** No eliminar ni fusionar automáticamente. En la verificación de campo:
 - Si ambos representan la misma entidad (cancha principal del Estadio Universitario), registrar el polígono verificado conservando ambos identificadores (`way/250692718` y `node/4062511758`) en el manifiesto de procedencia.
-- Si el estadio comprende graderías/pista adicionales fuera de la cancha de césped, digitalizar el perímetro real del complejo o mantener la cancha y el complejo diferenciados según el modelo común.
+- Si el estadio comprende graderías/pista adicionales fuera de la cancha de césped, digitalizar el perímetro real del complejo o mantener la cancha y el complejo diferenciados según el esquema propio.
 
 ---
 

@@ -16,8 +16,8 @@ from common import (
 ENTITY_REQUIRED_GEOM = {
     "area": "MultiPolygon",
     "edificio": "MultiPolygon",
-    "punto_interes": "Point",
-    "via": "LineString",
+    "punto_interes": "MultiPolygon",
+    "via": "MultiPolygon",
 }
 
 
@@ -80,7 +80,7 @@ def dry_run(data):
         "error_count": len(errors),
         "errors": errors,
         "blocker": (
-            "SQL común oficial del grupo 2 no instalado en Supabase (public tiene 0 tablas y PostGIS no está habilitado); "
+            "Esquema propio pendiente de instalación en Supabase (public tiene 0 tablas; PostGIS ya está habilitado); "
             "adaptador transaccional --execute permanece bloqueado."
         ),
     }
@@ -88,7 +88,7 @@ def dry_run(data):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(
-        description="Preflight dry-run de importación GIS al modelo común SIG UAGRM."
+        description="Preflight dry-run de importación GIS al esquema propio SIG Deportivo UAGRM."
     )
     p.add_argument(
         "--input",
@@ -99,7 +99,7 @@ if __name__ == "__main__":
     a = p.parse_args()
     if a.execute:
         raise SystemExit(
-            "IMPORTACIÓN BLOQUEADA: falta instalar/validar el SQL común oficial en Supabase y autorización expresa; no se abrió conexión."
+            "IMPORTACIÓN BLOQUEADA: falta instalar/validar el esquema propio en Supabase y contar con autorización expresa; no se abrió conexión."
         )
     target_input = a.input
     if not target_input.exists() and target_input == PROCESSED_DIR / "transformed_confirmed.geojson":
@@ -120,7 +120,7 @@ if __name__ == "__main__":
             ensure_ascii=False,
         )
     )
-# Once the official common SQL contract is installed and validated in Supabase:
+# Once the own schema is installed and validated in Supabase:
 # resolve FKs by codigo inside engine.begin(), enforce grupo_id=18, upsert by codigo
 # per entity table (area, edificio, punto_interes, via), persist provenance atomically,
-# and rollback on any validation or DB failure.
+# and rollback on any validation or DB failure. All layers require MultiPolygon.

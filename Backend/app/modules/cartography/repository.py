@@ -1,7 +1,7 @@
 import json
 from sqlalchemy import text
 from sqlalchemy.orm import Session
-from app.core.database import require_common_schema
+from app.core.database import require_schema
 from app.modules.catalogs.repository import list_leyenda, list_sedes
 from app.modules.infrastructure.repository import list_areas, list_edificios
 from app.modules.infrastructure.schemas import Filters, parse_bbox
@@ -27,9 +27,9 @@ def _build_bbox_clause(bbox: str | None, geom_col: str, params: dict) -> str:
 
 
 def list_puntos_interes(db: Session, filters: Filters) -> dict:
-    require_common_schema(db, ("punto_interes", "tipo_punto", "sede"))
+    require_schema(db, ("punto_interes", "tipo_punto", "sede"))
     params: dict = {}
-    clauses = ["p.geom IS NOT NULL", "p.verificado_en IS NOT NULL"]
+    clauses = ["p.geom IS NOT NULL", "p.verificado", "p.verificado_en IS NOT NULL"]
     if filters.q:
         params["q"] = f"%{filters.q.strip()}%"
         clauses.append(
@@ -56,6 +56,7 @@ def list_puntos_interes(db: Session, filters: Filters) -> dict:
             tp.icono,
             p.piso,
             p.accesible,
+            p.area_m2,
             p.nota,
             p.verificado_en,
             p.grupo_id,
@@ -90,6 +91,7 @@ def list_puntos_interes(db: Session, filters: Filters) -> dict:
                     "icono": row.get("icono"),
                     "piso": row.get("piso"),
                     "accesible": row.get("accesible"),
+                    "area_m2": _serialize_float(row.get("area_m2")),
                     "nota": row.get("nota"),
                     "verificado_en": _serialize_date(row.get("verificado_en")),
                     "grupo_id": row.get("grupo_id"),
@@ -105,9 +107,9 @@ def list_puntos_interes(db: Session, filters: Filters) -> dict:
 
 
 def list_vias(db: Session, filters: Filters) -> dict:
-    require_common_schema(db, ("via", "tipo_via", "sede"))
+    require_schema(db, ("via", "tipo_via", "sede"))
     params: dict = {}
-    clauses = ["v.geom IS NOT NULL", "v.verificado_en IS NOT NULL"]
+    clauses = ["v.geom IS NOT NULL", "v.verificado", "v.verificado_en IS NOT NULL"]
     if filters.q:
         params["q"] = f"%{filters.q.strip()}%"
         clauses.append(
@@ -135,7 +137,9 @@ def list_vias(db: Session, filters: Filters) -> dict:
             v.superficie,
             v.techado,
             v.accesible,
-            COALESCE(v.longitud_m, ROUND(ST_Length(v.geom::geography)::numeric, 2)) AS longitud_m,
+            v.longitud_m,
+            v.area_m2,
+            v.perimetro_m,
             v.verificado_en,
             v.grupo_id,
             ST_AsGeoJSON(v.geom) AS geom_json
@@ -171,6 +175,8 @@ def list_vias(db: Session, filters: Filters) -> dict:
                     "techado": row.get("techado"),
                     "accesible": row.get("accesible"),
                     "longitud_m": _serialize_float(row.get("longitud_m")),
+                    "area_m2": _serialize_float(row.get("area_m2")),
+                    "perimetro_m": _serialize_float(row.get("perimetro_m")),
                     "verificado_en": _serialize_date(row.get("verificado_en")),
                     "grupo_id": row.get("grupo_id"),
                 },
@@ -185,7 +191,7 @@ def list_vias(db: Session, filters: Filters) -> dict:
 
 
 def get_map_geojson(db: Session, filters: Filters) -> dict:
-    require_common_schema(db)
+    require_schema(db)
     areas = list_areas(db, filters)
     edificios = list_edificios(db, filters)
     puntos = list_puntos_interes(db, filters)

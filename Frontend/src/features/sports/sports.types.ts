@@ -47,6 +47,7 @@ export type SportsProperties = {
   area_m2_preliminar?: number | null;
   area_metodo?: string | null;
   longitud_m?: number | null;
+  perimetro_m?: number | null;
   verificado_en?: string | null;
   evidencia?: string | null;
   procedencia?: string | null;

@@ -13,7 +13,7 @@ app = FastAPI(
     version="0.2.0",
     description=(
         "API pública de solo lectura del SIG Deportivo UAGRM (Grupo 18 · INF442-SA). "
-        "Las consultas de datos permanecen bloqueadas (503 SCHEMA_PENDING) hasta instalar y validar el SQL común oficial."
+        "Las consultas de datos permanecen bloqueadas (503 SCHEMA_PENDING) hasta instalar y validar el esquema propio."
     ),
 )
 for router in (infrastructure, cartography, catalogs):

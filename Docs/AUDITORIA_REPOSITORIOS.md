@@ -60,4 +60,4 @@ No se encontró licencia de reutilización en archivos revisados: no copiar Dock
 
 ## Decisión
 
-Proyecto limpio, reutilización acotada de fastapi-with-postgis MIT y, si aporta ahorro real, fragments de maps MIT con avisos. Crear THIRD_PARTY_NOTICES en implementación; registrar origen y archivos derivados. Las licencias del código no sustituyen la procedencia ODbL de los datos. Bloqueadores principales: pertenencia universitaria, geometrías verificadas, SQL común no adjunto y permisos de reutilización ausentes en dos repositorios.
+Proyecto limpio, reutilización acotada de fastapi-with-postgis MIT y, si aporta ahorro real, fragments de maps MIT con avisos. Crear THIRD_PARTY_NOTICES en implementación; registrar origen y archivos derivados. Las licencias del código no sustituyen la procedencia ODbL de los datos. Bloqueadores principales: pertenencia universitaria, geometrías verificadas, definición del esquema propio (el SQL común del Grupo 2 ya no es dependencia) y permisos de reutilización ausentes en dos repositorios.

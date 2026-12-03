@@ -53,7 +53,7 @@ LAYER_SPECS = {
     },
     "punto_interes": {
         "filename": "puntos_interes",
-        "geom_type": "Point",
+        "geom_type": "MultiPolygon",
         "fields": [
             "CODIGO",
             "TIPO",
@@ -72,7 +72,7 @@ LAYER_SPECS = {
     },
     "via": {
         "filename": "vias",
-        "geom_type": "LineString",
+        "geom_type": "MultiPolygon",
         "fields": [
             "CODIGO",
             "TIPO",

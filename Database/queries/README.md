@@ -1,1 +1,1 @@
-Pendiente del SQL comun oficial. No ejecutar ni inventar esquema. Ver ../README.md.
+Consultas de control y validación del esquema propio (conteos, geometrías inválidas, duplicados por código, superficies). Ver ../README.md.

@@ -1,10 +1,10 @@
 from sqlalchemy import text
 from sqlalchemy.orm import Session
-from app.core.database import require_common_schema
+from app.core.database import require_schema
 
 
 def list_sedes(db: Session) -> dict:
-    require_common_schema(db, ("sede",))
+    require_schema(db, ("sede",))
     rows = (
         db.execute(
             text(
@@ -51,7 +51,7 @@ def _fetch_catalog_table(db: Session, table_name: str) -> list[dict]:
 
 
 def list_catalogos(db: Session) -> dict:
-    require_common_schema(db, ("tipo_area", "tipo_punto", "tipo_via"))
+    require_schema(db, ("tipo_area", "tipo_punto", "tipo_via"))
     return {
         "tipo_area": _fetch_catalog_table(db, "tipo_area"),
         "tipo_punto": _fetch_catalog_table(db, "tipo_punto"),
@@ -60,7 +60,7 @@ def list_catalogos(db: Session) -> dict:
 
 
 def list_leyenda(db: Session) -> dict:
-    require_common_schema(db, ("tipo_area", "tipo_punto", "tipo_via"))
+    require_schema(db, ("tipo_area", "tipo_punto", "tipo_via"))
     catalogs = list_catalogos(db)
     grouped: dict[tuple[str, str], dict] = {}
     layer_map = (

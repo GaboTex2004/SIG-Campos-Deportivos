@@ -1,0 +1,16 @@
+﻿codigo,nombre,sede,entity_type,tipo,archivo,vertices,valida,validez,area_m2,centroid_lon,centroid_lat,osm_match
+CAMPUS-CANCHA01,Cancha de Fútbol Campus,CAMPUS,area,CANCHA_FUTBOL,Cancha de Futbol Campus.kml,18,True,Valid Geometry,4394.8,-63.1918706,-17.77658,way/310183794
+CU-ESTADIO01,Cancha de Fútbol Estadio Universitario,CU,area,ESTADIO,Cancha de Futbol Estadio Universitario.kml,22,True,Valid Geometry,8922.33,-63.198367,-17.7740241,way/250692718
+CU-CANCHA01,Cancha de Futsal Arriba del Parqueo 2,CU,area,CANCHA_MULTIPLE,Cancha de futsal Arriba del Parqueo 2.kml,5,True,Valid Geometry,428.92,-63.1974596,-17.7766926,way/1210825969
+CU-CANCHA02,Cancha de Fútbol Sala Arriba del Parqueo 1,CU,area,CANCHA_MULTIPLE,Cancha Futbol Sala arriba del parqueo 1.kml,5,True,Valid Geometry,402.46,-63.1974374,-17.7763823,way/1210825968
+CU-CANCHA03,Cancha Polifuncional de Futsal y Básquetbol,CU,area,CANCHA_MULTIPLE,Cancha Polifuncional de Futsal y Basketball.kml,6,True,Valid Geometry,587.4,-63.1957335,-17.7783716,way/1210825959
+CU-CANCHA04,Cancha Polifuncional de Futsal y Básquetbol (2),CU,area,CANCHA_MULTIPLE,Cancha Polifuncional de Futsal y de basketball.kml,5,True,Valid Geometry,400.11,-63.1935738,-17.7741413,way/1210826005
+CU-CANCHA05,Cancha Sintética Facultad de Contaduría Pública,CU,area,CANCHA_FUTBOL,Cancha Sintetica FAcultad de Contaduria Publica.kml,9,True,Valid Geometry,2139.83,-63.1946805,-17.7763353,way/315893186
+CU-CANCHA06,Cancha Sintética Facultad de Tecnología,CU,area,CANCHA_FUTBOL,Cancha Sintetica Facultad de Tecnologia.kml,5,True,Valid Geometry,1036.84,-63.1933599,-17.7742215,way/250729700
+CU-CANCHA07,Cancha Sintética Facultad de Veterinaria,CU,area,CANCHA_FUTBOL,Cancha Sintetica Facultad Veterinaria.kml,5,True,Valid Geometry,1368.6,-63.1955671,-17.7780194,way/576077688
+CU-GIM01,Gimnasio Universitario,CU,edificio,,Gimnasio universitario.kml,7,True,Valid Geometry,693.39,-63.1986162,-17.7763278,
+CU-FITNESS01,Parque de Calistenia,CU,area,ESTACION_FITNESS,Parque de Calistenia.kml,5,True,Valid Geometry,117.26,-63.1936991,-17.7741203,
+CU-FITNESS02,Parque de Calistenia 2,CU,area,ESTACION_FITNESS,Parque de Calistenia2.kml,13,True,Valid Geometry,415.66,-63.1956079,-17.7777358,
+CAMPUS-POLI01,Polideportivo Facultad de Derecho,CAMPUS,area,CENTRO_DEPORTIVO,Polideportivo Facultad de Derecho.kml,37,True,Valid Geometry,1630.0,-63.1926548,-17.7772825,way/310141580
+CU-POLI01,Polideportivo UAGRM,CU,edificio,,Polideportivo UAGRM.kml,12,True,Valid Geometry,3942.78,-63.1975923,-17.7737242,
+CAMPUS-CANCHA02,Polideportivo — Cancha de Fútbol Sala — Marcelo Quiroga,CAMPUS,area,CANCHA_MULTIPLE,Polideportivo-Cancha de Futbol sala- Marcelo Quiroga.kml,14,True,Valid Geometry,1519.75,-63.191793,-17.7790264,

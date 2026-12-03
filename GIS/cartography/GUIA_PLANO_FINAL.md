@@ -16,23 +16,23 @@ docker compose run --rm gis python scripts/export_data.py --layer all --format a
 Archivos generados en `GIS/cartography/exports/` (cuando existan registros confirmados):
 - `areas.shp` (`.shp`, `.shx`, `.dbf`, `.prj`, `.cpg`) + `areas.csv` + `areas.geojson` — **Campos deportivos abiertos** (MultiPolygon).
 - `edificios.shp` + `edificios.csv` + `edificios.geojson` — **Coliseos y gimnasios techados** (MultiPolygon).
-- `puntos_interes.shp` + `puntos_interes.csv` + `puntos_interes.geojson` — **Entradas y servicios verificados** (Point).
-- `vias.shp` + `vias.csv` + `vias.geojson` — **Senderos y vías de acceso** (LineString).
+- `puntos_interes.shp` + `puntos_interes.csv` + `puntos_interes.geojson` — **Entradas y servicios verificados** (MultiPolygon con huella real).
+- `vias.shp` + `vias.csv` + `vias.geojson` — **Senderos y vías de acceso** (MultiPolygon con ancho/área real).
 - `export_provenance.json` — Trazabilidad, SHA-256 de fuente OSM y evidencias.
 
-## 2. Sistema de referencia y simbología del modelo común
+## 2. Sistema de referencia y simbología del esquema propio
 
 - **CRS de entrega:** WGS 84 (`EPSG:4326` / `GCS_WGS_1984`). Para impresión métrica en layout puede proyectarse el Data Frame en UTM Zona 20S (`EPSG:32720`) manteniendo los Shapefiles fuente en `EPSG:4326`.
 - **Simbología oficial:**
   - `area` (`deportivo`: `CANCHA_FUTBOL`, `CANCHA_MULTIPLE`, `PISTA_ATLETISMO`, `PISCINA`): relleno verde `#1A7F37` (transparencia 35–45%), borde `#14532D`.
   - `edificio` (`uso = deportivo`): relleno azul `#1D4ED8` (transparencia 30%), borde `#1E3A8A`.
-  - `punto_interes`:
-    - `acceso` (`ENTRADA`, `RAMPA`, `GRADAS`): marcador `#24292F`.
-    - `servicios_basicos` (`SANITARIO`, `BEBEDERO`): marcador `#0969DA`.
-    - `seguridad` (`EXTINTOR`, `BOTIQUIN`, `SALIDA_EMERGENCIA`): marcador `#D1242F`.
-  - `via`:
-    - `peatonal` (`SENDERO`, `ACERA`, `PASILLO_TECHADO`): línea `#A0522D`.
-    - `vehicular` (`VIA_INTERNA`, `CALLE`): línea `#444C56`.
+  - `punto_interes` (huella poligonal):
+    - `acceso` (`ENTRADA`, `RAMPA`, `GRADAS`): relleno `#24292F` con borde más oscuro.
+    - `servicios_basicos` (`SANITARIO`, `BEBEDERO`): relleno `#0969DA`.
+    - `seguridad` (`EXTINTOR`, `BOTIQUIN`, `SALIDA_EMERGENCIA`): relleno `#D1242F`.
+  - `via` (huella poligonal):
+    - `peatonal` (`SENDERO`, `ACERA`, `PASILLO_TECHADO`): relleno `#A0522D` con transparencia.
+    - `vehicular` (`VIA_INTERNA`, `CALLE`): relleno `#444C56` con transparencia.
 
 ## 3. Elementos obligatorios del plano final
 
@@ -40,7 +40,7 @@ Verificar que la composición de impresión (Layout View en ArcMap / Diseñador 
 
 1. **Título:** *Mapa de Infraestructura Deportiva — Universidad Autónoma Gabriel René Moreno (UAGRM)*.
 2. **Mapa principal:** Capas verificadas sobre mapa base o límites de sede con etiquetas legibles por `CODIGO` / `NOMBRE`.
-3. **Leyenda:** Coherente con las categorías y colores del modelo común.
+3. **Leyenda:** Coherente con las categorías y colores del esquema propio.
 4. **Escala:** Barra de escala gráfica (metros) y escala numérica.
 5. **Norte:** Flecha de norte cartográfico.
 6. **Fuente de datos:** *Levantamiento de campo Grupo 18 (INF442-SA) y base OpenStreetMap contributors (ODbL)*.

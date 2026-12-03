@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2" xmlns:kml="http://www.opengis.net/kml/2.2" xmlns:atom="http://www.w3.org/2005/Atom">
+<Document>
+	<name>Cancha de Futbol Campus.kml</name>
+	<StyleMap id="m_ylw-pushpin">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#s_ylw-pushpin</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#s_ylw-pushpin_hl</styleUrl>
+		</Pair>
+	</StyleMap>
+	<Style id="s_ylw-pushpin">
+		<IconStyle>
+			<scale>1.1</scale>
+			<Icon>
+				<href>http://maps.google.com/mapfiles/kml/pushpin/ylw-pushpin.png</href>
+			</Icon>
+			<hotSpot x="20" y="2" xunits="pixels" yunits="pixels"/>
+		</IconStyle>
+	</Style>
+	<Style id="s_ylw-pushpin_hl">
+		<IconStyle>
+			<scale>1.3</scale>
+			<Icon>
+				<href>http://maps.google.com/mapfiles/kml/pushpin/ylw-pushpin.png</href>
+			</Icon>
+			<hotSpot x="20" y="2" xunits="pixels" yunits="pixels"/>
+		</IconStyle>
+	</Style>
+	<Placemark>
+		<name>Cancha de Futbol Campus</name>
+		<styleUrl>#m_ylw-pushpin</styleUrl>
+		<Polygon>
+			<tessellate>1</tessellate>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-63.19232191077597,-17.77642529308589,0 -63.19224763500986,-17.77686824897448,0 -63.19209255208435,-17.77683431364092,0 -63.19193324683228,-17.77682401251199,0 -63.19177863380788,-17.77679804118093,0 -63.19169477996265,-17.77677136831583,0 -63.19155696811882,-17.77674643690241,0 -63.19145230347651,-17.77672546565767,0 -63.19141913655621,-17.77672329062143,0 -63.19146774245981,-17.77631817747973,0 -63.19159840388244,-17.77632488306669,0 -63.19177655239788,-17.77633826248032,0 -63.19192521870236,-17.77636449660548,0 -63.19193090605087,-17.77636486647562,0 -63.19194390966828,-17.77636937878295,0 -63.19213442832584,-17.77639280827177,0 -63.19221157698155,-17.77640338917345,0 -63.19232191077597,-17.77642529308589,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+		<atom:link rel="app" href="https://www.google.com/earth/about/versions/#earth-pro" title="Google Earth Pro 7.3.7.1327"></atom:link>
+	</Placemark>
+</Document>
+</kml>

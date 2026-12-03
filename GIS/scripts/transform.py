@@ -26,15 +26,6 @@ def _geodesic_area_m2(geom_dict) -> float:
     return round(abs(area), 2)
 
 
-def _geodesic_length_m(geom_dict) -> float:
-    from pyproj import Geod
-    from shapely.geometry import shape
-
-    geod = Geod(ellps="WGS84")
-    geom = shape(geom_dict)
-    return round(abs(geod.geometry_length(geom)), 2)
-
-
 def _propose_area_type(tags: dict):
     sport = tags.get("sport")
     leisure = tags.get("leisure")
@@ -88,17 +79,19 @@ def transform(feature):
         else:
             entity_type = "area"
 
+    if status == "confirmado" and geom_type != "MultiPolygon":
+        raise ValueError(
+            "Las capas confirmadas requieren geometría MultiPolygon; "
+            "digitar la huella poligonal real antes de confirmar (sin buffers ni anchos inventados)"
+        )
+
     area_prelim = preliminary_area_m2(f["geometry"], DEFAULT_METRIC_EPSG)
     area_m2 = None
     longitud_m = None
     if status == "confirmado":
-        # Only compute official geodesic area/length on verified real polygons/lines; never on points!
-        if geom_type == "MultiPolygon":
-            area_m2 = _geodesic_area_m2(f["geometry"])
-            changes.append("area_m2 calculada con WGS84 Geod")
-        elif geom_type == "LineString":
-            longitud_m = _geodesic_length_m(f["geometry"])
-            changes.append("longitud_m calculada con WGS84 Geod")
+        # Las confirmadas siempre son MultiPolygon; nunca se calcula área de puntos.
+        area_m2 = _geodesic_area_m2(f["geometry"])
+        changes.append("area_m2 calculada con WGS84 Geod")
 
     tipo_propuesto = review.get("tipo") or (
         _propose_area_type(tags) if entity_type == "area" else None

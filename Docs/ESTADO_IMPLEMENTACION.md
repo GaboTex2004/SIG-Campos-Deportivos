@@ -1,4 +1,4 @@
-# Estado de implementación — 2026-12-02 (Continuidad verificada)
+# Estado de implementación — 2026-12-03 (Continuidad verificada)
 
 ## 1. Implementado y verificado en ejecución
 
@@ -12,7 +12,7 @@
   - `validate.py` ejecutado con Shapely 2.0.6 real: **515 elementos válidos, 0 inválidos, 0 duplicados** (`507 Polygon`, `7 Point`, `1 LineString`). `validation_report.json` actualizado con resultados reales.
   - **Corregido bug de sobrescritura en `classify.py`:** ahora lee `GIS/data/review/review_manifest.json` sin borrar revisiones humanas y separa `classified.geojson`, `candidates.geojson`, `confirmed.geojson`, `discarded.geojson` y `rejected.geojson`.
   - **Flujo de revisión humana (`scripts/review.py`):** soporta `init`, `set`, `list`, `import-csv`, geometrías digitalizadas manualmente con validación Shapely, y `prepare-qgis` (capas de trabajo en `GIS/data/review/qgis_work/` + previsualización interna `GIS/data/review/preview_candidatos_trabajo.html` claramente identificada como no publicada).
-  - `transform.py`: preserva anillos/agujeros al promover `Polygon -> MultiPolygon`, mantiene `Point` y `LineString` sin fabricar áreas ficticias, calcula `area_m2` / `longitud_m` con `pyproj.Geod(ellps="WGS84")` únicamente sobre registros confirmados.
+  - `transform.py`: preserva anillos/agujeros al promover `Polygon -> MultiPolygon`, **rechaza confirmadas que no sean `MultiPolygon`** y calcula `area_m2` con `pyproj.Geod(ellps="WGS84")` solo sobre polígonos confirmados. `longitud_m` queda como dato manual del eje para vías; no se inventan buffers ni anchos. El importador dry-run también exige `MultiPolygon` en todas las capas.
   - `export_data.py`: soporta exportación separada por capa (`area`, `edificio`, `punto_interes`, `via`) en GeoJSON, CSV y Shapefile (`EPSG:4326`, `.shp/.shx/.dbf/.prj/.cpg`, campos <= 10 caracteres conforme plantilla ArcMap) + `export_provenance.json`; rechaza exportaciones vacías o sin evidencia.
   - Guía cartográfica para plano final creada en `GIS/cartography/GUIA_PLANO_FINAL.md`.
   - Pruebas GIS (`pytest -q`): **7/7 aprobadas**.
@@ -24,17 +24,18 @@
   - **Extracción El Vallecito (`scripts/extract_vallecito.py`):** ejecutada contra Overpass (`maps.mail.ru` mirror) para bbox `(-17.703, -63.152, -17.692, -63.138)` → `GIS/data/raw/vallecito/campos_deportivos_vallecito_raw.geojson` (`19` elementos OSM, SHA-256 `892930c39916ccd48a77109c922509608531ff30d5197a63e1fa7886796fe55a`), conservando intacto el raw original (`515` elementos, SHA-256 `c1524f394f9afe4201c2c13a3832183c9f323d57499bc30b7d893e4b1a126fe6`).
   - **Selección espacial deduplicada (`spatial_select.py --buffer-m 150`):** sobre 534 elementos OSM (0 duplicados, 0 inválidos) y 3 límites candidatos (`way/165843591` Campus, `way/326801503` Ciudadela, `way/352339564` El Vallecito) → **26 candidatos espaciales** (`13 contenido`, `0 intersectado`, `13 cercano`, `508 exterior`; 21 Campus/CU + 5 El Vallecito). Calcula `area_m2_preliminar` en `EPSG:32720` solo sobre polígonos (`null` para puntos) y no autoclasifica `sports_centre` como edificio.
   - **Auditoría de duplicados (`Docs/AUDITORIA_DUPLICADOS_GIS.md`):** confirmó que `way/1210825968` y `way/1210825969` son dos canchas paralelas contiguas distintas (`0.0 m²` de intersección, `9.61 m` de separación, `1175.94 m²` cada una), que `way/250692718` (`7122.07 m²`) cubre al punto `node/4062511758` (*Estadio Universitario*), y que `way/310141580` (*Cancha Municipal*, `operator=gobierno`, `building=unknown`) requiere verificación institucional.
+  - **Digitalización Google Earth (2026-12-03):** 15 instalaciones únicas de Campus/CU (13 `area` + 2 `edificio`) convertidas a `MultiPolygon` EPSG:4326, válidas, sin autointersecciones ni solapes (117,26–8 922,33 m²). Importadas como `pendiente` en `review_manifest.json`; 0 confirmadas. Informe: `GIS/data/review/digitized/campus_modulos_15_informe.md`.
   - **Búsqueda, filtros y mapa (`Frontend/`):** diccionario bilingüe ES/EN centralizado (`searchDictionary.ts`), búsqueda multi-palabra sin colisión entre Campus y Ciudad Universitaria, filtros facetados por sede/deporte/categoría/capa/estado, controlador único de viewport sin zoom inesperado ni geometrías duplicadas, tabla y fichas con OSM ID, superficie preliminar y enlace a OpenStreetMap.
   - **Seguridad y despliegue para compañeros:** puertos Docker vinculados por defecto a `127.0.0.1` (`BIND_HOST=127.0.0.1`), guía `Docs/GUIA_COMPANEROS.md`, script `iniciar-local.ps1`, `Docs/RESUMEN_PROYECTO.md` y `Docs/PENDIENTES_ENTREGA.md`.
 - **Backend (`Backend/`):**
   - `GET /api/health/db` informa estado real de PostGIS (`true`) y tablas faltantes (`schema: "pending"`, `missing_tables: [...]`).
   - Repositorios parametrizados PostGIS preparados y probados con sesión simulada para `/api/areas`, `/api/areas/{codigo}`, `/api/edificios`, `/api/puntos-interes`, `/api/vias`, `/api/sedes`, `/api/catalogos`, `/api/leyenda` y `/api/mapa/geojson`.
-  - Compuerta de seguridad `require_common_schema` activa: contra Supabase sin esquema oficial, todos los endpoints de datos siguen fallando cerrado con `503 SCHEMA_PENDING`.
+  - Compuerta de seguridad `require_schema` activa: contra Supabase sin esquema propio, todos los endpoints de datos siguen fallando cerrado con `503 SCHEMA_PENDING`.
   - Pruebas Backend (`pytest -q`): **6/6 aprobadas** (incluye solo lectura, redacción de secretos, validación de filtros, `SCHEMA_PENDING` y pruebas completas de contrato GeoJSON/404/catálogos).
 - **Frontend (`Frontend/`):**
   - `package-lock.json` presente y `npm ci` + `tsc --noEmit && vite build` verificados en Docker.
   - Integración multi-capa con `/api/mapa/geojson` y 4 capas independientes con `LayersControl.Overlay`: *Campos deportivos*, *Edificios deportivos*, *Accesos y puntos de interés* y *Senderos y vías*.
-  - Leyenda dinámica con colores del catálogo común, filtros por capa/sede/tipo/texto sincronizados con mapa, tabla y ficha, centrado de mapa al seleccionar filas y atribución OpenStreetMap preservada.
+  - Leyenda dinámica con colores del catálogo propio, filtros por capa/sede/tipo/texto sincronizados con mapa, tabla y ficha, centrado de mapa al seleccionar filas y atribución OpenStreetMap preservada.
   - Pruebas Frontend (`vitest run`): aprobadas.
 
 ## 2. Conteos reales actuales (OSM + selección espacial + revisión)
@@ -52,11 +53,12 @@
 | Elementos `exterior` | 508 |
 | Confirmados con evidencia | 0 |
 | Descartados | 0 |
+| Instalaciones digitalizadas (pendientes) | 15 (13 `area` + 2 `edificio`) |
 
 ## 3. Bloqueadores y trabajo pendiente
 
-1. **SQL común oficial (Grupo 2 — Rectorado 2):** PostGIS ya está habilitado en Supabase; falta recibir el script SQL definitivo y crear las tablas en `public` previa autorización expresa del usuario.
-2. **Levantamiento y evidencia UAGRM:** Falta confirmar pertenencia en campo/fuentes institucionales y digitalizar polígonos reales de canchas, edificios deportivos, accesos y senderos mediante `scripts/review.py`.
-3. **Importador `--execute`:** Permanece intencionalmente bloqueado en `import_data.py` hasta que el esquema común esté instalado y validado en Supabase y exista autorización expresa de escritura.
+1. **Esquema propio PostGIS (Grupo 18):** PostGIS ya está habilitado en Supabase. El SQL está versionado (`001` esquema con todas las capas `MultiPolygon`, `002` catálogos), pero falta revisarlo, alinearlo con el importador y validarlo en PostGIS local. **Decisión 2026-12-03:** no se depende del SQL del Grupo 2 y no se instala en Supabase hasta autorización expresa.
+2. **Evidencia UAGRM:** Hay 15 instalaciones de Campus/CU digitalizadas y pendientes. Falta evidencia verificable (acta, foto o documento) para confirmarlas; además faltan accesos y senderos con huella poligonal real. El Grupo 18 declara que el conjunto es completo y de la UAGRM, pero esa declaración no sustituye la evidencia exigida por `AGENTS.md`.
+3. **Importador `--execute`:** Permanece intencionalmente bloqueado en `import_data.py` hasta que el esquema propio esté instalado y validado en Supabase y exista autorización expresa de escritura.
 4. **Exportación y plano definitivo:** `export_data.py` está listo y probado en fixtures, pero no se declarará entrega cartográfica completa hasta contar con registros reales confirmados y elaborar el plano en ArcMap/QGIS.
 5. **Prueba visual interactiva en navegador con datos reales:** Se verificó HTTP `200 OK` del frontend y el bundle construido; la inspección visual interactiva en navegador con datos reales UAGRM queda pendiente de contar con datos confirmados cargados y un navegador interactivo.

@@ -37,7 +37,7 @@ Conteos de elementos que contienen cada clave (no implica verificación del valo
 | addr:housenumber | 1 |
 | internet_access | 1 |
 
-No existen owner, códigos comunes, sede/unidad confirmadas, fecha de verificación universitaria, superficies calculadas ni evidencia documental de propiedad. Faltan name en 494, sport en 383, surface en 461 y access en 454. No convertir ausencias en afirmaciones: en particular el acceso público por defecto del esquema común puede dar información falsa si se importa sin revisión.
+No existen owner, códigos comunes, sede/unidad confirmadas, fecha de verificación universitaria, superficies calculadas ni evidencia documental de propiedad. Faltan name en 494, sport en 383, surface en 461 y access en 454. No convertir ausencias en afirmaciones: en particular el acceso público por defecto del esquema propio puede dar información falsa si se importa sin revisión.
 
 ## Categorías
 

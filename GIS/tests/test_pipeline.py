@@ -232,11 +232,36 @@ def test_manual_digitized_geometry_and_full_export_layers(tmp_path):
         },
     )
     pt_file = tmp_path / "entrada.geojson"
-    write(pt_file, {"type": "Point", "coordinates": [-63.1950, -17.7745]})
+    write(
+        pt_file,
+        {
+            "type": "Polygon",
+            "coordinates": [
+                [
+                    [-63.1950, -17.7745],
+                    [-63.1948, -17.7745],
+                    [-63.1948, -17.7743],
+                    [-63.1950, -17.7743],
+                    [-63.1950, -17.7745],
+                ]
+            ],
+        },
+    )
     via_file = tmp_path / "sendero.geojson"
     write(
         via_file,
-        {"type": "LineString", "coordinates": [[-63.1950, -17.7745], [-63.1945, -17.7745]]},
+        {
+            "type": "Polygon",
+            "coordinates": [
+                [
+                    [-63.1950, -17.7745],
+                    [-63.1945, -17.7745],
+                    [-63.1945, -17.7744],
+                    [-63.1950, -17.7744],
+                    [-63.1950, -17.7745],
+                ]
+            ],
+        },
     )
 
     upsert_review(
@@ -318,8 +343,9 @@ def test_manual_digitized_geometry_and_full_export_layers(tmp_path):
 
     by_code = {f["properties"]["_normalized"]["codigo"]: f for f in conf_transformed["features"]}
     assert by_code["CU-CANCHA01"]["properties"]["_normalized"]["area_m2"] > 0
-    assert by_code["CU-ENT01"]["properties"]["_normalized"]["area_m2"] is None
-    assert by_code["CU-V001"]["properties"]["_normalized"]["longitud_m"] > 0
+    assert by_code["CU-ENT01"]["properties"]["_normalized"]["area_m2"] > 0
+    assert by_code["CU-V001"]["properties"]["_normalized"]["area_m2"] > 0
+    assert by_code["CU-V001"]["properties"]["_normalized"]["longitud_m"] is None
 
     dr = dry_run(conf_transformed)
     assert dr["eligible"] is True

@@ -70,7 +70,7 @@ export const STATUS_MESSAGES: Record<string, string> = {
   DB_CONFIGURATION_ERROR:
     'La configuración de la base de datos necesita revisión.',
   SCHEMA_PENDING:
-    'El esquema común está pendiente de instalación en Supabase. Las capas oficiales aún no están disponibles.',
+    'El esquema propio está pendiente de instalación en Supabase. Las capas oficiales aún no están disponibles.',
   GIS_FILES_MISSING:
     'No se encontraron archivos derivados GIS para el modo local. Ejecuta el pipeline GIS primero.',
   GIS_FILES_INVALID:
@@ -119,8 +119,10 @@ export function styleForFeature(
   if (layerKind === 'via') {
     return {
       color,
-      weight: isSelected ? 5 : 3,
+      fillColor: color,
+      weight: isSelected ? 3.5 : 2.5,
       opacity: 0.9,
+      fillOpacity: isSelected ? 0.35 : 0.18,
       dashArray: feature.properties.categoria === 'peatonal' ? '6 4' : undefined,
     };
   }

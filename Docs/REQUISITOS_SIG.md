@@ -1,5 +1,7 @@
 # Requisitos SIG - grupo 18
 
+> **Nota (2026-12-03):** el proyecto adopta un **esquema propio compatible con ArcGIS**; no se espera el SQL del Grupo 2. Este documento se conserva como referencia de requisitos académicos y del modelo propuesto.
+
 Auditoría: 2026-12-02. Fuentes: texto completo de `Referencias/PROYECTO DE SIG 2026.pdf` y `Referencias/Diseno-BD-SIG-UAGRM.docx` (incluidas sus tablas). No existe una rúbrica de calificación en los archivos entregados; este documento no garantiza una nota.
 
 ## Obligaciones y procedencia
@@ -24,6 +26,8 @@ El DOCX se identifica como propuesta v1.0 de Rectorado (2), 19-11-2026. Recomien
 
 Todas las entidades de datos llevan autoría `grupo_id` (18 para nuestros levantamientos), auditoría `creado_en`, `actualizado_en` y fecha de verificación donde corresponda. Clave entera local más `codigo` único: al integrar, resolver FK por código, nunca por coincidencia de ids numéricos.
 
+> **Nota de alcance (2026-12-03):** la tabla siguiente describe la propuesta común de referencia. El esquema propio del Grupo 18 usa **`MultiPolygon` para todas las capas** (`sede`, `area`, `edificio`, `punto_interes`, `via`); los accesos y senderos solo se cargan con huella poligonal real. No se convierten puntos/líneas con buffers inventados. Ver `Database/migrations/001_sig_deportivo_schema.sql`.
+
 | Tabla | Geometría y relaciones | Uso grupo 18 |
 |---|---|---|
 | grupo | id smallint 1-22; codigo, tema, contacto opcional | Autoría; no integrantes públicos |
@@ -43,7 +47,7 @@ Tipos deportivos propuestos: CANCHA_FUTBOL, CANCHA_MULTIPLE, PISTA_ATLETISMO, PI
 ## Convenciones geográficas e integración
 
 - Español, snake_case, singular; columna geom, EPSG:4326; GeoJSON longitud/latitud, Leaflet latitud/longitud al usar arrays de posiciones.
-- Polígonos MultiPolygon; líneas LineString simples; áreas y longitudes mediante geography en metros, no grados. centro debe estar dentro del polígono.
+- En el esquema propio, todas las capas son `MultiPolygon`; áreas y perímetros mediante geography en metros, no grados. La propuesta común usaba `LineString` para vías, pero se descartó para no inventar anchos.
 - Códigos únicamente mayúsculas, números y guiones. area: SEDE-TIPO+número, por ejemplo CU-CANCHA01 es una convención, no un registro creado. Coordinar numeración para evitar colisiones entre grupos.
 - CAMPUS y CU son sedes distintas en el DOCX. Sus límites y direcciones no están verificados por el documento.
 - Intercambiar shapefiles/CSV de la plantilla, resolver códigos a ids; conservar CRS .prj y codificación. Campos de area: CODIGO, TIPO, NOMBRE, SEDE, UNIDAD, MATERIAL, CAPACIDAD, ACCESO, NOTA, VERIFICADO, GRUPO. Listas separadas con punto y coma; booleanos S/N; campos shapefile de hasta 10 caracteres.

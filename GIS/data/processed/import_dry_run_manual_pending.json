@@ -1,0 +1,43 @@
+{
+  "mode": "dry-run",
+  "rows": 15,
+  "by_layer": {
+    "area": 13,
+    "edificio": 2
+  },
+  "eligible": false,
+  "error_count": 30,
+  "errors": [
+    "[survey/CAMPUS-CANCHA01] Evidencia de pertenencia confirmada ausente",
+    "[survey/CAMPUS-CANCHA01] Fecha de verificación (verified_at) ausente",
+    "[survey/CU-ESTADIO01] Evidencia de pertenencia confirmada ausente",
+    "[survey/CU-ESTADIO01] Fecha de verificación (verified_at) ausente",
+    "[survey/CU-CANCHA01] Evidencia de pertenencia confirmada ausente",
+    "[survey/CU-CANCHA01] Fecha de verificación (verified_at) ausente",
+    "[survey/CU-CANCHA02] Evidencia de pertenencia confirmada ausente",
+    "[survey/CU-CANCHA02] Fecha de verificación (verified_at) ausente",
+    "[survey/CU-CANCHA03] Evidencia de pertenencia confirmada ausente",
+    "[survey/CU-CANCHA03] Fecha de verificación (verified_at) ausente",
+    "[survey/CU-CANCHA04] Evidencia de pertenencia confirmada ausente",
+    "[survey/CU-CANCHA04] Fecha de verificación (verified_at) ausente",
+    "[survey/CU-CANCHA05] Evidencia de pertenencia confirmada ausente",
+    "[survey/CU-CANCHA05] Fecha de verificación (verified_at) ausente",
+    "[survey/CU-CANCHA06] Evidencia de pertenencia confirmada ausente",
+    "[survey/CU-CANCHA06] Fecha de verificación (verified_at) ausente",
+    "[survey/CU-CANCHA07] Evidencia de pertenencia confirmada ausente",
+    "[survey/CU-CANCHA07] Fecha de verificación (verified_at) ausente",
+    "[survey/CU-GIM01] Evidencia de pertenencia confirmada ausente",
+    "[survey/CU-GIM01] Fecha de verificación (verified_at) ausente",
+    "[survey/CU-FITNESS01] Evidencia de pertenencia confirmada ausente",
+    "[survey/CU-FITNESS01] Fecha de verificación (verified_at) ausente",
+    "[survey/CU-FITNESS02] Evidencia de pertenencia confirmada ausente",
+    "[survey/CU-FITNESS02] Fecha de verificación (verified_at) ausente",
+    "[survey/CAMPUS-POLI01] Evidencia de pertenencia confirmada ausente",
+    "[survey/CAMPUS-POLI01] Fecha de verificación (verified_at) ausente",
+    "[survey/CU-POLI01] Evidencia de pertenencia confirmada ausente",
+    "[survey/CU-POLI01] Fecha de verificación (verified_at) ausente",
+    "[survey/CAMPUS-CANCHA02] Evidencia de pertenencia confirmada ausente",
+    "[survey/CAMPUS-CANCHA02] Fecha de verificación (verified_at) ausente"
+  ],
+  "blocker": "Esquema propio pendiente de instalación en Supabase (public tiene 0 tablas; PostGIS ya está habilitado); adaptador transaccional --execute permanece bloqueado."
+}

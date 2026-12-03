@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2" xmlns:kml="http://www.opengis.net/kml/2.2" xmlns:atom="http://www.w3.org/2005/Atom">
+<Document>
+	<name>Polideportivo Facultad de Derecho.kml</name>
+	<StyleMap id="m_ylw-pushpin">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#s_ylw-pushpin</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#s_ylw-pushpin_hl</styleUrl>
+		</Pair>
+	</StyleMap>
+	<Style id="s_ylw-pushpin">
+		<IconStyle>
+			<scale>1.1</scale>
+			<Icon>
+				<href>http://maps.google.com/mapfiles/kml/pushpin/ylw-pushpin.png</href>
+			</Icon>
+			<hotSpot x="20" y="2" xunits="pixels" yunits="pixels"/>
+		</IconStyle>
+	</Style>
+	<Style id="s_ylw-pushpin_hl">
+		<IconStyle>
+			<scale>1.3</scale>
+			<Icon>
+				<href>http://maps.google.com/mapfiles/kml/pushpin/ylw-pushpin.png</href>
+			</Icon>
+			<hotSpot x="20" y="2" xunits="pixels" yunits="pixels"/>
+		</IconStyle>
+	</Style>
+	<Placemark>
+		<name>Polideportivo Facultad de Derecho</name>
+		<styleUrl>#m_ylw-pushpin</styleUrl>
+		<Polygon>
+			<tessellate>1</tessellate>
+			<outerBoundaryIs>
+				<LinearRing>
+					<coordinates>
+						-63.19262307420105,-17.77704664008826,0 -63.19268073994331,-17.77704936683043,0 -63.19272448797729,-17.77706044367027,0 -63.19276037648493,-17.77708671991977,0 -63.19277258351347,-17.77711915051773,0 -63.1927881185015,-17.77715030396605,0 -63.19280016410838,-17.77718274669737,0 -63.19280848561511,-17.77721954419311,0 -63.19283153728311,-17.77729483256205,0 -63.19283810800292,-17.77733275692131,0 -63.19283962639648,-17.77735311550288,0 -63.19284361495297,-17.77740159509153,0 -63.1928303994501,-17.77744094444533,0 -63.19280489179638,-17.77747158528569,0 -63.19277371737796,-17.77749249680395,0 -63.19274121028586,-17.77751020180453,0 -63.19268016907684,-17.77751810552333,0 -63.19263136553412,-17.7775160953998,0 -63.19258888606642,-17.77749602755276,0 -63.19256374538499,-17.77748338349426,0 -63.19253689557779,-17.77745049250314,0 -63.19252531911352,-17.7774310590808,0 -63.19251631975651,-17.77739937152669,0 -63.19250286988457,-17.77736109402032,0 -63.19249383071233,-17.77732927979922,0 -63.19248094582609,-17.77728306689858,0 -63.19246872555151,-17.77724931832368,0 -63.19246748443313,-17.77722259627148,0 -63.19246236541089,-17.77720339934779,0 -63.19245442613302,-17.77717768904593,0 -63.19247544123283,-17.7771587114148,0 -63.19248204381054,-17.77713549655694,0 -63.19249894187359,-17.77710659887287,0 -63.19252064066715,-17.77708288800051,0 -63.19254667627796,-17.77706914052069,0 -63.19258257938684,-17.77705619690913,0 -63.19262307420105,-17.77704664008826,0 
+					</coordinates>
+				</LinearRing>
+			</outerBoundaryIs>
+		</Polygon>
+		<atom:link rel="app" href="https://www.google.com/earth/about/versions/#earth-pro" title="Google Earth Pro 7.3.7.1327"></atom:link>
+	</Placemark>
+</Document>
+</kml>
