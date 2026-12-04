@@ -39,5 +39,5 @@
     "[survey/CAMPUS-CANCHA02] Evidencia de pertenencia confirmada ausente",
     "[survey/CAMPUS-CANCHA02] Fecha de verificación (verified_at) ausente"
   ],
-  "blocker": "Esquema propio pendiente de instalación en Supabase (public tiene 0 tablas; PostGIS ya está habilitado); adaptador transaccional --execute permanece bloqueado."
+  "blocker": "Digitalizacion sin evidencia verificable: no elegible para importacion hasta reunir acta, foto o documento institucional."
 }

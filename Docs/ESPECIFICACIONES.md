@@ -1,7 +1,7 @@
 # Especificaciones y tareas pendientes — SIG Deportivo UAGRM (Grupo 18)
 
-**Última actualización:** 2026-12-03
-**Rama de trabajo:** `Antony`
+**Última actualización:** 2026-12-04
+**Rama de trabajo:** `sebas`
 **Documento canónico de tareas:** este archivo
 **Documentos relacionados:** `AGENTS.md`, `MEMORIA.md`, `Docs/ESTADO_IMPLEMENTACION.md`, `Docs/PENDIENTES_ENTREGA.md`, `Docs/REQUISITOS_SIG.md`
 
@@ -38,10 +38,10 @@ Estados permitidos: `pendiente`, `en curso`, `bloqueado`, `hecho`, `descartado`.
 
 | ID | Prioridad | Tarea | Depende de | Estado |
 |---|---|---|---|---|
-| E1 | P0 | Diseñar, versionar e instalar el esquema propio PostGIS con capas poligonales compatible con ArcGIS | Definición de geometrías/atributos + autorización | borrador SQL listo; falta revisión e instalación |
+| E1 | P0 | Diseñar, versionar e instalar el esquema propio PostGIS con geometría real por capa, compatible con ArcGIS | Definición de geometrías/atributos + autorización | SQL validado e idempotente en PostGIS 16 local; falta instalación autorizada en Supabase |
 | E2 | P0 | Verificar pertenencia de las 15 instalaciones digitalizadas (Campus/CU) con evidencia | Acceso a campo/fuentes UAGRM | 15 digitalizadas; falta evidencia |
 | E3 | P0 | Completar perímetros y digitalizar accesos/senderos | E2 parcial + QGIS/ArcMap | 15 perímetros listos; accesos/senderos pendientes |
-| E4 | P0 | Implementar importación transaccional `--execute` | E1 + E3 | pendiente / bloqueado |
+| E4 | P0 | Implementar importación transaccional `--execute` | E1 + E3 | implementado y probado en PostGIS local; falta ejecución remota autorizada |
 | E5 | P0 | Validar integración real en `DATA_SOURCE=postgis` y navegador | E1 + E4 | pendiente |
 | E6 | P0 | Exportación académica definitiva y plano ArcMap/QGIS | E3 + E5 | pendiente |
 | E7 | P0 | Pruebas finales, ensayo de exposición y respaldo | E5 + E6 | pendiente |
@@ -53,7 +53,12 @@ Estados permitidos: `pendiente`, `en curso`, `bloqueado`, `hecho`, `descartado`.
 
 **Objetivo:** diseñar, versionar e instalar el esquema de datos propio del Grupo 18, sin depender del SQL del Grupo 2, para dejar de operar en `SCHEMA_PENDING`.
 
-**Decisión de geometría (2026-12-03):** **todas las capas** (`sede`, `area`, `edificio`, `punto_interes`, `via`) se almacenan como `MultiPolygon` en `EPSG:4326`, al estilo de *feature classes* poligonales de ArcGIS. Esto implica que un acceso o sendero solo puede cargarse cuando exista su huella poligonal real, digitalizada o levantada en campo. **No se convierten puntos o líneas en polígonos mediante buffers, anchos supuestos u otras geometrías inventadas.** Si una capa no tiene huella real, queda vacía.
+**Decisión de geometría (corrección 2026-12-04):** se usa un **modelo mixto** en `EPSG:4326`:
+- `sede`, `area` y `edificio` → `MultiPolygon`.
+- `punto_interes` → `Point` (entradas, extintores, servicios, seguridad).
+- `via` → `LineString` (senderos, aceras, pasillos y vías internas).
+
+**No se convierten puntos o líneas en polígonos mediante buffers, anchos supuestos u otras geometrías inventadas.** Cada capa conserva la geometría real que exige el enunciado; si no hay dato real, la capa queda vacía.
 
 **Pasos**
 
@@ -63,8 +68,9 @@ Estados permitidos: `pendiente`, `en curso`, `bloqueado`, `hecho`, `descartado`.
    - Catálogos: `tipo_area`, `tipo_punto`, `tipo_via`, `deporte`.
    - Control: versión de esquema, auditoría y procedencia/evidencia.
 2. Definir tipos geométricos y restricciones:
-   - `sede.geom`, `area.geom`, `edificio.geom`, `punto_interes.geom` y `via.geom`: `geometry(MultiPolygon, 4326)`, válido y no vacío (en `sede` se permite `NULL` hasta verificar el recinto).
-   - `via` conserva `longitud_m` como dato manual del eje y añade `area_m2`/`perimetro_m` para la huella poligonal.
+   - `sede.geom`, `area.geom`, `edificio.geom`: `geometry(MultiPolygon, 4326)`, válido y no vacío (en `sede` se permite `NULL` hasta verificar el recinto).
+   - `punto_interes.geom`: `geometry(Point, 4326)`.
+   - `via.geom`: `geometry(LineString, 4326)`; `longitud_m` se calcula con geodésica WGS84 en el pipeline.
    - Índices GiST, `codigo` único por capa, FK por `codigo`.
 3. Crear migraciones versionadas en `Database/migrations/`:
    - `001_sig_deportivo_schema.sql`: tablas, índices, restricciones, triggers y vistas (`v_leyenda`, `v_mapa`, `v_control_calidad`).
@@ -79,15 +85,16 @@ Estados permitidos: `pendiente`, `en curso`, `bloqueado`, `hecho`, `descartado`.
 
 **Criterios de aceptación**
 
-- [ ] Esquema propio versionado en el repositorio.
-- [ ] Tablas, catálogos, índices y vistas creados con autorización.
-- [ ] Todas las geometrías declaradas como `MultiPolygon(4326)`; ninguna capa convierte puntos/líneas con buffers inventados.
-- [ ] `/api/health/db` → `schema: "ready"`.
-- [ ] Endpoints de datos dejan de devolver `503 SCHEMA_PENDING`.
+- [x] Esquema propio versionado en el repositorio.
+- [x] SQL validado dos veces en un PostGIS 16 local (idempotente) con catálogos y vistas.
+- [ ] Tablas, catálogos, índices y vistas creados en Supabase con autorización.
+- [x] Geometrías mixtas declaradas: `MultiPolygon` para áreas/edificios, `Point` para puntos y `LineString` para vías.
+- [ ] `/api/health/db` → `schema: "ready"` en Supabase.
+- [ ] Endpoints de datos dejan de devolver `503 SCHEMA_PENDING` en Supabase.
 - [ ] Roles de lectura/escritura separados y documentados.
-- [ ] Repositorios del Backend alineados con el esquema propio y probados.
+- [x] Repositorios del Backend alineados con el esquema propio (incluye `sports` desde `area_deporte`).
 
-**Riesgos:** cambiar el esquema después de cargar datos exige migraciones y reprocesos. Definir primero tablas, códigos y catálogos; no mezclar candidatos pendientes con datos confirmados. La decisión “todo polígono” deja vacías las capas de accesos y senderos hasta que exista huella real; no rellenarlas con buffers.
+**Riesgos:** cambiar el esquema después de cargar datos exige migraciones y reprocesos. Definir primero tablas, códigos y catálogos; no mezclar candidatos pendientes con datos confirmados. El modelo mixto conserva puntos y líneas reales; no rellenar capas vacías con buffers.
 
 ---
 
@@ -143,14 +150,14 @@ Estados permitidos: `pendiente`, `en curso`, `bloqueado`, `hecho`, `descartado`.
 
 **Objetivo:** completar la geometría real de las instalaciones confirmadas y de la infraestructura deportiva asociada.
 
-**Estado 2026-12-03:** 15 perímetros de Campus/CU digitalizados en Google Earth Pro e importados como `pendiente` (13 `area` + 2 `edificio`, todos `MultiPolygon` válidos). Faltan accesos, senderos y la evidencia para confirmar.
+**Estado 2026-12-04:** 15 perímetros de Campus/CU digitalizados en Google Earth Pro e importados como `pendiente` (13 `area` + 2 `edificio`, `MultiPolygon` válidos; 0 confirmados). Faltan accesos/senderos con geometría real y la evidencia para confirmar. La reconciliación con OSM está en `GIS/data/review/digitized/osm_reconciliation_report.md`.
 
 **Alcance mínimo**
 
 - **`area`:** canchas abiertas, pistas, piscinas, canchas múltiples; `MultiPolygon` válido.
 - **`edificio`:** coliseos, gimnasios y centros deportivos techados; `MultiPolygon`; `uso=deportivo`.
-- **`punto_interes`:** entradas, rampas, gradas, sanitarios, bebederos, extintores, salidas de emergencia; `MultiPolygon` con la huella real del elemento. Si no hay huella, no se digitaliza.
-- **`via`:** senderos peatonales, accesos vehiculares y vías internas reales; `MultiPolygon` con el ancho/área real. No convertir una pista deportiva en sendero ni inventar un buffer.
+- **`punto_interes`:** entradas, rampas, gradas, sanitarios, bebederos, extintores y salidas de emergencia; `Point` con coordenada real. No se inventan superficies para puntos.
+- **`via`:** senderos peatonales, accesos vehiculares y vías internas reales; `LineString` con el eje real y `longitud_m` geodésica. No convertir una pista deportiva en sendero ni inventar un ancho/buffer.
 
 **Procedimiento**
 
@@ -165,7 +172,7 @@ Estados permitidos: `pendiente`, `en curso`, `bloqueado`, `hecho`, `descartado`.
 
 **Criterios de aceptación**
 
-- [ ] Geometrías confirmadas en `EPSG:4326`, válidas y todas como `MultiPolygon`.
+- [ ] Geometrías confirmadas en `EPSG:4326`, válidas y del tipo correcto por capa (`MultiPolygon`, `Point` o `LineString`).
 - [ ] Códigos únicos y estables; `grupo_id=18`.
 - [ ] Atributos verificados (nombre, sede, tipo, material, acceso, uso, evidencia, fecha).
 - [ ] `Polygon → MultiPolygon` preserva agujeros.
@@ -192,7 +199,9 @@ Estados permitidos: `pendiente`, `en curso`, `bloqueado`, `hecho`, `descartado`.
 7. Convertir geometría con `ST_GeomFromGeoJSON`/`ST_SetSRID`; validar `ST_IsValid`; calcular `area_m2`/`longitud_m` en metros.
 8. Persistir procedencia/evidencia de forma atómica (manifiesto o tabla según contrato).
 9. Registrar un resumen de la importación (filas por capa, errores, códigos) sin secretos.
-10. Mantener `--execute` bloqueado si falta esquema o autorización; el mensaje debe ser explícito.
+10. Mantener `--execute` bloqueado si falta esquema o autorización; el mensaje debe ser explícito. La implementación exige `DATABASE_URL` y `SIG_ALLOW_DB_WRITE=1`, y falla antes de abrir transacción si el dry-run tiene errores.
+
+**Estado 2026-12-04:** implementado en `GIS/scripts/import_data.py` y probado contra un PostGIS 16 local: dos ejecuciones idempotentes (4 filas por capa), `area_deporte` con deportes, `longitud_m` en vías, rollback total ante FK inexistente y registro en `carga`. La ejecución contra Supabase sigue bloqueada por falta de autorización.
 
 **Pruebas obligatorias**
 
@@ -206,11 +215,12 @@ Estados permitidos: `pendiente`, `en curso`, `bloqueado`, `hecho`, `descartado`.
 
 **Criterios de aceptación**
 
-- [ ] `--execute` implementado y probado con autorización.
-- [ ] Importación idempotente y transaccional.
-- [ ] Solo datos confirmados; nunca candidatos pendientes.
-- [ ] Procedencia y evidencia conservadas.
-- [ ] Sin secretos en logs.
+- [x] `--execute` implementado y probado en PostGIS local (sin escritura remota).
+- [x] Importación idempotente y transaccional (rollback verificado).
+- [x] Solo datos confirmados; nunca candidatos pendientes.
+- [x] Procedencia y evidencia conservadas en `carga` y en las tablas.
+- [x] Sin secretos en logs (solo se usa `DATABASE_URL` del entorno).
+- [ ] Ejecución contra Supabase con autorización expresa.
 
 **Riesgos:** el esquema propio puede cambiar durante el diseño; no ejecutar cargas reales hasta congelar tablas y catálogos. La escritura remota requiere autorización expresa y rol adecuado.
 
@@ -349,7 +359,7 @@ Las estimaciones son orientativas, no mediciones. La verificación de campo es e
 | Riesgo | Impacto | Mitigación |
 |---|---|---|
 | Cambios de esquema durante la carga | Bloquea E1/E4/E5 | Congelar tablas/catálogos antes de cargar; versionar migraciones |
-| Definición de geometrías incompleta | Datos mal modelados | Todas las capas son MultiPolygon; exigir huella real y no inventar buffers |
+| Definición de geometrías incompleta | Datos mal modelados | Modelo mixto por capa; exigir geometría real y no inventar buffers |
 | Sin acceso a campo/fuentes | Bloquea E2/E3 | Usar fuentes institucionales; documentar cobertura y limitaciones |
 | Geometrías imprecisas | Datos no defendibles | Validar, comparar con imagen/levantamiento y registrar fuente |
 | Esquema real difiere del asumido | API/importador fallan | Revisar SQL antes de codificar; adaptar con pruebas |
@@ -384,4 +394,4 @@ La entrega se considera defendible cuando:
 | Fecha | Hito | Evidencia |
 |---|---|---|
 | 2026-12-03 | Documento de especificaciones creado | Este archivo |
-|  |  |  |
+| 2026-12-04 | Modelo mixto, SQL validado en PostGIS 16 local, `--execute` probado, reconciliación OSM y pruebas en verde | `GIS/tests` 13 passed; Backend 7 passed; Frontend 6 passed; `osm_reconciliation_report.md` |

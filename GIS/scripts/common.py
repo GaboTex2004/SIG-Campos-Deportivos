@@ -22,14 +22,18 @@ DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 VALID_STATUSES = {"pendiente", "confirmado", "descartado"}
 VALID_ENTITY_TYPES = {"area", "edificio", "punto_interes", "via"}
-# Decisión 2026-12-03: todas las capas confirmadas son polígonos.
-# Los candidatos OSM pendientes pueden conservar Point/LineString como referencia,
-# pero no se confirman ni se exportan sin una huella poligonal real.
+# Modelo mixto (corrección 2026-12-04): cada capa conserva la geometría real
+# que exige el enunciado y el diseño de BD.
+#   * area / edificio -> MultiPolygon (huella real, sin buffers)
+#   * punto_interes   -> Point      (entradas, extintores, servicios)
+#   * via             -> LineString (senderos y vías internas)
+# Nunca se convierte un punto o una línea en polígono con buffers o anchos
+# inventados.
 EXPECTED_GEOM_TYPES = {
     "area": {"MultiPolygon", "Polygon"},
     "edificio": {"MultiPolygon", "Polygon"},
-    "punto_interes": {"MultiPolygon", "Polygon"},
-    "via": {"MultiPolygon", "Polygon"},
+    "punto_interes": {"Point"},
+    "via": {"LineString"},
 }
 
 ACCEPTED_EPSG4326_CRS = {

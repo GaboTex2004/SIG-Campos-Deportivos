@@ -16,6 +16,8 @@ REQUIRED_SCHEMA_TABLES = (
     "tipo_area",
     "tipo_punto",
     "tipo_via",
+    "deporte",
+    "area_deporte",
 )
 
 

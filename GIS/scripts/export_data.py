@@ -31,6 +31,7 @@ LAYER_SPECS = {
             "MATERIAL",
             "CAPACIDAD",
             "ACCESO",
+            "AREA_M2",
             "NOTA",
             "VERIFICADO",
             "GRUPO",
@@ -47,13 +48,14 @@ LAYER_SPECS = {
             "USO",
             "PISOS",
             "ASCENSOR",
+            "AREA_M2",
             "DESCRIP",
             "GRUPO",
         ],
     },
     "punto_interes": {
         "filename": "puntos_interes",
-        "geom_type": "MultiPolygon",
+        "geom_type": "Point",
         "fields": [
             "CODIGO",
             "TIPO",
@@ -72,7 +74,7 @@ LAYER_SPECS = {
     },
     "via": {
         "filename": "vias",
-        "geom_type": "MultiPolygon",
+        "geom_type": "LineString",
         "fields": [
             "CODIGO",
             "TIPO",
@@ -81,6 +83,7 @@ LAYER_SPECS = {
             "SUPERFICIE",
             "TECHADO",
             "ACCESIBLE",
+            "LONGITUD",
             "VERIFICADO",
             "GRUPO",
         ],
@@ -123,6 +126,7 @@ def _row_for_layer(layer: str, feature: dict) -> dict:
             "MATERIAL": n.get("material"),
             "CAPACIDAD": n.get("capacidad"),
             "ACCESO": n.get("acceso"),
+            "AREA_M2": n.get("area_m2"),
             "NOTA": nota,
             "VERIFICADO": verificado,
             "GRUPO": 18,
@@ -136,6 +140,7 @@ def _row_for_layer(layer: str, feature: dict) -> dict:
             "USO": n.get("uso") or "deportivo",
             "PISOS": n.get("pisos"),
             "ASCENSOR": _bool_sn(n.get("ascensor")),
+            "AREA_M2": n.get("area_m2"),
             "DESCRIP": nota,
             "GRUPO": 18,
         }
@@ -168,6 +173,7 @@ def _row_for_layer(layer: str, feature: dict) -> dict:
             "SUPERFICIE": n.get("material"),
             "TECHADO": _bool_sn(n.get("techado")),
             "ACCESIBLE": _bool_sn(n.get("accesible")),
+            "LONGITUD": n.get("longitud_m"),
             "VERIFICADO": verificado,
             "GRUPO": 18,
         }

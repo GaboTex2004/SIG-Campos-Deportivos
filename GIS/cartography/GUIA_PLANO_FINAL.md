@@ -16,8 +16,8 @@ docker compose run --rm gis python scripts/export_data.py --layer all --format a
 Archivos generados en `GIS/cartography/exports/` (cuando existan registros confirmados):
 - `areas.shp` (`.shp`, `.shx`, `.dbf`, `.prj`, `.cpg`) + `areas.csv` + `areas.geojson` — **Campos deportivos abiertos** (MultiPolygon).
 - `edificios.shp` + `edificios.csv` + `edificios.geojson` — **Coliseos y gimnasios techados** (MultiPolygon).
-- `puntos_interes.shp` + `puntos_interes.csv` + `puntos_interes.geojson` — **Entradas y servicios verificados** (MultiPolygon con huella real).
-- `vias.shp` + `vias.csv` + `vias.geojson` — **Senderos y vías de acceso** (MultiPolygon con ancho/área real).
+- `puntos_interes.shp` + `puntos_interes.csv` + `puntos_interes.geojson` — **Entradas y servicios verificados** (Point).
+- `vias.shp` + `vias.csv` + `vias.geojson` — **Senderos y vías de acceso** (LineString con longitud real).
 - `export_provenance.json` — Trazabilidad, SHA-256 de fuente OSM y evidencias.
 
 ## 2. Sistema de referencia y simbología del esquema propio

@@ -8,7 +8,7 @@
       "id": "CAMPUS-CANCHA01",
       "properties": {
         "record_id": "survey/CAMPUS-CANCHA01",
-        "status": "confirmado",
+        "status": "pendiente",
         "entity_type": "area",
         "codigo": "CAMPUS-CANCHA01",
         "nombre": "Cancha de Fútbol Campus",
@@ -17,9 +17,9 @@
         "material": null,
         "acceso": null,
         "uso": null,
-        "evidence": "Digitalización Google Earth Pro (Grupo 18), 2026-12-03; pertenencia declarada por el Grupo 18.",
-        "verified_at": "2026-12-03",
-        "notes": "Digitalizado por Grupo 18 en Google Earth Pro; perfil de cancha de fútbol del Campus. Archivo KML: Cancha de Futbol Campus.kml. Coincidencia OSM solo referencial: way/310183794 (la cercanía o coincidencia espacial no prueba pertenencia). Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
+        "evidence": null,
+        "verified_at": null,
+        "notes": "Digitalizado por Grupo 18 en Google Earth Pro; perfil de cancha de fútbol del Campus. Archivo KML: Cancha de Futbol Campus.kml. Coincidencia OSM solo referencial: way/310183794 (la cercanía o coincidencia espacial no prueba pertenencia). Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
         "reviewer": "g18-google-earth",
         "osm_origin": null,
         "osm_candidato_coincidente": "way/310183794",
@@ -27,7 +27,10 @@
         "fuente": "google_earth_satelite",
         "archivo_origen": "Cancha de Futbol Campus.kml",
         "declaracion_grupo": "El Grupo 18 declara que las 15 instalaciones mapeadas en Campus y Módulos pertenecen a la UAGRM y que el conjunto está completo (2026-12-03).",
-        "estado_evidencia": "fuente_digitalizacion_grupo18"
+        "estado_evidencia": "fuente_digitalizacion_grupo18",
+        "sports": [
+          "soccer"
+        ]
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -116,7 +119,7 @@
       "id": "CU-ESTADIO01",
       "properties": {
         "record_id": "survey/CU-ESTADIO01",
-        "status": "confirmado",
+        "status": "pendiente",
         "entity_type": "area",
         "codigo": "CU-ESTADIO01",
         "nombre": "Cancha de Fútbol Estadio Universitario",
@@ -125,9 +128,9 @@
         "material": null,
         "acceso": null,
         "uso": null,
-        "evidence": "Digitalización Google Earth Pro (Grupo 18), 2026-12-03; pertenencia declarada por el Grupo 18.",
-        "verified_at": "2026-12-03",
-        "notes": "Huella digitalizada del estadio; el punto OSM node/4062511758 se usa solo como referencia. Archivo KML: Cancha de Futbol Estadio Universitario.kml. Coincidencia OSM solo referencial: way/250692718 (la cercanía o coincidencia espacial no prueba pertenencia). Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
+        "evidence": null,
+        "verified_at": null,
+        "notes": "Huella digitalizada del estadio; el punto OSM node/4062511758 se usa solo como referencia. Archivo KML: Cancha de Futbol Estadio Universitario.kml. Coincidencia OSM solo referencial: way/250692718 (la cercanía o coincidencia espacial no prueba pertenencia). Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
         "reviewer": "g18-google-earth",
         "osm_origin": "node/4062511758",
         "osm_candidato_coincidente": "way/250692718",
@@ -135,7 +138,10 @@
         "fuente": "google_earth_satelite",
         "archivo_origen": "Cancha de Futbol Estadio Universitario.kml",
         "declaracion_grupo": "El Grupo 18 declara que las 15 instalaciones mapeadas en Campus y Módulos pertenecen a la UAGRM y que el conjunto está completo (2026-12-03).",
-        "estado_evidencia": "fuente_digitalizacion_grupo18"
+        "estado_evidencia": "fuente_digitalizacion_grupo18",
+        "sports": [
+          "soccer"
+        ]
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -240,7 +246,7 @@
       "id": "CU-CANCHA01",
       "properties": {
         "record_id": "survey/CU-CANCHA01",
-        "status": "confirmado",
+        "status": "pendiente",
         "entity_type": "area",
         "codigo": "CU-CANCHA01",
         "nombre": "Cancha de Futsal Arriba del Parqueo 2",
@@ -249,9 +255,9 @@
         "material": null,
         "acceso": null,
         "uso": null,
-        "evidence": "Digitalización Google Earth Pro (Grupo 18), 2026-12-03; pertenencia declarada por el Grupo 18.",
-        "verified_at": "2026-12-03",
-        "notes": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Cancha de futsal Arriba del Parqueo 2.kml. Coincidencia OSM solo referencial: way/1210825969 (la cercanía o coincidencia espacial no prueba pertenencia). Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
+        "evidence": null,
+        "verified_at": null,
+        "notes": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Cancha de futsal Arriba del Parqueo 2.kml. Coincidencia OSM solo referencial: way/1210825969 (la cercanía o coincidencia espacial no prueba pertenencia). Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
         "reviewer": "g18-google-earth",
         "osm_origin": null,
         "osm_candidato_coincidente": "way/1210825969",
@@ -259,7 +265,10 @@
         "fuente": "google_earth_satelite",
         "archivo_origen": "Cancha de futsal Arriba del Parqueo 2.kml",
         "declaracion_grupo": "El Grupo 18 declara que las 15 instalaciones mapeadas en Campus y Módulos pertenecen a la UAGRM y que el conjunto está completo (2026-12-03).",
-        "estado_evidencia": "fuente_digitalizacion_grupo18"
+        "estado_evidencia": "fuente_digitalizacion_grupo18",
+        "sports": [
+          "futsal"
+        ]
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -296,7 +305,7 @@
       "id": "CU-CANCHA02",
       "properties": {
         "record_id": "survey/CU-CANCHA02",
-        "status": "confirmado",
+        "status": "pendiente",
         "entity_type": "area",
         "codigo": "CU-CANCHA02",
         "nombre": "Cancha de Fútbol Sala Arriba del Parqueo 1",
@@ -305,9 +314,9 @@
         "material": null,
         "acceso": null,
         "uso": null,
-        "evidence": "Digitalización Google Earth Pro (Grupo 18), 2026-12-03; pertenencia declarada por el Grupo 18.",
-        "verified_at": "2026-12-03",
-        "notes": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Cancha Futbol Sala arriba del parqueo 1.kml. Coincidencia OSM solo referencial: way/1210825968 (la cercanía o coincidencia espacial no prueba pertenencia). Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
+        "evidence": null,
+        "verified_at": null,
+        "notes": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Cancha Futbol Sala arriba del parqueo 1.kml. Coincidencia OSM solo referencial: way/1210825968 (la cercanía o coincidencia espacial no prueba pertenencia). Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
         "reviewer": "g18-google-earth",
         "osm_origin": null,
         "osm_candidato_coincidente": "way/1210825968",
@@ -315,7 +324,10 @@
         "fuente": "google_earth_satelite",
         "archivo_origen": "Cancha Futbol Sala arriba del parqueo 1.kml",
         "declaracion_grupo": "El Grupo 18 declara que las 15 instalaciones mapeadas en Campus y Módulos pertenecen a la UAGRM y que el conjunto está completo (2026-12-03).",
-        "estado_evidencia": "fuente_digitalizacion_grupo18"
+        "estado_evidencia": "fuente_digitalizacion_grupo18",
+        "sports": [
+          "futsal"
+        ]
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -352,7 +364,7 @@
       "id": "CU-CANCHA03",
       "properties": {
         "record_id": "survey/CU-CANCHA03",
-        "status": "confirmado",
+        "status": "pendiente",
         "entity_type": "area",
         "codigo": "CU-CANCHA03",
         "nombre": "Cancha Polifuncional de Futsal y Básquetbol",
@@ -361,9 +373,9 @@
         "material": null,
         "acceso": null,
         "uso": null,
-        "evidence": "Digitalización Google Earth Pro (Grupo 18), 2026-12-03; pertenencia declarada por el Grupo 18.",
-        "verified_at": "2026-12-03",
-        "notes": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Cancha Polifuncional de Futsal y Basketball.kml. Coincidencia OSM solo referencial: way/1210825959 (la cercanía o coincidencia espacial no prueba pertenencia). Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
+        "evidence": null,
+        "verified_at": null,
+        "notes": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Cancha Polifuncional de Futsal y Basketball.kml. Coincidencia OSM solo referencial: way/1210825959 (la cercanía o coincidencia espacial no prueba pertenencia). Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
         "reviewer": "g18-google-earth",
         "osm_origin": null,
         "osm_candidato_coincidente": "way/1210825959",
@@ -371,7 +383,11 @@
         "fuente": "google_earth_satelite",
         "archivo_origen": "Cancha Polifuncional de Futsal y Basketball.kml",
         "declaracion_grupo": "El Grupo 18 declara que las 15 instalaciones mapeadas en Campus y Módulos pertenecen a la UAGRM y que el conjunto está completo (2026-12-03).",
-        "estado_evidencia": "fuente_digitalizacion_grupo18"
+        "estado_evidencia": "fuente_digitalizacion_grupo18",
+        "sports": [
+          "futsal",
+          "basketball"
+        ]
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -412,7 +428,7 @@
       "id": "CU-CANCHA04",
       "properties": {
         "record_id": "survey/CU-CANCHA04",
-        "status": "confirmado",
+        "status": "pendiente",
         "entity_type": "area",
         "codigo": "CU-CANCHA04",
         "nombre": "Cancha Polifuncional de Futsal y Básquetbol (2)",
@@ -421,9 +437,9 @@
         "material": null,
         "acceso": null,
         "uso": null,
-        "evidence": "Digitalización Google Earth Pro (Grupo 18), 2026-12-03; pertenencia declarada por el Grupo 18.",
-        "verified_at": "2026-12-03",
-        "notes": "Digitalizado por Grupo 18 en Google Earth Pro; segunda cancha polifuncional. Archivo KML: Cancha Polifuncional de Futsal y de basketball.kml. Coincidencia OSM solo referencial: way/1210826005 (la cercanía o coincidencia espacial no prueba pertenencia). Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
+        "evidence": null,
+        "verified_at": null,
+        "notes": "Digitalizado por Grupo 18 en Google Earth Pro; segunda cancha polifuncional. Archivo KML: Cancha Polifuncional de Futsal y de basketball.kml. Coincidencia OSM solo referencial: way/1210826005 (la cercanía o coincidencia espacial no prueba pertenencia). Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
         "reviewer": "g18-google-earth",
         "osm_origin": null,
         "osm_candidato_coincidente": "way/1210826005",
@@ -431,7 +447,11 @@
         "fuente": "google_earth_satelite",
         "archivo_origen": "Cancha Polifuncional de Futsal y de basketball.kml",
         "declaracion_grupo": "El Grupo 18 declara que las 15 instalaciones mapeadas en Campus y Módulos pertenecen a la UAGRM y que el conjunto está completo (2026-12-03).",
-        "estado_evidencia": "fuente_digitalizacion_grupo18"
+        "estado_evidencia": "fuente_digitalizacion_grupo18",
+        "sports": [
+          "futsal",
+          "basketball"
+        ]
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -468,7 +488,7 @@
       "id": "CU-CANCHA05",
       "properties": {
         "record_id": "survey/CU-CANCHA05",
-        "status": "confirmado",
+        "status": "pendiente",
         "entity_type": "area",
         "codigo": "CU-CANCHA05",
         "nombre": "Cancha Sintética Facultad de Contaduría Pública",
@@ -477,9 +497,9 @@
         "material": "cesped_sintetico",
         "acceso": null,
         "uso": null,
-        "evidence": "Digitalización Google Earth Pro (Grupo 18), 2026-12-03; pertenencia declarada por el Grupo 18.",
-        "verified_at": "2026-12-03",
-        "notes": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Cancha Sintetica FAcultad de Contaduria Publica.kml. Coincidencia OSM solo referencial: way/315893186 (la cercanía o coincidencia espacial no prueba pertenencia). Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
+        "evidence": null,
+        "verified_at": null,
+        "notes": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Cancha Sintetica FAcultad de Contaduria Publica.kml. Coincidencia OSM solo referencial: way/315893186 (la cercanía o coincidencia espacial no prueba pertenencia). Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
         "reviewer": "g18-google-earth",
         "osm_origin": null,
         "osm_candidato_coincidente": "way/315893186",
@@ -487,7 +507,10 @@
         "fuente": "google_earth_satelite",
         "archivo_origen": "Cancha Sintetica FAcultad de Contaduria Publica.kml",
         "declaracion_grupo": "El Grupo 18 declara que las 15 instalaciones mapeadas en Campus y Módulos pertenecen a la UAGRM y que el conjunto está completo (2026-12-03).",
-        "estado_evidencia": "fuente_digitalizacion_grupo18"
+        "estado_evidencia": "fuente_digitalizacion_grupo18",
+        "sports": [
+          "soccer"
+        ]
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -540,7 +563,7 @@
       "id": "CU-CANCHA06",
       "properties": {
         "record_id": "survey/CU-CANCHA06",
-        "status": "confirmado",
+        "status": "pendiente",
         "entity_type": "area",
         "codigo": "CU-CANCHA06",
         "nombre": "Cancha Sintética Facultad de Tecnología",
@@ -549,9 +572,9 @@
         "material": "cesped_sintetico",
         "acceso": null,
         "uso": null,
-        "evidence": "Digitalización Google Earth Pro (Grupo 18), 2026-12-03; pertenencia declarada por el Grupo 18.",
-        "verified_at": "2026-12-03",
-        "notes": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Cancha Sintetica Facultad de Tecnologia.kml. Coincidencia OSM solo referencial: way/250729700 (la cercanía o coincidencia espacial no prueba pertenencia). Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
+        "evidence": null,
+        "verified_at": null,
+        "notes": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Cancha Sintetica Facultad de Tecnologia.kml. Coincidencia OSM solo referencial: way/250729700 (la cercanía o coincidencia espacial no prueba pertenencia). Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
         "reviewer": "g18-google-earth",
         "osm_origin": null,
         "osm_candidato_coincidente": "way/250729700",
@@ -559,7 +582,10 @@
         "fuente": "google_earth_satelite",
         "archivo_origen": "Cancha Sintetica Facultad de Tecnologia.kml",
         "declaracion_grupo": "El Grupo 18 declara que las 15 instalaciones mapeadas en Campus y Módulos pertenecen a la UAGRM y que el conjunto está completo (2026-12-03).",
-        "estado_evidencia": "fuente_digitalizacion_grupo18"
+        "estado_evidencia": "fuente_digitalizacion_grupo18",
+        "sports": [
+          "soccer"
+        ]
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -596,7 +622,7 @@
       "id": "CU-CANCHA07",
       "properties": {
         "record_id": "survey/CU-CANCHA07",
-        "status": "confirmado",
+        "status": "pendiente",
         "entity_type": "area",
         "codigo": "CU-CANCHA07",
         "nombre": "Cancha Sintética Facultad de Veterinaria",
@@ -605,9 +631,9 @@
         "material": "cesped_sintetico",
         "acceso": null,
         "uso": null,
-        "evidence": "Digitalización Google Earth Pro (Grupo 18), 2026-12-03; pertenencia declarada por el Grupo 18.",
-        "verified_at": "2026-12-03",
-        "notes": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Cancha Sintetica Facultad Veterinaria.kml. Coincidencia OSM solo referencial: way/576077688 (la cercanía o coincidencia espacial no prueba pertenencia). Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
+        "evidence": null,
+        "verified_at": null,
+        "notes": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Cancha Sintetica Facultad Veterinaria.kml. Coincidencia OSM solo referencial: way/576077688 (la cercanía o coincidencia espacial no prueba pertenencia). Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
         "reviewer": "g18-google-earth",
         "osm_origin": null,
         "osm_candidato_coincidente": "way/576077688",
@@ -615,7 +641,10 @@
         "fuente": "google_earth_satelite",
         "archivo_origen": "Cancha Sintetica Facultad Veterinaria.kml",
         "declaracion_grupo": "El Grupo 18 declara que las 15 instalaciones mapeadas en Campus y Módulos pertenecen a la UAGRM y que el conjunto está completo (2026-12-03).",
-        "estado_evidencia": "fuente_digitalizacion_grupo18"
+        "estado_evidencia": "fuente_digitalizacion_grupo18",
+        "sports": [
+          "soccer"
+        ]
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -652,7 +681,7 @@
       "id": "CU-GIM01",
       "properties": {
         "record_id": "survey/CU-GIM01",
-        "status": "confirmado",
+        "status": "pendiente",
         "entity_type": "edificio",
         "codigo": "CU-GIM01",
         "nombre": "Gimnasio Universitario",
@@ -661,9 +690,9 @@
         "material": null,
         "acceso": null,
         "uso": "deportivo",
-        "evidence": "Digitalización Google Earth Pro (Grupo 18), 2026-12-03; pertenencia declarada por el Grupo 18.",
-        "verified_at": "2026-12-03",
-        "notes": "Digitalizado por Grupo 18; huella del gimnasio. Archivo KML: Gimnasio universitario.kml. Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
+        "evidence": null,
+        "verified_at": null,
+        "notes": "Digitalizado por Grupo 18; huella del gimnasio. Archivo KML: Gimnasio universitario.kml. Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
         "reviewer": "g18-google-earth",
         "osm_origin": null,
         "osm_candidato_coincidente": null,
@@ -671,7 +700,10 @@
         "fuente": "google_earth_satelite",
         "archivo_origen": "Gimnasio universitario.kml",
         "declaracion_grupo": "El Grupo 18 declara que las 15 instalaciones mapeadas en Campus y Módulos pertenecen a la UAGRM y que el conjunto está completo (2026-12-03).",
-        "estado_evidencia": "fuente_digitalizacion_grupo18"
+        "estado_evidencia": "fuente_digitalizacion_grupo18",
+        "sports": [
+          "fitness"
+        ]
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -716,7 +748,7 @@
       "id": "CU-FITNESS01",
       "properties": {
         "record_id": "survey/CU-FITNESS01",
-        "status": "confirmado",
+        "status": "pendiente",
         "entity_type": "area",
         "codigo": "CU-FITNESS01",
         "nombre": "Parque de Calistenia",
@@ -725,9 +757,9 @@
         "material": null,
         "acceso": null,
         "uso": null,
-        "evidence": "Digitalización Google Earth Pro (Grupo 18), 2026-12-03; pertenencia declarada por el Grupo 18.",
-        "verified_at": "2026-12-03",
-        "notes": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Parque de Calistenia.kml. Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
+        "evidence": null,
+        "verified_at": null,
+        "notes": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Parque de Calistenia.kml. Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
         "reviewer": "g18-google-earth",
         "osm_origin": null,
         "osm_candidato_coincidente": null,
@@ -735,7 +767,10 @@
         "fuente": "google_earth_satelite",
         "archivo_origen": "Parque de Calistenia.kml",
         "declaracion_grupo": "El Grupo 18 declara que las 15 instalaciones mapeadas en Campus y Módulos pertenecen a la UAGRM y que el conjunto está completo (2026-12-03).",
-        "estado_evidencia": "fuente_digitalizacion_grupo18"
+        "estado_evidencia": "fuente_digitalizacion_grupo18",
+        "sports": [
+          "fitness"
+        ]
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -772,7 +807,7 @@
       "id": "CU-FITNESS02",
       "properties": {
         "record_id": "survey/CU-FITNESS02",
-        "status": "confirmado",
+        "status": "pendiente",
         "entity_type": "area",
         "codigo": "CU-FITNESS02",
         "nombre": "Parque de Calistenia 2",
@@ -781,9 +816,9 @@
         "material": null,
         "acceso": null,
         "uso": null,
-        "evidence": "Digitalización Google Earth Pro (Grupo 18), 2026-12-03; pertenencia declarada por el Grupo 18.",
-        "verified_at": "2026-12-03",
-        "notes": "Digitalizado por Grupo 18 en Google Earth Pro; segunda estación de calistenia. Archivo KML: Parque de Calistenia2.kml. Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
+        "evidence": null,
+        "verified_at": null,
+        "notes": "Digitalizado por Grupo 18 en Google Earth Pro; segunda estación de calistenia. Archivo KML: Parque de Calistenia2.kml. Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
         "reviewer": "g18-google-earth",
         "osm_origin": null,
         "osm_candidato_coincidente": null,
@@ -791,7 +826,10 @@
         "fuente": "google_earth_satelite",
         "archivo_origen": "Parque de Calistenia2.kml",
         "declaracion_grupo": "El Grupo 18 declara que las 15 instalaciones mapeadas en Campus y Módulos pertenecen a la UAGRM y que el conjunto está completo (2026-12-03).",
-        "estado_evidencia": "fuente_digitalizacion_grupo18"
+        "estado_evidencia": "fuente_digitalizacion_grupo18",
+        "sports": [
+          "fitness"
+        ]
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -860,7 +898,7 @@
       "id": "CAMPUS-POLI01",
       "properties": {
         "record_id": "survey/CAMPUS-POLI01",
-        "status": "confirmado",
+        "status": "pendiente",
         "entity_type": "area",
         "codigo": "CAMPUS-POLI01",
         "nombre": "Polideportivo Facultad de Derecho",
@@ -869,9 +907,9 @@
         "material": null,
         "acceso": null,
         "uso": null,
-        "evidence": "Digitalización Google Earth Pro (Grupo 18), 2026-12-03; pertenencia declarada por el Grupo 18.",
-        "verified_at": "2026-12-03",
-        "notes": "Digitalizado por Grupo 18; clasificación provisional como área/centro deportivo. Confirmar si es edificio techado. Archivo KML: Polideportivo Facultad de Derecho.kml. Coincidencia OSM solo referencial: way/310141580 (la cercanía o coincidencia espacial no prueba pertenencia). OSM way/310141580 figura como 'Cancha Municipal' con operator=gobierno; el Grupo 18 declara que este polígono corresponde al Polideportivo de la Facultad de Derecho. Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
+        "evidence": null,
+        "verified_at": null,
+        "notes": "Digitalizado por Grupo 18; clasificación provisional como área/centro deportivo. Confirmar si es edificio techado. Archivo KML: Polideportivo Facultad de Derecho.kml. Coincidencia OSM solo referencial: way/310141580 (la cercanía o coincidencia espacial no prueba pertenencia). OSM way/310141580 figura como 'Cancha Municipal' con operator=gobierno; el Grupo 18 declara que este polígono corresponde al Polideportivo de la Facultad de Derecho. Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
         "reviewer": "g18-google-earth",
         "osm_origin": null,
         "osm_candidato_coincidente": "way/310141580",
@@ -880,7 +918,10 @@
         "archivo_origen": "Polideportivo Facultad de Derecho.kml",
         "osm_coincidencia_nota": "OSM way/310141580 figura como 'Cancha Municipal' con operator=gobierno; confirmar pertenencia UAGRM antes de publicar.",
         "declaracion_grupo": "El Grupo 18 declara que las 15 instalaciones mapeadas en Campus y Módulos pertenecen a la UAGRM y que el conjunto está completo (2026-12-03).",
-        "estado_evidencia": "fuente_digitalizacion_grupo18"
+        "estado_evidencia": "fuente_digitalizacion_grupo18",
+        "sports": [
+          "multi"
+        ]
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -1045,7 +1086,7 @@
       "id": "CU-POLI01",
       "properties": {
         "record_id": "survey/CU-POLI01",
-        "status": "confirmado",
+        "status": "pendiente",
         "entity_type": "edificio",
         "codigo": "CU-POLI01",
         "nombre": "Polideportivo UAGRM",
@@ -1054,9 +1095,9 @@
         "material": null,
         "acceso": null,
         "uso": "deportivo",
-        "evidence": "Digitalización Google Earth Pro (Grupo 18), 2026-12-03; pertenencia declarada por el Grupo 18.",
-        "verified_at": "2026-12-03",
-        "notes": "Digitalizado por Grupo 18; clasificación provisional como edificio/coliseo. Confirmar si es área abierta. Archivo KML: Polideportivo UAGRM.kml. Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
+        "evidence": null,
+        "verified_at": null,
+        "notes": "Digitalizado por Grupo 18; clasificación provisional como edificio/coliseo. Confirmar si es área abierta. Archivo KML: Polideportivo UAGRM.kml. Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
         "reviewer": "g18-google-earth",
         "osm_origin": null,
         "osm_candidato_coincidente": null,
@@ -1064,7 +1105,10 @@
         "fuente": "google_earth_satelite",
         "archivo_origen": "Polideportivo UAGRM.kml",
         "declaracion_grupo": "El Grupo 18 declara que las 15 instalaciones mapeadas en Campus y Módulos pertenecen a la UAGRM y que el conjunto está completo (2026-12-03).",
-        "estado_evidencia": "fuente_digitalizacion_grupo18"
+        "estado_evidencia": "fuente_digitalizacion_grupo18",
+        "sports": [
+          "multi"
+        ]
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -1129,7 +1173,7 @@
       "id": "CAMPUS-CANCHA02",
       "properties": {
         "record_id": "survey/CAMPUS-CANCHA02",
-        "status": "confirmado",
+        "status": "pendiente",
         "entity_type": "area",
         "codigo": "CAMPUS-CANCHA02",
         "nombre": "Polideportivo — Cancha de Fútbol Sala — Marcelo Quiroga",
@@ -1138,9 +1182,9 @@
         "material": null,
         "acceso": null,
         "uso": null,
-        "evidence": "Digitalización Google Earth Pro (Grupo 18), 2026-12-03; pertenencia declarada por el Grupo 18.",
-        "verified_at": "2026-12-03",
-        "notes": "Digitalizado por Grupo 18; cancha de fútbol sala dentro del polideportivo. Archivo KML: Polideportivo-Cancha de Futbol sala- Marcelo Quiroga.kml. Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
+        "evidence": null,
+        "verified_at": null,
+        "notes": "Digitalizado por Grupo 18; cancha de fútbol sala dentro del polideportivo. Archivo KML: Polideportivo-Cancha de Futbol sala- Marcelo Quiroga.kml. Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
         "reviewer": "g18-google-earth",
         "osm_origin": null,
         "osm_candidato_coincidente": null,
@@ -1148,7 +1192,10 @@
         "fuente": "google_earth_satelite",
         "archivo_origen": "Polideportivo-Cancha de Futbol sala- Marcelo Quiroga.kml",
         "declaracion_grupo": "El Grupo 18 declara que las 15 instalaciones mapeadas en Campus y Módulos pertenecen a la UAGRM y que el conjunto está completo (2026-12-03).",
-        "estado_evidencia": "fuente_digitalizacion_grupo18"
+        "estado_evidencia": "fuente_digitalizacion_grupo18",
+        "sports": [
+          "futsal"
+        ]
       },
       "geometry": {
         "type": "MultiPolygon",

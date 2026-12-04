@@ -32574,7 +32574,7 @@
         "_review": {
           "status": "pendiente",
           "candidate": false,
-          "entity_type": "area",
+          "entity_type": "via",
           "evidence": null,
           "verified_at": null,
           "notes": null,
@@ -32625,7 +32625,7 @@
         "_review": {
           "status": "pendiente",
           "candidate": false,
-          "entity_type": "area",
+          "entity_type": "punto_interes",
           "evidence": null,
           "verified_at": null,
           "notes": null,
@@ -32664,7 +32664,7 @@
         "_review": {
           "status": "pendiente",
           "candidate": true,
-          "entity_type": "area",
+          "entity_type": "punto_interes",
           "evidence": null,
           "verified_at": null,
           "notes": null,
@@ -32707,7 +32707,7 @@
         "_review": {
           "status": "pendiente",
           "candidate": false,
-          "entity_type": "area",
+          "entity_type": "punto_interes",
           "evidence": null,
           "verified_at": null,
           "notes": null,
@@ -32745,7 +32745,7 @@
         "_review": {
           "status": "pendiente",
           "candidate": false,
-          "entity_type": "area",
+          "entity_type": "punto_interes",
           "evidence": null,
           "verified_at": null,
           "notes": null,
@@ -32785,7 +32785,7 @@
         "_review": {
           "status": "pendiente",
           "candidate": false,
-          "entity_type": "area",
+          "entity_type": "punto_interes",
           "evidence": null,
           "verified_at": null,
           "notes": null,
@@ -32825,7 +32825,7 @@
         "_review": {
           "status": "pendiente",
           "candidate": false,
-          "entity_type": "area",
+          "entity_type": "punto_interes",
           "evidence": null,
           "verified_at": null,
           "notes": null,
@@ -32862,7 +32862,7 @@
         "_review": {
           "status": "pendiente",
           "candidate": false,
-          "entity_type": "area",
+          "entity_type": "punto_interes",
           "evidence": null,
           "verified_at": null,
           "notes": null,
@@ -32895,7 +32895,7 @@
         "@id": "survey/CAMPUS-CANCHA01",
         "name": "Cancha de Fútbol Campus",
         "_review": {
-          "status": "confirmado",
+          "status": "pendiente",
           "candidate": true,
           "entity_type": "area",
           "codigo": "CAMPUS-CANCHA01",
@@ -32909,15 +32909,17 @@
           "ascensor": null,
           "accesible": null,
           "techado": null,
-          "evidence": "Digitalización Google Earth Pro (Grupo 18), 2026-12-03",
-          "verified_at": "2026-12-03",
-          "notes": "Digitalizado por Grupo 18 en Google Earth Pro; perfil de cancha de fútbol del Campus. Archivo KML: Cancha de Futbol Campus.kml. Coincidencia OSM solo referencial: way/310183794 (la cercanía o coincidencia espacial no prueba pertenencia). Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
+          "evidence": null,
+          "verified_at": null,
+          "notes": "Digitalizado por Grupo 18 en Google Earth Pro; perfil de cancha de fútbol del Campus. Archivo KML: Cancha de Futbol Campus.kml. Coincidencia OSM solo referencial: way/310183794 (la cercanía o coincidencia espacial no prueba pertenencia). Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
           "reviewer": "g18-google-earth",
           "osm_origin": null,
           "source_type": "manual_survey",
           "geometry_source": "data/review/digitized/survey_CAMPUS-CANCHA01.geojson",
-          "reason": "Digitalizado por Grupo 18 en Google Earth Pro; perfil de cancha de fútbol del Campus. Archivo KML: Cancha de Futbol Campus.kml. Coincidencia OSM solo referencial: way/310183794 (la cercanía o coincidencia espacial no prueba pertenencia). Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
-          "sports": [],
+          "reason": "Digitalizado por Grupo 18 en Google Earth Pro; perfil de cancha de fútbol del Campus. Archivo KML: Cancha de Futbol Campus.kml. Coincidencia OSM solo referencial: way/310183794 (la cercanía o coincidencia espacial no prueba pertenencia). Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
+          "sports": [
+            "soccer"
+          ],
           "original_tags": {}
         }
       },
@@ -33010,7 +33012,7 @@
         "@id": "survey/CU-ESTADIO01",
         "name": "Cancha de Fútbol Estadio Universitario",
         "_review": {
-          "status": "confirmado",
+          "status": "pendiente",
           "candidate": true,
           "entity_type": "area",
           "codigo": "CU-ESTADIO01",
@@ -33024,15 +33026,17 @@
           "ascensor": null,
           "accesible": null,
           "techado": null,
-          "evidence": "Digitalización Google Earth Pro (Grupo 18), 2026-12-03",
-          "verified_at": "2026-12-03",
-          "notes": "Huella digitalizada del estadio; el punto OSM node/4062511758 se usa solo como referencia. Archivo KML: Cancha de Futbol Estadio Universitario.kml. Coincidencia OSM solo referencial: way/250692718 (la cercanía o coincidencia espacial no prueba pertenencia). Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
+          "evidence": null,
+          "verified_at": null,
+          "notes": "Huella digitalizada del estadio; el punto OSM node/4062511758 se usa solo como referencia. Archivo KML: Cancha de Futbol Estadio Universitario.kml. Coincidencia OSM solo referencial: way/250692718 (la cercanía o coincidencia espacial no prueba pertenencia). Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
           "reviewer": "g18-google-earth",
           "osm_origin": "node/4062511758",
           "source_type": "manual_survey",
           "geometry_source": "data/review/digitized/survey_CU-ESTADIO01.geojson",
-          "reason": "Huella digitalizada del estadio; el punto OSM node/4062511758 se usa solo como referencia. Archivo KML: Cancha de Futbol Estadio Universitario.kml. Coincidencia OSM solo referencial: way/250692718 (la cercanía o coincidencia espacial no prueba pertenencia). Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
-          "sports": [],
+          "reason": "Huella digitalizada del estadio; el punto OSM node/4062511758 se usa solo como referencia. Archivo KML: Cancha de Futbol Estadio Universitario.kml. Coincidencia OSM solo referencial: way/250692718 (la cercanía o coincidencia espacial no prueba pertenencia). Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
+          "sports": [
+            "soccer"
+          ],
           "original_tags": {}
         }
       },
@@ -33141,7 +33145,7 @@
         "@id": "survey/CU-CANCHA01",
         "name": "Cancha de Futsal Arriba del Parqueo 2",
         "_review": {
-          "status": "confirmado",
+          "status": "pendiente",
           "candidate": true,
           "entity_type": "area",
           "codigo": "CU-CANCHA01",
@@ -33155,15 +33159,17 @@
           "ascensor": null,
           "accesible": null,
           "techado": null,
-          "evidence": "Digitalización Google Earth Pro (Grupo 18), 2026-12-03",
-          "verified_at": "2026-12-03",
-          "notes": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Cancha de futsal Arriba del Parqueo 2.kml. Coincidencia OSM solo referencial: way/1210825969 (la cercanía o coincidencia espacial no prueba pertenencia). Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
+          "evidence": null,
+          "verified_at": null,
+          "notes": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Cancha de futsal Arriba del Parqueo 2.kml. Coincidencia OSM solo referencial: way/1210825969 (la cercanía o coincidencia espacial no prueba pertenencia). Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
           "reviewer": "g18-google-earth",
           "osm_origin": null,
           "source_type": "manual_survey",
           "geometry_source": "data/review/digitized/survey_CU-CANCHA01.geojson",
-          "reason": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Cancha de futsal Arriba del Parqueo 2.kml. Coincidencia OSM solo referencial: way/1210825969 (la cercanía o coincidencia espacial no prueba pertenencia). Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
-          "sports": [],
+          "reason": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Cancha de futsal Arriba del Parqueo 2.kml. Coincidencia OSM solo referencial: way/1210825969 (la cercanía o coincidencia espacial no prueba pertenencia). Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
+          "sports": [
+            "futsal"
+          ],
           "original_tags": {}
         }
       },
@@ -33204,7 +33210,7 @@
         "@id": "survey/CU-CANCHA02",
         "name": "Cancha de Fútbol Sala Arriba del Parqueo 1",
         "_review": {
-          "status": "confirmado",
+          "status": "pendiente",
           "candidate": true,
           "entity_type": "area",
           "codigo": "CU-CANCHA02",
@@ -33218,15 +33224,17 @@
           "ascensor": null,
           "accesible": null,
           "techado": null,
-          "evidence": "Digitalización Google Earth Pro (Grupo 18), 2026-12-03",
-          "verified_at": "2026-12-03",
-          "notes": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Cancha Futbol Sala arriba del parqueo 1.kml. Coincidencia OSM solo referencial: way/1210825968 (la cercanía o coincidencia espacial no prueba pertenencia). Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
+          "evidence": null,
+          "verified_at": null,
+          "notes": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Cancha Futbol Sala arriba del parqueo 1.kml. Coincidencia OSM solo referencial: way/1210825968 (la cercanía o coincidencia espacial no prueba pertenencia). Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
           "reviewer": "g18-google-earth",
           "osm_origin": null,
           "source_type": "manual_survey",
           "geometry_source": "data/review/digitized/survey_CU-CANCHA02.geojson",
-          "reason": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Cancha Futbol Sala arriba del parqueo 1.kml. Coincidencia OSM solo referencial: way/1210825968 (la cercanía o coincidencia espacial no prueba pertenencia). Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
-          "sports": [],
+          "reason": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Cancha Futbol Sala arriba del parqueo 1.kml. Coincidencia OSM solo referencial: way/1210825968 (la cercanía o coincidencia espacial no prueba pertenencia). Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
+          "sports": [
+            "futsal"
+          ],
           "original_tags": {}
         }
       },
@@ -33267,7 +33275,7 @@
         "@id": "survey/CU-CANCHA03",
         "name": "Cancha Polifuncional de Futsal y Básquetbol",
         "_review": {
-          "status": "confirmado",
+          "status": "pendiente",
           "candidate": true,
           "entity_type": "area",
           "codigo": "CU-CANCHA03",
@@ -33281,15 +33289,18 @@
           "ascensor": null,
           "accesible": null,
           "techado": null,
-          "evidence": "Digitalización Google Earth Pro (Grupo 18), 2026-12-03",
-          "verified_at": "2026-12-03",
-          "notes": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Cancha Polifuncional de Futsal y Basketball.kml. Coincidencia OSM solo referencial: way/1210825959 (la cercanía o coincidencia espacial no prueba pertenencia). Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
+          "evidence": null,
+          "verified_at": null,
+          "notes": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Cancha Polifuncional de Futsal y Basketball.kml. Coincidencia OSM solo referencial: way/1210825959 (la cercanía o coincidencia espacial no prueba pertenencia). Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
           "reviewer": "g18-google-earth",
           "osm_origin": null,
           "source_type": "manual_survey",
           "geometry_source": "data/review/digitized/survey_CU-CANCHA03.geojson",
-          "reason": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Cancha Polifuncional de Futsal y Basketball.kml. Coincidencia OSM solo referencial: way/1210825959 (la cercanía o coincidencia espacial no prueba pertenencia). Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
-          "sports": [],
+          "reason": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Cancha Polifuncional de Futsal y Basketball.kml. Coincidencia OSM solo referencial: way/1210825959 (la cercanía o coincidencia espacial no prueba pertenencia). Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
+          "sports": [
+            "futsal",
+            "basketball"
+          ],
           "original_tags": {}
         }
       },
@@ -33334,7 +33345,7 @@
         "@id": "survey/CU-CANCHA04",
         "name": "Cancha Polifuncional de Futsal y Básquetbol (2)",
         "_review": {
-          "status": "confirmado",
+          "status": "pendiente",
           "candidate": true,
           "entity_type": "area",
           "codigo": "CU-CANCHA04",
@@ -33348,15 +33359,18 @@
           "ascensor": null,
           "accesible": null,
           "techado": null,
-          "evidence": "Digitalización Google Earth Pro (Grupo 18), 2026-12-03",
-          "verified_at": "2026-12-03",
-          "notes": "Digitalizado por Grupo 18 en Google Earth Pro; segunda cancha polifuncional. Archivo KML: Cancha Polifuncional de Futsal y de basketball.kml. Coincidencia OSM solo referencial: way/1210826005 (la cercanía o coincidencia espacial no prueba pertenencia). Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
+          "evidence": null,
+          "verified_at": null,
+          "notes": "Digitalizado por Grupo 18 en Google Earth Pro; segunda cancha polifuncional. Archivo KML: Cancha Polifuncional de Futsal y de basketball.kml. Coincidencia OSM solo referencial: way/1210826005 (la cercanía o coincidencia espacial no prueba pertenencia). Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
           "reviewer": "g18-google-earth",
           "osm_origin": null,
           "source_type": "manual_survey",
           "geometry_source": "data/review/digitized/survey_CU-CANCHA04.geojson",
-          "reason": "Digitalizado por Grupo 18 en Google Earth Pro; segunda cancha polifuncional. Archivo KML: Cancha Polifuncional de Futsal y de basketball.kml. Coincidencia OSM solo referencial: way/1210826005 (la cercanía o coincidencia espacial no prueba pertenencia). Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
-          "sports": [],
+          "reason": "Digitalizado por Grupo 18 en Google Earth Pro; segunda cancha polifuncional. Archivo KML: Cancha Polifuncional de Futsal y de basketball.kml. Coincidencia OSM solo referencial: way/1210826005 (la cercanía o coincidencia espacial no prueba pertenencia). Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
+          "sports": [
+            "futsal",
+            "basketball"
+          ],
           "original_tags": {}
         }
       },
@@ -33397,7 +33411,7 @@
         "@id": "survey/CU-CANCHA05",
         "name": "Cancha Sintética Facultad de Contaduría Pública",
         "_review": {
-          "status": "confirmado",
+          "status": "pendiente",
           "candidate": true,
           "entity_type": "area",
           "codigo": "CU-CANCHA05",
@@ -33411,15 +33425,17 @@
           "ascensor": null,
           "accesible": null,
           "techado": null,
-          "evidence": "Digitalización Google Earth Pro (Grupo 18), 2026-12-03",
-          "verified_at": "2026-12-03",
-          "notes": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Cancha Sintetica FAcultad de Contaduria Publica.kml. Coincidencia OSM solo referencial: way/315893186 (la cercanía o coincidencia espacial no prueba pertenencia). Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
+          "evidence": null,
+          "verified_at": null,
+          "notes": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Cancha Sintetica FAcultad de Contaduria Publica.kml. Coincidencia OSM solo referencial: way/315893186 (la cercanía o coincidencia espacial no prueba pertenencia). Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
           "reviewer": "g18-google-earth",
           "osm_origin": null,
           "source_type": "manual_survey",
           "geometry_source": "data/review/digitized/survey_CU-CANCHA05.geojson",
-          "reason": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Cancha Sintetica FAcultad de Contaduria Publica.kml. Coincidencia OSM solo referencial: way/315893186 (la cercanía o coincidencia espacial no prueba pertenencia). Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
-          "sports": [],
+          "reason": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Cancha Sintetica FAcultad de Contaduria Publica.kml. Coincidencia OSM solo referencial: way/315893186 (la cercanía o coincidencia espacial no prueba pertenencia). Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
+          "sports": [
+            "soccer"
+          ],
           "original_tags": {}
         }
       },
@@ -33476,7 +33492,7 @@
         "@id": "survey/CU-CANCHA06",
         "name": "Cancha Sintética Facultad de Tecnología",
         "_review": {
-          "status": "confirmado",
+          "status": "pendiente",
           "candidate": true,
           "entity_type": "area",
           "codigo": "CU-CANCHA06",
@@ -33490,15 +33506,17 @@
           "ascensor": null,
           "accesible": null,
           "techado": null,
-          "evidence": "Digitalización Google Earth Pro (Grupo 18), 2026-12-03",
-          "verified_at": "2026-12-03",
-          "notes": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Cancha Sintetica Facultad de Tecnologia.kml. Coincidencia OSM solo referencial: way/250729700 (la cercanía o coincidencia espacial no prueba pertenencia). Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
+          "evidence": null,
+          "verified_at": null,
+          "notes": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Cancha Sintetica Facultad de Tecnologia.kml. Coincidencia OSM solo referencial: way/250729700 (la cercanía o coincidencia espacial no prueba pertenencia). Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
           "reviewer": "g18-google-earth",
           "osm_origin": null,
           "source_type": "manual_survey",
           "geometry_source": "data/review/digitized/survey_CU-CANCHA06.geojson",
-          "reason": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Cancha Sintetica Facultad de Tecnologia.kml. Coincidencia OSM solo referencial: way/250729700 (la cercanía o coincidencia espacial no prueba pertenencia). Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
-          "sports": [],
+          "reason": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Cancha Sintetica Facultad de Tecnologia.kml. Coincidencia OSM solo referencial: way/250729700 (la cercanía o coincidencia espacial no prueba pertenencia). Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
+          "sports": [
+            "soccer"
+          ],
           "original_tags": {}
         }
       },
@@ -33539,7 +33557,7 @@
         "@id": "survey/CU-CANCHA07",
         "name": "Cancha Sintética Facultad de Veterinaria",
         "_review": {
-          "status": "confirmado",
+          "status": "pendiente",
           "candidate": true,
           "entity_type": "area",
           "codigo": "CU-CANCHA07",
@@ -33553,15 +33571,17 @@
           "ascensor": null,
           "accesible": null,
           "techado": null,
-          "evidence": "Digitalización Google Earth Pro (Grupo 18), 2026-12-03",
-          "verified_at": "2026-12-03",
-          "notes": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Cancha Sintetica Facultad Veterinaria.kml. Coincidencia OSM solo referencial: way/576077688 (la cercanía o coincidencia espacial no prueba pertenencia). Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
+          "evidence": null,
+          "verified_at": null,
+          "notes": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Cancha Sintetica Facultad Veterinaria.kml. Coincidencia OSM solo referencial: way/576077688 (la cercanía o coincidencia espacial no prueba pertenencia). Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
           "reviewer": "g18-google-earth",
           "osm_origin": null,
           "source_type": "manual_survey",
           "geometry_source": "data/review/digitized/survey_CU-CANCHA07.geojson",
-          "reason": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Cancha Sintetica Facultad Veterinaria.kml. Coincidencia OSM solo referencial: way/576077688 (la cercanía o coincidencia espacial no prueba pertenencia). Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
-          "sports": [],
+          "reason": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Cancha Sintetica Facultad Veterinaria.kml. Coincidencia OSM solo referencial: way/576077688 (la cercanía o coincidencia espacial no prueba pertenencia). Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
+          "sports": [
+            "soccer"
+          ],
           "original_tags": {}
         }
       },
@@ -33602,7 +33622,7 @@
         "@id": "survey/CU-GIM01",
         "name": "Gimnasio Universitario",
         "_review": {
-          "status": "confirmado",
+          "status": "pendiente",
           "candidate": true,
           "entity_type": "edificio",
           "codigo": "CU-GIM01",
@@ -33616,15 +33636,17 @@
           "ascensor": null,
           "accesible": null,
           "techado": null,
-          "evidence": "Digitalización Google Earth Pro (Grupo 18), 2026-12-03",
-          "verified_at": "2026-12-03",
-          "notes": "Digitalizado por Grupo 18; huella del gimnasio. Archivo KML: Gimnasio universitario.kml. Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
+          "evidence": null,
+          "verified_at": null,
+          "notes": "Digitalizado por Grupo 18; huella del gimnasio. Archivo KML: Gimnasio universitario.kml. Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
           "reviewer": "g18-google-earth",
           "osm_origin": null,
           "source_type": "manual_survey",
           "geometry_source": "data/review/digitized/survey_CU-GIM01.geojson",
-          "reason": "Digitalizado por Grupo 18; huella del gimnasio. Archivo KML: Gimnasio universitario.kml. Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
-          "sports": [],
+          "reason": "Digitalizado por Grupo 18; huella del gimnasio. Archivo KML: Gimnasio universitario.kml. Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
+          "sports": [
+            "fitness"
+          ],
           "original_tags": {}
         }
       },
@@ -33673,7 +33695,7 @@
         "@id": "survey/CU-FITNESS01",
         "name": "Parque de Calistenia",
         "_review": {
-          "status": "confirmado",
+          "status": "pendiente",
           "candidate": true,
           "entity_type": "area",
           "codigo": "CU-FITNESS01",
@@ -33687,15 +33709,17 @@
           "ascensor": null,
           "accesible": null,
           "techado": null,
-          "evidence": "Digitalización Google Earth Pro (Grupo 18), 2026-12-03",
-          "verified_at": "2026-12-03",
-          "notes": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Parque de Calistenia.kml. Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
+          "evidence": null,
+          "verified_at": null,
+          "notes": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Parque de Calistenia.kml. Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
           "reviewer": "g18-google-earth",
           "osm_origin": null,
           "source_type": "manual_survey",
           "geometry_source": "data/review/digitized/survey_CU-FITNESS01.geojson",
-          "reason": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Parque de Calistenia.kml. Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
-          "sports": [],
+          "reason": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Parque de Calistenia.kml. Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
+          "sports": [
+            "fitness"
+          ],
           "original_tags": {}
         }
       },
@@ -33736,7 +33760,7 @@
         "@id": "survey/CU-FITNESS02",
         "name": "Parque de Calistenia 2",
         "_review": {
-          "status": "confirmado",
+          "status": "pendiente",
           "candidate": true,
           "entity_type": "area",
           "codigo": "CU-FITNESS02",
@@ -33750,15 +33774,17 @@
           "ascensor": null,
           "accesible": null,
           "techado": null,
-          "evidence": "Digitalización Google Earth Pro (Grupo 18), 2026-12-03",
-          "verified_at": "2026-12-03",
-          "notes": "Digitalizado por Grupo 18 en Google Earth Pro; segunda estación de calistenia. Archivo KML: Parque de Calistenia2.kml. Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
+          "evidence": null,
+          "verified_at": null,
+          "notes": "Digitalizado por Grupo 18 en Google Earth Pro; segunda estación de calistenia. Archivo KML: Parque de Calistenia2.kml. Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
           "reviewer": "g18-google-earth",
           "osm_origin": null,
           "source_type": "manual_survey",
           "geometry_source": "data/review/digitized/survey_CU-FITNESS02.geojson",
-          "reason": "Digitalizado por Grupo 18 en Google Earth Pro; segunda estación de calistenia. Archivo KML: Parque de Calistenia2.kml. Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
-          "sports": [],
+          "reason": "Digitalizado por Grupo 18 en Google Earth Pro; segunda estación de calistenia. Archivo KML: Parque de Calistenia2.kml. Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
+          "sports": [
+            "fitness"
+          ],
           "original_tags": {}
         }
       },
@@ -33831,7 +33857,7 @@
         "@id": "survey/CAMPUS-POLI01",
         "name": "Polideportivo Facultad de Derecho",
         "_review": {
-          "status": "confirmado",
+          "status": "pendiente",
           "candidate": true,
           "entity_type": "area",
           "codigo": "CAMPUS-POLI01",
@@ -33845,15 +33871,17 @@
           "ascensor": null,
           "accesible": null,
           "techado": null,
-          "evidence": "Digitalización Google Earth Pro (Grupo 18), 2026-12-03",
-          "verified_at": "2026-12-03",
-          "notes": "Digitalizado por Grupo 18; clasificación provisional como área/centro deportivo. Confirmar si es edificio techado. Archivo KML: Polideportivo Facultad de Derecho.kml. Coincidencia OSM solo referencial: way/310141580 (la cercanía o coincidencia espacial no prueba pertenencia). OSM way/310141580 figura como 'Cancha Municipal' con operator=gobierno; el Grupo 18 declara que este polígono corresponde al Polideportivo de la Facultad de Derecho. Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
+          "evidence": null,
+          "verified_at": null,
+          "notes": "Digitalizado por Grupo 18; clasificación provisional como área/centro deportivo. Confirmar si es edificio techado. Archivo KML: Polideportivo Facultad de Derecho.kml. Coincidencia OSM solo referencial: way/310141580 (la cercanía o coincidencia espacial no prueba pertenencia). OSM way/310141580 figura como 'Cancha Municipal' con operator=gobierno; el Grupo 18 declara que este polígono corresponde al Polideportivo de la Facultad de Derecho. Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
           "reviewer": "g18-google-earth",
           "osm_origin": null,
           "source_type": "manual_survey",
           "geometry_source": "data/review/digitized/survey_CAMPUS-POLI01.geojson",
-          "reason": "Digitalizado por Grupo 18; clasificación provisional como área/centro deportivo. Confirmar si es edificio techado. Archivo KML: Polideportivo Facultad de Derecho.kml. Coincidencia OSM solo referencial: way/310141580 (la cercanía o coincidencia espacial no prueba pertenencia). OSM way/310141580 figura como 'Cancha Municipal' con operator=gobierno; el Grupo 18 declara que este polígono corresponde al Polideportivo de la Facultad de Derecho. Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
-          "sports": [],
+          "reason": "Digitalizado por Grupo 18; clasificación provisional como área/centro deportivo. Confirmar si es edificio techado. Archivo KML: Polideportivo Facultad de Derecho.kml. Coincidencia OSM solo referencial: way/310141580 (la cercanía o coincidencia espacial no prueba pertenencia). OSM way/310141580 figura como 'Cancha Municipal' con operator=gobierno; el Grupo 18 declara que este polígono corresponde al Polideportivo de la Facultad de Derecho. Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
+          "sports": [
+            "multi"
+          ],
           "original_tags": {}
         }
       },
@@ -34022,7 +34050,7 @@
         "@id": "survey/CU-POLI01",
         "name": "Polideportivo UAGRM",
         "_review": {
-          "status": "confirmado",
+          "status": "pendiente",
           "candidate": true,
           "entity_type": "edificio",
           "codigo": "CU-POLI01",
@@ -34036,15 +34064,17 @@
           "ascensor": null,
           "accesible": null,
           "techado": null,
-          "evidence": "Digitalización Google Earth Pro (Grupo 18), 2026-12-03",
-          "verified_at": "2026-12-03",
-          "notes": "Digitalizado por Grupo 18; clasificación provisional como edificio/coliseo. Confirmar si es área abierta. Archivo KML: Polideportivo UAGRM.kml. Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
+          "evidence": null,
+          "verified_at": null,
+          "notes": "Digitalizado por Grupo 18; clasificación provisional como edificio/coliseo. Confirmar si es área abierta. Archivo KML: Polideportivo UAGRM.kml. Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
           "reviewer": "g18-google-earth",
           "osm_origin": null,
           "source_type": "manual_survey",
           "geometry_source": "data/review/digitized/survey_CU-POLI01.geojson",
-          "reason": "Digitalizado por Grupo 18; clasificación provisional como edificio/coliseo. Confirmar si es área abierta. Archivo KML: Polideportivo UAGRM.kml. Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
-          "sports": [],
+          "reason": "Digitalizado por Grupo 18; clasificación provisional como edificio/coliseo. Confirmar si es área abierta. Archivo KML: Polideportivo UAGRM.kml. Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
+          "sports": [
+            "multi"
+          ],
           "original_tags": {}
         }
       },
@@ -34113,7 +34143,7 @@
         "@id": "survey/CAMPUS-CANCHA02",
         "name": "Polideportivo — Cancha de Fútbol Sala — Marcelo Quiroga",
         "_review": {
-          "status": "confirmado",
+          "status": "pendiente",
           "candidate": true,
           "entity_type": "area",
           "codigo": "CAMPUS-CANCHA02",
@@ -34127,15 +34157,17 @@
           "ascensor": null,
           "accesible": null,
           "techado": null,
-          "evidence": "Digitalización Google Earth Pro (Grupo 18), 2026-12-03",
-          "verified_at": "2026-12-03",
-          "notes": "Digitalizado por Grupo 18; cancha de fútbol sala dentro del polideportivo. Archivo KML: Polideportivo-Cancha de Futbol sala- Marcelo Quiroga.kml. Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
+          "evidence": null,
+          "verified_at": null,
+          "notes": "Digitalizado por Grupo 18; cancha de fútbol sala dentro del polideportivo. Archivo KML: Polideportivo-Cancha de Futbol sala- Marcelo Quiroga.kml. Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
           "reviewer": "g18-google-earth",
           "osm_origin": null,
           "source_type": "manual_survey",
           "geometry_source": "data/review/digitized/survey_CAMPUS-CANCHA02.geojson",
-          "reason": "Digitalizado por Grupo 18; cancha de fútbol sala dentro del polideportivo. Archivo KML: Polideportivo-Cancha de Futbol sala- Marcelo Quiroga.kml. Confirmado por el Grupo 18 el 2026-12-03. Fuente: digitalización en Google Earth Pro; no se exige acta ni foto de campo.",
-          "sports": [],
+          "reason": "Digitalizado por Grupo 18; cancha de fútbol sala dentro del polideportivo. Archivo KML: Polideportivo-Cancha de Futbol sala- Marcelo Quiroga.kml. Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
+          "sports": [
+            "futsal"
+          ],
           "original_tags": {}
         }
       },

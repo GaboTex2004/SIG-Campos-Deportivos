@@ -4,7 +4,7 @@
 Docentes, estudiantes y visitantes de la **Universidad Autónoma Gabriel René Moreno (UAGRM)** necesitan ubicar con precisión las canchas abiertas, coliseos, gimnasios, accesos y senderos deportivos en sus distintos recintos universitarios (Campus Universitario, Ciudadela Universitaria, El Vallecito y demás sedes). Actualmente esa información está dispersa y no existe un inventario georreferenciado unificado ni un plano temático actualizado.
 
 ## ¿Qué es un SIG?
-Un **Sistema de Información Geográfica (SIG)** es un conjunto de datos georreferenciados, software y procedimientos que permite capturar, almacenar, validar, analizar y visualizar elementos del mundo real (polígonos de canchas, coliseos, accesos y senderos) vinculados a sus atributos técnicos (nombre, sede, deporte, material, superficie real en metros cuadrados). El esquema propio guarda todas las capas como polígonos.
+Un **Sistema de Información Geográfica (SIG)** es un conjunto de datos georreferenciados, software y procedimientos que permite capturar, almacenar, validar, analizar y visualizar elementos del mundo real (polígonos de canchas, coliseos, accesos y senderos) vinculados a sus atributos técnicos (nombre, sede, deporte, material, superficie real en metros cuadrados). El esquema propio usa geometría real por capa: `MultiPolygon` en áreas/edificios, `Point` en puntos de interés y `LineString` en vías.
 
 ## ¿Qué estamos desarrollando?
 Para la materia **Sistemas de Información Geográfica (INF442-SA, Grupo 18)** desarrollamos dos entregables integrados:

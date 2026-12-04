@@ -1,22 +1,37 @@
-﻿record_id,osm_name,osm_leisure,osm_sport,osm_geom_type,candidate,status,entity_type,codigo,nombre,sede,tipo,material,acceso,evidence,verified_at,notes,reviewer,osm_origin,geometry_file,grupo_id
-node/4062511758,Estadio Universitario,stadium,multi,Point,S,pendiente,area,,Estadio Universitario,,,,,,,,,node/4062511758,,18
-way/310141580,Cancha Municipal,sports_centre,soccer;basketball;volleyball,Polygon,N,pendiente,area,,Cancha Municipal,,,,,,,,,way/310141580,,18
-way/381412492,Cancha Polifuncional,pitch,soccer;basketball;multi,Polygon,N,pendiente,area,,Cancha Polifuncional,,,,,,,,,way/381412492,,18
-way/396403219,Complejo Gilberto Menacho,sports_centre,multi,Polygon,N,pendiente,area,,Complejo Gilberto Menacho,,,,,,,,,way/396403219,,18
-way/397184414,Club de Tenis Santa Cruz,sports_centre,,Polygon,N,pendiente,area,,Club de Tenis Santa Cruz,,,,,,,,,way/397184414,,18
-way/404539215,Cancha Polifuncional Barrio Faremafu,pitch,multi,Polygon,N,pendiente,area,,Cancha Polifuncional Barrio Faremafu,,,,,,,,,way/404539215,,18
-way/437658592,Megatlon by Premier Fitness Club,sports_centre,,Polygon,N,pendiente,area,,Megatlon by Premier Fitness Club,,,,,,,,,way/437658592,,18
-way/440415614,McGym,sports_centre,,Polygon,N,pendiente,area,,McGym,,,,,,,,,way/440415614,,18
-way/441481462,Planet Center Gym,sports_centre,,Polygon,N,pendiente,area,,Planet Center Gym,,,,,,,,,way/441481462,,18
-way/442476030,Reyes Club Atletico,sports_centre,,Polygon,N,pendiente,area,,Reyes Club Atletico,,,,,,,,,way/442476030,,18
-way/442482719,Nitro Gym,sports_centre,,Polygon,N,pendiente,area,,Nitro Gym,,,,,,,,,way/442482719,,18
-way/442485088,Body,sports_centre,,Polygon,N,pendiente,area,,Body,,,,,,,,,way/442485088,,18
-way/442840380,Fitness Good Life,sports_centre,fitness,Polygon,N,pendiente,area,,Fitness Good Life,,,,,,,,,way/442840380,,18
-way/1296733173,Show Gol Santa Cruz,pitch,soccer,Polygon,N,pendiente,area,,Show Gol Santa Cruz,,,,,,,,,way/1296733173,,18
-way/1361965077,Plaza Comité Cívico Femenino,swimming_pool,,Polygon,N,pendiente,area,,Plaza Comité Cívico Femenino,,,,,,,,,way/1361965077,,18
-way/1564712163,Top Pádel Equipetrol,sports_centre,,Polygon,N,pendiente,area,,Top Pádel Equipetrol,,,,,,,,,way/1564712163,,18
-node/1847356987,Club de Tenis Santa Cruz,sports_centre,,Point,N,pendiente,area,,Club de Tenis Santa Cruz,,,,,,,,,node/1847356987,,18
-node/4399781798,Zumba,sports_centre,,Point,N,pendiente,area,,Zumba,,,,,,,,,node/4399781798,,18
-node/4401381764,Televentas Panama Gym,sports_centre,,Point,N,pendiente,area,,Televentas Panama Gym,,,,,,,,,node/4401381764,,18
-node/4405104917,Sportfitness Gym,sports_centre,,Point,N,pendiente,area,,Sportfitness Gym,,,,,,,,,node/4405104917,,18
-node/12513799501,Gym Fit Sport,fitness_station,,Point,N,pendiente,area,,Gym Fit Sport,,,,,,,,,node/12513799501,,18
+﻿record_id,osm_name,osm_leisure,osm_sport,osm_geom_type,candidate,status,entity_type,codigo,nombre,sede,tipo,material,acceso,sports,evidence,verified_at,notes,reviewer,osm_origin,geometry_file,grupo_id
+node/4062511758,Estadio Universitario,stadium,multi,Point,S,pendiente,punto_interes,,Estadio Universitario,,,,,multi,,,,,node/4062511758,,18
+survey/CAMPUS-CANCHA01,Cancha de Fútbol Campus,,,MultiPolygon,S,pendiente,area,,Cancha de Fútbol Campus,,,,,,,,,,survey/CAMPUS-CANCHA01,,18
+survey/CU-ESTADIO01,Cancha de Fútbol Estadio Universitario,,,MultiPolygon,S,pendiente,area,,Cancha de Fútbol Estadio Universitario,,,,,,,,,,survey/CU-ESTADIO01,,18
+survey/CU-CANCHA01,Cancha de Futsal Arriba del Parqueo 2,,,MultiPolygon,S,pendiente,area,,Cancha de Futsal Arriba del Parqueo 2,,,,,,,,,,survey/CU-CANCHA01,,18
+survey/CU-CANCHA02,Cancha de Fútbol Sala Arriba del Parqueo 1,,,MultiPolygon,S,pendiente,area,,Cancha de Fútbol Sala Arriba del Parqueo 1,,,,,,,,,,survey/CU-CANCHA02,,18
+survey/CU-CANCHA03,Cancha Polifuncional de Futsal y Básquetbol,,,MultiPolygon,S,pendiente,area,,Cancha Polifuncional de Futsal y Básquetbol,,,,,,,,,,survey/CU-CANCHA03,,18
+survey/CU-CANCHA04,Cancha Polifuncional de Futsal y Básquetbol (2),,,MultiPolygon,S,pendiente,area,,Cancha Polifuncional de Futsal y Básquetbol (2),,,,,,,,,,survey/CU-CANCHA04,,18
+survey/CU-CANCHA05,Cancha Sintética Facultad de Contaduría Pública,,,MultiPolygon,S,pendiente,area,,Cancha Sintética Facultad de Contaduría Pública,,,,,,,,,,survey/CU-CANCHA05,,18
+survey/CU-CANCHA06,Cancha Sintética Facultad de Tecnología,,,MultiPolygon,S,pendiente,area,,Cancha Sintética Facultad de Tecnología,,,,,,,,,,survey/CU-CANCHA06,,18
+survey/CU-CANCHA07,Cancha Sintética Facultad de Veterinaria,,,MultiPolygon,S,pendiente,area,,Cancha Sintética Facultad de Veterinaria,,,,,,,,,,survey/CU-CANCHA07,,18
+survey/CU-GIM01,Gimnasio Universitario,,,MultiPolygon,S,pendiente,area,,Gimnasio Universitario,,,,,,,,,,survey/CU-GIM01,,18
+survey/CU-FITNESS01,Parque de Calistenia,,,MultiPolygon,S,pendiente,area,,Parque de Calistenia,,,,,,,,,,survey/CU-FITNESS01,,18
+survey/CU-FITNESS02,Parque de Calistenia 2,,,MultiPolygon,S,pendiente,area,,Parque de Calistenia 2,,,,,,,,,,survey/CU-FITNESS02,,18
+survey/CAMPUS-POLI01,Polideportivo Facultad de Derecho,,,MultiPolygon,S,pendiente,area,,Polideportivo Facultad de Derecho,,,,,,,,,,survey/CAMPUS-POLI01,,18
+survey/CU-POLI01,Polideportivo UAGRM,,,MultiPolygon,S,pendiente,area,,Polideportivo UAGRM,,,,,,,,,,survey/CU-POLI01,,18
+survey/CAMPUS-CANCHA02,Polideportivo — Cancha de Fútbol Sala — Marcelo Quiroga,,,MultiPolygon,S,pendiente,area,,Polideportivo — Cancha de Fútbol Sala — Marcelo Quiroga,,,,,,,,,,survey/CAMPUS-CANCHA02,,18
+way/310141580,Cancha Municipal,sports_centre,soccer;basketball;volleyball,Polygon,N,pendiente,area,,Cancha Municipal,,,,,soccer;basketball;volleyball,,,,,way/310141580,,18
+way/381412492,Cancha Polifuncional,pitch,soccer;basketball;multi,Polygon,N,pendiente,area,,Cancha Polifuncional,,,,,soccer;basketball;multi,,,,,way/381412492,,18
+way/396403219,Complejo Gilberto Menacho,sports_centre,multi,Polygon,N,pendiente,area,,Complejo Gilberto Menacho,,,,,multi,,,,,way/396403219,,18
+way/397184414,Club de Tenis Santa Cruz,sports_centre,,Polygon,N,pendiente,area,,Club de Tenis Santa Cruz,,,,,,,,,,way/397184414,,18
+way/404539215,Cancha Polifuncional Barrio Faremafu,pitch,multi,Polygon,N,pendiente,area,,Cancha Polifuncional Barrio Faremafu,,,,,multi,,,,,way/404539215,,18
+way/437658592,Megatlon by Premier Fitness Club,sports_centre,,Polygon,N,pendiente,area,,Megatlon by Premier Fitness Club,,,,,,,,,,way/437658592,,18
+way/440415614,McGym,sports_centre,,Polygon,N,pendiente,area,,McGym,,,,,,,,,,way/440415614,,18
+way/441481462,Planet Center Gym,sports_centre,,Polygon,N,pendiente,area,,Planet Center Gym,,,,,,,,,,way/441481462,,18
+way/442476030,Reyes Club Atletico,sports_centre,,Polygon,N,pendiente,area,,Reyes Club Atletico,,,,,,,,,,way/442476030,,18
+way/442482719,Nitro Gym,sports_centre,,Polygon,N,pendiente,area,,Nitro Gym,,,,,,,,,,way/442482719,,18
+way/442485088,Body,sports_centre,,Polygon,N,pendiente,area,,Body,,,,,,,,,,way/442485088,,18
+way/442840380,Fitness Good Life,sports_centre,fitness,Polygon,N,pendiente,area,,Fitness Good Life,,,,,fitness,,,,,way/442840380,,18
+way/1296733173,Show Gol Santa Cruz,pitch,soccer,Polygon,N,pendiente,area,,Show Gol Santa Cruz,,,,,soccer,,,,,way/1296733173,,18
+way/1361965077,Plaza Comité Cívico Femenino,swimming_pool,,Polygon,N,pendiente,area,,Plaza Comité Cívico Femenino,,,,,,,,,,way/1361965077,,18
+way/1564712163,Top Pádel Equipetrol,sports_centre,,Polygon,N,pendiente,area,,Top Pádel Equipetrol,,,,,,,,,,way/1564712163,,18
+node/1847356987,Club de Tenis Santa Cruz,sports_centre,,Point,N,pendiente,punto_interes,,Club de Tenis Santa Cruz,,,,,,,,,,node/1847356987,,18
+node/4399781798,Zumba,sports_centre,,Point,N,pendiente,punto_interes,,Zumba,,,,,,,,,,node/4399781798,,18
+node/4401381764,Televentas Panama Gym,sports_centre,,Point,N,pendiente,punto_interes,,Televentas Panama Gym,,,,,,,,,,node/4401381764,,18
+node/4405104917,Sportfitness Gym,sports_centre,,Point,N,pendiente,punto_interes,,Sportfitness Gym,,,,,,,,,,node/4405104917,,18
+node/12513799501,Gym Fit Sport,fitness_station,,Point,N,pendiente,punto_interes,,Gym Fit Sport,,,,,,,,,,node/12513799501,,18

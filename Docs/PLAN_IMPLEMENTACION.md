@@ -7,10 +7,10 @@ Este plan no autoriza ni documenta implementación ya ejecutada. Supone 2 integr
 | Orden/fase | Prioridad, esfuerzo | Trabajo y prueba de aceptación |
 |---|---|---|
 | 1. Cerrar alcance y fuentes | P0, 2 h-persona | Conseguir SQL común y límites/evidencia UAGRM; acordar códigos y sectores. Aceptar solo inventario trazable y lista explícita de faltantes |
-| 2. Verificación/digitalización | P0, 6-8 h | Campo/fuentes institucionales, polígonos de canchas, accesos, senderos; conservar OSM. Validación topológica, coordenadas, MultiPolygon, códigos únicos. Ningún punto recibe área inventada |
+| 2. Verificación/digitalización | P0, 6-8 h | Campo/fuentes institucionales, polígonos de canchas, accesos, senderos; conservar OSM. Validación topológica, coordenadas, geometría por capa (`MultiPolygon`/`Point`/`LineString`), códigos únicos. Ningún punto recibe área inventada |
 | 3. Esquema y carga | P0, 4-5 h | Revisar SQL común, catálogos/FK y cálculo geography; importación idempotente por código con trazabilidad. Prueba de rollback, duplicación de importación, nulos, geometría inválida y exportación/reimportación |
 | 4. API | P0, 3-4 h | Adaptar consultas y conexión MIT, endpoints lectura y filtros. Probar filtros combinados, vacío, bbox inválido, caracteres especiales, desconexión, unidades y ausencia de escrituras públicas |
-| 5. Interfaz | P0, 5-6 h | GeoJSON completo, capas, ficha, leyenda, búsqueda y tabla. Comprobar una cancha real y resultados coincidentes; huecos/MultiPolygon, coordenadas, móvil y errores de red |
+| 5. Interfaz | P0, 5-6 h | GeoJSON completo, capas, ficha, leyenda, búsqueda y tabla. Comprobar una cancha real y resultados coincidentes; huecos/MultiPolygon, puntos/líneas, coordenadas, móvil y errores de red |
 | 6. Contenedores e integración | P0, 2-3 h | Dos imágenes, proxy /api y configuración externa. Build limpio, arranque, health, API por proxy, TLS a base, ausencia de secretos en bundle/logs |
 | 7. Entrega y ensayo | P0, 4-5 h | Plano con leyenda/tabla, exportaciones, README, atribuciones; ensayo cronometrado de edición SIG, consulta y área; comparar contra requisitos y preparar respaldo |
 

@@ -11,7 +11,12 @@ from pathlib import Path
 from fastapi import HTTPException
 from app.core.config import settings
 from app.core.errors import unavailable
-from app.modules.infrastructure.schemas import Filters, parse_bbox
+from app.modules.infrastructure.schemas import (
+    DEPORTE_TO_SPORT,
+    Filters,
+    normalize_deporte,
+    parse_bbox,
+)
 
 SEDE_CODE_HINTS = (
     ("campus universitario", "CAMPUS"),
@@ -210,6 +215,20 @@ def _filter_features(features: list[dict], filters: Filters) -> list[dict]:
             continue
         if filters.tipo and (p.get("tipo") or "") != filters.tipo:
             continue
+        if filters.deporte:
+            wanted_code = normalize_deporte(filters.deporte)
+            wanted_sport = DEPORTE_TO_SPORT.get(
+                wanted_code, str(filters.deporte).strip().lower()
+            )
+            sports = {
+                str(s).strip().lower() for s in (p.get("sports") or []) if str(s).strip()
+            }
+            raw_sport = str(p.get("sport") or "").lower()
+            sports.update(
+                part.strip() for part in raw_sport.split(";") if part.strip()
+            )
+            if wanted_sport not in sports:
+                continue
         if tokens:
             corpus = _search_corpus(p)
             if not all(tok in corpus for tok in tokens):
@@ -299,7 +318,10 @@ def _load_confirmed_by_layer(root: Path) -> dict[str, list[dict]]:
                         if layer == "punto_interes"
                         else "Sendero / Vía"
                     ),
-                    "sports": _parse_sports(props.get("sport")),
+                    "sports": (
+                        list(norm.get("sports") or [])
+                        or _parse_sports(props.get("sport"))
+                    ),
                     "color": LAYER_DEFAULT_COLORS[layer],
                     "material": norm.get("material") or rev.get("material"),
                     "superficie": norm.get("material") or rev.get("material"),
@@ -359,8 +381,13 @@ def _load_pending_candidates(root: Path, review_statuses: dict[str, str]) -> tup
         boundary_ref = p.get("boundary_ref")
         sede_code = _infer_sede_code(boundary_ref)
         leisure = p.get("leisure")
-        sport_raw = p.get("sport")
-        sports = _parse_sports(sport_raw)
+        review_sports = p.get("_review", {}).get("sports")
+        sports = (
+            [str(s).strip().lower() for s in review_sports if str(s).strip()]
+            if isinstance(review_sports, list) and review_sports
+            else _parse_sports(p.get("sport"))
+        )
+        sport_raw = ";".join(sports) if sports else p.get("sport")
         cat_code, cat_label = CATEGORY_BY_LEISURE.get(
             leisure or "", ("OTRO_DEPORTIVO", "Instalación deportiva")
         )

@@ -26,7 +26,7 @@ El DOCX se identifica como propuesta v1.0 de Rectorado (2), 19-11-2026. Recomien
 
 Todas las entidades de datos llevan autoría `grupo_id` (18 para nuestros levantamientos), auditoría `creado_en`, `actualizado_en` y fecha de verificación donde corresponda. Clave entera local más `codigo` único: al integrar, resolver FK por código, nunca por coincidencia de ids numéricos.
 
-> **Nota de alcance (2026-12-03):** la tabla siguiente describe la propuesta común de referencia. El esquema propio del Grupo 18 usa **`MultiPolygon` para todas las capas** (`sede`, `area`, `edificio`, `punto_interes`, `via`); los accesos y senderos solo se cargan con huella poligonal real. No se convierten puntos/líneas con buffers inventados. Ver `Database/migrations/001_sig_deportivo_schema.sql`.
+> **Nota de alcance (corrección 2026-12-04):** la tabla siguiente describe la propuesta común de referencia. El esquema propio del Grupo 18 usa un **modelo mixto**: `MultiPolygon` en `sede`/`area`/`edificio`, `Point` en `punto_interes` y `LineString` en `via`. No se convierten puntos/líneas con buffers inventados. Ver `Database/migrations/001_sig_deportivo_schema.sql`.
 
 | Tabla | Geometría y relaciones | Uso grupo 18 |
 |---|---|---|
@@ -47,7 +47,7 @@ Tipos deportivos propuestos: CANCHA_FUTBOL, CANCHA_MULTIPLE, PISTA_ATLETISMO, PI
 ## Convenciones geográficas e integración
 
 - Español, snake_case, singular; columna geom, EPSG:4326; GeoJSON longitud/latitud, Leaflet latitud/longitud al usar arrays de posiciones.
-- En el esquema propio, todas las capas son `MultiPolygon`; áreas y perímetros mediante geography en metros, no grados. La propuesta común usaba `LineString` para vías, pero se descartó para no inventar anchos.
+- En el esquema propio se usa geometría real por capa: `MultiPolygon` en áreas/edificios, `Point` en puntos de interés y `LineString` en vías. Áreas y perímetros se calculan en metros, no grados; las vías usan la longitud geodésica de su eje, sin inventar anchos.
 - Códigos únicamente mayúsculas, números y guiones. area: SEDE-TIPO+número, por ejemplo CU-CANCHA01 es una convención, no un registro creado. Coordinar numeración para evitar colisiones entre grupos.
 - CAMPUS y CU son sedes distintas en el DOCX. Sus límites y direcciones no están verificados por el documento.
 - Intercambiar shapefiles/CSV de la plantilla, resolver códigos a ids; conservar CRS .prj y codificación. Campos de area: CODIGO, TIPO, NOMBRE, SEDE, UNIDAD, MATERIAL, CAPACIDAD, ACCESO, NOTA, VERIFICADO, GRUPO. Listas separadas con punto y coma; booleanos S/N; campos shapefile de hasta 10 caracteres.

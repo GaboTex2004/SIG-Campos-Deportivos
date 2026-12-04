@@ -1,0 +1,3665 @@
+{
+  "schema_version": 1,
+  "warning": "La coincidencia espacial con OSM es solo referencial y NO prueba pertenencia a la UAGRM. No se confirma ningún registro por este informe.",
+  "method": "Intersección/IoU y distancia en EPSG:32720 (WGS84 / UTM 20S).",
+  "source_sha256": {
+    "osm_raw": "c1524f394f9afe4201c2c13a3832183c9f323d57499bc30b7d893e4b1a126fe6",
+    "vallecito_raw": "892930c39916ccd48a77109c922509608531ff30d5197a63e1fa7886796fe55a"
+  },
+  "digitized_records": 15,
+  "osm_features_compared": 534,
+  "relationship_counts": {
+    "coincide": 8,
+    "solapa_principal": 2,
+    "sin_coincidencia": 2,
+    "solapa_parcial": 1,
+    "cercano_10m": 1,
+    "cercano_50m": 1
+  },
+  "declared_mismatches": [],
+  "records": [
+    {
+      "record_id": "survey/CAMPUS-CANCHA01",
+      "codigo": "CAMPUS-CANCHA01",
+      "nombre": "Cancha de Fútbol Campus",
+      "entity_type": "area",
+      "status": "pendiente",
+      "digitized_area_m2": 4391.33,
+      "declared_osm_match": "way/310183794",
+      "best_match": {
+        "osm_id": "way/310183794",
+        "osm_name": null,
+        "osm_sport": "soccer",
+        "osm_geom_type": "Polygon",
+        "intersection_m2": 4336.21,
+        "iou": 0.7233,
+        "distance_m": 0.0,
+        "relationship": "coincide",
+        "declared_match": "way/310183794",
+        "declared_matches_computed": true
+      },
+      "osm_overlaps": [
+        {
+          "osm_id": "way/310183794",
+          "osm_name": null,
+          "osm_sport": "soccer",
+          "osm_geom_type": "Polygon",
+          "intersection_m2": 4336.21,
+          "iou": 0.7233,
+          "distance_m": 0.0,
+          "relationship": "coincide",
+          "declared_match": "way/310183794",
+          "declared_matches_computed": true
+        }
+      ],
+      "osm_overlap_count": 1
+    },
+    {
+      "record_id": "survey/CU-ESTADIO01",
+      "codigo": "CU-ESTADIO01",
+      "nombre": "Cancha de Fútbol Estadio Universitario",
+      "entity_type": "area",
+      "status": "pendiente",
+      "digitized_area_m2": 8915.29,
+      "declared_osm_match": "way/250692718",
+      "best_match": {
+        "osm_id": "way/250692718",
+        "osm_name": null,
+        "osm_sport": "soccer",
+        "osm_geom_type": "Polygon",
+        "intersection_m2": 7078.85,
+        "iou": 0.7902,
+        "distance_m": 0.0,
+        "relationship": "coincide",
+        "declared_match": "way/250692718",
+        "declared_matches_computed": true
+      },
+      "osm_overlaps": [
+        {
+          "osm_id": "way/250692718",
+          "osm_name": null,
+          "osm_sport": "soccer",
+          "osm_geom_type": "Polygon",
+          "intersection_m2": 7078.85,
+          "iou": 0.7902,
+          "distance_m": 0.0,
+          "relationship": "coincide",
+          "declared_match": "way/250692718",
+          "declared_matches_computed": true
+        }
+      ],
+      "osm_overlap_count": 1
+    },
+    {
+      "record_id": "survey/CU-CANCHA01",
+      "codigo": "CU-CANCHA01",
+      "nombre": "Cancha de Futsal Arriba del Parqueo 2",
+      "entity_type": "area",
+      "status": "pendiente",
+      "digitized_area_m2": 428.59,
+      "declared_osm_match": "way/1210825969",
+      "best_match": {
+        "osm_id": "way/1210825969",
+        "osm_name": null,
+        "osm_sport": "basketball",
+        "osm_geom_type": "Polygon",
+        "intersection_m2": 428.59,
+        "iou": 0.3645,
+        "distance_m": 0.0,
+        "relationship": "solapa_principal",
+        "declared_match": "way/1210825969",
+        "declared_matches_computed": true
+      },
+      "osm_overlaps": [
+        {
+          "osm_id": "way/1210825969",
+          "osm_name": null,
+          "osm_sport": "basketball",
+          "osm_geom_type": "Polygon",
+          "intersection_m2": 428.59,
+          "iou": 0.3645,
+          "distance_m": 0.0,
+          "relationship": "solapa_principal",
+          "declared_match": "way/1210825969",
+          "declared_matches_computed": true
+        }
+      ],
+      "osm_overlap_count": 1
+    },
+    {
+      "record_id": "survey/CU-CANCHA02",
+      "codigo": "CU-CANCHA02",
+      "nombre": "Cancha de Fútbol Sala Arriba del Parqueo 1",
+      "entity_type": "area",
+      "status": "pendiente",
+      "digitized_area_m2": 402.14,
+      "declared_osm_match": "way/1210825968",
+      "best_match": {
+        "osm_id": "way/1210825968",
+        "osm_name": null,
+        "osm_sport": "basketball",
+        "osm_geom_type": "Polygon",
+        "intersection_m2": 402.14,
+        "iou": 0.342,
+        "distance_m": 0.0,
+        "relationship": "solapa_principal",
+        "declared_match": "way/1210825968",
+        "declared_matches_computed": true
+      },
+      "osm_overlaps": [
+        {
+          "osm_id": "way/1210825968",
+          "osm_name": null,
+          "osm_sport": "basketball",
+          "osm_geom_type": "Polygon",
+          "intersection_m2": 402.14,
+          "iou": 0.342,
+          "distance_m": 0.0,
+          "relationship": "solapa_principal",
+          "declared_match": "way/1210825968",
+          "declared_matches_computed": true
+        }
+      ],
+      "osm_overlap_count": 1
+    },
+    {
+      "record_id": "survey/CU-CANCHA03",
+      "codigo": "CU-CANCHA03",
+      "nombre": "Cancha Polifuncional de Futsal y Básquetbol",
+      "entity_type": "area",
+      "status": "pendiente",
+      "digitized_area_m2": 586.94,
+      "declared_osm_match": "way/1210825959",
+      "best_match": {
+        "osm_id": "way/1210825959",
+        "osm_name": null,
+        "osm_sport": "basketball",
+        "osm_geom_type": "Polygon",
+        "intersection_m2": 487.77,
+        "iou": 0.7012,
+        "distance_m": 0.0,
+        "relationship": "coincide",
+        "declared_match": "way/1210825959",
+        "declared_matches_computed": true
+      },
+      "osm_overlaps": [
+        {
+          "osm_id": "way/1210825959",
+          "osm_name": null,
+          "osm_sport": "basketball",
+          "osm_geom_type": "Polygon",
+          "intersection_m2": 487.77,
+          "iou": 0.7012,
+          "distance_m": 0.0,
+          "relationship": "coincide",
+          "declared_match": "way/1210825959",
+          "declared_matches_computed": true
+        }
+      ],
+      "osm_overlap_count": 1
+    },
+    {
+      "record_id": "survey/CU-CANCHA04",
+      "codigo": "CU-CANCHA04",
+      "nombre": "Cancha Polifuncional de Futsal y Básquetbol (2)",
+      "entity_type": "area",
+      "status": "pendiente",
+      "digitized_area_m2": 399.79,
+      "declared_osm_match": "way/1210826005",
+      "best_match": {
+        "osm_id": "way/1210826005",
+        "osm_name": null,
+        "osm_sport": "basketball",
+        "osm_geom_type": "Polygon",
+        "intersection_m2": 295.79,
+        "iou": 0.5103,
+        "distance_m": 0.0,
+        "relationship": "coincide",
+        "declared_match": "way/1210826005",
+        "declared_matches_computed": true
+      },
+      "osm_overlaps": [
+        {
+          "osm_id": "way/1210826005",
+          "osm_name": null,
+          "osm_sport": "basketball",
+          "osm_geom_type": "Polygon",
+          "intersection_m2": 295.79,
+          "iou": 0.5103,
+          "distance_m": 0.0,
+          "relationship": "coincide",
+          "declared_match": "way/1210826005",
+          "declared_matches_computed": true
+        },
+        {
+          "osm_id": "way/250729700",
+          "osm_name": null,
+          "osm_sport": "soccer;basketball",
+          "osm_geom_type": "Polygon",
+          "intersection_m2": 33.7,
+          "iou": 0.0246,
+          "distance_m": 0.0
+        }
+      ],
+      "osm_overlap_count": 2
+    },
+    {
+      "record_id": "survey/CU-CANCHA05",
+      "codigo": "CU-CANCHA05",
+      "nombre": "Cancha Sintética Facultad de Contaduría Pública",
+      "entity_type": "area",
+      "status": "pendiente",
+      "digitized_area_m2": 2138.14,
+      "declared_osm_match": "way/315893186",
+      "best_match": {
+        "osm_id": "way/315893186",
+        "osm_name": null,
+        "osm_sport": "soccer",
+        "osm_geom_type": "Polygon",
+        "intersection_m2": 1707.79,
+        "iou": 0.7352,
+        "distance_m": 0.0,
+        "relationship": "coincide",
+        "declared_match": "way/315893186",
+        "declared_matches_computed": true
+      },
+      "osm_overlaps": [
+        {
+          "osm_id": "way/315893186",
+          "osm_name": null,
+          "osm_sport": "soccer",
+          "osm_geom_type": "Polygon",
+          "intersection_m2": 1707.79,
+          "iou": 0.7352,
+          "distance_m": 0.0,
+          "relationship": "coincide",
+          "declared_match": "way/315893186",
+          "declared_matches_computed": true
+        }
+      ],
+      "osm_overlap_count": 1
+    },
+    {
+      "record_id": "survey/CU-CANCHA06",
+      "codigo": "CU-CANCHA06",
+      "nombre": "Cancha Sintética Facultad de Tecnología",
+      "entity_type": "area",
+      "status": "pendiente",
+      "digitized_area_m2": 1036.02,
+      "declared_osm_match": "way/250729700",
+      "best_match": {
+        "osm_id": "way/250729700",
+        "osm_name": null,
+        "osm_sport": "soccer;basketball",
+        "osm_geom_type": "Polygon",
+        "intersection_m2": 767.39,
+        "iou": 0.603,
+        "distance_m": 0.0,
+        "relationship": "coincide",
+        "declared_match": "way/250729700",
+        "declared_matches_computed": true
+      },
+      "osm_overlaps": [
+        {
+          "osm_id": "way/250729700",
+          "osm_name": null,
+          "osm_sport": "soccer;basketball",
+          "osm_geom_type": "Polygon",
+          "intersection_m2": 767.39,
+          "iou": 0.603,
+          "distance_m": 0.0,
+          "relationship": "coincide",
+          "declared_match": "way/250729700",
+          "declared_matches_computed": true
+        }
+      ],
+      "osm_overlap_count": 1
+    },
+    {
+      "record_id": "survey/CU-CANCHA07",
+      "codigo": "CU-CANCHA07",
+      "nombre": "Cancha Sintética Facultad de Veterinaria",
+      "entity_type": "area",
+      "status": "pendiente",
+      "digitized_area_m2": 1367.52,
+      "declared_osm_match": "way/576077688",
+      "best_match": {
+        "osm_id": "way/576077688",
+        "osm_name": null,
+        "osm_sport": "soccer",
+        "osm_geom_type": "Polygon",
+        "intersection_m2": 1261.78,
+        "iou": 0.8831,
+        "distance_m": 0.0,
+        "relationship": "coincide",
+        "declared_match": "way/576077688",
+        "declared_matches_computed": true
+      },
+      "osm_overlaps": [
+        {
+          "osm_id": "way/576077688",
+          "osm_name": null,
+          "osm_sport": "soccer",
+          "osm_geom_type": "Polygon",
+          "intersection_m2": 1261.78,
+          "iou": 0.8831,
+          "distance_m": 0.0,
+          "relationship": "coincide",
+          "declared_match": "way/576077688",
+          "declared_matches_computed": true
+        }
+      ],
+      "osm_overlap_count": 1
+    },
+    {
+      "record_id": "survey/CU-GIM01",
+      "codigo": "CU-GIM01",
+      "nombre": "Gimnasio Universitario",
+      "entity_type": "edificio",
+      "status": "pendiente",
+      "digitized_area_m2": 692.85,
+      "declared_osm_match": null,
+      "best_match": {
+        "osm_id": "way/403957514",
+        "osm_name": null,
+        "osm_sport": "soccer",
+        "osm_geom_type": "Polygon",
+        "intersection_m2": 0.0,
+        "iou": 0.0,
+        "distance_m": 82.31,
+        "relationship": "sin_coincidencia",
+        "declared_match": null,
+        "declared_matches_computed": true
+      },
+      "osm_overlaps": [],
+      "osm_overlap_count": 0
+    },
+    {
+      "record_id": "survey/CU-FITNESS01",
+      "codigo": "CU-FITNESS01",
+      "nombre": "Parque de Calistenia",
+      "entity_type": "area",
+      "status": "pendiente",
+      "digitized_area_m2": 117.17,
+      "declared_osm_match": null,
+      "best_match": {
+        "osm_id": "way/1210826005",
+        "osm_name": null,
+        "osm_sport": "basketball",
+        "osm_geom_type": "Polygon",
+        "intersection_m2": 46.45,
+        "iou": 0.085,
+        "distance_m": 0.0,
+        "relationship": "solapa_parcial",
+        "declared_match": null,
+        "declared_matches_computed": true
+      },
+      "osm_overlaps": [
+        {
+          "osm_id": "way/1210826005",
+          "osm_name": null,
+          "osm_sport": "basketball",
+          "osm_geom_type": "Polygon",
+          "intersection_m2": 46.45,
+          "iou": 0.085,
+          "distance_m": 0.0,
+          "relationship": "solapa_parcial",
+          "declared_match": null,
+          "declared_matches_computed": true
+        }
+      ],
+      "osm_overlap_count": 1
+    },
+    {
+      "record_id": "survey/CU-FITNESS02",
+      "codigo": "CU-FITNESS02",
+      "nombre": "Parque de Calistenia 2",
+      "entity_type": "area",
+      "status": "pendiente",
+      "digitized_area_m2": 415.34,
+      "declared_osm_match": null,
+      "best_match": {
+        "osm_id": "way/576077688",
+        "osm_name": null,
+        "osm_sport": "soccer",
+        "osm_geom_type": "Polygon",
+        "intersection_m2": 0.0,
+        "iou": 0.0,
+        "distance_m": 4.87,
+        "relationship": "cercano_10m",
+        "declared_match": null,
+        "declared_matches_computed": true
+      },
+      "osm_overlaps": [],
+      "osm_overlap_count": 0
+    },
+    {
+      "record_id": "survey/CAMPUS-POLI01",
+      "codigo": "CAMPUS-POLI01",
+      "nombre": "Polideportivo Facultad de Derecho",
+      "entity_type": "area",
+      "status": "pendiente",
+      "digitized_area_m2": 1628.72,
+      "declared_osm_match": "way/310141580",
+      "best_match": {
+        "osm_id": "way/310141580",
+        "osm_name": "Cancha Municipal",
+        "osm_sport": "soccer;basketball;volleyball",
+        "osm_geom_type": "Polygon",
+        "intersection_m2": 1461.63,
+        "iou": 0.8492,
+        "distance_m": 0.0,
+        "relationship": "coincide",
+        "declared_match": "way/310141580",
+        "declared_matches_computed": true
+      },
+      "osm_overlaps": [
+        {
+          "osm_id": "way/310141580",
+          "osm_name": "Cancha Municipal",
+          "osm_sport": "soccer;basketball;volleyball",
+          "osm_geom_type": "Polygon",
+          "intersection_m2": 1461.63,
+          "iou": 0.8492,
+          "distance_m": 0.0,
+          "relationship": "coincide",
+          "declared_match": "way/310141580",
+          "declared_matches_computed": true
+        }
+      ],
+      "osm_overlap_count": 1
+    },
+    {
+      "record_id": "survey/CU-POLI01",
+      "codigo": "CU-POLI01",
+      "nombre": "Polideportivo UAGRM",
+      "entity_type": "edificio",
+      "status": "pendiente",
+      "digitized_area_m2": 3939.67,
+      "declared_osm_match": null,
+      "best_match": {
+        "osm_id": "way/250692718",
+        "osm_name": null,
+        "osm_sport": "soccer",
+        "osm_geom_type": "Polygon",
+        "intersection_m2": 0.0,
+        "iou": 0.0,
+        "distance_m": 13.79,
+        "relationship": "cercano_50m",
+        "declared_match": null,
+        "declared_matches_computed": true
+      },
+      "osm_overlaps": [],
+      "osm_overlap_count": 0
+    },
+    {
+      "record_id": "survey/CAMPUS-CANCHA02",
+      "codigo": "CAMPUS-CANCHA02",
+      "nombre": "Polideportivo — Cancha de Fútbol Sala — Marcelo Quiroga",
+      "entity_type": "area",
+      "status": "pendiente",
+      "digitized_area_m2": 1518.55,
+      "declared_osm_match": null,
+      "best_match": {
+        "osm_id": "way/310141580",
+        "osm_name": "Cancha Municipal",
+        "osm_sport": "soccer;basketball;volleyball",
+        "osm_geom_type": "Polygon",
+        "intersection_m2": 0.0,
+        "iou": 0.0,
+        "distance_m": 166.85,
+        "relationship": "sin_coincidencia",
+        "declared_match": null,
+        "declared_matches_computed": true
+      },
+      "osm_overlaps": [],
+      "osm_overlap_count": 0
+    }
+  ],
+  "osm_without_digitized_match": [
+    {
+      "osm_id": "way/85949380",
+      "name": null,
+      "sport": "soccer",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/141021761",
+      "name": null,
+      "sport": "soccer",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/303656591",
+      "name": null,
+      "sport": "soccer",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/343845914",
+      "name": null,
+      "sport": "multi",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/343845915",
+      "name": null,
+      "sport": "multi",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/343845916",
+      "name": null,
+      "sport": "multi",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/350693389",
+      "name": null,
+      "sport": "soccer;basketball",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/350967816",
+      "name": null,
+      "sport": "soccer;basketball",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/350967817",
+      "name": null,
+      "sport": null,
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/350967822",
+      "name": null,
+      "sport": "soccer",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/350967824",
+      "name": null,
+      "sport": "soccer;basketball",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/352313092",
+      "name": null,
+      "sport": "soccer;basketball",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/352313104",
+      "name": null,
+      "sport": "soccer",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/352313108",
+      "name": null,
+      "sport": "soccer",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/352313112",
+      "name": null,
+      "sport": "multi",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/376674286",
+      "name": null,
+      "sport": "soccer",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/381398124",
+      "name": null,
+      "sport": "tennis",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/381398128",
+      "name": null,
+      "sport": "soccer",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/381398134",
+      "name": null,
+      "sport": null,
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/381403213",
+      "name": null,
+      "sport": "soccer;basketball",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/381412492",
+      "name": "Cancha Polifuncional",
+      "sport": "soccer;basketball;multi",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/381412495",
+      "name": null,
+      "sport": "soccer",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/384020151",
+      "name": null,
+      "sport": "multi",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/384020152",
+      "name": null,
+      "sport": "multi",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/384020153",
+      "name": null,
+      "sport": "soccer",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/390611625",
+      "name": null,
+      "sport": "soccer;basketball",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/392071692",
+      "name": null,
+      "sport": "multi",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/396403219",
+      "name": "Complejo Gilberto Menacho",
+      "sport": "multi",
+      "leisure": "sports_centre"
+    },
+    {
+      "osm_id": "way/397184012",
+      "name": null,
+      "sport": "soccer;basketball",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/397184013",
+      "name": null,
+      "sport": "multi",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/397184014",
+      "name": null,
+      "sport": "soccer",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/397184195",
+      "name": null,
+      "sport": "soccer",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/397184413",
+      "name": null,
+      "sport": "soccer;basketball",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/397184414",
+      "name": "Club de Tenis Santa Cruz",
+      "sport": null,
+      "leisure": "sports_centre"
+    },
+    {
+      "osm_id": "way/402187470",
+      "name": null,
+      "sport": "soccer;basketball",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/402745824",
+      "name": null,
+      "sport": "soccer;basketball",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/402748425",
+      "name": null,
+      "sport": "soccer;basketball",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/402748426",
+      "name": null,
+      "sport": "soccer;basketball",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/402748427",
+      "name": null,
+      "sport": "soccer;basketball",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/402748428",
+      "name": null,
+      "sport": "soccer;basketball",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/403860284",
+      "name": null,
+      "sport": "soccer;basketball",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/403860285",
+      "name": null,
+      "sport": "tennis",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/403957510",
+      "name": null,
+      "sport": "soccer",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/403957511",
+      "name": null,
+      "sport": "soccer",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/403957514",
+      "name": null,
+      "sport": "soccer",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/403959028",
+      "name": null,
+      "sport": "soccer;basketball",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/403959029",
+      "name": null,
+      "sport": "soccer;basketball",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/403959030",
+      "name": null,
+      "sport": "soccer",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/403959031",
+      "name": null,
+      "sport": "soccer",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/403959032",
+      "name": null,
+      "sport": "soccer;basketball",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/404171109",
+      "name": null,
+      "sport": "soccer;basketball",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/404171110",
+      "name": null,
+      "sport": "soccer;basketball",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/404539215",
+      "name": "Cancha Polifuncional Barrio Faremafu",
+      "sport": "multi",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/405681355",
+      "name": null,
+      "sport": "soccer;basketball",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/406208207",
+      "name": null,
+      "sport": "soccer;basketball",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/406776972",
+      "name": null,
+      "sport": null,
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/406778931",
+      "name": null,
+      "sport": "tennis",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/406778932",
+      "name": null,
+      "sport": "soccer;basketball",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/406778933",
+      "name": null,
+      "sport": "tennis",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/406778934",
+      "name": null,
+      "sport": "tennis",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/406778935",
+      "name": null,
+      "sport": "soccer;basketball",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/406778936",
+      "name": null,
+      "sport": "tennis",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/406778937",
+      "name": null,
+      "sport": "soccer;basketball",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/406778938",
+      "name": null,
+      "sport": "tennis",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/406778939",
+      "name": null,
+      "sport": "tennis",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/406778940",
+      "name": null,
+      "sport": "tennis",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/406778941",
+      "name": null,
+      "sport": "tennis",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/406778942",
+      "name": null,
+      "sport": "tennis",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/406778943",
+      "name": null,
+      "sport": "soccer",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/406778944",
+      "name": null,
+      "sport": "soccer;basketball",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/406778945",
+      "name": null,
+      "sport": "tennis",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/406779679",
+      "name": null,
+      "sport": "tennis",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/406779681",
+      "name": null,
+      "sport": "racquet",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/406779682",
+      "name": null,
+      "sport": "tennis",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/406779683",
+      "name": null,
+      "sport": "tennis",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/406779684",
+      "name": null,
+      "sport": "tennis",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/406779685",
+      "name": null,
+      "sport": "tennis",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/406779686",
+      "name": null,
+      "sport": "tennis",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/406779687",
+      "name": null,
+      "sport": "tennis",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/406779688",
+      "name": null,
+      "sport": "racquet",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/406779689",
+      "name": null,
+      "sport": "tennis",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/406779690",
+      "name": null,
+      "sport": "tennis",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/406779691",
+      "name": null,
+      "sport": "tennis",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/406779692",
+      "name": null,
+      "sport": "tennis",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/406779693",
+      "name": null,
+      "sport": "tennis",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/406779694",
+      "name": null,
+      "sport": "tennis",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/406779695",
+      "name": null,
+      "sport": "tennis",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/406779696",
+      "name": null,
+      "sport": "tennis",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/406779697",
+      "name": null,
+      "sport": "tennis",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/407972120",
+      "name": null,
+      "sport": "soccer;basketball",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/408436593",
+      "name": null,
+      "sport": "soccer;basketball",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/408580174",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/408588189",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/409458729",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/409465020",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/410580331",
+      "name": null,
+      "sport": "soccer",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/411725382",
+      "name": null,
+      "sport": "multi",
+      "leisure": "sports_centre"
+    },
+    {
+      "osm_id": "way/411727712",
+      "name": null,
+      "sport": null,
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/411906681",
+      "name": null,
+      "sport": "soccer",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/413254847",
+      "name": null,
+      "sport": "soccer;basketball",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/413276987",
+      "name": null,
+      "sport": "multi",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/413276988",
+      "name": null,
+      "sport": "multi",
+      "leisure": "sports_centre"
+    },
+    {
+      "osm_id": "way/413278270",
+      "name": null,
+      "sport": "soccer",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/414806368",
+      "name": null,
+      "sport": "multi",
+      "leisure": "sports_centre"
+    },
+    {
+      "osm_id": "way/420035427",
+      "name": null,
+      "sport": "soccer",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/420037500",
+      "name": null,
+      "sport": "soccer",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/420037501",
+      "name": null,
+      "sport": "soccer",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/420037502",
+      "name": null,
+      "sport": "soccer",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/437658592",
+      "name": "Megatlon by Premier Fitness Club",
+      "sport": null,
+      "leisure": "sports_centre"
+    },
+    {
+      "osm_id": "way/440415614",
+      "name": "McGym",
+      "sport": null,
+      "leisure": "sports_centre"
+    },
+    {
+      "osm_id": "way/440828949",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/441475065",
+      "name": null,
+      "sport": null,
+      "leisure": "sports_centre"
+    },
+    {
+      "osm_id": "way/441481462",
+      "name": "Planet Center Gym",
+      "sport": null,
+      "leisure": "sports_centre"
+    },
+    {
+      "osm_id": "way/441653645",
+      "name": null,
+      "sport": "basketball",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/442476030",
+      "name": "Reyes Club Atletico",
+      "sport": null,
+      "leisure": "sports_centre"
+    },
+    {
+      "osm_id": "way/442482719",
+      "name": "Nitro Gym",
+      "sport": null,
+      "leisure": "sports_centre"
+    },
+    {
+      "osm_id": "way/442485088",
+      "name": "Body",
+      "sport": null,
+      "leisure": "sports_centre"
+    },
+    {
+      "osm_id": "way/442840380",
+      "name": "Fitness Good Life",
+      "sport": "fitness",
+      "leisure": "sports_centre"
+    },
+    {
+      "osm_id": "way/449507848",
+      "name": null,
+      "sport": "soccer",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/449507849",
+      "name": null,
+      "sport": "soccer",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/449507850",
+      "name": null,
+      "sport": "soccer",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/482752370",
+      "name": null,
+      "sport": "padel",
+      "leisure": "sports_centre"
+    },
+    {
+      "osm_id": "way/504880328",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/514825173",
+      "name": null,
+      "sport": "soccer;basketball;volleyball",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/514825176",
+      "name": null,
+      "sport": "soccer",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/563559836",
+      "name": null,
+      "sport": "multi",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/674812978",
+      "name": null,
+      "sport": "multi",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/1066958458",
+      "name": null,
+      "sport": "multi",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/1207866423",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1207866424",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1207869393",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1296733173",
+      "name": "Show Gol Santa Cruz",
+      "sport": "soccer",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/1361582559",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361582560",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361584012",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361955516",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963571",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963572",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963573",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963574",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963575",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963576",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963577",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963578",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963579",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963580",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963581",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963582",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963583",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963584",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963585",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963586",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963587",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963588",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963589",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963590",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963591",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963592",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963593",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963594",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963595",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963596",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963597",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963598",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963599",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963600",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963601",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963602",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963603",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963604",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963605",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963606",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963607",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963608",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963609",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963610",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963611",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963612",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963613",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963614",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963615",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963616",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963617",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963618",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963619",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963620",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963621",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963622",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963623",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963624",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963625",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963626",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963627",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963628",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963629",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963630",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963631",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963632",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963633",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963634",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963635",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963636",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963637",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361963638",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361964065",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361964066",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361964067",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361964068",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361964069",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361964070",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361964071",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361964072",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361964073",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361964074",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361965064",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361965065",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361965066",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361965067",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361965068",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361965069",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361965070",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361965071",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361965072",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361965073",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361965074",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361965075",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361965076",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361965077",
+      "name": "Plaza Comité Cívico Femenino",
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361965078",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361965079",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361965080",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361965081",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361965082",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361965083",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361965084",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361965085",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361965086",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361965087",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361965088",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361965089",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361967267",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361967268",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361967269",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361967270",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361967271",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361967272",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361967274",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361967275",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361967276",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361967277",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361967278",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361967279",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361967280",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361967281",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361967282",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361967283",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1361967284",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362025258",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362025259",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362025260",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362025261",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362025262",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362025263",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362025264",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362025265",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362025266",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362025267",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362025268",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362025269",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362025270",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362025271",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362025272",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362025273",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362025274",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362025275",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362025276",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362025277",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362025278",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362025279",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362025280",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362025281",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362025282",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362025283",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362025284",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362025285",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362025286",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362025287",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362025288",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362025289",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362025290",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362025291",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362025292",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362025293",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362025294",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362025319",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362027475",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362027476",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362027477",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362027478",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362027479",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362027480",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362027481",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362027482",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362027483",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362027484",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362027485",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362027486",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362027487",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362027488",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362027489",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362027490",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362027491",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362027492",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362027493",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362027494",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362027495",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362027496",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362027497",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362027498",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362027499",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362027500",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362027501",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362027502",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362027503",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362027504",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362027505",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362027506",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362027507",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362027508",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362027509",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362027510",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362027511",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362027512",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362028246",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362028247",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362028248",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362028249",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362028250",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362028251",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362028252",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362028253",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1362028254",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1363832279",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1363832280",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1363832281",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1363832282",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1363832283",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1363832284",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1363832285",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1363832286",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1363832287",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1363832288",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1363832289",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1363832290",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1363834248",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1363834249",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1363834250",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1363834251",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1363834252",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1363834253",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1363834254",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1363834255",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1363834256",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1363834257",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1363834258",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1363834259",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1363834260",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1363834261",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1363834262",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1363834263",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1363834264",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1363834265",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1363834266",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1363834267",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1363834268",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1363834269",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1363834270",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1363834271",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1363834272",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1363834273",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1363834274",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1363834275",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1363834276",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1363834277",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1363834278",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1363834279",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1363834280",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1363834281",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1363834282",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1363834514",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1364035282",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1364035283",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1364037278",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1364037279",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1364037280",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1364037281",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365026508",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365026509",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365026510",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365026511",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365026521",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365026522",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365026564",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365026565",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365030418",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365030419",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365030420",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365030421",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365030422",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365030423",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365030425",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365030426",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365030427",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365030428",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365030429",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365030430",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365030431",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365030432",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365030433",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365030434",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365030435",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365030436",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365030437",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365030438",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365030439",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365030444",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365030445",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365030446",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365030447",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365030448",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365030449",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365032021",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365032022",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365032023",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365032024",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365032025",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365032026",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365032027",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365032028",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365032029",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365034367",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365034368",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365034369",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365035166",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365035167",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365035168",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365035169",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365035170",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365035171",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365035172",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365035173",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365035174",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365035175",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365035762",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365035763",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365035764",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365035765",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365035766",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365037391",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365037392",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365037393",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365037394",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365037395",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365037396",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365037397",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365037398",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365037399",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365037400",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365037401",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365037402",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365037403",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365037404",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365037405",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365037406",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365037407",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365037408",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365037409",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365037410",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365037411",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365037413",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365037414",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365037415",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1365037416",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1369762337",
+      "name": null,
+      "sport": "running",
+      "leisure": "track"
+    },
+    {
+      "osm_id": "way/1369762339",
+      "name": null,
+      "sport": "soccer",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/1528553496",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1531474862",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1531474877",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1563658648",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1564712163",
+      "name": "Top Pádel Equipetrol",
+      "sport": null,
+      "leisure": "sports_centre"
+    },
+    {
+      "osm_id": "way/1564712167",
+      "name": null,
+      "sport": "padel",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/1564712168",
+      "name": null,
+      "sport": "padel",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/1564712169",
+      "name": null,
+      "sport": "padel",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/1564712170",
+      "name": null,
+      "sport": "padel",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/1564712172",
+      "name": null,
+      "sport": "padel",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/1564712173",
+      "name": null,
+      "sport": "padel",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/1564712174",
+      "name": null,
+      "sport": "padel",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/1369762338",
+      "name": null,
+      "sport": "running",
+      "leisure": "track"
+    },
+    {
+      "osm_id": "node/1847356987",
+      "name": "Club de Tenis Santa Cruz",
+      "sport": null,
+      "leisure": "sports_centre"
+    },
+    {
+      "osm_id": "node/4062511758",
+      "name": "Estadio Universitario",
+      "sport": "multi",
+      "leisure": "stadium"
+    },
+    {
+      "osm_id": "node/4394960607",
+      "name": null,
+      "sport": null,
+      "leisure": "sports_centre"
+    },
+    {
+      "osm_id": "node/4399781798",
+      "name": "Zumba",
+      "sport": null,
+      "leisure": "sports_centre"
+    },
+    {
+      "osm_id": "node/4401381764",
+      "name": "Televentas Panama Gym",
+      "sport": null,
+      "leisure": "sports_centre"
+    },
+    {
+      "osm_id": "node/4405104917",
+      "name": "Sportfitness Gym",
+      "sport": null,
+      "leisure": "sports_centre"
+    },
+    {
+      "osm_id": "node/12513799501",
+      "name": "Gym Fit Sport",
+      "sport": null,
+      "leisure": "fitness_station"
+    },
+    {
+      "osm_id": "way/490056682",
+      "name": null,
+      "sport": "soccer",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/1098318872",
+      "name": "Cancha",
+      "sport": "multi",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/1098340800",
+      "name": null,
+      "sport": "multi",
+      "leisure": "sports_centre"
+    },
+    {
+      "osm_id": "way/1104291545",
+      "name": null,
+      "sport": "multi",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/1371898118",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1371898119",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1371898120",
+      "name": null,
+      "sport": "soccer",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/1371898121",
+      "name": null,
+      "sport": "multi",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/1371898122",
+      "name": null,
+      "sport": "multi",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/1371898126",
+      "name": null,
+      "sport": "multi",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/1371898127",
+      "name": null,
+      "sport": "multi",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/1371898128",
+      "name": null,
+      "sport": "multi",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/1371898129",
+      "name": null,
+      "sport": "multi",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/1371898130",
+      "name": null,
+      "sport": "soccer",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/1371898131",
+      "name": null,
+      "sport": "tennis",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/1371898132",
+      "name": null,
+      "sport": "tennis",
+      "leisure": "pitch"
+    },
+    {
+      "osm_id": "way/1371898133",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1371898134",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    },
+    {
+      "osm_id": "way/1371898135",
+      "name": null,
+      "sport": null,
+      "leisure": "swimming_pool"
+    }
+  ]
+}

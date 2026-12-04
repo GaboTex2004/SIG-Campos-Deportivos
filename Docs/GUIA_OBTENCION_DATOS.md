@@ -6,7 +6,7 @@
 
 Para la primera carga (Campus/CU + El Vallecito) se necesita, por cada instalación:
 
-- **Geometría poligonal real** (`MultiPolygon`, EPSG:4326): cancha, coliseo, piscina, acceso o sendero.
+- **Geometría real** (EPSG:4326): `MultiPolygon` para cancha, coliseo o piscina; `Point` para entradas/servicios; `LineString` para accesos y senderos.
 - **Código estable** (`CU-CANCHA01`, `CU-COL01`, `CU-ENT01`, `CU-V001`, etc.).
 - **Nombre** y **tipo** (catálogo del esquema propio).
 - **Sede** (`CAMPUS`, `CU`, `VALLECITO`).
@@ -162,7 +162,7 @@ entrega_datos/
 Requisitos técnicos:
 
 - CRS **EPSG:4326**.
-- Geometrías **MultiPolygon**; una fila por instalación.
+- Geometría correcta por capa (`MultiPolygon` en áreas/edificios, `Point` en puntos, `LineString` en vías); una fila por instalación.
 - Sin geometrías vacías, autointersectadas o duplicadas por `codigo`.
 - Fotos y actas referenciadas exactamente en `evidencia`.
 - `fuente` explícita; si es OSM, indicar `osm_id` y mantener estado pendiente.

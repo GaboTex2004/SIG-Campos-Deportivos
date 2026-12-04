@@ -92,6 +92,79 @@ def test_holes_and_invalid_geometries():
         transform(fixture_poly([[[0, 0], [2, 2], [0, 2], [2, 0], [0, 0]]]))
 
 
+def test_mixed_geometry_model_points_and_lines_are_not_polygonized():
+    def confirmed(rec_id, entity_type, geom, codigo, tipo):
+        return {
+            "type": "Feature",
+            "id": rec_id,
+            "properties": {
+                "@id": rec_id,
+                "_review": {
+                    "status": "confirmado",
+                    "entity_type": entity_type,
+                    "codigo": codigo,
+                    "nombre": codigo,
+                    "sede": "CU",
+                    "tipo": tipo,
+                    "evidence": "Fixture de prueba técnica",
+                    "verified_at": "2026-12-02",
+                },
+            },
+            "geometry": geom,
+        }
+
+    point = confirmed(
+        "survey/CU-ENT01",
+        "punto_interes",
+        {"type": "Point", "coordinates": [-63.1949, -17.7744]},
+        "CU-ENT01",
+        "ENTRADA",
+    )
+    out_point = transform(point)
+    assert out_point["geometry"]["type"] == "Point"
+    assert out_point["properties"]["_normalized"]["area_m2"] is None
+
+    line = confirmed(
+        "survey/CU-V001",
+        "via",
+        {
+            "type": "LineString",
+            "coordinates": [
+                [-63.1950, -17.7745],
+                [-63.1945, -17.7745],
+                [-63.1940, -17.7744],
+            ],
+        },
+        "CU-V001",
+        "SENDERO",
+    )
+    out_line = transform(line)
+    assert out_line["geometry"]["type"] == "LineString"
+    assert out_line["properties"]["_normalized"]["longitud_m"] > 0
+    assert out_line["properties"]["_normalized"]["area_m2"] is None
+
+    polygonized_line = confirmed(
+        "survey/CU-V002",
+        "via",
+        {
+            "type": "Polygon",
+            "coordinates": [
+                [
+                    [-63.1950, -17.7745],
+                    [-63.1945, -17.7745],
+                    [-63.1945, -17.7744],
+                    [-63.1950, -17.7744],
+                    [-63.1950, -17.7745],
+                ]
+            ],
+        },
+        "CU-V002",
+        "SENDERO",
+    )
+    with pytest.raises(ValueError):
+        transform(polygonized_line)
+
+
 def test_duplicate_osm_ids_rejected(tmp_path):
     outer = [
         [-63.20, -17.78],
@@ -235,31 +308,19 @@ def test_manual_digitized_geometry_and_full_export_layers(tmp_path):
     write(
         pt_file,
         {
-            "type": "Polygon",
-            "coordinates": [
-                [
-                    [-63.1950, -17.7745],
-                    [-63.1948, -17.7745],
-                    [-63.1948, -17.7743],
-                    [-63.1950, -17.7743],
-                    [-63.1950, -17.7745],
-                ]
-            ],
+            "type": "Point",
+            "coordinates": [-63.1949, -17.7744],
         },
     )
     via_file = tmp_path / "sendero.geojson"
     write(
         via_file,
         {
-            "type": "Polygon",
+            "type": "LineString",
             "coordinates": [
-                [
-                    [-63.1950, -17.7745],
-                    [-63.1945, -17.7745],
-                    [-63.1945, -17.7744],
-                    [-63.1950, -17.7744],
-                    [-63.1950, -17.7745],
-                ]
+                [-63.1950, -17.7745],
+                [-63.1945, -17.7745],
+                [-63.1940, -17.7744],
             ],
         },
     )
@@ -342,10 +403,13 @@ def test_manual_digitized_geometry_and_full_export_layers(tmp_path):
     assert len(conf_transformed["features"]) == 4
 
     by_code = {f["properties"]["_normalized"]["codigo"]: f for f in conf_transformed["features"]}
+    assert by_code["CU-CANCHA01"]["geometry"]["type"] == "MultiPolygon"
     assert by_code["CU-CANCHA01"]["properties"]["_normalized"]["area_m2"] > 0
-    assert by_code["CU-ENT01"]["properties"]["_normalized"]["area_m2"] > 0
-    assert by_code["CU-V001"]["properties"]["_normalized"]["area_m2"] > 0
-    assert by_code["CU-V001"]["properties"]["_normalized"]["longitud_m"] is None
+    assert by_code["CU-ENT01"]["geometry"]["type"] == "Point"
+    assert by_code["CU-ENT01"]["properties"]["_normalized"]["area_m2"] is None
+    assert by_code["CU-V001"]["geometry"]["type"] == "LineString"
+    assert by_code["CU-V001"]["properties"]["_normalized"]["area_m2"] is None
+    assert by_code["CU-V001"]["properties"]["_normalized"]["longitud_m"] > 0
 
     dr = dry_run(conf_transformed)
     assert dr["eligible"] is True

@@ -1,12 +1,10 @@
 {
   "mode": "dry-run",
-  "rows": 15,
-  "by_layer": {
-    "area": 13,
-    "edificio": 2
-  },
-  "eligible": true,
+  "rows": 0,
+  "by_layer": {},
+  "eligible": false,
   "error_count": 0,
   "errors": [],
-  "blocker": "Esquema propio pendiente de instalación en Supabase (public tiene 0 tablas; PostGIS ya está habilitado); adaptador transaccional --execute permanece bloqueado."
+  "input": "/app/data/processed/transformed_confirmed.geojson",
+  "blocker": "La escritura requiere autorización explícita (SIG_ALLOW_DB_WRITE=1), DATABASE_URL y esquema propio instalado. El dry-run no abre conexión."
 }

@@ -29,6 +29,9 @@ def _merge_review(feature, review_entry, nominal_candidate):
     if review_entry:
         status = review_entry.get("status", "pendiente")
         evidence = review_entry.get("evidence")
+        review_sports = review_entry.get("sports")
+        if isinstance(review_sports, list) and review_sports:
+            sports = [str(s).strip().lower() for s in review_sports if str(s).strip()]
         # Never promote to confirmado without explicit evidence
         if status == "confirmado" and (not evidence or not str(evidence).strip()):
             status = "pendiente"
@@ -65,10 +68,19 @@ def _merge_review(feature, review_entry, nominal_candidate):
             "original_tags": original_tags,
         }
     else:
+        # Inferir la capa desde la geometría real para no rechazar puntos y
+        # líneas OSM en el modelo mixto (Point -> punto_interes, LineString -> via).
+        geom_type = (feature.get("geometry") or {}).get("type")
+        if geom_type == "Point":
+            entity_type = "punto_interes"
+        elif geom_type == "LineString":
+            entity_type = "via"
+        else:
+            entity_type = "area"
         p["_review"] = {
             "status": "pendiente",
             "candidate": nominal_candidate,
-            "entity_type": "area",
+            "entity_type": entity_type,
             "evidence": None,
             "verified_at": None,
             "notes": None,
@@ -124,7 +136,11 @@ def _build_manual_feature(record_id: str, review_entry: dict):
                 "source_type": "manual_survey",
                 "geometry_source": review_entry.get("geometry_file") or "manual_digitization",
                 "reason": review_entry.get("notes") or "Levantamiento/digitalización manual Grupo 18",
-                "sports": [],
+                "sports": [
+                    str(s).strip().lower()
+                    for s in (review_entry.get("sports") or [])
+                    if str(s).strip()
+                ],
                 "original_tags": {},
             },
         },

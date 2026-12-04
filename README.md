@@ -2,7 +2,7 @@
 
 Grupo 18 · INF442-SA. Aplicación académica pública de lectura; no es una publicación institucional oficial.
 
-## Estado real (cierre Día 1 — 2026-12-02)
+## Estado real (corrección verificada — 2026-12-04)
 
 - **Docker y ejecución local:** Operativos con un único comando (`docker compose up -d --build`). Puertos vinculados por defecto a `127.0.0.1` (`BIND_HOST=127.0.0.1`) para evitar exposición innecesaria en redes externas. Ver guía rápida para compañeros en `Docs/GUIA_COMPANEROS.md` o ejecutar `.\iniciar-local.ps1`.
 - **Pipeline GIS (perfil `tools`):** Construido y ejecutado con Shapely 2.0.6, GeoPandas 1.0.1 y PyProj 3.7.0.
@@ -10,8 +10,8 @@ Grupo 18 · INF442-SA. Aplicación académica pública de lectura; no es una pub
   - Extracción complementaria de **UAGRM El Vallecito** (`GIS/data/raw/vallecito/campos_deportivos_vallecito_raw.geojson`, SHA-256 `892930c39916ccd48a77109c922509608531ff30d5197a63e1fa7886796fe55a`): 19 elementos OSM sin duplicados respecto a la fuente original (total deduplicado: **534 elementos**).
   - **Selección espacial real:** sobre 3 límites candidatos OSM (`way/165843591` Campus, `way/326801503` Ciudadela, `way/352339564` El Vallecito) → **26 candidatos espaciales** (`13 contenido`, `0 intersectado`, `13 cercano` <= 150 m, `508 exterior`; 21 de Campus/CU + 5 de El Vallecito), con `area_m2_preliminar` calculada en `EPSG:32720` solo sobre polígonos (`null` para puntos). Ver auditoría geométrica de duplicados en `Docs/AUDITORIA_DUPLICADOS_GIS.md`.
 - **Modo de trabajo local (`DATA_SOURCE=geojson`) vs. definitivo (`DATA_SOURCE=postgis`):** `postgis` es el modo predeterminado; `geojson` es explícito para desarrollo local (bloqueado automáticamente en `APP_ENV=production`) y funciona sin credenciales de Supabase. Búsqueda bilingüe ES/EN con equivalencias deportivas, filtros facetados, centrado unificado por sede y fichas con OSM ID, superficie preliminar y enlace a OpenStreetMap.
-- **Supabase Cloud:** Conexión TLS de solo lectura verificada (`PostgreSQL 17.12`) y **PostGIS ya está habilitado** (`GET /api/health/db` devuelve `status: "ok"`, `postgis: true`, `schema: "pending"`). El **esquema propio del Grupo 18** está versionado en `Database/migrations/` (`001` esquema y `002` catálogos) con **todas las capas como `MultiPolygon`**, pero **aún no se instaló** en Supabase (`public` tiene 0 tablas y `SCHEMA_PENDING` sigue activo). Decisión 2026-12-03: no se depende del SQL del Grupo 2.
-- **Datos universitarios:** **0 confirmados** con evidencia, **15 instalaciones de Campus/CU digitalizadas y pendientes** (13 `area` + 2 `edificio`, todas `MultiPolygon`), **0 descartados**. El Grupo 18 declara el conjunto completo y de la UAGRM, pero falta evidencia documental/fotográfica. El Vallecito queda diferido; ver `GIS/data/review/digitized/campus_modulos_15_informe.md`.
+- **Supabase Cloud:** Conexión TLS de solo lectura verificada (`PostgreSQL 17.12`) y **PostGIS ya está habilitado** (`GET /api/health/db` devuelve `status: "ok"`, `postgis: true`, `schema: "pending"`). El **esquema propio del Grupo 18** está versionado en `Database/migrations/` (`001` esquema y `002` catálogos) con **modelo mixto**: `area`/`edificio`/`sede` como `MultiPolygon`, `punto_interes` como `Point` y `via` como `LineString` (EPSG:4326). El SQL se aplicó e idempotencia se verificó en un PostGIS 16 local; **aún no se instaló** en Supabase (`public` tiene 0 tablas y `SCHEMA_PENDING` sigue activo). Decisión 2026-12-03: no se depende del SQL del Grupo 2.
+- **Datos universitarios:** **0 confirmados** con evidencia, **15 instalaciones de Campus/CU digitalizadas y pendientes** (13 `area` + 2 `edificio`, todas `MultiPolygon` por ser poligonales), **0 descartados**. El Grupo 18 declara el conjunto completo y de la UAGRM, pero falta evidencia documental/fotográfica. El Vallecito queda diferido; ver `GIS/data/review/digitized/campus_modulos_15_informe.md` y la reconciliación OSM en `osm_reconciliation_report.md`.
 
 Ver además: `Docs/RESUMEN_PROYECTO.md`, `Docs/GUIA_COMPANEROS.md`, `Docs/ESPECIFICACIONES.md`, `Docs/GUIA_OBTENCION_DATOS.md`, `Docs/PENDIENTES_ENTREGA.md`, `Docs/AUDITORIA_DUPLICADOS_GIS.md`, `Docs/ESTADO_IMPLEMENTACION.md`, `AGENTS.md` y `MEMORIA.md`.
 
@@ -19,7 +19,7 @@ Ver además: `Docs/RESUMEN_PROYECTO.md`, `Docs/GUIA_COMPANEROS.md`, `Docs/ESPECI
 
 - `Frontend/`: React 18, TypeScript, Vite 5, Tailwind CSS 3, Leaflet 1.9 / React Leaflet 4 y Lucide, organizado por features (`map`, `sports`, `search`). 4 capas independientes (campos deportivos, edificios deportivos, accesos/puntos de interés y senderos/vías), leyenda dinámica, filtros, tabla y ficha sincronizados.
 - `Backend/`: Monolito modular FastAPI (`core`, `modules/{infrastructure,cartography,catalogs}`). Solo lectura; consultas parametrizadas PostGIS listas pero bloqueadas con `503 SCHEMA_PENDING` hasta instalar y validar el esquema propio.
-- `GIS/`: Herramientas CLI independientes (`validate.py`, `review.py`, `classify.py`, `transform.py`, `import_data.py`, `export_data.py`). Exportación separada por capa en GeoJSON, CSV y Shapefile (`EPSG:4326`).
+- `GIS/`: Herramientas CLI independientes (`validate.py`, `review.py`, `classify.py`, `transform.py`, `spatial_select.py`, `reconcile_osm.py`, `import_data.py`, `export_data.py`). Exportación separada por capa en GeoJSON, CSV y Shapefile (`EPSG:4326`).
 - `Database/`: Esquema propio versionado (`migrations/001_sig_deportivo_schema.sql`, `migrations/002_seed_catalogos.sql`) y diagnóstico real de Supabase (`DIAGNOSTICO_SCHEMA_PENDIENTE.md`).
 - `Docs/`: Arquitectura, análisis OSM, requisitos SIG y estado real.
 
@@ -94,11 +94,17 @@ docker compose run --rm -p 127.0.0.1:8085:8085 gis python -m http.server 8085 --
 # 5) Incorporar digitalizaciones reales (ver GIS/data/review/GUIA_DIGITALIZACION_MANUAL.md)
 # docker compose run --rm gis python scripts/review.py import-geojson --input data/review/digitized/<capa>.geojson --entity-type area --reviewer g18-rev1
 
-# 6) Preflight dry-run de importación y exportaciones académicas (solo confirmados)
+# 6) Reconciliación OSM vs digitalización (auditoría, no confirma pertenencia)
+docker compose run --rm gis python scripts/reconcile_osm.py
+
+# 7) Preflight dry-run de importación y exportaciones académicas (solo confirmados)
 docker compose run --rm gis python scripts/import_data.py
 docker compose run --rm gis python scripts/export_data.py --layer all --format all
 
-# 7) Suite completa de pruebas
+# 8) Carga transaccional (solo con autorización expresa y DATABASE_URL de escritura)
+# SIG_ALLOW_DB_WRITE=1 docker compose run --rm -e SIG_ALLOW_DB_WRITE=1 gis python scripts/import_data.py --execute
+
+# 9) Suite completa de pruebas
 docker compose run --rm backend python -m pytest -q
 docker compose run --rm gis python -m pytest -q
 docker build --target build -t sig-deportivo-frontend-test ./Frontend
@@ -108,5 +114,5 @@ docker run --rm sig-deportivo-frontend-test npm test
 ## Datos, bloqueadores y licencias
 
 - Raw canónico inmutable: `GIS/data/raw/campos_deportivos_osm_raw.geojson` (SHA-256 `c1524f394f9afe4201c2c13a3832183c9f323d57499bc30b7d893e4b1a126fe6`, datos OpenStreetMap ODbL).
-- Bloqueadores pendientes: diseño e instalación del esquema propio, habilitación autorizada de PostGIS/esquema en Supabase, verificación de campo con evidencia y digitalización de polígonos UAGRM, y elaboración del plano final en ArcMap/QGIS (`GIS/cartography/GUIA_PLANO_FINAL.md`).
+- Bloqueadores pendientes: instalación autorizada del esquema propio en Supabase, verificación de campo con evidencia para las 15 instalaciones, digitalización de accesos/senderos reales y elaboración del plano final en ArcMap/QGIS (`GIS/cartography/GUIA_PLANO_FINAL.md`). El esquema ya se validó en PostGIS local y el importador `--execute` ya es transaccional e idempotente; falta ejecutarlo contra Supabase con autorización.
 - Licencias y atribuciones: ver `THIRD_PARTY_NOTICES.md` y `LICENSES/`.

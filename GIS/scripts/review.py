@@ -143,6 +143,7 @@ def upsert_review(
     ascensor: bool | None = None,
     accesible: bool | None = None,
     techado: bool | None = None,
+    sports: list[str] | None = None,
     evidence: str | None = None,
     verified_at: str | None = None,
     notes: str | None = None,
@@ -200,6 +201,11 @@ def upsert_review(
         "ascensor": ascensor if ascensor is not None else existing.get("ascensor"),
         "accesible": accesible if accesible is not None else existing.get("accesible"),
         "techado": techado if techado is not None else existing.get("techado"),
+        "sports": (
+            [str(s).strip().lower() for s in sports if str(s).strip()]
+            if sports is not None
+            else existing.get("sports", [])
+        ),
         "evidence": evidence if evidence is not None else existing.get("evidence"),
         "verified_at": verified_at if verified_at is not None else existing.get("verified_at"),
         "notes": notes if notes is not None else existing.get("notes"),
@@ -243,6 +249,9 @@ def import_reviews_csv(csv_path: Path, manifest_path=REVIEW_MANIFEST):
                 ascensor=_parse_bool(row.get("ascensor")),
                 accesible=_parse_bool(row.get("accesible")),
                 techado=_parse_bool(row.get("techado")),
+                sports=_split_sports(
+                    row.get("sports") or row.get("deporte") or row.get("sport")
+                ),
                 evidence=(row.get("evidence") or "").strip() or None,
                 verified_at=(row.get("verified_at") or "").strip() or None,
                 notes=(row.get("notes") or "").strip() or None,
@@ -254,6 +263,15 @@ def import_reviews_csv(csv_path: Path, manifest_path=REVIEW_MANIFEST):
             )
             imported += 1
     return imported
+
+
+def _split_sports(value):
+    if value is None:
+        return None
+    if isinstance(value, list):
+        return [str(s).strip().lower() for s in value if str(s).strip()]
+    parts = str(value).replace(",", ";").split(";")
+    return [p.strip().lower() for p in parts if p.strip()]
 
 
 def _pick(props: dict, *keys):
@@ -338,6 +356,7 @@ def import_digitized_geojson(
             ascensor=_parse_bool(_pick(props, "ascensor")),
             accesible=_parse_bool(_pick(props, "accesible")),
             techado=_parse_bool(_pick(props, "techado")),
+            sports=_split_sports(_pick(props, "sports", "deporte", "sport")),
             evidence=str(_pick(props, "evidence", "evidencia")).strip()
             if _pick(props, "evidence", "evidencia") is not None
             else None,
@@ -562,6 +581,7 @@ def prepare_qgis_work(
         "tipo",
         "material",
         "acceso",
+        "sports",
         "evidence",
         "verified_at",
         "notes",
@@ -582,13 +602,17 @@ def prepare_qgis_work(
                 "osm_geom_type": f["geometry"]["type"],
                 "candidate": "S" if p["candidate"] else "N",
                 "status": "pendiente",
-                "entity_type": "area",
+                "entity_type": {
+                    "Point": "punto_interes",
+                    "LineString": "via",
+                }.get(f["geometry"]["type"], "area"),
                 "codigo": "",
                 "nombre": p.get("name") or "",
                 "sede": "",
                 "tipo": "",
                 "material": "",
                 "acceso": "",
+                "sports": p.get("sport") or "",
                 "evidence": "",
                 "verified_at": "",
                 "notes": "",
@@ -664,6 +688,7 @@ def main():
     p_set.add_argument("--ascensor")
     p_set.add_argument("--accesible")
     p_set.add_argument("--techado")
+    p_set.add_argument("--sports", help="Deportes separados por coma (soccer,basketball)")
     p_set.add_argument("--evidence")
     p_set.add_argument("--verified-at")
     p_set.add_argument("--notes")
@@ -709,6 +734,7 @@ def main():
             ascensor=_parse_bool(args.ascensor),
             accesible=_parse_bool(args.accesible),
             techado=_parse_bool(args.techado),
+            sports=_split_sports(args.sports),
             evidence=args.evidence,
             verified_at=args.verified_at,
             notes=args.notes,

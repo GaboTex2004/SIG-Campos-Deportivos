@@ -1,6 +1,6 @@
 # Diagnóstico de Supabase y esquema común pendiente
 
-> **Nota de decisión (2026-12-03):** el proyecto **no dependerá del SQL común del Grupo 2**. Este documento se conserva como diagnóstico histórico de Supabase y como referencia del modelo propuesto; el Grupo 18 diseñará su propio esquema compatible con ArcGIS, con **todas las capas como `MultiPolygon`**. Ver `Docs/ESPECIFICACIONES.md` y `Database/migrations/001_sig_deportivo_schema.sql`.
+> **Nota de decisión (corrección 2026-12-04):** el proyecto **no dependerá del SQL común del Grupo 2**. Este documento se conserva como diagnóstico histórico de Supabase y como referencia del modelo propuesto; el Grupo 18 diseñará su propio esquema compatible con ArcGIS usando **geometría real por capa**: `MultiPolygon` en `sede`/`area`/`edificio`, `Point` en `punto_interes` y `LineString` en `via`. Ver `Docs/ESPECIFICACIONES.md` y `Database/migrations/001_sig_deportivo_schema.sql`.
 
 Fecha de verificación: 2026-12-02 (consultas de lectura únicamente, sin DDL ni escrituras remotas).
 

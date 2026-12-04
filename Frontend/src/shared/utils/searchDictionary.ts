@@ -5,6 +5,7 @@
 
 export const SPORT_LABELS: Record<string, string> = {
   soccer: 'Fútbol',
+  futsal: 'Fútbol de salón',
   basketball: 'Básquet',
   volleyball: 'Voleibol',
   multi: 'Multideportivo',
@@ -13,10 +14,12 @@ export const SPORT_LABELS: Record<string, string> = {
   running: 'Atletismo',
   fitness: 'Ejercicio',
   racquet: 'Raquetbol',
+  swimming_pool: 'Natación',
 };
 
 export const SPORT_SYNONYMS: Record<string, readonly string[]> = {
   soccer: ['soccer', 'futbol', 'fútbol'],
+  futsal: ['futsal', 'futbol sala', 'fútbol sala', 'futbol de salon', 'fútbol de salón'],
   basketball: ['basketball', 'basquet', 'básquet', 'basquetbol', 'básquetbol', 'baloncesto'],
   swimming_pool: ['swimming_pool', 'swimming', 'piscina', 'natacion', 'natación'],
   volleyball: ['volleyball', 'voleibol', 'voley', 'vóley'],

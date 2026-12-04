@@ -33,7 +33,7 @@ ON CONFLICT (codigo) DO UPDATE SET
     descripcion = EXCLUDED.descripcion;
 
 -- ---------------------------------------------------------------------
--- Tipos de punto de interés (huella poligonal real)
+-- Tipos de punto de interés (Point, EPSG:4326)
 -- ---------------------------------------------------------------------
 INSERT INTO tipo_punto (codigo, nombre, categoria, color, icono, orden, descripcion) VALUES
     ('ENTRADA',   'Entrada',              'acceso',            '#24292F', 'door',     10, 'Acceso peatonal o vehicular.'),
@@ -50,7 +50,7 @@ ON CONFLICT (codigo) DO UPDATE SET
     descripcion = EXCLUDED.descripcion;
 
 -- ---------------------------------------------------------------------
--- Tipos de vía (huella poligonal real)
+-- Tipos de vía (LineString, EPSG:4326)
 -- ---------------------------------------------------------------------
 INSERT INTO tipo_via (codigo, nombre, categoria, color, icono, orden, descripcion) VALUES
     ('SENDERO',         'Sendero peatonal',    'peatonal',  '#A0522D', 'walk',   10, 'Sendero o paso peatonal.'),

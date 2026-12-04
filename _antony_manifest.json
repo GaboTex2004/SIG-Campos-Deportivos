@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "description": "Registro persistente de revisiones humanas del Grupo 18 (UAGRM). No se sobrescribe durante ejecuciones automáticas de classify.py.",
+  "source_sha256": "c1524f394f9afe4201c2c13a3832183c9f323d57499bc30b7d893e4b1a126fe6",
+  "reviews": {}
+}

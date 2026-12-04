@@ -3,20 +3,22 @@
 -- Esquema propio v1 (PostgreSQL + PostGIS), compatible con ArcGIS.
 --
 -- Decisión 2026-12-03: no se depende del SQL común del Grupo 2.
--- Decisión de alcance 2026-12-03: todas las capas se almacenan como polígonos
--- (feature classes compatibles con ArcGIS):
---   * sede / area / edificio / punto_interes / via -> MultiPolygon (EPSG:4326)
+-- Modelo mixto (corrección 2026-12-04), alineado con el enunciado y el diseño
+-- de BD de referencia:
+--   * sede / area / edificio -> MultiPolygon (EPSG:4326)
+--   * punto_interes         -> Point      (EPSG:4326)
+--   * via                   -> LineString (EPSG:4326)
 --
--- Los elementos puntuales o lineales de OSM no se convierten automáticamente:
--- un acceso o sendero solo se carga cuando existe su huella poligonal real
--- (digitalizada o levantada en campo). No se inventan buffers ni anchos.
+-- Los puntos y líneas de OSM se cargan con su geometría real. Nunca se
+-- convierten en polígonos con buffers o anchos inventados.
 --
 -- Ejecutar solo con autorización expresa. El script es idempotente en lo
 -- posible: usa IF NOT EXISTS y CREATE OR REPLACE.
 --
--- Si ya se aplicó un borrador anterior con geometrías Point/LineString, no
--- reutilizar esta versión sobre esa base: recrear el esquema en un entorno
--- limpio o escribir una migración de conversión revisada.
+-- Si ya se aplicó el borrador anterior con todas las capas como MultiPolygon,
+-- no reutilizar esta versión sobre esa base: recrear el esquema en un entorno
+-- limpio (no había datos remotos) o escribir una migración de conversión
+-- revisada.
 -- =====================================================================
 
 BEGIN;
@@ -195,7 +197,7 @@ CREATE TABLE IF NOT EXISTS punto_interes (
     verificado_en date,
     fuente text NOT NULL DEFAULT 'OpenStreetMap',
     osm_id text,
-    geom geometry(MultiPolygon, 4326) NOT NULL,
+    geom geometry(Point, 4326) NOT NULL,
     grupo_id smallint NOT NULL DEFAULT 18,
     creado_en timestamptz NOT NULL DEFAULT now(),
     actualizado_en timestamptz NOT NULL DEFAULT now(),
@@ -226,7 +228,7 @@ CREATE TABLE IF NOT EXISTS via (
     fuente text NOT NULL DEFAULT 'OpenStreetMap',
     osm_id text,
     nota text,
-    geom geometry(MultiPolygon, 4326) NOT NULL,
+    geom geometry(LineString, 4326) NOT NULL,
     grupo_id smallint NOT NULL DEFAULT 18,
     creado_en timestamptz NOT NULL DEFAULT now(),
     actualizado_en timestamptz NOT NULL DEFAULT now(),
@@ -356,7 +358,9 @@ SELECT
 FROM tipo_via;
 
 -- Vista unificada para visualización/exportación rápida.
--- El tipo de geometría se mantiene genérico para poder unir capas.
+-- Incluye superficie, longitud y deportes para que la API y el plano no
+-- dependan de consultas adicionales. La geometría se mantiene genérica para
+-- poder unir capas (MultiPolygon, Point y LineString).
 CREATE OR REPLACE VIEW v_mapa AS
 SELECT
     'area'::text AS capa,
@@ -369,6 +373,17 @@ SELECT
     ta.icono,
     s.codigo AS sede,
     a.verificado_en,
+    COALESCE(a.area_m2, ROUND(ST_Area(a.geom::geography)::numeric, 2)) AS area_m2,
+    NULL::numeric AS longitud_m,
+    COALESCE(
+        (
+            SELECT string_agg(d.codigo, ',' ORDER BY d.codigo)
+            FROM area_deporte ad
+            JOIN deporte d ON d.id = ad.deporte_id
+            WHERE ad.area_id = a.id
+        ),
+        ''
+    ) AS deportes,
     a.geom::geometry AS geom
 FROM area a
 JOIN tipo_area ta ON ta.id = a.tipo_area_id
@@ -386,6 +401,9 @@ SELECT
     'building'::text,
     s.codigo,
     e.verificado_en,
+    COALESCE(e.area_m2, ROUND(ST_Area(e.geom::geography)::numeric, 2)),
+    NULL::numeric,
+    ''::text,
     e.geom::geometry
 FROM edificio e
 JOIN sede s ON s.id = e.sede_id
@@ -402,6 +420,9 @@ SELECT
     tp.icono,
     s.codigo,
     p.verificado_en,
+    p.area_m2,
+    NULL::numeric,
+    ''::text,
     p.geom::geometry
 FROM punto_interes p
 JOIN tipo_punto tp ON tp.id = p.tipo_punto_id
@@ -419,6 +440,9 @@ SELECT
     tv.icono,
     s.codigo,
     v.verificado_en,
+    v.area_m2,
+    v.longitud_m,
+    ''::text,
     v.geom::geometry
 FROM via v
 JOIN tipo_via tv ON tv.id = v.tipo_via_id
@@ -464,11 +488,13 @@ FROM via;
 
 COMMENT ON TABLE area IS 'Canchas, pistas, piscinas y áreas deportivas abiertas (MultiPolygon, EPSG:4326).';
 COMMENT ON TABLE edificio IS 'Coliseos, gimnasios y edificios deportivos techados (MultiPolygon, EPSG:4326).';
-COMMENT ON TABLE punto_interes IS 'Entradas, servicios y elementos de seguridad representados por su huella real (MultiPolygon, EPSG:4326).';
-COMMENT ON TABLE via IS 'Senderos, aceras, pasillos y vías internas representados por su huella real (MultiPolygon, EPSG:4326); longitud_m es la longitud del eje registrada manualmente y perimetro_m/area_m2 describen la huella.';
+COMMENT ON TABLE punto_interes IS 'Entradas, extintores, servicios y elementos de seguridad (Point, EPSG:4326).';
+COMMENT ON TABLE via IS 'Senderos, aceras, pasillos y vías internas (LineString, EPSG:4326); longitud_m se calcula con geodésica WGS84.';
 COMMENT ON TABLE sede IS 'Recintos universitarios; la geometría puede quedar NULL hasta su verificación.';
-COMMENT ON COLUMN via.longitud_m IS 'Longitud del eje/recorrido registrada manualmente; no se deriva del polígono.';
-COMMENT ON COLUMN via.perimetro_m IS 'Perímetro de la huella poligonal; puede calcularse con ST_Perimeter(geom::geography).';
+COMMENT ON COLUMN via.longitud_m IS 'Longitud geodésica del eje/recorrido en metros (WGS84); se calcula en el pipeline.';
+COMMENT ON COLUMN via.area_m2 IS 'Reservado para una huella poligonal futura; NULL para vías LineString.';
+COMMENT ON COLUMN via.perimetro_m IS 'Reservado para una huella poligonal futura; NULL para vías LineString.';
+COMMENT ON COLUMN punto_interes.area_m2 IS 'Reservado; NULL para puntos (no se inventan superficies).';
 
 INSERT INTO schema_version (version, descripcion)
 VALUES (1, 'Esquema propio inicial: tablas, catálogos, índices, vistas y control de calidad')

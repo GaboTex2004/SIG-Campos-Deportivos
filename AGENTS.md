@@ -16,7 +16,7 @@
 4. **Jerarquía de verdad:** código + pruebas ejecutadas > `Docs/ESTADO_IMPLEMENTACION.md` > `MEMORIA.md`. Si hay conflicto, verificar y corregir la documentación.
 5. **No afirmar que algo funciona sin evidencia.** Si no se ejecutó Docker, pruebas o una consulta real, decirlo explícitamente.
 6. **No hacer `git commit`, `git push`, DDL remoto, migraciones ni importaciones remotas sin autorización expresa del usuario.**
-7. **Rama de desarrollo:** `Antony`. `main` es la base estable. No reescribir historia ni cambiar de rama sin autorización.
+7. **Rama de desarrollo:** `sebas` (derivada de `Antony`). `main` es la base estable. No reescribir historia ni cambiar de rama sin autorización.
 8. **Repositorio:** https://github.com/GaboTex2004/SIG-Campos-Deportivos
 
 ## 1. Contexto del proyecto
@@ -89,7 +89,7 @@ docker run --rm sig-deportivo-frontend-test npm test
 ## 5. Modelo de datos propio (objetivo)
 
 - Tablas objetivo: `sede`, `unidad`, `area`, `edificio`, `tipo_area`, `tipo_punto`, `tipo_via`, `punto_interes`, `via`, `foto` (+ catálogo de deportes y tablas de control).
-- Geometrías compatibles con ArcGIS: **todas las capas** (`sede`, `area`, `edificio`, `punto_interes`, `via`) se almacenan como `MultiPolygon` en `EPSG:4326` (decisión 2026-12-03). Los puntos y líneas de OSM no se convierten automáticamente: un acceso o sendero solo se carga cuando existe su huella poligonal real; no se inventan buffers ni anchos.
+- Geometrías compatibles con ArcGIS y con el tipo real de cada capa: `sede`, `area` y `edificio` como `MultiPolygon`; `punto_interes` como `Point`; `via` como `LineString`, todo en `EPSG:4326` (corrección 2026-12-04). No se convierten puntos/líneas en polígonos con buffers ni anchos inventados.
 - Convenciones: español `snake_case`, singular, `geom` en `EPSG:4326`, superficies/longitudes con `geography` en metros (`ST_Area(geom::geography)`), `grupo_id = 18` para aportes del grupo, claves foráneas resueltas por `codigo` (`[A-Z0-9-]+`).
 - Códigos de ejemplo: `CU-CANCHA01`, `CU-COL01`, `CU-ENT01`, `CU-V001`. Coordinar numeración para evitar colisiones entre grupos.
 
@@ -111,7 +111,7 @@ docker run --rm sig-deportivo-frontend-test npm test
 - **Supabase:** conexión TLS de solo lectura verificada (PostgreSQL 17.12); **PostGIS habilitado**; `public` con **0 tablas**; `GET /api/health/db` devuelve `schema: "pending"` y los endpoints de datos siguen en `503 SCHEMA_PENDING`.
 - **Frontend:** 4 capas independientes (campos deportivos, edificios deportivos, accesos/puntos de interés, senderos/vías), búsqueda bilingüe ES/EN, filtros facetados, tabla y ficha sincronizadas, leyenda y mapa base OSM. Modo local con candidatos y límites claramente separados.
 - **GIS/exportación:** `export_data.py` listo y probado con fixtures; no hay entrega cartográfica real porque no existen registros confirmados.
-- **Pendiente/bloqueado:** ver `Docs/ESPECIFICACIONES.md`. Resumen: diseño e instalación del esquema propio PostGIS, evidencia de las 15 instalaciones digitalizadas, digitalización de accesos/senderos, importador transaccional `--execute`, validación PostGIS/navegador, exportación final y plano ArcMap/QGIS.
+- **Pendiente/bloqueado:** ver `Docs/ESPECIFICACIONES.md`. Resumen: instalación autorizada del esquema propio en Supabase, evidencia de las 15 instalaciones digitalizadas, digitalización de accesos/senderos (`LineString`), ejecución remota autorizada de `--execute`, validación PostGIS/navegador, exportación final y plano ArcMap/QGIS.
 
 ## 8. Seguridad y restricciones operativas
 
@@ -128,6 +128,6 @@ docker run --rm sig-deportivo-frontend-test npm test
 1. Esquema propio versionado e instalado con autorización; `/api/health/db` → `schema: "ready"`.
 2. Al menos una instalación real confirmada con evidencia, geometría válida, código estable y superficie calculada.
 3. Importación transaccional e idempotente por `codigo`, con `grupo_id=18`, rollback y pruebas.
-4. Web funcionando en `DATA_SOURCE=postgis` con datos confirmados (sin filtrar candidatos pendientes), incluyendo MultiPolygon/agujeros, búsqueda, filtros, tabla, ficha y móvil.
+4. Web funcionando en `DATA_SOURCE=postgis` con datos confirmados (sin filtrar candidatos pendientes), incluyendo geometrías por capa (`MultiPolygon`/`Point`/`LineString`), agujeros, búsqueda, filtros, tabla, ficha y móvil.
 5. Exportaciones GeoJSON/CSV/Shapefile y plano final en ArcMap/QGIS con leyenda, tabla y fuente de datos.
 6. Pruebas Backend/GIS/Frontend y ensayo de exposición completados; documentación y `MEMORIA.md` actualizados.

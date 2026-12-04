@@ -2,7 +2,7 @@
 
 **Fecha:** 2026-12-03
 **Fuente:** 15 archivos KML de Google Earth Pro entregados por el Grupo 18 en `GIS/data/incoming/google_earth/`.
-**Salida normalizada:** `campus_modulos_15.geojson` (EPSG:4326, todas `MultiPolygon`).
+**Salida normalizada:** `campus_modulos_15.geojson` (EPSG:4326, `MultiPolygon` en las 15, por ser áreas/edificios).
 **Estado:** las 15 quedaron importadas en `review_manifest.json` como **`pendiente`**. **0 confirmadas**, **0 descartadas**.
 
 ## 1. Archivos recibidos
@@ -22,7 +22,7 @@
 | Autointersecciones | 0 |
 | Solapes entre polígonos | 0 |
 | Sistema de referencia | EPSG:4326 |
-| Tipo geométrico | `MultiPolygon` en las 15 |
+| Tipo geométrico | `MultiPolygon` en las 15 (áreas/edificios) |
 | Rango de superficies | 117,26 m² – 8 922,33 m² |
 
 Las superficies se calcularon con `pyproj.Geod(ellps="WGS84")`. En el pipeline quedan como `area_m2_preliminar` hasta que el registro se confirme.

@@ -73,6 +73,7 @@ class ReadySchemaSession:
                         "acceso": "publico",
                         "nota": None,
                         "area_m2": 5400.25,
+                        "deportes": "FUTBOL,FUTBOL_SALA",
                         "verificado_en": date(2026, 12, 2),
                         "grupo_id": 18,
                         "geom_json": json.dumps(
@@ -336,6 +337,19 @@ def test_ready_schema_geojson_and_catalogs():
             assert body_areas["type"] == "FeatureCollection"
             assert body_areas["features"][0]["properties"]["codigo"] == "CU-CANCHA01"
             assert body_areas["features"][0]["properties"]["area_m2"] == 5400.25
+            assert body_areas["features"][0]["properties"]["sports"] == [
+                "soccer",
+                "futsal",
+            ]
+
+            r_sport = c.get("/api/areas?deporte=futsal")
+            assert r_sport.status_code == 200
+            assert any(
+                call_params.get("deporte") == "FUTBOL_SALA"
+                for sql, call_params in session.calls
+                if "FROM public.area a" in sql
+            )
+            assert c.get("/api/areas?deporte=bad;sql").status_code == 422
 
             r_one = c.get("/api/areas/CU-CANCHA01")
             assert r_one.status_code == 200
@@ -420,6 +434,7 @@ def test_local_geojson_mode_separation_filters_and_missing_files(tmp_path):
                                     "material": "cesped_natural",
                                     "acceso": "publico",
                                     "area_m2": 5000.0,
+                                    "sports": ["soccer", "futsal"],
                                     "grupo_id": 18,
                                 },
                             },
@@ -519,6 +534,10 @@ def test_local_geojson_mode_separation_filters_and_missing_files(tmp_path):
             r_areas = c.get("/api/areas")
             assert r_areas.status_code == 200
             assert [f["properties"]["codigo"] for f in r_areas.json()["features"]] == ["CU-CANCHA01"]
+
+            r_sport = c.get("/api/areas?deporte=futsal")
+            assert [f["properties"]["codigo"] for f in r_sport.json()["features"]] == ["CU-CANCHA01"]
+            assert c.get("/api/areas?deporte=basketball").json()["features"] == []
 
             # Bundle differentiates confirmed, pending candidates (excluding discarded), and boundaries
             bundle = c.get("/api/mapa/geojson").json()

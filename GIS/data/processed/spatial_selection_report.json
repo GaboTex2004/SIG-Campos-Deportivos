@@ -37,7 +37,7 @@
     "exterior": 508
   },
   "spatial_candidates_total": 26,
-  "human_reviews_preserved": 0,
+  "human_reviews_preserved": 15,
   "auto_confirmed": 0,
   "warning": "Los límites son candidatos OSM no oficiales. La selección espacial NO confirma pertenencia a la UAGRM; cada candidato requiere verificación y evidencia en review_manifest.json.",
   "outputs": {

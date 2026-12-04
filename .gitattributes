@@ -1,0 +1,21 @@
+# Normalización de finales de línea (LF) para evitar que Windows rompa
+# los hashes SHA-256 canónicos de los datos crudos.
+* text=auto eol=lf
+
+# Los GeoJSON crudos son inmutables y su hash se calcula sobre bytes LF.
+# No permitir ninguna conversión de final de línea en esta carpeta.
+GIS/data/raw/** -text
+
+# Binarios: nunca normalizar.
+*.kmz binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.pdf binary
+*.shp binary
+*.shx binary
+*.dbf binary
+*.prj binary
+*.cpg binary
+*.zip binary

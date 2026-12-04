@@ -5,6 +5,7 @@ from pathlib import Path
 
 from common import (
     DEFAULT_METRIC_EPSG,
+    EXPECTED_GEOM_TYPES,
     PROCESSED_DIR,
     REJECTED_DIR,
     ROOT,
@@ -24,6 +25,18 @@ def _geodesic_area_m2(geom_dict) -> float:
     geom = shape(geom_dict)
     area, _ = geod.geometry_area_perimeter(geom)
     return round(abs(area), 2)
+
+
+def _geodesic_length_m(geom_dict) -> float:
+    """Longitud geodésica en metros para una LineString (nunca para puntos)."""
+    from pyproj import Geod
+    from shapely.geometry import shape
+
+    geod = Geod(ellps="WGS84")
+    geom = shape(geom_dict)
+    if geom.geom_type != "LineString":
+        raise ValueError("La longitud solo se calcula sobre LineString")
+    return round(abs(geod.geometry_length(geom)), 2)
 
 
 def _propose_area_type(tags: dict):
@@ -59,13 +72,6 @@ def transform(feature):
     f = deepcopy(feature)
     changes = []
     geom_type = f["geometry"]["type"]
-    if geom_type == "Polygon":
-        f["geometry"] = {
-            "type": "MultiPolygon",
-            "coordinates": [f["geometry"]["coordinates"]],
-        }
-        changes.append("Polygon -> MultiPolygon; anillos preservados")
-        geom_type = "MultiPolygon"
 
     tags = f["properties"]
     review = tags.get("_review", {})
@@ -79,24 +85,42 @@ def transform(feature):
         else:
             entity_type = "area"
 
-    if status == "confirmado" and geom_type != "MultiPolygon":
+    # Solo las capas poligonales promueven Polygon -> MultiPolygon. Un punto o
+    # una línea jamás se convierten en polígono con buffers o anchos inventados.
+    if geom_type == "Polygon" and entity_type in {"area", "edificio"}:
+        f["geometry"] = {
+            "type": "MultiPolygon",
+            "coordinates": [f["geometry"]["coordinates"]],
+        }
+        changes.append("Polygon -> MultiPolygon; anillos preservados")
+        geom_type = "MultiPolygon"
+
+    allowed = EXPECTED_GEOM_TYPES.get(entity_type, set())
+    if geom_type not in allowed:
         raise ValueError(
-            "Las capas confirmadas requieren geometría MultiPolygon; "
-            "digitar la huella poligonal real antes de confirmar (sin buffers ni anchos inventados)"
+            f"Entidad {entity_type} requiere geometría {sorted(allowed)} "
+            f"(recibido: {geom_type}); no se inventan buffers ni anchos"
         )
 
     area_prelim = preliminary_area_m2(f["geometry"], DEFAULT_METRIC_EPSG)
     area_m2 = None
     longitud_m = None
     if status == "confirmado":
-        # Las confirmadas siempre son MultiPolygon; nunca se calcula área de puntos.
-        area_m2 = _geodesic_area_m2(f["geometry"])
-        changes.append("area_m2 calculada con WGS84 Geod")
+        if entity_type in {"area", "edificio"}:
+            area_m2 = _geodesic_area_m2(f["geometry"])
+            changes.append("area_m2 calculada con WGS84 Geod")
+        elif entity_type == "via":
+            longitud_m = _geodesic_length_m(f["geometry"])
+            changes.append("longitud_m calculada con WGS84 Geod")
 
     tipo_propuesto = review.get("tipo") or (
         _propose_area_type(tags) if entity_type == "area" else None
     )
     material = review.get("material") or _propose_material(tags.get("surface"))
+    sports = review.get("sports")
+    if not isinstance(sports, list):
+        raw_sport = tags.get("sport")
+        sports = [s.strip().lower() for s in str(raw_sport).split(";") if s.strip()] if raw_sport else []
 
     tags["_normalized"] = {
         "entity_type": entity_type,
@@ -117,6 +141,7 @@ def transform(feature):
         "area_m2_preliminar": area_prelim,
         "area_metodo_preliminar": f"EPSG:{DEFAULT_METRIC_EPSG}" if area_prelim is not None else None,
         "longitud_m": longitud_m,
+        "sports": sports,
         "crs": "EPSG:4326",
         "osm_origin": review.get("osm_origin") or tags.get("@id"),
         "source_type": review.get("source_type", "osm"),

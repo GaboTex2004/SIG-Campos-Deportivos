@@ -3,7 +3,7 @@ from fastapi import HTTPException
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 from app.core.database import require_schema
-from .schemas import Filters, parse_bbox
+from .schemas import DEPORTE_TO_SPORT, Filters, normalize_deporte, parse_bbox
 
 
 def _serialize_date(value):
@@ -12,6 +12,22 @@ def _serialize_date(value):
 
 def _serialize_float(value):
     return float(value) if value is not None else None
+
+
+# El catálogo `deporte` usa códigos en español; la API y el frontend usan los
+# códigos deportivos habituales (los mismos que OSM y el modo local GeoJSON).
+# El mapa y el normalizador viven en `schemas.py` para reutilizarlos en ambos modos.
+
+
+def _sports_from_codes(value) -> list[str]:
+    if not value:
+        return []
+    out: list[str] = []
+    for code in str(value).split(","):
+        sport = DEPORTE_TO_SPORT.get(code.strip().upper())
+        if sport and sport not in out:
+            out.append(sport)
+    return out
 
 
 def _build_bbox_clause(bbox: str | None, geom_col: str, params: dict) -> str:
@@ -45,6 +61,7 @@ def _area_feature_from_row(row, fotos: list[str] | None = None) -> dict:
         "acceso": row.get("acceso"),
         "nota": row.get("nota"),
         "area_m2": _serialize_float(row.get("area_m2")),
+        "sports": _sports_from_codes(row.get("deportes")),
         "verificado_en": _serialize_date(row.get("verificado_en")),
         "grupo_id": row.get("grupo_id"),
     }
@@ -59,7 +76,7 @@ def _area_feature_from_row(row, fotos: list[str] | None = None) -> dict:
 
 
 def list_areas(db: Session, filters: Filters) -> dict:
-    require_schema(db, ("area", "tipo_area", "sede"))
+    require_schema(db, ("area", "tipo_area", "sede", "area_deporte", "deporte"))
     params: dict = {}
     clauses = [
         "a.geom IS NOT NULL",
@@ -78,6 +95,15 @@ def list_areas(db: Session, filters: Filters) -> dict:
     if filters.tipo:
         params["tipo"] = filters.tipo
         clauses.append("ta.codigo = :tipo")
+    if filters.deporte:
+        params["deporte"] = normalize_deporte(filters.deporte)
+        clauses.append(
+            "EXISTS ("
+            "SELECT 1 FROM public.area_deporte adf "
+            "JOIN public.deporte df ON df.id = adf.deporte_id "
+            "WHERE adf.area_id = a.id AND df.codigo = :deporte"
+            ")"
+        )
 
     bbox_sql = _build_bbox_clause(filters.bbox, "a.geom", params)
     sql = f"""
@@ -96,6 +122,15 @@ def list_areas(db: Session, filters: Filters) -> dict:
             a.acceso,
             a.nota,
             COALESCE(a.area_m2, ROUND(ST_Area(a.geom::geography)::numeric, 2)) AS area_m2,
+            COALESCE(
+                (
+                    SELECT string_agg(d.codigo, ',' ORDER BY d.codigo)
+                    FROM public.area_deporte ad
+                    JOIN public.deporte d ON d.id = ad.deporte_id
+                    WHERE ad.area_id = a.id
+                ),
+                ''
+            ) AS deportes,
             a.verificado_en,
             a.grupo_id,
             ST_AsGeoJSON(a.geom) AS geom_json
@@ -115,7 +150,7 @@ def list_areas(db: Session, filters: Filters) -> dict:
 
 
 def get_area_by_code(db: Session, codigo: str) -> dict:
-    require_schema(db, ("area", "tipo_area", "sede"))
+    require_schema(db, ("area", "tipo_area", "sede", "area_deporte", "deporte"))
     sql = """
         SELECT
             a.id,
@@ -133,6 +168,15 @@ def get_area_by_code(db: Session, codigo: str) -> dict:
             a.acceso,
             a.nota,
             COALESCE(a.area_m2, ROUND(ST_Area(a.geom::geography)::numeric, 2)) AS area_m2,
+            COALESCE(
+                (
+                    SELECT string_agg(d.codigo, ',' ORDER BY d.codigo)
+                    FROM public.area_deporte ad
+                    JOIN public.deporte d ON d.id = ad.deporte_id
+                    WHERE ad.area_id = a.id
+                ),
+                ''
+            ) AS deportes,
             a.verificado_en,
             a.grupo_id,
             ST_AsGeoJSON(a.geom) AS geom_json
