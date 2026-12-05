@@ -1,11 +1,20 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Compass, Eye, EyeOff, MapPinned, RefreshCw } from 'lucide-react';
+import {
+  ChevronRight,
+  ChevronUp,
+  Compass,
+  Eye,
+  EyeOff,
+  FileUp,
+  MapPinned,
+  Radar,
+  RefreshCw,
+  X,
+} from 'lucide-react';
 import MapView from '../features/map/MapView';
 import MapLegend from '../features/map/MapLegend';
 import SportsDetails from '../features/sports/SportsDetails';
-import SportsTable from '../features/sports/SportsTable';
-import ShapefileImportPanel from '../features/sports/ShapefileImportPanel';
-import ImportedAttributesTable from '../features/sports/ImportedAttributesTable';
+import AttributesSheet from '../features/sports/AttributesSheet';
 import SearchBar from '../features/search/SearchBar';
 import FilterPanel from '../features/search/FilterPanel';
 import { fetchMapBundle } from '../features/sports/sports.api';
@@ -79,6 +88,13 @@ export default function App() {
   const [selected, setSelected] = useState<SportsFeature | null>(null);
   const seqRef = useRef(1);
   const [viewportCommand, setViewportCommand] = useState<ViewportCommand | null>(null);
+
+  // Floating interface chrome (map-first layout)
+  const [dockOpen, setDockOpen] = useState(
+    () => typeof window === 'undefined' || window.innerWidth > 900
+  );
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const [sheetTab, setSheetTab] = useState<'data' | 'local'>('data');
 
   const issueViewport = (cmd: ViewportCommandPayload) => {
     seqRef.current += 1;
@@ -268,6 +284,22 @@ export default function App() {
   const handleSelectFeature = (feature: SportsFeature) => {
     setSelected(feature);
     issueViewport({ kind: 'selected', feature });
+    if (typeof window !== 'undefined' && window.innerWidth <= 900) {
+      setDockOpen(false);
+      setSheetOpen(false);
+    }
+  };
+
+  const handleToggleSheet = () => {
+    const next = !sheetOpen;
+    setSheetOpen(next);
+    if (next) setDockOpen(false);
+  };
+
+  const openLocalData = () => {
+    setSheetTab('local');
+    setSheetOpen(true);
+    setDockOpen(false);
   };
 
   const handleCenterSede = (bbox: [number, number, number, number]) => {
@@ -396,242 +428,335 @@ export default function App() {
             ? `Mostrando ${features.length} de ${all.length} registros (${confirmedFilteredCount} confirmados · ${pendingFilteredCount} candidatos pendientes).`
             : `Capas verificadas: ${groupedLayers.area.length} campos · ${groupedLayers.edificio.length} edificios · ${groupedLayers.punto_interes.length} accesos/puntos · ${groupedLayers.via.length} senderos`;
 
+  const statusTone =
+    state === 'loading'
+      ? 'loading'
+      : state !== 'ready'
+        ? 'error'
+        : isLocalMode
+          ? 'local'
+          : 'live';
+  const stateLabel =
+    state === 'loading'
+      ? 'Conectando'
+      : state !== 'ready'
+        ? 'Sin conexión'
+        : isLocalMode
+          ? 'Modo local'
+          : 'En línea';
+  const sheetNoun =
+    layer === 'edificio'
+      ? 'edificios'
+      : layer === 'punto_interes'
+        ? 'accesos'
+        : layer === 'via'
+          ? 'senderos'
+          : layer === 'candidato_pendiente'
+            ? 'candidatos'
+            : 'campos deportivos';
+  const appClass = [
+    'app-shell',
+    sheetOpen ? 'sheet-open' : '',
+    activeSelected ? 'has-selection' : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+
   return (
-    <>
-      <header>
-        <MapPinned size={32} />
-        <div>
-          <h1>
-            SIG Deportivo <strong>UAGRM</strong>
-          </h1>
-          <p>Grupo 18 — Campos deportivos</p>
-        </div>
-        <span className="badge">
-          {isLocalMode
-            ? 'MODO LOCAL (GEOJSON) · INF442-SA'
-            : 'PROYECTO ACADÉMICO · INF442-SA'}
-        </span>
-      </header>
-      {isLocalMode && (
-        <div role="note" className="local-mode-banner">
-          <strong>MODO DE TRABAJO LOCAL (GeoJSON)</strong> —{' '}
-          {modeWarning ||
-            'Visualización local con límites y candidatos OSM pendientes de verificación. No constituye publicación oficial UAGRM.'}
-        </div>
-      )}
-      <main>
-        <aside>
-          <details open>
-            <summary>Buscar y explorar</summary>
-            <p>
-              {isLocalMode
-                ? 'Explora instalaciones confirmadas y candidatos OSM diferenciados por estado.'
-                : 'Consulta campos deportivos, coliseos, accesos y senderos universitarios verificados.'}
-            </p>
-            <SearchBar
-              value={q}
-              onChange={(val) => {
-                setFilterNotice(null);
-                setQ(val);
-              }}
+    <main className={appClass}>
+      <MapView
+        layers={groupedLayers}
+        boundaries={boundaries}
+        importedFeatures={importedLayer?.features || []}
+        isLocalMode={isLocalMode}
+        showPendingLayer={showPendingLayer}
+        showBoundariesLayer={showBoundariesLayer}
+        showImportedLayer={showImportedLayer}
+        showImportedLabels={showImportedLabels}
+        selected={activeSelected}
+        viewportCommand={viewportCommand}
+        onSelect={handleSelectFeature}
+      />
+
+      <div className="map-vignette" aria-hidden="true" />
+
+      <section
+        className={`dock glass${dockOpen ? ' is-open' : ''}`}
+        aria-label="Panel de control del mapa"
+      >
+        <header className="dock-head">
+          <span className="app-mark" aria-hidden="true">
+            <MapPinned size={17} strokeWidth={2.2} />
+          </span>
+          <div className="dock-id">
+            <h1>
+              SIG Deportivo <strong>UAGRM</strong>
+            </h1>
+            <p>Grupo 18 · Campos deportivos</p>
+          </div>
+          <span className="status-pill" title={statusText}>
+            <span className={`dot dot--${statusTone}`} aria-hidden="true" />
+            <span className="status-pill__label">{stateLabel}</span>
+          </span>
+          <button
+            type="button"
+            className="dock-toggle"
+            aria-expanded={dockOpen}
+            aria-controls="control-dock-body"
+            aria-label={
+              dockOpen
+                ? 'Contraer panel de control'
+                : 'Expandir panel de control'
+            }
+            onClick={() => setDockOpen((value) => !value)}
+          >
+            <ChevronUp
+              size={16}
+              className={dockOpen ? undefined : 'is-flipped'}
             />
-            <FilterPanel
-              layer={layer}
-              status={statusFilter}
-              sede={sede}
-              categoria={categoria}
-              sport={sport}
-              isLocalMode={isLocalMode}
-              sedes={facets.sedes}
-              categories={facets.categories}
-              sports={facets.sports}
-              notice={filterNotice}
-              onLayer={(val) => {
-                setFilterNotice(null);
-                setLayer(val);
-              }}
-              onStatus={(val) => {
-                setFilterNotice(null);
-                setStatusFilter(val);
-              }}
-              onSede={(val) => {
-                setFilterNotice(null);
-                setSede(val);
-              }}
-              onCategoria={(val) => {
-                setFilterNotice(null);
-                setCategoria(val);
-              }}
-              onSport={(val) => {
-                setFilterNotice(null);
-                setSport(val);
-              }}
-              onClear={handleClearFilters}
-            />
-          </details>
-          <ShapefileImportPanel
-            importedLayer={importedLayer}
-            showLayer={showImportedLayer}
-            showLabels={showImportedLabels}
-            isEditing={isEditingImported}
-            onImport={handleImportShapefile}
-            onToggleLayer={() => setShowImportedLayer((v) => !v)}
-            onToggleLabels={() => setShowImportedLabels((v) => !v)}
-            onToggleEdit={() => setIsEditingImported((v) => !v)}
-            onZoomToLayer={handleZoomImportedLayer}
-            onClear={handleClearImportedLayer}
-          />
+          </button>
+        </header>
+
+        <div className="dock-body" id="control-dock-body">
+          <div className="dock-body-inner">
+            <div className="dock-scroll">
+              {isLocalMode && (
+                <p className="mode-note">
+                  <Radar size={14} aria-hidden="true" />
+                  <span>
+                    <strong>Modo local.</strong>{' '}
+                    {modeWarning ||
+                      'Candidatos y límites OSM pendientes de verificación. No es publicación oficial UAGRM.'}
+                  </span>
+                </p>
+              )}
+
+              <SearchBar
+                value={q}
+                onChange={(val) => {
+                  setFilterNotice(null);
+                  setQ(val);
+                }}
+              />
+
+              <FilterPanel
+                layer={layer}
+                status={statusFilter}
+                sede={sede}
+                categoria={categoria}
+                sport={sport}
+                isLocalMode={isLocalMode}
+                sedes={facets.sedes}
+                categories={facets.categories}
+                sports={facets.sports}
+                notice={filterNotice}
+                onLayer={(val) => {
+                  setFilterNotice(null);
+                  setLayer(val);
+                }}
+                onStatus={(val) => {
+                  setFilterNotice(null);
+                  setStatusFilter(val);
+                }}
+                onSede={(val) => {
+                  setFilterNotice(null);
+                  setSede(val);
+                }}
+                onCategoria={(val) => {
+                  setFilterNotice(null);
+                  setCategoria(val);
+                }}
+                onSport={(val) => {
+                  setFilterNotice(null);
+                  setSport(val);
+                }}
+                onClear={handleClearFilters}
+              />
+
+              <div className="dock-divider" />
+
+              {sedesWithBbox.length > 0 && (
+                <div className="dock-row">
+                    <span className="dock-row__label">
+                      <Compass size={12} aria-hidden="true" />
+                      Centrar en sede
+                    </span>
+                  <div className="filter-row">
+                    {sedesWithBbox.map((s) => (
+                      <button
+                        key={s.codigo}
+                        type="button"
+                        className="chip chip--ghost"
+                        onClick={() => handleCenterSede(s.bbox)}
+                        title={s.nombre}
+                      >
+                        {s.codigo}
+                      </button>
+                    ))}
+                    <button
+                      type="button"
+                      className="chip chip--ghost"
+                      onClick={handleCenterAllSedes}
+                    >
+                      Ver todas
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {isLocalMode && (
+                <div className="dock-row">
+                  <span className="dock-row__label">Capas de trabajo</span>
+                  <div className="filter-row">
+                    <button
+                      type="button"
+                      className="chip chip--amber"
+                      aria-pressed={showPendingLayer}
+                      onClick={handleTogglePendingLayer}
+                    >
+                      {showPendingLayer ? (
+                        <Eye size={13} aria-hidden="true" />
+                      ) : (
+                        <EyeOff size={13} aria-hidden="true" />
+                      )}
+                      Candidatos
+                      <span className="chip__count">{pendingFilteredCount}</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="chip chip--violet"
+                      aria-pressed={showBoundariesLayer}
+                      onClick={() => setShowBoundariesLayer((value) => !value)}
+                    >
+                      {showBoundariesLayer ? (
+                        <Eye size={13} aria-hidden="true" />
+                      ) : (
+                        <EyeOff size={13} aria-hidden="true" />
+                      )}
+                      Límites OSM
+                      <span className="chip__count">{boundaries.length}</span>
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              <button
+                type="button"
+                className="dock-action"
+                onClick={openLocalData}
+                aria-label="Abrir el cargador de datos ArcGIS en el navegador"
+              >
+                <FileUp size={15} aria-hidden="true" />
+                <span className="dock-action__text">
+                  <strong>Datos locales / ArcGIS</strong>
+                  <span>
+                    {importedLayer
+                      ? `${importedLayer.features.length} entidades · ${importedLayer.layerName}`
+                      : 'Cargar .shp, .zip o .geojson en el navegador'}
+                  </span>
+                </span>
+                <ChevronRight
+                  size={14}
+                  className="dock-action__go"
+                  aria-hidden="true"
+                />
+              </button>
+
+              <div className="dock-status" role="status">
+                <span>{statusText}</span>
+                {state !== 'loading' && state !== 'ready' && (
+                  <button
+                    type="button"
+                    className="link-btn"
+                    onClick={() => setRetry((value) => value + 1)}
+                  >
+                    <RefreshCw size={12} aria-hidden="true" />
+                    Reintentar
+                  </button>
+                )}
+              </div>
+
+              {hiddenMatchWarning && (
+                <div className="inline-alert" role="note">
+                  <span>
+                    {hasActiveFilters
+                      ? `${pendingFilteredCount} candidatos coinciden con tu búsqueda, pero la capa está oculta.`
+                      : `Capa de candidatos (${pendingFilteredCount}) deshabilitada por defecto.`}
+                  </span>
+                  <button
+                    type="button"
+                    className="link-btn"
+                    onClick={() => {
+                      setPendingManuallyHidden(false);
+                      setShowPendingLayer(true);
+                    }}
+                  >
+                    <Eye size={12} aria-hidden="true" />
+                    Mostrar
+                  </button>
+                </div>
+              )}
+
+              {!activeSelected && features.length > 0 && !hasActiveFilters && (
+                <p className="dock-hint">
+                  Toca una instalación en el mapa para abrir su ficha.
+                </p>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {activeSelected && (
+        <aside
+          className="details-panel glass"
+          aria-label="Ficha de la instalación"
+        >
+          <button
+            type="button"
+            className="panel-close"
+            aria-label="Cerrar ficha"
+            onClick={() => setSelected(null)}
+          >
+            <X size={15} />
+          </button>
           <SportsDetails
             feature={activeSelected}
             isEditingImported={isEditingImported}
             onUpdateImportedAttr={handleUpdateImportedAttr}
           />
-          <p className="note">
-            Inventario en preparación. No se publican candidatos sin verificar
-            su pertenencia a la UAGRM.
-          </p>
         </aside>
-        <div className="content">
-          <div className="map-heading">
-            <h2>Mapa de infraestructura</h2>
-            <div className="counters" aria-label="Contadores de instalaciones">
-              <span className="counter counter-total">
-                Filtrados: <strong>{features.length}</strong> / {all.length}
-              </span>
-              <span className="counter counter-confirmed">
-                Confirmados: <strong>{confirmedFilteredCount}</strong>
-                {totalConfirmed !== confirmedFilteredCount ? ` / ${totalConfirmed}` : ''}
-              </span>
-              {isLocalMode && (
-                <>
-                  <span className="counter counter-pending">
-                    Candidatos pendientes: <strong>{pendingFilteredCount}</strong>
-                    {totalPending !== pendingFilteredCount ? ` / ${totalPending}` : ''}
-                  </span>
-                  <span className="counter counter-boundary">
-                    Límites OSM (ref.): <strong>{boundaries.length}</strong>
-                  </span>
-                </>
-              )}
-              {importedLayer && (
-                <span className="counter counter-imported">
-                  Importada (local): <strong>{importedLayer.features.length}</strong>
-                </span>
-              )}
-            </div>
-          </div>
+      )}
 
-          <div className="toolbar-row">
-            {sedesWithBbox.length > 0 && (
-              <div className="sede-bar" aria-label="Centrar en sedes universitarias">
-                <span className="sede-bar-label">
-                  <Compass size={14} /> Sedes:
-                </span>
-                {sedesWithBbox.map((s) => (
-                  <button
-                    key={s.codigo}
-                    type="button"
-                    onClick={() => handleCenterSede(s.bbox)}
-                    title={s.nombre}
-                  >
-                    {s.codigo}
-                  </button>
-                ))}
-                <button type="button" onClick={handleCenterAllSedes}>
-                  Ver todas
-                </button>
-              </div>
-            )}
+      <MapLegend items={legendWithImported} />
 
-            {isLocalMode && (
-              <div className="layer-toggles" aria-label="Capas de trabajo local">
-                <button
-                  type="button"
-                  className={showPendingLayer ? 'btn-active-pending' : undefined}
-                  onClick={handleTogglePendingLayer}
-                >
-                  {showPendingLayer ? <Eye size={14} /> : <EyeOff size={14} />}
-                  Candidatos pendientes ({pendingFilteredCount})
-                </button>
-                <button
-                  type="button"
-                  className={showBoundariesLayer ? 'btn-active-boundary' : undefined}
-                  onClick={() => setShowBoundariesLayer((v) => !v)}
-                >
-                  {showBoundariesLayer ? <Eye size={14} /> : <EyeOff size={14} />}
-                  Límites OSM ({boundaries.length})
-                </button>
-              </div>
-            )}
-          </div>
-
-          <div role="status" className="status">
-            <span>{statusText}</span>
-            {state !== 'loading' && state !== 'ready' && (
-              <button type="button" onClick={() => setRetry((r) => r + 1)}>
-                <RefreshCw size={14} /> Reintentar
-              </button>
-            )}
-          </div>
-
-          {hiddenMatchWarning && (
-            <div role="note" className="layer-hidden-banner">
-              <span>
-                {hasActiveFilters
-                  ? `Hay ${pendingFilteredCount} candidatos que coinciden con tu búsqueda, pero la capa de candidatos está oculta.`
-                  : `Capa de trabajo de candidatos (${pendingFilteredCount}) deshabilitada por defecto.`}
-              </span>
-              <button
-                type="button"
-                onClick={() => {
-                  setPendingManuallyHidden(false);
-                  setShowPendingLayer(true);
-                }}
-              >
-                <Eye size={14} /> Mostrar en mapa
-              </button>
-            </div>
-          )}
-
-          <MapView
-            layers={groupedLayers}
-            boundaries={boundaries}
-            importedFeatures={importedLayer?.features || []}
-            isLocalMode={isLocalMode}
-            showPendingLayer={showPendingLayer}
-            showBoundariesLayer={showBoundariesLayer}
-            showImportedLayer={showImportedLayer}
-            showImportedLabels={showImportedLabels}
-            selected={activeSelected}
-            viewportCommand={viewportCommand}
-            onSelect={handleSelectFeature}
-          />
-          <MapLegend items={legendWithImported} />
-          {importedLayer && (
-            <ImportedAttributesTable
-              layerName={importedLayer.layerName}
-              features={importedLayer.features}
-              columns={importedLayer.columns}
-              isEditing={isEditingImported}
-              selected={activeSelected}
-              onSelect={handleSelectFeature}
-              onUpdateAttr={handleUpdateImportedAttr}
-              onAddColumn={handleAddImportedColumn}
-              onDeleteRow={handleDeleteImportedRow}
-            />
-          )}
-          <SportsTable
-            features={features}
-            totalCount={all.length}
-            selected={activeSelected}
-            onSelect={handleSelectFeature}
-          />
-        </div>
-      </main>
-      <footer>
-        Universidad Autónoma Gabriel René Moreno · Trabajo universitario, no
-        aplicación institucional oficial.
-      </footer>
-    </>
+      <AttributesSheet
+        open={sheetOpen}
+        onToggle={handleToggleSheet}
+        tab={sheetTab}
+        onTabChange={setSheetTab}
+        features={features}
+        totalCount={all.length}
+        noun={sheetNoun}
+        confirmedCount={confirmedFilteredCount}
+        pendingCount={pendingFilteredCount}
+        isLocalMode={isLocalMode}
+        selected={activeSelected}
+        onSelect={handleSelectFeature}
+        importedLayer={importedLayer}
+        showImportedLayer={showImportedLayer}
+        showImportedLabels={showImportedLabels}
+        isEditingImported={isEditingImported}
+        onImport={handleImportShapefile}
+        onToggleImportedLayer={() => setShowImportedLayer((value) => !value)}
+        onToggleImportedLabels={() => setShowImportedLabels((value) => !value)}
+        onToggleImportedEdit={() => setIsEditingImported((value) => !value)}
+        onZoomImported={handleZoomImportedLayer}
+        onClearImported={handleClearImportedLayer}
+        onUpdateImportedAttr={handleUpdateImportedAttr}
+        onAddImportedColumn={handleAddImportedColumn}
+        onDeleteImportedRow={handleDeleteImportedRow}
+      />
+    </main>
   );
 }

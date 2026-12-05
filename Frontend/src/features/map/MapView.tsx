@@ -1,17 +1,16 @@
 // Map container pattern adapted from fastapi-with-postgis (MIT).
 import { useEffect, useState } from 'react';
-import {
-  LayersControl,
-  LayerGroup,
-  MapContainer,
-  TileLayer,
-  useMap,
-} from 'react-leaflet';
+import { MapContainer, TileLayer, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import MapLayers from './MapLayers';
+import MapControls, {
+  type BaseLayerKey,
+  type LayerVisibility,
+} from './MapControls';
 import {
   resolveTileConfig,
   selectRenderedPending,
+  UAGRM_CENTER,
   type ViewportCommand,
 } from './mapConfig';
 import { featureKey } from '../../shared/utils/filter';
@@ -108,6 +107,13 @@ export default function MapView({
   onSelect,
 }: MapViewProps) {
   const [tileError, setTileError] = useState(false);
+  const [visibility, setVisibility] = useState<LayerVisibility>({
+    area: true,
+    edificio: true,
+    punto_interes: true,
+    via: true,
+  });
+
   const selectedKey = selected ? featureKey(selected) : null;
   const tile = resolveTileConfig(
     (import.meta as unknown as { env?: Record<string, string | undefined> }).env
@@ -122,6 +128,9 @@ export default function MapView({
       )
     : { layerFeatures: [], isolatedSelected: null };
 
+  const toggleLayer = (layer: BaseLayerKey) =>
+    setVisibility((prev) => ({ ...prev, [layer]: !prev[layer] }));
+
   return (
     <div className="map-shell">
       {tileError && (
@@ -131,62 +140,66 @@ export default function MapView({
         </div>
       )}
       <MapContainer
-        center={[-17.775, -63.19]}
+        center={UAGRM_CENTER}
         zoom={14}
         className="map"
         preferCanvas
+        zoomControl={false}
+        attributionControl={false}
       >
         <TileLayer
           attribution={tile.attribution}
           url={tile.url}
           maxZoom={tile.maxZoom}
+          maxNativeZoom={tile.maxNativeZoom}
+          subdomains={tile.subdomains}
           eventHandlers={{
             tileerror: () => setTileError(true),
             tileload: () => setTileError(false),
           }}
         />
-        <LayersControl position="topright">
-          <LayersControl.Overlay checked name="Campos deportivos confirmados">
-            <LayerGroup>
-              <MapLayers
-                features={layers.area}
-                layerKind="area"
-                selectedKey={selectedKey}
-                onSelect={onSelect}
-              />
-            </LayerGroup>
-          </LayersControl.Overlay>
-          <LayersControl.Overlay checked name="Edificios deportivos confirmados">
-            <LayerGroup>
-              <MapLayers
-                features={layers.edificio}
-                layerKind="edificio"
-                selectedKey={selectedKey}
-                onSelect={onSelect}
-              />
-            </LayerGroup>
-          </LayersControl.Overlay>
-          <LayersControl.Overlay checked name="Accesos y puntos de interés">
-            <LayerGroup>
-              <MapLayers
-                features={layers.punto_interes}
-                layerKind="punto_interes"
-                selectedKey={selectedKey}
-                onSelect={onSelect}
-              />
-            </LayerGroup>
-          </LayersControl.Overlay>
-          <LayersControl.Overlay checked name="Senderos y vías">
-            <LayerGroup>
-              <MapLayers
-                features={layers.via}
-                layerKind="via"
-                selectedKey={selectedKey}
-                onSelect={onSelect}
-              />
-            </LayerGroup>
-          </LayersControl.Overlay>
-        </LayersControl>
+        {tile.referenceUrl && (
+          <TileLayer
+            url={tile.referenceUrl}
+            maxZoom={tile.maxZoom}
+            maxNativeZoom={tile.maxNativeZoom}
+            subdomains={tile.subdomains}
+            opacity={0.92}
+          />
+        )}
+
+        {visibility.area && (
+          <MapLayers
+            features={layers.area}
+            layerKind="area"
+            selectedKey={selectedKey}
+            onSelect={onSelect}
+          />
+        )}
+        {visibility.edificio && (
+          <MapLayers
+            features={layers.edificio}
+            layerKind="edificio"
+            selectedKey={selectedKey}
+            onSelect={onSelect}
+          />
+        )}
+        {visibility.punto_interes && (
+          <MapLayers
+            features={layers.punto_interes}
+            layerKind="punto_interes"
+            selectedKey={selectedKey}
+            onSelect={onSelect}
+          />
+        )}
+        {visibility.via && (
+          <MapLayers
+            features={layers.via}
+            layerKind="via"
+            selectedKey={selectedKey}
+            onSelect={onSelect}
+          />
+        )}
 
         {isLocalMode && showBoundariesLayer && boundaries.length > 0 && (
           <MapLayers
@@ -224,6 +237,17 @@ export default function MapView({
             onSelect={onSelect}
           />
         )}
+
+        <MapControls
+          visibility={visibility}
+          counts={{
+            area: layers.area.length,
+            edificio: layers.edificio.length,
+            punto_interes: layers.punto_interes.length,
+            via: layers.via.length,
+          }}
+          onToggleLayer={toggleLayer}
+        />
 
         <ViewportController command={viewportCommand} />
       </MapContainer>

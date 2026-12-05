@@ -8,9 +8,10 @@ import {
   groupByLayer,
 } from '../src/shared/utils/filter';
 import {
+  DEFAULT_COLORS,
   DEFAULT_LEGEND,
   DEFAULT_TILE_URL,
-  OSM_ATTRIBUTION,
+  MAP_ATTRIBUTION,
   STATUS_MESSAGES,
   collectRenderedKeys,
   resolveTileConfig,
@@ -252,12 +253,12 @@ describe('Map rendering deduplication, keys, styles, and OSM policy', () => {
 
     const confirmedStyle = styleForFeature(confirmedArea, 'area', false);
     const pendingStyle = styleForFeature(pendingSameCode, 'candidato_pendiente', false);
-    expect(confirmedStyle.color).toBe('#1A7F37');
-    expect(pendingStyle.color).toBe('#D97706');
-    expect(pendingStyle.dashArray).toBe('6 4');
+    expect(confirmedStyle.color).toBe(DEFAULT_COLORS.area);
+    expect(pendingStyle.color).toBe(DEFAULT_COLORS.candidato_pendiente);
+    expect(pendingStyle.dashArray).toBe('5 5');
 
-    expect(OSM_ATTRIBUTION).toContain('OpenStreetMap');
-    expect(DEFAULT_TILE_URL).toBe('https://tile.openstreetmap.org/{z}/{x}/{y}.png');
+    expect(MAP_ATTRIBUTION).toContain('OpenStreetMap');
+    expect(DEFAULT_TILE_URL).toContain('World_Dark_Gray_Base');
     expect(resolveTileConfig({}).url).toBe(DEFAULT_TILE_URL);
     expect(DEFAULT_LEGEND.map((l) => l.capa)).toEqual(['area', 'edificio', 'punto_interes', 'via']);
     expect(STATUS_MESSAGES.LOCAL_MODE_FORBIDDEN_IN_PROD).toContain('producción');

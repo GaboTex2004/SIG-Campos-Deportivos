@@ -53,19 +53,19 @@ export default function SportsTable({
 
   return (
     <div className="table-wrap">
-      <table>
-        <caption>
+      <table className="data-table">
+        <caption className="sr-only">
           Tabla de infraestructura y candidatos · {features.length} mostrados de{' '}
           {totalCount} totales
         </caption>
         <thead>
           <tr>
-            <th>Instalación</th>
-            <th>Estado / Categoría</th>
-            <th>Deportes</th>
-            <th>OSM / Código</th>
-            <th>Sede</th>
-            <th>Superficie / Relación</th>
+            <th scope="col">Instalación</th>
+            <th scope="col">Estado</th>
+            <th scope="col">Deportes</th>
+            <th scope="col">Código OSM</th>
+            <th scope="col">Sede</th>
+            <th scope="col">Superficie</th>
           </tr>
         </thead>
         <tbody>
@@ -92,26 +92,32 @@ export default function SportsTable({
                   : 'No registrado';
 
               return (
-                <tr
-                  key={key}
-                  className={isSelected ? 'selected-row' : undefined}
-                >
+                <tr key={key} className={isSelected ? 'is-selected' : undefined}>
                   <td>
-                    <button type="button" onClick={() => onSelect(f)}>
+                    <button
+                      type="button"
+                      className="row-title"
+                      onClick={() => onSelect(f)}
+                      title={p.nombre || p.codigo || 'Instalación'}
+                    >
                       {p.nombre || p.codigo || 'No registrado'}
                     </button>
+                    <div className="sub-cell">{catLabel}</div>
                   </td>
                   <td>
                     <span
-                      className={`tag ${isPending ? 'tag-pending' : 'tag-confirmed'}`}
+                      className={`tag ${isPending ? 'tag--pending' : 'tag--ok'}`}
                     >
+                      <span
+                        className={`dot ${isPending ? 'dot--local' : 'dot--live'}`}
+                        aria-hidden="true"
+                      />
                       {isPending ? 'Pendiente' : 'Confirmado'}
                     </span>
-                    <div className="sub-cell">{catLabel}</div>
                   </td>
                   <td>{sportsText}</td>
-                  <td>{p.osm_id || p.codigo || 'No registrado'}</td>
-                  <td>{p.sede || 'No registrado'}</td>
+                  <td className="mono">{p.osm_id || p.codigo || '—'}</td>
+                  <td>{p.sede || '—'}</td>
                   <td>{formatMeasure(f)}</td>
                 </tr>
               );

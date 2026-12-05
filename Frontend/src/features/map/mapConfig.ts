@@ -1,16 +1,29 @@
 import type { LayerKind, LegendItem, SportsFeature } from '../sports/sports.types';
 import { featureKey } from '../../shared/utils/filter';
 
+/**
+ * Apple-Maps-like night canvas built on the key-free Esri Dark Gray Canvas.
+ * The reference overlay adds roads and labels on top of the same basemap.
+ * VITE_TILE_URL / VITE_TILE_ATTRIBUTION still override it for deployments.
+ */
 export const DEFAULT_TILE_URL =
-  'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+  'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}';
 
-export const OSM_ATTRIBUTION =
-  '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+export const DEFAULT_REFERENCE_URL =
+  'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}';
+
+export const MAP_ATTRIBUTION =
+  '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> &middot; Tiles &copy; <a href="https://www.esri.com/" target="_blank" rel="noopener noreferrer">Esri</a>';
+
+export const UAGRM_CENTER: [number, number] = [-17.775, -63.19];
 
 export type TileConfig = {
   url: string;
   attribution: string;
   maxZoom: number;
+  maxNativeZoom: number;
+  subdomains: string;
+  referenceUrl: string | null;
 };
 
 export function resolveTileConfig(env?: {
@@ -21,44 +34,51 @@ export function resolveTileConfig(env?: {
   const customAttr = env?.VITE_TILE_ATTRIBUTION?.trim();
   return {
     url: customUrl || DEFAULT_TILE_URL,
-    attribution: customAttr || OSM_ATTRIBUTION,
+    attribution: customAttr || MAP_ATTRIBUTION,
     maxZoom: 19,
+    maxNativeZoom: 16,
+    subdomains: 'abc',
+    referenceUrl: customUrl ? null : DEFAULT_REFERENCE_URL,
   };
 }
 
+/**
+ * Spectral accents tuned for a near-black basemap: bright enough to read at
+ * 18% fill opacity, muted enough to stay behind the interface.
+ */
 export const DEFAULT_COLORS: Record<LayerKind, string> = {
-  area: '#1A7F37',
-  edificio: '#1D4ED8',
-  punto_interes: '#24292F',
-  via: '#A0522D',
-  candidato_pendiente: '#D97706',
-  limite_candidato: '#6D28D9',
-  capa_importada: '#0D9488',
+  area: '#45E0BE',
+  edificio: '#6EA8FF',
+  punto_interes: '#FFB454',
+  via: '#B69BFF',
+  candidato_pendiente: '#FF9F45',
+  limite_candidato: '#8B7BFF',
+  capa_importada: '#56D6F2',
 };
 
 export const DEFAULT_LEGEND: LegendItem[] = [
   {
     capa: 'area',
     categoria: 'Campos deportivos',
-    color: '#1A7F37',
+    color: DEFAULT_COLORS.area,
     tipos: [{ codigo: 'DEPORTIVO', nombre: 'Canchas abiertas y piscinas' }],
   },
   {
     capa: 'edificio',
     categoria: 'Edificios deportivos',
-    color: '#1D4ED8',
+    color: DEFAULT_COLORS.edificio,
     tipos: [{ codigo: 'EDIFICIO_DEPORTIVO', nombre: 'Coliseos y gimnasios' }],
   },
   {
     capa: 'punto_interes',
     categoria: 'Accesos y servicios',
-    color: '#24292F',
+    color: DEFAULT_COLORS.punto_interes,
     tipos: [{ codigo: 'ENTRADA', nombre: 'Entradas y puntos de interés' }],
   },
   {
     capa: 'via',
     categoria: 'Senderos y vías',
-    color: '#A0522D',
+    color: DEFAULT_COLORS.via,
     tipos: [{ codigo: 'SENDERO', nombre: 'Senderos peatonales y accesos' }],
   },
 ];
@@ -96,59 +116,79 @@ export function styleForFeature(
   layerKind: LayerKind,
   isSelected: boolean
 ): VectorStyle {
-  const color = feature.properties.color || DEFAULT_COLORS[layerKind];
+  const color = DEFAULT_COLORS[layerKind];
+
   if (layerKind === 'limite_candidato') {
     return {
-      color: isSelected ? '#4C1D95' : color,
-      fillColor: '#8B5CF6',
-      weight: isSelected ? 3.5 : 2.5,
-      opacity: 0.9,
-      fillOpacity: isSelected ? 0.14 : 0.07,
-      dashArray: '8 6',
+      color: isSelected ? '#D9D4FF' : color,
+      fillColor: '#8B7BFF',
+      weight: isSelected ? 2.5 : 1.4,
+      opacity: 0.85,
+      fillOpacity: isSelected ? 0.09 : 0.035,
+      dashArray: '6 8',
     };
   }
+
   if (layerKind === 'candidato_pendiente') {
     return {
-      color: isSelected ? '#92400E' : color,
-      fillColor: isSelected ? '#EA580C' : '#F59E0B',
-      weight: isSelected ? 4 : 2.2,
-      opacity: 0.95,
-      fillOpacity: isSelected ? 0.52 : 0.25,
-      dashArray: isSelected ? undefined : '6 4',
+      color: isSelected ? '#FFE6C7' : color,
+      fillColor: '#FF9F45',
+      weight: isSelected ? 2.8 : 1.6,
+      opacity: 0.92,
+      fillOpacity: isSelected ? 0.3 : 0.12,
+      dashArray: isSelected ? undefined : '5 5',
     };
   }
+
   if (layerKind === 'capa_importada') {
     return {
-      color: isSelected ? '#134E4A' : color,
-      fillColor: isSelected ? '#0F766E' : '#14B8A6',
-      weight: isSelected ? 3.5 : 2.2,
+      color: isSelected ? '#E3FCFF' : color,
+      fillColor: '#22D3EE',
+      weight: isSelected ? 3 : 1.8,
       opacity: 0.95,
-      fillOpacity: isSelected ? 0.48 : 0.24,
+      fillOpacity: isSelected ? 0.32 : 0.14,
     };
   }
+
   if (layerKind === 'via') {
     return {
-      color,
+      color: isSelected ? '#F1EBFF' : color,
       fillColor: color,
-      weight: isSelected ? 3.5 : 2.5,
-      opacity: 0.9,
-      fillOpacity: isSelected ? 0.35 : 0.18,
-      dashArray: feature.properties.categoria === 'peatonal' ? '6 4' : undefined,
+      weight: isSelected ? 4 : 2.6,
+      opacity: 0.95,
+      fillOpacity: 0,
+      dashArray: feature.properties.categoria === 'peatonal' ? '7 5' : undefined,
     };
   }
+
   if (layerKind === 'edificio') {
     return {
-      color: isSelected ? '#0F172A' : color,
-      fillColor: color,
-      weight: isSelected ? 3.5 : 2.5,
-      fillOpacity: isSelected ? 0.45 : 0.3,
+      color: isSelected ? '#F2F8FF' : color,
+      fillColor: '#6EA8FF',
+      weight: isSelected ? 3 : 1.8,
+      opacity: 0.95,
+      fillOpacity: isSelected ? 0.32 : 0.16,
     };
   }
+
   return {
-    color: isSelected ? '#0F172A' : color,
+    color: isSelected ? '#F0FFFB' : color,
+    fillColor: '#45E0BE',
+    weight: isSelected ? 3 : 1.8,
+    opacity: 0.95,
+    fillOpacity: isSelected ? 0.36 : 0.18,
+  };
+}
+
+/** Soft canvas halo painted under the polygon layers to fake a glow. */
+export function haloStyle(layerKind: LayerKind): VectorStyle {
+  const color = DEFAULT_COLORS[layerKind];
+  return {
+    color,
     fillColor: color,
-    weight: isSelected ? 3.5 : 2.5,
-    fillOpacity: isSelected ? 0.48 : 0.32,
+    weight: 10,
+    opacity: 0.1,
+    fillOpacity: 0.055,
   };
 }
 

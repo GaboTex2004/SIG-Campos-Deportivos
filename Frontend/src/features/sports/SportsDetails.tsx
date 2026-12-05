@@ -11,13 +11,13 @@ import {
 } from '../../shared/utils/searchDictionary';
 
 const LAYER_TITLES: Record<LayerKind, string> = {
-  area: 'CAMPO DEPORTIVO CONFIRMADO',
-  edificio: 'EDIFICIO DEPORTIVO CONFIRMADO',
-  punto_interes: 'ACCESO / PUNTO DE INTERÉS',
-  via: 'SENDERO / VÍA DE ACCESO',
-  candidato_pendiente: 'CANDIDATO PENDIENTE DE REVISIÓN (LOCAL)',
-  limite_candidato: 'LÍMITE UNIVERSITARIO CANDIDATO (OSM)',
-  capa_importada: 'CAPA IMPORTADA EN NAVEGADOR (SOLO LECTURA)',
+  area: 'Campo deportivo confirmado',
+  edificio: 'Edificio deportivo confirmado',
+  punto_interes: 'Acceso o punto de interés',
+  via: 'Sendero o vía',
+  candidato_pendiente: 'Candidato pendiente de revisión',
+  limite_candidato: 'Límite candidato OSM',
+  capa_importada: 'Capa importada · solo navegador',
 };
 
 function formatImportedValue(val: unknown): string {
@@ -53,9 +53,9 @@ export default function SportsDetails({
 }) {
   if (!feature) {
     return (
-      <section>
+      <section className="details-body">
         <h2>Explora el mapa</h2>
-        <p>
+        <p className="dock-hint" style={{ marginTop: 6 }}>
           Selecciona una instalación, límite o candidato del mapa o de la tabla
           para consultar su ficha técnica y procedencia.
         </p>
@@ -202,7 +202,7 @@ export default function SportsDetails({
   }
 
   return (
-    <section aria-label="Ficha de infraestructura">
+    <section className="details-body" aria-label="Ficha de infraestructura">
       <div
         className={`detail-pill ${
           isPending
@@ -225,7 +225,7 @@ export default function SportsDetails({
       )}
       {isImported && isEditingImported && onUpdateImportedAttr ? (
         <div className="detail-edit-list">
-          <dl>
+          <dl className="detail-list">
             {rows.slice(0, 3).map(([label, value]) => (
               <div key={label}>
                 <dt>{label}</dt>
@@ -251,7 +251,7 @@ export default function SportsDetails({
           ))}
         </div>
       ) : (
-        <dl>
+        <dl className="detail-list">
           {rows.map(([label, value]) => (
             <div key={label}>
               <dt>{label}</dt>

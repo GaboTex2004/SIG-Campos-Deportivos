@@ -3,7 +3,7 @@
 > **Leer al inicio de cada sesión. Actualizar al cierre.**
 > Esta memoria es temporal: agregar lo esencial, eliminar lo resuelto y mantenerla corta (idealmente ≤ 80 líneas).
 > No guardar secretos, `DATABASE_URL`, tokens, logs ni volcados de datos. El detalle de tareas va en `Docs/ESPECIFICACIONES.md`.
-> Última actualización: **2026-12-04**.
+> Última actualización: **2026-12-05**.
 
 ## Identidad
 
@@ -23,7 +23,8 @@
 - **Backend:** áreas devuelven `sports` desde `area_deporte`/`deporte`; el modo local GeoJSON usa `_normalized.sports`. La API acepta `deporte` (código o alias) y filtra en PostGIS y en modo local. `REQUIRED_SCHEMA_TABLES` incluye `deporte` y `area_deporte`.
 - **Importador `--execute`:** implementado con transacción única, upsert idempotente por `codigo`, FKs por código, `grupo_id=18`, `area_deporte`, registro en `carga` y rollback. Probado en PostGIS local: 2 ejecuciones = 4 filas; rollback deja 0 filas parciales. Requiere `DATABASE_URL` y `SIG_ALLOW_DB_WRITE=1`.
 - **Frontend:** visor y editor local de capas ArcGIS (`.zip` / `.shp` + `.dbf` + `.prj` / `.geojson`) en memoria del navegador (sin BD), incluyendo carga en 1 clic de la tabla combinada (`GIS/scripts/build_combined_table.py`, 30 polígonos = 15 digitalizados + 15 OSM), edición de celdas/campos y descarga CSV/GeoJSON.
-- **Pruebas:** GIS **13 passed**; Backend **7 passed**; Frontend **10 passed** (build `tsc --noEmit && vite build` OK, 2026-12-04). `.gitattributes` fija LF en `GIS/data/raw/**` y los hashes canónicos coinciden.
+- **Frontend — rediseño visual (2026-12-05):** mapa a pantalla completa (`100dvh`, sin barras), base Esri Dark Gray Canvas + referencia, UI "liquid glass" oscura: dock flotante (título, estado, búsqueda Spotlight, chips de filtros, sedes, capas locales), ficha flotante, controles de zoom/ubicación/capas, leyenda compacta y *bottom sheet* con tabla + pestaña de datos locales. Paleta por capa forzada en cliente (`mapConfig.ts`), marcadores `divIcon` con glow y halo solo en ≤180 polígonos. Lógica de filtros/búsqueda/Supabase intacta.
+- **Pruebas:** GIS **13 passed**; Backend **7 passed**; Frontend **10 passed** (build `tsc --noEmit && vite build` OK, 2026-12-05). `.gitattributes` fija LF en `GIS/data/raw/**` y los hashes canónicos coinciden.
 
 ## Bloqueadores actuales
 
