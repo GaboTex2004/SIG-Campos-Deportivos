@@ -1,0 +1,936 @@
+{
+  "type": "FeatureCollection",
+  "name": "candidatos_accesos_osm_work",
+  "crs": "EPSG:4326",
+  "status": "PRELIMINAR_PENDIENTE_VERIFICACION",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "node/997617363",
+      "properties": {
+        "record_id": "node/997617363",
+        "osm_id": "node/997617363",
+        "entity_type": "punto_interes",
+        "sede": "CU",
+        "tipo": "ENTRADA",
+        "nombre": "Acceso candidato (gate)",
+        "etiqueta": "barrier=gate",
+        "acceso": "private",
+        "rel_sede": "intersectado",
+        "dist_sed_m": 0.0,
+        "inst_cerc": "CU-CANCHA03",
+        "dist_ins_m": 124.81,
+        "cerca_dep": "S",
+        "estado": "pendiente",
+        "fuente": "OSM_ODBL",
+        "grupo": 18
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1970759,
+          -17.7782365
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2570825992",
+      "properties": {
+        "record_id": "node/2570825992",
+        "osm_id": "node/2570825992",
+        "entity_type": "punto_interes",
+        "sede": "CU",
+        "tipo": "ENTRADA",
+        "nombre": "Acceso candidato (gate)",
+        "etiqueta": "barrier=gate",
+        "acceso": "private",
+        "rel_sede": "contenido",
+        "dist_sed_m": 0.0,
+        "inst_cerc": "CU-ESTADIO01",
+        "dist_ins_m": 60.95,
+        "cerca_dep": "S",
+        "estado": "pendiente",
+        "fuente": "OSM_ODBL",
+        "grupo": 18
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1983791,
+          -17.7729727
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2570825995",
+      "properties": {
+        "record_id": "node/2570825995",
+        "osm_id": "node/2570825995",
+        "entity_type": "punto_interes",
+        "sede": "CU",
+        "tipo": "ENTRADA",
+        "nombre": "Acceso candidato (gate)",
+        "etiqueta": "barrier=gate",
+        "acceso": "private",
+        "rel_sede": "contenido",
+        "dist_sed_m": 0.0,
+        "inst_cerc": "CU-ESTADIO01",
+        "dist_ins_m": 60.27,
+        "cerca_dep": "S",
+        "estado": "pendiente",
+        "fuente": "OSM_ODBL",
+        "grupo": 18
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1983055,
+          -17.772982
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2570826058",
+      "properties": {
+        "record_id": "node/2570826058",
+        "osm_id": "node/2570826058",
+        "entity_type": "punto_interes",
+        "sede": "CU",
+        "tipo": "ENTRADA",
+        "nombre": "Acceso candidato (gate)",
+        "etiqueta": "barrier=gate",
+        "acceso": "private",
+        "rel_sede": "contenido",
+        "dist_sed_m": 0.0,
+        "inst_cerc": "CU-POLI01",
+        "dist_ins_m": 39.51,
+        "cerca_dep": "S",
+        "estado": "pendiente",
+        "fuente": "OSM_ODBL",
+        "grupo": 18
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1971829,
+          -17.7731158
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2570826063",
+      "properties": {
+        "record_id": "node/2570826063",
+        "osm_id": "node/2570826063",
+        "entity_type": "punto_interes",
+        "sede": "CU",
+        "tipo": "ENTRADA",
+        "nombre": "Acceso candidato (gate)",
+        "etiqueta": "barrier=gate",
+        "acceso": "private",
+        "rel_sede": "contenido",
+        "dist_sed_m": 0.0,
+        "inst_cerc": "CU-POLI01",
+        "dist_ins_m": 42.62,
+        "cerca_dep": "S",
+        "estado": "pendiente",
+        "fuente": "OSM_ODBL",
+        "grupo": 18
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1971292,
+          -17.7731197
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2570826067",
+      "properties": {
+        "record_id": "node/2570826067",
+        "osm_id": "node/2570826067",
+        "entity_type": "punto_interes",
+        "sede": "CU",
+        "tipo": "ENTRADA",
+        "nombre": "Acceso candidato (gate)",
+        "etiqueta": "barrier=gate",
+        "acceso": "private",
+        "rel_sede": "contenido",
+        "dist_sed_m": 0.0,
+        "inst_cerc": "CU-POLI01",
+        "dist_ins_m": 49.35,
+        "cerca_dep": "S",
+        "estado": "pendiente",
+        "fuente": "OSM_ODBL",
+        "grupo": 18
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.197033,
+          -17.7731269
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2571129267",
+      "properties": {
+        "record_id": "node/2571129267",
+        "osm_id": "node/2571129267",
+        "entity_type": "punto_interes",
+        "sede": "CU",
+        "tipo": "ENTRADA",
+        "nombre": "Acceso candidato (gate)",
+        "etiqueta": "barrier=gate",
+        "acceso": "private",
+        "rel_sede": "contenido",
+        "dist_sed_m": 0.0,
+        "inst_cerc": "CU-POLI01",
+        "dist_ins_m": 157.22,
+        "cerca_dep": "N",
+        "estado": "pendiente",
+        "fuente": "OSM_ODBL",
+        "grupo": 18
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1958224,
+          -17.7732958
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2571129269",
+      "properties": {
+        "record_id": "node/2571129269",
+        "osm_id": "node/2571129269",
+        "entity_type": "punto_interes",
+        "sede": "CU",
+        "tipo": "ENTRADA",
+        "nombre": "Acceso candidato (gate)",
+        "etiqueta": "barrier=gate",
+        "acceso": "private",
+        "rel_sede": "contenido",
+        "dist_sed_m": 0.0,
+        "inst_cerc": "CU-POLI01",
+        "dist_ins_m": 161.0,
+        "cerca_dep": "N",
+        "estado": "pendiente",
+        "fuente": "OSM_ODBL",
+        "grupo": 18
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1957851,
+          -17.7733002
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2571129279",
+      "properties": {
+        "record_id": "node/2571129279",
+        "osm_id": "node/2571129279",
+        "entity_type": "punto_interes",
+        "sede": "CU",
+        "tipo": "ENTRADA",
+        "nombre": "Acceso candidato (gate)",
+        "etiqueta": "barrier=gate",
+        "acceso": "private",
+        "rel_sede": "contenido",
+        "dist_sed_m": 0.0,
+        "inst_cerc": "CU-FITNESS01",
+        "dist_ins_m": 172.05,
+        "cerca_dep": "N",
+        "estado": "pendiente",
+        "fuente": "OSM_ODBL",
+        "grupo": 18
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1951947,
+          -17.7733674
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2571129285",
+      "properties": {
+        "record_id": "node/2571129285",
+        "osm_id": "node/2571129285",
+        "entity_type": "punto_interes",
+        "sede": "CU",
+        "tipo": "ENTRADA",
+        "nombre": "Acceso candidato (gate)",
+        "etiqueta": "barrier=gate",
+        "acceso": "private",
+        "rel_sede": "contenido",
+        "dist_sed_m": 0.0,
+        "inst_cerc": "CU-FITNESS01",
+        "dist_ins_m": 104.77,
+        "cerca_dep": "S",
+        "estado": "pendiente",
+        "fuente": "OSM_ODBL",
+        "grupo": 18
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1945008,
+          -17.7734466
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2571129325",
+      "properties": {
+        "record_id": "node/2571129325",
+        "osm_id": "node/2571129325",
+        "entity_type": "punto_interes",
+        "sede": "CU",
+        "tipo": "ENTRADA",
+        "nombre": "Acceso candidato (gate)",
+        "etiqueta": "barrier=gate",
+        "acceso": "private",
+        "rel_sede": "contenido",
+        "dist_sed_m": 0.0,
+        "inst_cerc": "CU-CANCHA06",
+        "dist_ins_m": 71.56,
+        "cerca_dep": "S",
+        "estado": "pendiente",
+        "fuente": "OSM_ODBL",
+        "grupo": 18
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1926728,
+          -17.7736924
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2571129329",
+      "properties": {
+        "record_id": "node/2571129329",
+        "osm_id": "node/2571129329",
+        "entity_type": "punto_interes",
+        "sede": "CU",
+        "tipo": "ENTRADA",
+        "nombre": "Acceso candidato (gate)",
+        "etiqueta": "barrier=gate",
+        "acceso": "private",
+        "rel_sede": "contenido",
+        "dist_sed_m": 0.0,
+        "inst_cerc": "CU-CANCHA06",
+        "dist_ins_m": 74.27,
+        "cerca_dep": "S",
+        "estado": "pendiente",
+        "fuente": "OSM_ODBL",
+        "grupo": 18
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1926332,
+          -17.7737055
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2571129333",
+      "properties": {
+        "record_id": "node/2571129333",
+        "osm_id": "node/2571129333",
+        "entity_type": "punto_interes",
+        "sede": "CU",
+        "tipo": "ENTRADA",
+        "nombre": "Acceso candidato (gate)",
+        "etiqueta": "barrier=gate",
+        "acceso": "private",
+        "rel_sede": "contenido",
+        "dist_sed_m": 0.0,
+        "inst_cerc": "CU-CANCHA06",
+        "dist_ins_m": 78.74,
+        "cerca_dep": "S",
+        "estado": "pendiente",
+        "fuente": "OSM_ODBL",
+        "grupo": 18
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1925719,
+          -17.7737264
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/2571129340",
+      "properties": {
+        "record_id": "node/2571129340",
+        "osm_id": "node/2571129340",
+        "entity_type": "punto_interes",
+        "sede": "CU",
+        "tipo": "ENTRADA",
+        "nombre": "Acceso candidato (gate)",
+        "etiqueta": "barrier=gate",
+        "acceso": "private",
+        "rel_sede": "contenido",
+        "dist_sed_m": 0.0,
+        "inst_cerc": "CU-CANCHA06",
+        "dist_ins_m": 79.07,
+        "cerca_dep": "S",
+        "estado": "pendiente",
+        "fuente": "OSM_ODBL",
+        "grupo": 18
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1925585,
+          -17.7737451
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3155745910",
+      "properties": {
+        "record_id": "node/3155745910",
+        "osm_id": "node/3155745910",
+        "entity_type": "punto_interes",
+        "sede": "CAMPUS",
+        "tipo": "ENTRADA",
+        "nombre": "Acceso candidato (gate)",
+        "etiqueta": "barrier=gate",
+        "acceso": "private",
+        "rel_sede": "intersectado",
+        "dist_sed_m": 0.0,
+        "inst_cerc": "CAMPUS-CANCHA02",
+        "dist_ins_m": 49.95,
+        "cerca_dep": "S",
+        "estado": "pendiente",
+        "fuente": "OSM_ODBL",
+        "grupo": 18
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1914776,
+          -17.7796401
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3220197825",
+      "properties": {
+        "record_id": "node/3220197825",
+        "osm_id": "node/3220197825",
+        "entity_type": "punto_interes",
+        "sede": "CU",
+        "tipo": "ENTRADA",
+        "nombre": "Acceso candidato (yes)",
+        "etiqueta": "entrance=yes",
+        "acceso": "",
+        "rel_sede": "contenido",
+        "dist_sed_m": 0.0,
+        "inst_cerc": "CU-POLI01",
+        "dist_ins_m": 130.34,
+        "cerca_dep": "S",
+        "estado": "pendiente",
+        "fuente": "OSM_ODBL",
+        "grupo": 18
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1962107,
+          -17.7744588
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3882291423",
+      "properties": {
+        "record_id": "node/3882291423",
+        "osm_id": "node/3882291423",
+        "entity_type": "punto_interes",
+        "sede": "CU",
+        "tipo": "ENTRADA",
+        "nombre": "Acceso candidato (gate)",
+        "etiqueta": "barrier=gate",
+        "acceso": "",
+        "rel_sede": "intersectado",
+        "dist_sed_m": 0.0,
+        "inst_cerc": "CAMPUS-POLI01",
+        "dist_ins_m": 68.35,
+        "cerca_dep": "S",
+        "estado": "pendiente",
+        "fuente": "OSM_ODBL",
+        "grupo": 18
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1934375,
+          -17.7776491
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3882291424",
+      "properties": {
+        "record_id": "node/3882291424",
+        "osm_id": "node/3882291424",
+        "entity_type": "punto_interes",
+        "sede": "CU",
+        "tipo": "ENTRADA",
+        "nombre": "Acceso candidato (gate)",
+        "etiqueta": "barrier=gate",
+        "acceso": "",
+        "rel_sede": "intersectado",
+        "dist_sed_m": 0.0,
+        "inst_cerc": "CAMPUS-POLI01",
+        "dist_ins_m": 65.9,
+        "cerca_dep": "S",
+        "estado": "pendiente",
+        "fuente": "OSM_ODBL",
+        "grupo": 18
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1934266,
+          -17.7776104
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/3882291426",
+      "properties": {
+        "record_id": "node/3882291426",
+        "osm_id": "node/3882291426",
+        "entity_type": "punto_interes",
+        "sede": "CU",
+        "tipo": "ENTRADA",
+        "nombre": "Acceso candidato (gate)",
+        "etiqueta": "barrier=gate",
+        "acceso": "private",
+        "rel_sede": "intersectado",
+        "dist_sed_m": 0.0,
+        "inst_cerc": "CAMPUS-CANCHA01",
+        "dist_ins_m": 82.03,
+        "cerca_dep": "S",
+        "estado": "pendiente",
+        "fuente": "OSM_ODBL",
+        "grupo": 18
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1930728,
+          -17.776246
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4123941795",
+      "properties": {
+        "record_id": "node/4123941795",
+        "osm_id": "node/4123941795",
+        "entity_type": "punto_interes",
+        "sede": "CAMPUS",
+        "tipo": "ENTRADA",
+        "nombre": "Acceso candidato (gate)",
+        "etiqueta": "barrier=gate",
+        "acceso": "private",
+        "rel_sede": "intersectado",
+        "dist_sed_m": 0.0,
+        "inst_cerc": "CAMPUS-CANCHA01",
+        "dist_ins_m": 30.29,
+        "cerca_dep": "S",
+        "estado": "pendiente",
+        "fuente": "OSM_ODBL",
+        "grupo": 18
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1925265,
+          -17.7762342
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4123941816",
+      "properties": {
+        "record_id": "node/4123941816",
+        "osm_id": "node/4123941816",
+        "entity_type": "punto_interes",
+        "sede": "CAMPUS",
+        "tipo": "ENTRADA",
+        "nombre": "Acceso candidato (gate)",
+        "etiqueta": "barrier=gate",
+        "acceso": "private",
+        "rel_sede": "intersectado",
+        "dist_sed_m": 0.0,
+        "inst_cerc": "CAMPUS-CANCHA01",
+        "dist_ins_m": 183.37,
+        "cerca_dep": "N",
+        "estado": "pendiente",
+        "fuente": "OSM_ODBL",
+        "grupo": 18
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1901222,
+          -17.7778202
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/4138749231",
+      "properties": {
+        "record_id": "node/4138749231",
+        "osm_id": "node/4138749231",
+        "entity_type": "punto_interes",
+        "sede": "CAMPUS",
+        "tipo": "ENTRADA",
+        "nombre": "Acceso candidato (gate)",
+        "etiqueta": "barrier=gate",
+        "acceso": "private",
+        "rel_sede": "intersectado",
+        "dist_sed_m": 0.0,
+        "inst_cerc": "CAMPUS-POLI01",
+        "dist_ins_m": 18.42,
+        "cerca_dep": "S",
+        "estado": "pendiente",
+        "fuente": "OSM_ODBL",
+        "grupo": 18
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1927209,
+          -17.7768874
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5526337162",
+      "properties": {
+        "record_id": "node/5526337162",
+        "osm_id": "node/5526337162",
+        "entity_type": "punto_interes",
+        "sede": "CAMPUS",
+        "tipo": "ENTRADA",
+        "nombre": "Acceso candidato (gate)",
+        "etiqueta": "barrier=gate",
+        "acceso": "private",
+        "rel_sede": "intersectado",
+        "dist_sed_m": 0.0,
+        "inst_cerc": "CAMPUS-CANCHA01",
+        "dist_ins_m": 30.79,
+        "cerca_dep": "S",
+        "estado": "pendiente",
+        "fuente": "OSM_ODBL",
+        "grupo": 18
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1926044,
+          -17.776495
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5526337163",
+      "properties": {
+        "record_id": "node/5526337163",
+        "osm_id": "node/5526337163",
+        "entity_type": "punto_interes",
+        "sede": "CU",
+        "tipo": "ENTRADA",
+        "nombre": "Acceso candidato (gate)",
+        "etiqueta": "barrier=gate",
+        "acceso": "",
+        "rel_sede": "intersectado",
+        "dist_sed_m": 0.0,
+        "inst_cerc": "CU-CANCHA03",
+        "dist_ins_m": 115.35,
+        "cerca_dep": "S",
+        "estado": "pendiente",
+        "fuente": "OSM_ODBL",
+        "grupo": 18
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1946884,
+          -17.7790337
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5526337164",
+      "properties": {
+        "record_id": "node/5526337164",
+        "osm_id": "node/5526337164",
+        "entity_type": "punto_interes",
+        "sede": "CU",
+        "tipo": "ENTRADA",
+        "nombre": "Acceso candidato (gate)",
+        "etiqueta": "barrier=gate",
+        "acceso": "",
+        "rel_sede": "intersectado",
+        "dist_sed_m": 0.0,
+        "inst_cerc": "CU-CANCHA03",
+        "dist_ins_m": 90.8,
+        "cerca_dep": "S",
+        "estado": "pendiente",
+        "fuente": "OSM_ODBL",
+        "grupo": 18
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.194937,
+          -17.7789897
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5526337165",
+      "properties": {
+        "record_id": "node/5526337165",
+        "osm_id": "node/5526337165",
+        "entity_type": "punto_interes",
+        "sede": "CU",
+        "tipo": "ENTRADA",
+        "nombre": "Acceso candidato (gate)",
+        "etiqueta": "barrier=gate",
+        "acceso": "private",
+        "rel_sede": "contenido",
+        "dist_sed_m": 0.0,
+        "inst_cerc": "CU-POLI01",
+        "dist_ins_m": 51.04,
+        "cerca_dep": "S",
+        "estado": "pendiente",
+        "fuente": "OSM_ODBL",
+        "grupo": 18
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1970053,
+          -17.7731358
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/5796668028",
+      "properties": {
+        "record_id": "node/5796668028",
+        "osm_id": "node/5796668028",
+        "entity_type": "punto_interes",
+        "sede": "CAMPUS",
+        "tipo": "ENTRADA",
+        "nombre": "Acceso candidato (gate)",
+        "etiqueta": "barrier=gate",
+        "acceso": "private",
+        "rel_sede": "contenido",
+        "dist_sed_m": 0.0,
+        "inst_cerc": "CAMPUS-POLI01",
+        "dist_ins_m": 73.88,
+        "cerca_dep": "S",
+        "estado": "pendiente",
+        "fuente": "OSM_ODBL",
+        "grupo": 18
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1930738,
+          -17.7780971
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/10056705361",
+      "properties": {
+        "record_id": "node/10056705361",
+        "osm_id": "node/10056705361",
+        "entity_type": "punto_interes",
+        "sede": "VALLECITO",
+        "tipo": "ENTRADA",
+        "nombre": "Acceso candidato (gate)",
+        "etiqueta": "barrier=gate",
+        "acceso": "permissive",
+        "rel_sede": "contenido",
+        "dist_sed_m": 0.0,
+        "inst_cerc": "VAL-POLI01",
+        "dist_ins_m": 188.13,
+        "cerca_dep": "N",
+        "estado": "pendiente",
+        "fuente": "OSM_ODBL",
+        "grupo": 18
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1485441,
+          -17.6981745
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/11081404981",
+      "properties": {
+        "record_id": "node/11081404981",
+        "osm_id": "node/11081404981",
+        "entity_type": "punto_interes",
+        "sede": "CU",
+        "tipo": "ENTRADA",
+        "nombre": "Acceso candidato (gate)",
+        "etiqueta": "barrier=gate",
+        "acceso": "",
+        "rel_sede": "intersectado",
+        "dist_sed_m": 0.0,
+        "inst_cerc": "CAMPUS-POLI01",
+        "dist_ins_m": 71.38,
+        "cerca_dep": "S",
+        "estado": "pendiente",
+        "fuente": "OSM_ODBL",
+        "grupo": 18
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1934492,
+          -17.7776956
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/11201563673",
+      "properties": {
+        "record_id": "node/11201563673",
+        "osm_id": "node/11201563673",
+        "entity_type": "punto_interes",
+        "sede": "CU",
+        "tipo": "ENTRADA",
+        "nombre": "Acceso candidato (gate)",
+        "etiqueta": "barrier=gate",
+        "acceso": "",
+        "rel_sede": "cercano",
+        "dist_sed_m": 35.6,
+        "inst_cerc": "CU-CANCHA03",
+        "dist_ins_m": 71.59,
+        "cerca_dep": "S",
+        "estado": "pendiente",
+        "fuente": "OSM_ODBL",
+        "grupo": 18
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1964506,
+          -17.7787901
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/11218462705",
+      "properties": {
+        "record_id": "node/11218462705",
+        "osm_id": "node/11218462705",
+        "entity_type": "punto_interes",
+        "sede": "CU",
+        "tipo": "ENTRADA",
+        "nombre": "Acceso candidato (gate)",
+        "etiqueta": "barrier=gate",
+        "acceso": "private",
+        "rel_sede": "intersectado",
+        "dist_sed_m": 0.0,
+        "inst_cerc": "CU-CANCHA03",
+        "dist_ins_m": 55.2,
+        "cerca_dep": "S",
+        "estado": "pendiente",
+        "fuente": "OSM_ODBL",
+        "grupo": 18
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.196097,
+          -17.778867
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/11266068821",
+      "properties": {
+        "record_id": "node/11266068821",
+        "osm_id": "node/11266068821",
+        "entity_type": "punto_interes",
+        "sede": "VALLECITO",
+        "tipo": "ENTRADA",
+        "nombre": "Acceso candidato (gate)",
+        "etiqueta": "barrier=gate",
+        "acceso": "",
+        "rel_sede": "cercano",
+        "dist_sed_m": 29.85,
+        "inst_cerc": "VAL-CANCHA01",
+        "dist_ins_m": 496.54,
+        "cerca_dep": "N",
+        "estado": "pendiente",
+        "fuente": "OSM_ODBL",
+        "grupo": 18
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -63.1409141,
+          -17.6997515
+        ]
+      }
+    }
+  ]
+}

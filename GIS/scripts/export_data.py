@@ -2,8 +2,10 @@
 
 import argparse
 import csv
+import hashlib
 import json
 import zipfile
+from datetime import datetime, timezone
 from pathlib import Path
 
 from common import (
@@ -11,6 +13,7 @@ from common import (
     CODE_RE,
     PROCESSED_DIR,
     RAW,
+    REVIEW_MANIFEST,
     ROOT,
     VALID_ENTITY_TYPES,
     collection,
@@ -378,10 +381,41 @@ def export(
         exported_files.extend(bnd_files)
         exported_counts["limites_universitarios"] = bnd_count
 
+    canonical_confirmed_payload = json.dumps(
+        sorted(
+            [
+                {
+                    "id": f.get("id") or f.get("properties", {}).get("@id"),
+                    "codigo": f.get("properties", {}).get("_normalized", {}).get("codigo"),
+                    "entity_type": f.get("properties", {}).get("_normalized", {}).get("entity_type")
+                    or f.get("properties", {}).get("_review", {}).get("entity_type"),
+                    "status": f.get("properties", {}).get("_review", {}).get("status"),
+                    "evidence": f.get("properties", {}).get("_review", {}).get("evidence"),
+                    "verified_at": f.get("properties", {}).get("_review", {}).get("verified_at"),
+                    "geometry": f.get("geometry"),
+                }
+                for f in features
+            ],
+            key=lambda x: str(x.get("codigo") or x.get("id") or ""),
+        ),
+        sort_keys=True,
+        ensure_ascii=False,
+    ).encode("utf-8")
+    confirmed_fingerprint = hashlib.sha256(canonical_confirmed_payload).hexdigest()
+    all_osm = all(
+        (f.get("properties", {}).get("_review", {}).get("source_type") != "manual_survey")
+        for f in features
+    )
+
     provenance = {
         "status": "definitivo",
+        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "crs": "EPSG:4326",
+        "dataset_variant": "osm" if all_osm else "conciliado",
+        "confirmed_total": len(features),
         "source_sha256": digest(RAW) if RAW.exists() else None,
+        "manifest_sha256": digest(REVIEW_MANIFEST) if REVIEW_MANIFEST.exists() else None,
+        "confirmed_fingerprint_sha256": confirmed_fingerprint,
         "copyright": data.get("copyright", "OpenStreetMap contributors, ODbL"),
         "counts_by_layer": exported_counts,
         "files": sorted(set(exported_files)),

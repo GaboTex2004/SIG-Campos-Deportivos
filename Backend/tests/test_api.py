@@ -858,11 +858,15 @@ def test_arcgis_package_endpoints_preliminar_definitivo_and_prod_guard(tmp_path)
 
     prev_env = settings.app_env
     prev_cart = settings.gis_cartography_dir
+    prev_data = settings.gis_data_dir
     try:
         cart_dir = tmp_path / "cartography"
+        data_dir = tmp_path / "gis_data"
         (cart_dir / "preliminar").mkdir(parents=True)
         (cart_dir / "exports").mkdir(parents=True)
+        data_dir.mkdir(parents=True)
         settings.gis_cartography_dir = str(cart_dir)
+        settings.gis_data_dir = str(data_dir)
         settings.app_env = "development"
 
         # 1) Create preliminary conciliado and osm ZIPs + provenance
@@ -941,6 +945,7 @@ def test_arcgis_package_endpoints_preliminar_definitivo_and_prod_guard(tmp_path)
     finally:
         settings.app_env = prev_env
         settings.gis_cartography_dir = prev_cart
+        settings.gis_data_dir = prev_data
 
 
 def test_local_geojson_reads_canonical_source_directly(tmp_path):
@@ -1036,3 +1041,100 @@ def test_local_geojson_reads_canonical_source_directly(tmp_path):
         settings.data_source = prev_source
         settings.app_env = prev_env
         settings.gis_data_dir = prev_dir
+
+
+def test_arcgis_package_rejects_stale_definitive_zip_and_checks_variant(tmp_path):
+    import hashlib
+    import zipfile
+
+    prev_env = settings.app_env
+    prev_cart = settings.gis_cartography_dir
+    prev_data = settings.gis_data_dir
+    try:
+        cart_dir = tmp_path / "cartography"
+        data_dir = tmp_path / "gis_data"
+        (cart_dir / "exports").mkdir(parents=True)
+        (cart_dir / "preliminar").mkdir(parents=True)
+        (data_dir / "review").mkdir(parents=True)
+        (data_dir / "processed").mkdir(parents=True)
+
+        settings.gis_cartography_dir = str(cart_dir)
+        settings.gis_data_dir = str(data_dir)
+        settings.app_env = "production"
+
+        manifest_path = data_dir / "review/review_manifest.json"
+        manifest_path.write_text('{"schema_version": 1, "reviews": {"survey/CU-01": {"status": "confirmado"}}}', encoding="utf-8")
+        manifest_hash = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+
+        confirmed_feat = {
+            "type": "Feature",
+            "id": "survey/CU-01",
+            "properties": {
+                "@id": "survey/CU-01",
+                "_review": {"status": "confirmado", "entity_type": "area", "evidence": "Acta", "verified_at": "2026-12-05"},
+                "_normalized": {"codigo": "CU-01", "entity_type": "area"},
+            },
+            "geometry": {"type": "MultiPolygon", "coordinates": [[[[-63.195, -17.775], [-63.194, -17.775], [-63.194, -17.774], [-63.195, -17.774], [-63.195, -17.775]]]]},
+        }
+        conf_path = data_dir / "processed/transformed_confirmed.geojson"
+        conf_path.write_text(json.dumps({"type": "FeatureCollection", "features": [confirmed_feat]}), encoding="utf-8")
+
+        from app.modules.cartography.arcgis_package import _confirmed_fingerprint
+
+        fp = _confirmed_fingerprint({"features": [confirmed_feat]})
+        def_zip = cart_dir / "exports/paquete_arcgis_definitivo_uagrm_g18.zip"
+        with zipfile.ZipFile(def_zip, "w") as zf:
+            zf.writestr("areas.shp", "fake")
+        (cart_dir / "exports/export_provenance.json").write_text(
+            json.dumps(
+                {
+                    "status": "definitivo",
+                    "dataset_variant": "conciliado",
+                    "confirmed_total": 1,
+                    "manifest_sha256": manifest_hash,
+                    "confirmed_fingerprint_sha256": fp,
+                    "counts_by_layer": {"area": 1},
+                }
+            ),
+            encoding="utf-8",
+        )
+        # Also place an osm preliminary zip for dev fallback check
+        with zipfile.ZipFile(cart_dir / "preliminar/paquete_arcgis_osm_only_preliminar_uagrm_g18.zip", "w") as zf:
+            zf.writestr("areas_osm_only_preliminar.shp", "osm")
+
+        with TestClient(app) as c:
+            # 1) Valid definitive package matching manifest + confirmed fingerprint
+            ok_info = c.get("/api/cartografia/paquete-arcgis/info").json()
+            assert ok_info["available"] is True
+            assert ok_info["status"] == "definitivo"
+            assert c.get("/api/cartografia/paquete-arcgis.zip").status_code == 200
+
+            # Requesting explicit variant=osm when definitive is combined must NOT silently serve combined in prod
+            mismatch = c.get("/api/cartografia/paquete-arcgis.zip?variant=osm")
+            assert mismatch.status_code == 503
+            assert mismatch.json()["detail"]["code"] == "PACKAGE_VARIANT_MISMATCH"
+
+            # 2) Mutating review_manifest.json invalidates the old definitive ZIP immediately!
+            manifest_path.write_text('{"schema_version": 1, "reviews": {"survey/CU-01": {"status": "pendiente"}}}', encoding="utf-8")
+            stale_info = c.get("/api/cartografia/paquete-arcgis/info").json()
+            assert stale_info["available"] is False
+            assert stale_info["status"] == "paquete_definitivo_obsoleto"
+            stale_zip = c.get("/api/cartografia/paquete-arcgis.zip")
+            assert stale_zip.status_code == 503
+            assert stale_zip.json()["detail"]["code"] == "PACKAGE_STALE"
+
+            # 3) Restore manifest hash, but empty transformed_confirmed.geojson -> still STALE!
+            manifest_path.write_text('{"schema_version": 1, "reviews": {"survey/CU-01": {"status": "confirmado"}}}', encoding="utf-8")
+            conf_path.write_text(json.dumps({"type": "FeatureCollection", "features": []}), encoding="utf-8")
+            assert c.get("/api/cartografia/paquete-arcgis/info").json()["status"] == "paquete_definitivo_obsoleto"
+            assert c.get("/api/cartografia/paquete-arcgis.zip").status_code == 503
+
+            # 4) In development, stale definitive is never served as definitivo (falls back to preliminar with warning)
+            settings.app_env = "development"
+            dev_info = c.get("/api/cartografia/paquete-arcgis/info").json()
+            assert dev_info["status"] == "preliminar"
+            assert "obsoleto" in (dev_info["warning"] or "").lower()
+    finally:
+        settings.app_env = prev_env
+        settings.gis_cartography_dir = prev_cart
+        settings.gis_data_dir = prev_data

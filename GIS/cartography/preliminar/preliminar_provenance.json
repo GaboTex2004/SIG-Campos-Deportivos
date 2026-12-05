@@ -1,7 +1,7 @@
 {
   "status": "PRELIMINAR_NO_CONFIRMADO",
   "canonical_source": "GIS/data/canonical/canonical_facilities.geojson",
-  "generated_at": "2026-12-05T04:45:27Z",
+  "generated_at": "2026-12-05T05:50:39Z",
   "crs": "EPSG:4326",
   "area_method": "WGS84 Geod (pyproj.Geod, equivalente a PostGIS ST_Area(geom::geography))",
   "source_sha256": {

@@ -222,47 +222,224 @@ def upsert_review(
     return entry
 
 
-def import_reviews_csv(csv_path: Path, manifest_path=REVIEW_MANIFEST):
-    imported = 0
+def _normalize_acceso_value(value) -> str | None:
+    if value is None:
+        return None
+    low = str(value).strip().lower()
+    if not low:
+        return None
+    return {
+        "publico": "publico",
+        "público": "publico",
+        "yes": "publico",
+        "restringido": "restringido",
+        "private": "restringido",
+        "privado": "restringido",
+        "customers": "restringido",
+        "mixto": "mixto",
+        "no_definido": "no_definido",
+        "no definido": "no_definido",
+    }.get(low, low)
+
+
+def import_reviews_csv_detailed(
+    csv_path: Path,
+    manifest_path=REVIEW_MANIFEST,
+    *,
+    dry_run: bool = False,
+) -> dict:
+    """Importa o valida (dry_run=True) revisiones desde CSV en formato técnico o plantilla del equipo."""
+    manifest = load_review_manifest(manifest_path)
+    existing_reviews = manifest.get("reviews", {})
+    planned = []
+    errors = []
+
     with Path(csv_path).open("r", encoding="utf-8-sig", newline="") as fh:
         reader = csv.DictReader(fh)
-        for row in reader:
-            record_id = (row.get("record_id") or "").strip()
-            status = (row.get("status") or "").strip().lower()
-            if not record_id or not status:
+        for row_num, row in enumerate(reader, start=2):
+            record_id = (
+                row.get("record_id") or row.get("RECORD_ID") or ""
+            ).strip()
+            status_raw = (
+                row.get("status")
+                or row.get("estado")
+                or row.get("ESTADO")
+                or ""
+            ).strip().lower()
+            if not record_id or not status_raw:
                 continue
-            geom_file = (row.get("geometry_file") or "").strip()
+
+            existing = existing_reviews.get(record_id, {})
+            entity_type = (
+                (
+                    row.get("entity_type")
+                    or row.get("capa")
+                    or row.get("CAPA")
+                    or existing.get("entity_type")
+                    or "area"
+                )
+                .strip()
+                .lower()
+            )
+            codigo_raw = (
+                row.get("codigo_instalacion")
+                or row.get("codigo")
+                or row.get("CODIGO")
+                or existing.get("codigo")
+                or ""
+            ).strip().upper()
+            nombre_raw = (
+                row.get("nombre_corregido")
+                or row.get("nombre")
+                or row.get("NOMBRE")
+                or ""
+            ).strip()
+            if not nombre_raw and row.get("nombre_actual"):
+                nombre_raw = (row.get("nombre_actual") or "").strip()
+            sede_raw = (
+                row.get("sede")
+                or row.get("SEDE")
+                or existing.get("sede")
+                or ""
+            ).strip()
+            tipo_raw = (
+                row.get("categoria_corregida")
+                or row.get("tipo")
+                or row.get("TIPO")
+                or ""
+            ).strip()
+            if not tipo_raw and row.get("categoria_actual"):
+                tipo_raw = (row.get("categoria_actual") or "").strip()
+            material_raw = (
+                row.get("material")
+                or row.get("MATERIAL")
+                or ""
+            ).strip()
+            acceso_raw = (
+                row.get("acceso")
+                or row.get("ACCESO")
+                or ""
+            ).strip()
+            uso_raw = (
+                row.get("uso")
+                or existing.get("uso")
+                or ("deportivo" if entity_type == "edificio" else "")
+            ).strip()
             pisos_raw = (row.get("pisos") or "").strip()
             grupo_raw = (row.get("grupo_id") or row.get("GRUPO") or "18").strip()
-            upsert_review(
-                record_id,
-                status,
-                entity_type=(row.get("entity_type") or "area").strip() or "area",
-                codigo=(row.get("codigo") or "").strip() or None,
-                nombre=(row.get("nombre") or "").strip() or None,
-                sede=(row.get("sede") or "").strip() or None,
-                tipo=(row.get("tipo") or "").strip() or None,
-                material=(row.get("material") or "").strip() or None,
-                acceso=(row.get("acceso") or "").strip() or None,
-                uso=(row.get("uso") or "").strip() or None,
-                pisos=int(pisos_raw) if pisos_raw else None,
-                ascensor=_parse_bool(row.get("ascensor")),
-                accesible=_parse_bool(row.get("accesible")),
-                techado=_parse_bool(row.get("techado")),
-                sports=_split_sports(
-                    row.get("sports") or row.get("deporte") or row.get("sport")
-                ),
-                evidence=(row.get("evidence") or "").strip() or None,
-                verified_at=(row.get("verified_at") or "").strip() or None,
-                notes=(row.get("notes") or "").strip() or None,
-                reviewer=(row.get("reviewer") or "").strip() or None,
-                osm_origin=(row.get("osm_origin") or "").strip() or None,
-                grupo_id=int(grupo_raw) if grupo_raw else 18,
-                geometry_file=Path(geom_file) if geom_file else None,
-                manifest_path=manifest_path,
-            )
-            imported += 1
-    return imported
+            evidence_raw = (
+                row.get("evidence")
+                or row.get("evidencia")
+                or row.get("EVIDENCIA")
+                or ""
+            ).strip()
+            verified_raw = (
+                row.get("verified_at")
+                or row.get("fecha_verificacion")
+                or row.get("VERIFICADO")
+                or ""
+            ).strip()
+            notes_raw = (
+                row.get("notes")
+                or row.get("observaciones")
+                or row.get("OBSERVACIONES")
+                or ""
+            ).strip()
+            reviewer_raw = (
+                row.get("reviewer")
+                or row.get("revisor")
+                or row.get("REVISOR")
+                or ""
+            ).strip()
+            osm_origin_raw = (
+                row.get("osm_origin")
+                or row.get("osm_id")
+                or row.get("OSM_ID")
+                or ""
+            ).strip()
+            if ";" in osm_origin_raw:
+                osm_origin_raw = osm_origin_raw.split(";")[0].strip()
+            if osm_origin_raw and not valid_record_id(osm_origin_raw, allow_survey_id=False):
+                osm_origin_raw = existing.get("osm_origin") or ""
+            geom_file = (row.get("geometry_file") or "").strip()
+            sports_raw = row.get("sports") or row.get("deporte") or row.get("sport")
+
+            item_kwargs = {
+                "record_id": record_id,
+                "status": status_raw,
+                "entity_type": entity_type,
+                "codigo": codigo_raw or None,
+                "nombre": nombre_raw or None,
+                "sede": _normalize_sede_value(sede_raw) if sede_raw else None,
+                "tipo": _normalize_tipo_value(tipo_raw, entity_type) if tipo_raw else None,
+                "material": _normalize_material_value(material_raw) if material_raw else None,
+                "acceso": _normalize_acceso_value(acceso_raw) if acceso_raw else None,
+                "uso": uso_raw or None,
+                "pisos": int(pisos_raw) if pisos_raw else None,
+                "ascensor": _parse_bool(row.get("ascensor")),
+                "accesible": _parse_bool(row.get("accesible")),
+                "techado": _parse_bool(row.get("techado")),
+                "sports": _split_sports(sports_raw),
+                "evidence": evidence_raw or None,
+                "verified_at": verified_raw or None,
+                "notes": notes_raw or None,
+                "reviewer": reviewer_raw or None,
+                "osm_origin": osm_origin_raw or None,
+                "grupo_id": int(grupo_raw) if grupo_raw else 18,
+                "geometry_file": Path(geom_file) if geom_file else None,
+            }
+
+            # Dry-run validation using the exact same rules as upsert_review
+            try:
+                candidate_entry = {
+                    "record_id": record_id,
+                    "status": item_kwargs["status"],
+                    "entity_type": item_kwargs["entity_type"],
+                    "codigo": item_kwargs["codigo"] if item_kwargs["codigo"] is not None else existing.get("codigo"),
+                    "nombre": item_kwargs["nombre"] if item_kwargs["nombre"] is not None else existing.get("nombre"),
+                    "sede": item_kwargs["sede"] if item_kwargs["sede"] is not None else existing.get("sede"),
+                    "tipo": item_kwargs["tipo"] if item_kwargs["tipo"] is not None else existing.get("tipo"),
+                    "uso": item_kwargs["uso"] if item_kwargs["uso"] is not None else existing.get("uso"),
+                    "evidence": item_kwargs["evidence"] if item_kwargs["evidence"] is not None else existing.get("evidence"),
+                    "verified_at": item_kwargs["verified_at"] if item_kwargs["verified_at"] is not None else existing.get("verified_at"),
+                    "grupo_id": item_kwargs["grupo_id"],
+                    "geometry": existing.get("geometry"),
+                }
+                if item_kwargs["geometry_file"] is not None:
+                    candidate_entry["geometry"] = _load_geometry(item_kwargs["geometry_file"])
+                validate_review_entry(record_id, candidate_entry)
+            except Exception as exc:
+                errors.append(f"Fila {row_num} ({record_id}): {exc}")
+                continue
+
+            planned.append(item_kwargs)
+
+    if not dry_run:
+        if errors:
+            raise ValueError("; ".join(errors[:5]))
+        for kw in planned:
+            kw_copy = dict(kw)
+            rec_id = kw_copy.pop("record_id")
+            st = kw_copy.pop("status")
+            upsert_review(rec_id, st, manifest_path=manifest_path, **kw_copy)
+
+    return {
+        "mode": "dry-run" if dry_run else "applied",
+        "input": str(csv_path),
+        "processed": len(planned),
+        "by_status": {
+            "confirmado": sum(1 for x in planned if x["status"] == "confirmado"),
+            "pendiente": sum(1 for x in planned if x["status"] == "pendiente"),
+            "descartado": sum(1 for x in planned if x["status"] == "descartado"),
+        },
+        "error_count": len(errors),
+        "errors": errors,
+    }
+
+
+def import_reviews_csv(csv_path: Path, manifest_path=REVIEW_MANIFEST):
+    report = import_reviews_csv_detailed(csv_path, manifest_path=manifest_path, dry_run=False)
+    return report["processed"]
 
 
 def _split_sports(value):
@@ -999,6 +1176,284 @@ def prepare_qgis_work(
     }
 
 
+TEAM_REVIEW_CSV_COLUMNS = [
+    "record_id",
+    "codigo_instalacion",
+    "nombre_actual",
+    "nombre_corregido",
+    "sede",
+    "capa",
+    "categoria_actual",
+    "categoria_corregida",
+    "deporte",
+    "material",
+    "acceso",
+    "fuente",
+    "osm_id",
+    "area_m2",
+    "relacion_espacial",
+    "estado",
+    "evidencia",
+    "fecha_verificacion",
+    "revisor",
+    "observaciones",
+    "recomendacion_tecnica",
+    "motivo_recomendacion",
+]
+
+
+def _review_recommendation_for_feature(props: dict) -> tuple[str, str]:
+    code = str(props.get("codigo") or "")
+    rev_flag = str(props.get("revision_flag") or "")
+    if code == "CAMPUS-POLI01" or rev_flag == "conflicto_osm_municipal_verificar":
+        return (
+            "REVISAR_CONFLICTO",
+            "Contradicción con OSM way/310141580 ('Cancha Municipal', operator=gobierno). Verificar letrero/titularidad antes de decidir.",
+        )
+    if rev_flag == "probable_piscina_residencial_externa":
+        return (
+            "PROPUESTA_DESCARTE",
+            "Piscina pequeña (10–56 m²) fuera del límite CU; probable piscina residencial privada. Confirmar y marcar descartado.",
+        )
+    if rev_flag == "aledana_fuera_de_limite_verificar_pertenencia":
+        return (
+            "PROPUESTA_DESCARTE_O_REVISAR",
+            "Fuera del perímetro universitario OSM; probable cancha vecinal o comercial. Verificar titularidad antes de descartar.",
+        )
+    if code == "CU-CANCHA06":
+        return (
+            "CONFIRMAR_CON_EVIDENCIA",
+            "Dentro de CU; coincide con OSM way/250729700. Verificar en campo si la superficie actual es césped sintético o cemento y adjuntar foto/acta.",
+        )
+    if code == "CU-ESTADIO01":
+        return (
+            "CONFIRMAR_CON_EVIDENCIA",
+            "Respaldado por OSM node/4062511758 (operator=UAGRM) y portal uagrm.edu.bo (Módulo 295). Adjuntar evidencia de campo y definir geometría autorizada.",
+        )
+    if code in {"CU-GIM01", "CU-POLI01"}:
+        return (
+            "CONFIRMAR_CON_EVIDENCIA",
+            "Referenciado en portal uagrm.edu.bo; sin polígono OSM. Adjuntar foto/acta de campo y definir licencia de trazado.",
+        )
+    if code in {"VAL-CANCHA01", "VAL-POLI01"}:
+        return (
+            "CONFIRMAR_CON_EVIDENCIA",
+            "Contenido dentro del límite OSM El Vallecito y respaldado por noticia UAGRM; falta foto/acta presencial de verificación.",
+        )
+    return (
+        "CONFIRMAR_CON_EVIDENCIA",
+        "Dentro del recinto universitario; falta fotografía/acta de campo con fecha y definición de licencia del trazado.",
+    )
+
+
+def generate_team_review_kit(
+    *,
+    canonical_dir: Path | None = None,
+    out_dir: Path = REVIEW_DIR,
+) -> dict:
+    """Genera plantilla CSV editable (100% compatible con `review.py import-csv`)
+    y visor HTML estático local para que el equipo verifique las 30 instalaciones."""
+    import html as html_mod
+    from shapely.geometry import shape
+
+    cdir = canonical_dir or (ROOT / "data/canonical")
+    fac_path = cdir / "canonical_facilities.geojson"
+    if not fac_path.exists():
+        raise FileNotFoundError(
+            f"No existe {fac_path}. Ejecuta `python scripts/sync_canonical.py` primero."
+        )
+    fc = read(fac_path)
+    features = fc.get("features", [])
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    csv_rows = []
+    html_items = []
+    for feat in features:
+        p = feat.get("properties", {})
+        rec_id = str(p.get("record_id") or feat.get("id") or "")
+        code = str(p.get("codigo") or "")
+        rec_code, rec_reason = _review_recommendation_for_feature(p)
+        osm_refs = p.get("osm_refs") or ([p["osm_id"]] if p.get("osm_id") else [])
+        osm_joined = ";".join(str(x) for x in osm_refs if x)
+        geom_obj = shape(feat["geometry"])
+        pt = geom_obj.representative_point()
+        lon, lat = round(pt.x, 6), round(pt.y, 6)
+
+        row = {
+            "record_id": rec_id,
+            "codigo_instalacion": code,
+            "nombre_actual": p.get("nombre") or "",
+            "nombre_corregido": "",
+            "sede": p.get("sede") or "",
+            "capa": p.get("entity_type") or "area",
+            "categoria_actual": p.get("tipo") or "",
+            "categoria_corregida": "",
+            "deporte": ";".join(p.get("sports") or []),
+            "material": p.get("material") or "",
+            "acceso": p.get("acceso") or "",
+            "fuente": p.get("fuente_codigo") or p.get("origen_datos") or "",
+            "osm_id": osm_joined,
+            "area_m2": p.get("area_m2_preliminar") if p.get("area_m2_preliminar") is not None else "",
+            "relacion_espacial": p.get("spatial_rel") or "",
+            "estado": p.get("estado_verificacion") or "pendiente",
+            "evidencia": "",
+            "fecha_verificacion": "",
+            "revisor": "",
+            "observaciones": p.get("nota") or "",
+            "recomendacion_tecnica": rec_code,
+            "motivo_recomendacion": rec_reason,
+        }
+        csv_rows.append(row)
+        html_items.append(
+            {
+                **row,
+                "lat": lat,
+                "lon": lon,
+                "osm_first": osm_refs[0] if osm_refs else "",
+            }
+        )
+
+    csv_path = out_dir / "plantilla_revision_equipo.csv"
+    with csv_path.open("w", encoding="utf-8-sig", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=TEAM_REVIEW_CSV_COLUMNS)
+        w.writeheader()
+        w.writerows(csv_rows)
+
+    rows_html = []
+    for item in html_items:
+        osm_link = (
+            f'<a href="https://www.openstreetmap.org/{html_mod.escape(item["osm_first"])}" target="_blank" rel="noopener">OSM ({html_mod.escape(item["osm_first"])})</a>'
+            if item["osm_first"]
+            else "Sin objeto OSM"
+        )
+        pin_link = (
+            f'<a href="https://www.openstreetmap.org/?mlat={item["lat"]}&amp;mlon={item["lon"]}#map=19/{item["lat"]}/{item["lon"]}" '
+            f'target="_blank" rel="noopener">{item["lat"]}, {item["lon"]}</a>'
+        )
+        badge_cls = (
+            "badge-warn"
+            if item["recomendacion_tecnica"] == "REVISAR_CONFLICTO"
+            else "badge-discard"
+            if "DESCARTE" in item["recomendacion_tecnica"]
+            else "badge-confirm"
+        )
+        rows_html.append(
+            f'<tr data-sede="{html_mod.escape(item["sede"])}" data-rec="{html_mod.escape(item["recomendacion_tecnica"])}">'
+            f'<td><code>{html_mod.escape(item["codigo_instalacion"])}</code><div class="sub">{html_mod.escape(item["record_id"])}</div></td>'
+            f'<td><strong>{html_mod.escape(item["nombre_actual"])}</strong><div class="sub">{html_mod.escape(item["capa"])} · {html_mod.escape(item["categoria_actual"])}</div></td>'
+            f'<td>{html_mod.escape(item["sede"])}</td>'
+            f'<td>{html_mod.escape(item["deporte"] or "—")}<div class="sub">{html_mod.escape(item["material"] or "sin material")}</div></td>'
+            f'<td>{item["area_m2"]} m²<div class="sub">{html_mod.escape(item["relacion_espacial"])}</div></td>'
+            f'<td>{osm_link}<div class="sub">{pin_link}</div></td>'
+            f'<td><span class="badge {badge_cls}">{html_mod.escape(item["recomendacion_tecnica"])}</span><div class="sub">{html_mod.escape(item["motivo_recomendacion"])}</div></td>'
+            f'</tr>'
+        )
+
+    html_doc = f"""<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Guía local de revisión de campo — SIG Deportivo UAGRM (Grupo 18)</title>
+<style>
+  body {{ font-family: system-ui, -apple-system, Segoe UI, sans-serif; margin: 0; padding: 20px; background: #0b1220; color: #e2e8f0; }}
+  h1 {{ margin: 0 0 6px; font-size: 20px; }}
+  p, li {{ font-size: 13px; color: #cbd5e1; line-height: 1.5; }}
+  .box {{ background: #111c30; border: 1px solid #24324a; border-radius: 10px; padding: 14px 16px; margin-bottom: 16px; }}
+  .filters {{ display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }}
+  select, input {{ background: #0f172a; color: #f8fafc; border: 1px solid #334155; border-radius: 6px; padding: 6px 10px; font-size: 13px; }}
+  table {{ width: 100%; border-collapse: collapse; font-size: 12.5px; background: #0f172a; border-radius: 8px; overflow: hidden; }}
+  th, td {{ border-bottom: 1px solid #1e293b; padding: 8px 10px; text-align: left; vertical-align: top; }}
+  th {{ background: #1e293b; color: #f8fafc; position: sticky; top: 0; }}
+  a {{ color: #38bdf8; text-decoration: none; }}
+  a:hover {{ text-decoration: underline; }}
+  code {{ font-family: ui-monospace, Consolas, monospace; font-size: 12px; color: #5eead4; }}
+  pre {{ background: #020617; border: 1px solid #1e293b; border-radius: 6px; padding: 10px; overflow-x: auto; font-size: 12px; color: #93c5fd; }}
+  .sub {{ color: #94a3b8; font-size: 11px; margin-top: 3px; }}
+  .badge {{ display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 600; }}
+  .badge-confirm {{ background: #064e3b; color: #6ee7b7; }}
+  .badge-warn {{ background: #78350f; color: #fde68a; }}
+  .badge-discard {{ background: #7f1d1d; color: #fca5a5; }}
+</style>
+</head>
+<body>
+  <h1>Tablero local de revisión de campo — SIG Deportivo UAGRM (Grupo 18)</h1>
+  <p>Archivo estático local (sin servidor permanente). Ninguna recomendación confirma automáticamente una instalación.</p>
+
+  <div class="box">
+    <strong>Cómo completar la revisión del equipo en 3 pasos (sin ejecutar 30 comandos):</strong>
+    <ol>
+      <li>Abre <code>GIS/data/review/plantilla_revision_equipo.csv</code> en Excel, LibreOffice Calc o Google Sheets (UTF-8).</li>
+      <li>Para cada fila verificada, actualiza <code>estado</code> (<code>confirmado</code>, <code>descartado</code> o <code>pendiente</code>), <code>evidencia</code> (ej. foto/acta/URL verificada), <code>fecha_verificacion</code> (<code>YYYY-MM-DD</code>), <code>revisor</code>, <code>material</code>, <code>acceso</code> y opcionalmente <code>nombre_corregido</code> / <code>categoria_corregida</code>.</li>
+      <li>Valida en dry-run e importa en una sola ejecución:
+        <pre>docker compose run --rm gis python scripts/review.py import-csv --input data/review/plantilla_revision_equipo.csv --dry-run
+docker compose run --rm gis python scripts/review.py import-csv --input data/review/plantilla_revision_equipo.csv
+docker compose run --rm gis python scripts/sync_canonical.py</pre>
+      </li>
+    </ol>
+    <p>Fuentes institucionales públicas de referencia:
+      <a href="https://www.uagrm.edu.bo/udigital/localizacion" target="_blank" rel="noopener">UAGRM Localización de Módulos</a> ·
+      <a href="https://www.uagrm.edu.bo/noticias/mas-de-600-estudiantes-de-actividad-fisica-se-benefician-con-infraestructura-deportiva_ded3c0" target="_blank" rel="noopener">UAGRM Infraestructura Deportiva / El Vallecito</a>
+    </p>
+  </div>
+
+  <div class="filters">
+    <select id="fSede"><option value="">Todas las sedes (30)</option><option value="CU">CU (21)</option><option value="CAMPUS">CAMPUS (4)</option><option value="VALLECITO">VALLECITO (5)</option></select>
+    <select id="fRec"><option value="">Todas las recomendaciones</option><option value="CONFIRMAR_CON_EVIDENCIA">Confirmar con evidencia</option><option value="REVISAR_CONFLICTO">Revisar conflicto</option><option value="PROPUESTA_DESCARTE">Propuesta descarte</option><option value="PROPUESTA_DESCARTE_O_REVISAR">Propuesta descarte / revisar</option></select>
+    <input id="fSearch" type="search" placeholder="Filtrar por código, nombre o OSM…" />
+  </div>
+
+  <table id="tbl">
+    <thead>
+      <tr>
+        <th>Código / ID</th>
+        <th>Instalación / Capa</th>
+        <th>Sede</th>
+        <th>Deporte / Material</th>
+        <th>Superficie / Relación</th>
+        <th>Enlaces ubicación</th>
+        <th>Recomendación técnica</th>
+      </tr>
+    </thead>
+    <tbody>
+      {"".join(rows_html)}
+    </tbody>
+  </table>
+  <script>
+    const fSede = document.getElementById('fSede');
+    const fRec = document.getElementById('fRec');
+    const fSearch = document.getElementById('fSearch');
+    const rows = [...document.querySelectorAll('#tbl tbody tr')];
+    function apply() {{
+      const s = fSede.value, r = fRec.value, q = fSearch.value.trim().toLowerCase();
+      rows.forEach(tr => {{
+        const ok = (!s || tr.dataset.sede === s) && (!r || tr.dataset.rec === r) && (!q || tr.textContent.toLowerCase().includes(q));
+        tr.style.display = ok ? '' : 'none';
+      }});
+    }}
+    fSede.addEventListener('change', apply);
+    fRec.addEventListener('change', apply);
+    fSearch.addEventListener('input', apply);
+  </script>
+</body>
+</html>
+"""
+    html_path = out_dir / "revision_instalaciones_equipo.html"
+    html_path.write_text(html_doc, encoding="utf-8")
+    return {
+        "csv_template": str(csv_path.as_posix()),
+        "html_board": str(html_path.as_posix()),
+        "rows": len(csv_rows),
+        "by_recommendation": {
+            "CONFIRMAR_CON_EVIDENCIA": sum(1 for r in csv_rows if r["recomendacion_tecnica"] == "CONFIRMAR_CON_EVIDENCIA"),
+            "REVISAR_CONFLICTO": sum(1 for r in csv_rows if r["recomendacion_tecnica"] == "REVISAR_CONFLICTO"),
+            "PROPUESTA_DESCARTE": sum(1 for r in csv_rows if r["recomendacion_tecnica"] == "PROPUESTA_DESCARTE"),
+            "PROPUESTA_DESCARTE_O_REVISAR": sum(1 for r in csv_rows if r["recomendacion_tecnica"] == "PROPUESTA_DESCARTE_O_REVISAR"),
+        },
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="Gestión de revisiones humanas, digitalización manual y capas de trabajo QGIS/ArcMap (Grupo 18)."
@@ -1033,8 +1488,22 @@ def main():
     p_list = sub.add_parser("list", help="Lista revisiones humanas registradas.")
     p_list.add_argument("--status", choices=sorted(VALID_STATUSES))
 
-    p_csv = sub.add_parser("import-csv", help="Importa revisiones desde CSV sin borrar otras entradas.")
+    p_csv = sub.add_parser(
+        "import-csv",
+        help="Importa revisiones desde CSV (técnico o plantilla_revision_equipo.csv) sin borrar otras entradas.",
+    )
     p_csv.add_argument("--input", required=True, type=Path)
+    p_csv.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Valida el CSV sin modificar review_manifest.json.",
+    )
+
+    p_kit = sub.add_parser(
+        "generate-review-kit",
+        help="Genera plantilla_revision_equipo.csv (compatible con import-csv) y revision_instalaciones_equipo.html.",
+    )
+    p_kit.add_argument("--out-dir", type=Path, default=REVIEW_DIR)
 
     p_gj = sub.add_parser(
         "import-geojson",
@@ -1097,8 +1566,12 @@ def main():
             rows = [r for r in rows if r.get("status") == args.status]
         print(json.dumps({"count": len(rows), "reviews": rows}, ensure_ascii=False, indent=2))
     elif args.command == "import-csv":
-        count = import_reviews_csv(args.input)
-        print(json.dumps({"imported": count}, ensure_ascii=False))
+        report = import_reviews_csv_detailed(args.input, dry_run=args.dry_run)
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+        if report["error_count"] > 0:
+            raise SystemExit(1)
+    elif args.command == "generate-review-kit":
+        print(json.dumps(generate_team_review_kit(out_dir=args.out_dir), ensure_ascii=False, indent=2))
     elif args.command == "import-geojson":
         ids = import_digitized_geojson(
             args.input,

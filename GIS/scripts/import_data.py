@@ -212,8 +212,21 @@ def _row_context(feature):
     }
 
 
-def execute(data, *, source_path: Path, database_url: str | None = None, allow_write: bool = False):
-    """Carga transaccional e idempotente por `codigo`. No se ejecuta sin autorización."""
+def execute(
+    data,
+    *,
+    source_path: Path,
+    database_url: str | None = None,
+    allow_write: bool = False,
+    prune_stale: bool = True,
+):
+    """Carga transaccional e idempotente por `codigo`. No se ejecuta sin autorización.
+
+    Cuando `prune_stale=True` (por defecto), elimina únicamente filas obsoletas de
+    `grupo_id = 18` cuyos códigos ya no formen parte del conjunto confirmado actual
+    (por ejemplo si una instalación volvió a `pendiente`, fue `descartada` o fue
+    reemplazada), sin tocar jamás registros de otros grupos.
+    """
     report = dry_run(data)
     if report["error_count"] or not report["eligible"]:
         detail = "; ".join(report["errors"][:10]) or "sin registros elegibles"
@@ -440,9 +453,28 @@ def execute(data, *, source_path: Path, database_url: str | None = None, allow_w
             counts[layer] += 1
             codes_by_layer[layer].append(codigo)
 
+        pruned_by_layer: dict[str, int] = {}
+        if prune_stale:
+            for tbl in ("area", "edificio", "punto_interes", "via"):
+                active_codes = codes_by_layer[tbl]
+                if active_codes:
+                    res = conn.execute(
+                        text(
+                            f"DELETE FROM {tbl} "
+                            "WHERE grupo_id = 18 AND NOT (codigo = ANY(:codes))"
+                        ),
+                        {"codes": active_codes},
+                    )
+                else:
+                    res = conn.execute(
+                        text(f"DELETE FROM {tbl} WHERE grupo_id = 18")
+                    )
+                pruned_by_layer[tbl] = int(res.rowcount or 0)
+
         detalle = {
             "by_layer": dict(counts),
             "codes_by_layer": codes_by_layer,
+            "pruned_by_layer": pruned_by_layer,
             "source_rows": len(data.get("features", [])),
         }
         conn.execute(
@@ -466,6 +498,7 @@ def execute(data, *, source_path: Path, database_url: str | None = None, allow_w
         "rows": sum(counts.values()),
         "by_layer": dict(counts),
         "codes_by_layer": codes_by_layer,
+        "pruned_by_layer": pruned_by_layer,
     }
 
 

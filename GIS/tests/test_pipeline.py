@@ -1179,4 +1179,145 @@ def test_import_arcgis_edits_reprojects_dry_run_and_never_auto_confirms(tmp_path
         import_arcgis_edits(no_prj, apply=False, manifest_path=manifest_file)
 
 
+def test_team_review_csv_kit_and_spanish_import_csv_roundtrip(tmp_path):
+    import csv
+    from review import generate_team_review_kit, import_reviews_csv_detailed
+
+    kit = generate_team_review_kit(out_dir=tmp_path)
+    assert kit["rows"] == 30
+    csv_path = Path(kit["csv_template"])
+    html_path = Path(kit["html_board"])
+    assert csv_path.exists()
+    assert html_path.exists()
+    assert "plantilla_revision_equipo.csv" in html_path.read_text(encoding="utf-8")
+
+    # Prepare isolated manifest seeded with 1 existing manual geometry
+    manifest_file = tmp_path / "manifest.json"
+    init_manifest(manifest_file)
+    upsert_review(
+        "survey/CU-ESTADIO01",
+        "pendiente",
+        entity_type="area",
+        codigo="CU-ESTADIO01",
+        nombre="Cancha de Fútbol Estadio Universitario",
+        sede="CU",
+        tipo="ESTADIO",
+        geometry_dict={
+            "type": "MultiPolygon",
+            "coordinates": [[[[-63.195, -17.775], [-63.194, -17.775], [-63.194, -17.774], [-63.195, -17.774], [-63.195, -17.775]]]],
+        },
+        manifest_path=manifest_file,
+    )
+
+    # 1) Confirmed row WITHOUT evidence must fail dry-run
+    bad_csv = tmp_path / "bad_review.csv"
+    with bad_csv.open("w", encoding="utf-8-sig", newline="") as fh:
+        w = csv.DictWriter(
+            fh,
+            fieldnames=["record_id", "codigo_instalacion", "sede", "capa", "estado", "evidencia", "fecha_verificacion"],
+        )
+        w.writeheader()
+        w.writerow(
+            {
+                "record_id": "survey/CU-ESTADIO01",
+                "codigo_instalacion": "CU-ESTADIO01",
+                "sede": "CU",
+                "capa": "area",
+                "estado": "confirmado",
+                "evidencia": "",
+                "fecha_verificacion": "",
+            }
+        )
+    bad_rep = import_reviews_csv_detailed(bad_csv, manifest_path=manifest_file, dry_run=True)
+    assert bad_rep["error_count"] == 1
+
+    # 2) Valid Spanish template CSV confirms cleanly and normalizes material/acceso/nombre_corregido
+    good_csv = tmp_path / "good_review.csv"
+    with good_csv.open("w", encoding="utf-8-sig", newline="") as fh:
+        w = csv.DictWriter(
+            fh,
+            fieldnames=[
+                "record_id", "codigo_instalacion", "nombre_corregido", "sede", "capa",
+                "categoria_corregida", "deporte", "material", "acceso",
+                "estado", "evidencia", "fecha_verificacion", "revisor", "observaciones",
+            ],
+        )
+        w.writeheader()
+        w.writerow(
+            {
+                "record_id": "survey/CU-ESTADIO01",
+                "codigo_instalacion": "CU-ESTADIO01",
+                "nombre_corregido": "Estadio Universitario UAGRM",
+                "sede": "CU",
+                "capa": "area",
+                "categoria_corregida": "ESTADIO",
+                "deporte": "Fútbol",
+                "material": "Césped natural",
+                "acceso": "Público",
+                "estado": "confirmado",
+                "evidencia": "Foto campo 2026-12-05 + uagrm.edu.bo/udigital/localizacion",
+                "fecha_verificacion": "2026-12-05",
+                "revisor": "g18-rev",
+                "observaciones": "Verificado en campo",
+            }
+        )
+    dry_ok = import_reviews_csv_detailed(good_csv, manifest_path=manifest_file, dry_run=True)
+    assert dry_ok["error_count"] == 0 and dry_ok["by_status"]["confirmado"] == 1
+    assert read(manifest_file)["reviews"]["survey/CU-ESTADIO01"]["status"] == "pendiente"
+
+    applied = import_reviews_csv_detailed(good_csv, manifest_path=manifest_file, dry_run=False)
+    assert applied["error_count"] == 0 and applied["processed"] == 1
+    saved = read(manifest_file)["reviews"]["survey/CU-ESTADIO01"]
+    assert saved["status"] == "confirmado"
+    assert saved["nombre"] == "Estadio Universitario UAGRM"
+    assert saved["material"] == "cesped_natural"
+    assert saved["acceso"] == "publico"
+
+
+def test_access_paths_overpass_converter_and_classifier(tmp_path):
+    import geopandas as gpd
+    from extract_access_paths import classify_access_and_paths, overpass_elements_to_geojson
+
+    ov = {
+        "elements": [
+            {
+                "type": "node",
+                "id": 900001,
+                "lat": -17.7750,
+                "lon": -63.1950,
+                "tags": {"entrance": "main", "access": "yes", "name": "Portón Principal CU"},
+            },
+            {
+                "type": "way",
+                "id": 900002,
+                "geometry": [
+                    {"lat": -17.7750, "lon": -63.1950},
+                    {"lat": -17.7746, "lon": -63.1947},
+                ],
+                "tags": {"highway": "footway", "surface": "paved"},
+            },
+        ]
+    }
+    raw_fc = overpass_elements_to_geojson(
+        ov,
+        endpoint="https://overpass.test",
+        fetched_at="2026-12-05T00:00:00Z",
+        query_file="test.ql",
+    )
+    assert len(raw_fc["features"]) == 2
+    rep = classify_access_and_paths(raw_fc, out_dir=tmp_path)
+    assert rep["counts"]["accesos_point_total"] == 1
+    assert rep["counts"]["senderos_linestring_total"] == 1
+    assert rep["counts"]["confirmed"] == 0
+
+    pt_gdf = gpd.read_file(tmp_path / "candidatos_accesos_osm_work.shp")
+    ln_gdf = gpd.read_file(tmp_path / "candidatos_senderos_osm_work.shp")
+    assert len(pt_gdf) == 1 and pt_gdf.crs.to_epsg() == 4326 and pt_gdf.geometry.iloc[0].geom_type == "Point"
+    assert len(ln_gdf) == 1 and ln_gdf.crs.to_epsg() == 4326 and ln_gdf.geometry.iloc[0].geom_type == "LineString"
+    assert float(ln_gdf.iloc[0]["LONG_M"]) > 20.0
+    assert pt_gdf.iloc[0]["ESTADO"] == "pendiente"
+    assert ln_gdf.iloc[0]["ESTADO"] == "pendiente"
+
+
+
 

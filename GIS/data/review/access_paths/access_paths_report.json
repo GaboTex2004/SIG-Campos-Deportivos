@@ -1,0 +1,36 @@
+{
+  "generated_at": "2026-12-05T05:35:13Z",
+  "status": "PRELIMINAR_PENDIENTE_VERIFICACION",
+  "warning": "Cercanía o contención espacial en OSM NO confirma pertenencia ni uso deportivo UAGRM. Todos los candidatos permanecen en estado 'pendiente'.",
+  "raw_source": "Overpass API (https://lz4.overpass-api.de/api/interpreter)",
+  "fetched_at": "2026-12-05T05:34:21Z",
+  "raw_total_features": 450,
+  "invalid_rejected": 0,
+  "exterior_skipped": 19,
+  "max_boundary_dist_m": 40.0,
+  "max_facility_dist_m": 150.0,
+  "counts": {
+    "accesos_point_total": 32,
+    "accesos_point_cerca_deporte": 26,
+    "accesos_point_by_sede": {
+      "CU": 24,
+      "CAMPUS": 6,
+      "VALLECITO": 2
+    },
+    "senderos_linestring_total": 399,
+    "senderos_linestring_cerca_deporte": 360,
+    "senderos_linestring_by_sede": {
+      "CU": 245,
+      "VALLECITO": 29,
+      "CAMPUS": 125
+    },
+    "confirmed": 0
+  },
+  "files": {
+    "points_geojson": "candidatos_accesos_osm_work.geojson",
+    "lines_geojson": "candidatos_senderos_osm_work.geojson",
+    "points_shp": "candidatos_accesos_osm_work.shp",
+    "lines_shp": "candidatos_senderos_osm_work.shp"
+  },
+  "raw_sha256": "738f0ce0dd182d5431e4d68039d61febded9ecc1edccae672acfc298c362ded8"
+}

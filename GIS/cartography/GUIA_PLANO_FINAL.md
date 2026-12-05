@@ -34,7 +34,7 @@ Archivos generados en `GIS/cartography/exports/` (cuando existan registros confi
     - `peatonal` (`SENDERO`, `ACERA`, `PASILLO_TECHADO`): línea discontinua `#A0522D`, grosor 1.5–2 pt.
     - `vehicular` (`CALLE`, `VIA_INTERNA`): línea continua `#444C56`, grosor 2 pt.
 
-> **Estado actual de accesos y senderos:** Los archivos OSM deportivos disponibles contienen **0 entradas (`punto_interes`)** y **0 senderos deportivos (`via`)** asociados a la UAGRM. Deben levantarse en QGIS/ArcMap o trabajo de campo (o extracción Overpass dedicada de `highway=footway/path` y `entrance=*` seguida de verificación en campo). Si una capa no tiene datos confirmados, se documenta como pendiente y no se rellena con geometrías inventadas.
+> **Estado actual de accesos y senderos:** La extracción deportiva inicial contenía `0` entradas (`punto_interes`) y `0` senderos deportivos (`via`). Mediante extracción Overpass dedicada y acotada a las 3 sedes (`scripts/extract_access_paths.py`, ver `GIS/data/review/access_paths/GUIA_ACCESOS_Y_SENDEROS.md`), se obtuvieron **`32` puntos candidatos de acceso (`Point`)** y **`399` tramos candidatos de senderos/vías (`LineString`)** en estado `pendiente` (`0` confirmados). Todos los Shapefiles preliminares y de trabajo fueron verificados con **ArcPy (ArcGIS Desktop 10.8)** con `0` errores geométricos (`CheckGeometry`). Ninguna capa pendiente debe publicarse como oficial sin verificación previa; si una capa confirmada sigue vacía, se documenta como pendiente y nunca se rellena con geometrías inventadas.
 
 ## 3. Elementos obligatorios del plano final
 

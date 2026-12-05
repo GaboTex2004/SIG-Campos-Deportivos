@@ -4,7 +4,7 @@ from sqlalchemy import create_engine, text
 from sqlalchemy.engine import make_url
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import SQLAlchemyError
-from app.core.config import settings, use_local_geojson
+from app.core.config import is_production, settings, use_local_geojson
 from app.core.errors import unavailable
 
 REQUIRED_SCHEMA_TABLES = (
@@ -30,7 +30,9 @@ def engine():
         url = make_url(raw)
         if url.get_backend_name() != "postgresql":
             raise ValueError()
-        url = url.set(drivername="postgresql+psycopg").update_query_dict({"sslmode": "require"})
+        url = url.set(drivername="postgresql+psycopg")
+        if is_production() or "sslmode" not in url.query:
+            url = url.update_query_dict({"sslmode": "require"})
         return create_engine(
             url,
             pool_pre_ping=True,
