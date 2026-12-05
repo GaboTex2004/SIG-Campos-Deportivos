@@ -186,9 +186,9 @@ export function haloStyle(layerKind: LayerKind): VectorStyle {
   return {
     color,
     fillColor: color,
-    weight: 10,
-    opacity: 0.1,
-    fillOpacity: 0.055,
+    weight: 12,
+    opacity: 0.05,
+    fillOpacity: 0,
   };
 }
 

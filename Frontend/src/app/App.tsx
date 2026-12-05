@@ -539,6 +539,28 @@ export default function App() {
                 }}
               />
 
+              <button
+                type="button"
+                className="dock-action"
+                onClick={openLocalData}
+                aria-label="Abrir el cargador de datos ArcGIS en el navegador"
+              >
+                <FileUp size={15} aria-hidden="true" />
+                <span className="dock-action__text">
+                  <strong>Datos locales / ArcGIS</strong>
+                  <span>
+                    {importedLayer
+                      ? `${importedLayer.features.length} entidades · ${importedLayer.layerName}`
+                      : 'Cargar .shp, .zip o .geojson en el navegador'}
+                  </span>
+                </span>
+                <ChevronRight
+                  size={14}
+                  className="dock-action__go"
+                  aria-hidden="true"
+                />
+              </button>
+
               <FilterPanel
                 layer={layer}
                 status={statusFilter}
@@ -639,28 +661,6 @@ export default function App() {
                   </div>
                 </div>
               )}
-
-              <button
-                type="button"
-                className="dock-action"
-                onClick={openLocalData}
-                aria-label="Abrir el cargador de datos ArcGIS en el navegador"
-              >
-                <FileUp size={15} aria-hidden="true" />
-                <span className="dock-action__text">
-                  <strong>Datos locales / ArcGIS</strong>
-                  <span>
-                    {importedLayer
-                      ? `${importedLayer.features.length} entidades · ${importedLayer.layerName}`
-                      : 'Cargar .shp, .zip o .geojson en el navegador'}
-                  </span>
-                </span>
-                <ChevronRight
-                  size={14}
-                  className="dock-action__go"
-                  aria-hidden="true"
-                />
-              </button>
 
               <div className="dock-status" role="status">
                 <span>{statusText}</span>
