@@ -22,7 +22,8 @@
 - **Reconciliación OSM:** `reconcile_osm.py` generó `GIS/data/review/digitized/osm_reconciliation_report.{json,md}`. Resultado: 8 coinciden, 2 solapan principal, 1 solapa parcial, 1 cercano ≤10 m, 1 cercano ≤50 m, 2 sin coincidencia. Coincidir con OSM **no confirma** pertenencia.
 - **Backend:** áreas devuelven `sports` desde `area_deporte`/`deporte`; el modo local GeoJSON usa `_normalized.sports`. La API acepta `deporte` (código o alias) y filtra en PostGIS y en modo local. `REQUIRED_SCHEMA_TABLES` incluye `deporte` y `area_deporte`.
 - **Importador `--execute`:** implementado con transacción única, upsert idempotente por `codigo`, FKs por código, `grupo_id=18`, `area_deporte`, registro en `carga` y rollback. Probado en PostGIS local: 2 ejecuciones = 4 filas; rollback deja 0 filas parciales. Requiere `DATABASE_URL` y `SIG_ALLOW_DB_WRITE=1`.
-- **Pruebas:** GIS **13 passed**; Backend **7 passed**; Frontend **6 passed**. `.gitattributes` fija LF en `GIS/data/raw/**` y los hashes canónicos coinciden.
+- **Frontend:** visor y editor local de capas ArcGIS (`.zip` / `.shp` + `.dbf` + `.prj` / `.geojson`) en memoria del navegador (sin BD), incluyendo carga en 1 clic de la tabla combinada (`GIS/scripts/build_combined_table.py`, 30 polígonos = 15 digitalizados + 15 OSM), edición de celdas/campos y descarga CSV/GeoJSON.
+- **Pruebas:** GIS **13 passed**; Backend **7 passed**; Frontend **10 passed** (build `tsc --noEmit && vite build` OK, 2026-12-04). `.gitattributes` fija LF en `GIS/data/raw/**` y los hashes canónicos coinciden.
 
 ## Bloqueadores actuales
 

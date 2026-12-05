@@ -33,6 +33,7 @@ export const DEFAULT_COLORS: Record<LayerKind, string> = {
   via: '#A0522D',
   candidato_pendiente: '#D97706',
   limite_candidato: '#6D28D9',
+  capa_importada: '#0D9488',
 };
 
 export const DEFAULT_LEGEND: LegendItem[] = [
@@ -114,6 +115,15 @@ export function styleForFeature(
       opacity: 0.95,
       fillOpacity: isSelected ? 0.52 : 0.25,
       dashArray: isSelected ? undefined : '6 4',
+    };
+  }
+  if (layerKind === 'capa_importada') {
+    return {
+      color: isSelected ? '#134E4A' : color,
+      fillColor: isSelected ? '#0F766E' : '#14B8A6',
+      weight: isSelected ? 3.5 : 2.2,
+      opacity: 0.95,
+      fillOpacity: isSelected ? 0.48 : 0.24,
     };
   }
   if (layerKind === 'via') {

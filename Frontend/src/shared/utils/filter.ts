@@ -18,6 +18,9 @@ export type FilterCriteria = {
 
 export function featureKey(feature: SportsFeature): string {
   const layer = feature.properties.layer || 'area';
+  if (layer === 'capa_importada' && feature.id) {
+    return String(feature.id);
+  }
   const id = feature.properties.codigo || feature.properties.osm_id || String(feature.id || '');
   return `${layer}::${id}`;
 }
@@ -228,6 +231,7 @@ export function groupByLayer(features: SportsFeature[]): Record<LayerKind, Sport
     via: [],
     candidato_pendiente: [],
     limite_candidato: [],
+    capa_importada: [],
   };
   for (const f of features) {
     const layer = f.properties.layer || 'area';

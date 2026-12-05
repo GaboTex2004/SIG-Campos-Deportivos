@@ -4,9 +4,17 @@ import MapView from '../features/map/MapView';
 import MapLegend from '../features/map/MapLegend';
 import SportsDetails from '../features/sports/SportsDetails';
 import SportsTable from '../features/sports/SportsTable';
+import ShapefileImportPanel from '../features/sports/ShapefileImportPanel';
+import ImportedAttributesTable from '../features/sports/ImportedAttributesTable';
 import SearchBar from '../features/search/SearchBar';
 import FilterPanel from '../features/search/FilterPanel';
 import { fetchMapBundle } from '../features/sports/sports.api';
+import {
+  addImportedColumn,
+  removeImportedFeature,
+  updateImportedFeatureAttr,
+  type ImportedShapefileResult,
+} from '../shared/utils/shapefileImport';
 import type {
   LayerKind,
   LegendItem,
@@ -23,6 +31,7 @@ import {
 } from '../shared/utils/filter';
 import { ApiError } from '../shared/api/client';
 import {
+  DEFAULT_LEGEND,
   STATUS_MESSAGES,
   type ViewportCommand,
   type ViewportCommandPayload,
@@ -58,6 +67,13 @@ export default function App() {
   const [showPendingLayer, setShowPendingLayer] = useState(false);
   const [pendingManuallyHidden, setPendingManuallyHidden] = useState(false);
   const [showBoundariesLayer, setShowBoundariesLayer] = useState(true);
+
+  // Client-only imported Shapefile layer (never persisted to backend/DB)
+  const [importedLayer, setImportedLayer] =
+    useState<ImportedShapefileResult | null>(null);
+  const [showImportedLayer, setShowImportedLayer] = useState(true);
+  const [showImportedLabels, setShowImportedLabels] = useState(false);
+  const [isEditingImported, setIsEditingImported] = useState(false);
 
   // Selection & unified viewport command (no competing zoom effects)
   const [selected, setSelected] = useState<SportsFeature | null>(null);
@@ -168,11 +184,12 @@ export default function App() {
     }
   }, [facets, sport, categoria]);
 
-  // Clear selection only if it was filtered out (boundaries stay inspectable)
+  // Clear selection only if it was filtered out (boundaries and imported layers stay inspectable)
   useEffect(() => {
     if (
       selected &&
       selected.properties.layer !== 'limite_candidato' &&
+      selected.properties.layer !== 'capa_importada' &&
       !features.some((f) => featureKey(f) === featureKey(selected))
     ) {
       setSelected(null);
@@ -236,6 +253,18 @@ export default function App() {
     [sedesCatalog]
   );
 
+  const activeSelected = useMemo(() => {
+    if (!selected) return null;
+    if (selected.properties.layer === 'capa_importada' && importedLayer) {
+      return (
+        importedLayer.features.find(
+          (f) => featureKey(f) === featureKey(selected)
+        ) || null
+      );
+    }
+    return selected;
+  }, [selected, importedLayer]);
+
   const handleSelectFeature = (feature: SportsFeature) => {
     setSelected(feature);
     issueViewport({ kind: 'selected', feature });
@@ -262,6 +291,73 @@ export default function App() {
       return next;
     });
   };
+
+  const handleImportShapefile = (result: ImportedShapefileResult) => {
+    setImportedLayer(result);
+    setShowImportedLayer(true);
+    setIsEditingImported(false);
+    setSelected(null);
+    issueViewport({
+      kind: 'filtered',
+      features: result.features,
+      boundaries: [],
+    });
+  };
+
+  const handleUpdateImportedAttr = (
+    featureId: string,
+    column: string,
+    value: string
+  ) => {
+    setImportedLayer((prev) =>
+      prev ? updateImportedFeatureAttr(prev, featureId, column, value) : prev
+    );
+  };
+
+  const handleAddImportedColumn = (columnName: string) => {
+    setImportedLayer((prev) =>
+      prev ? addImportedColumn(prev, columnName) : prev
+    );
+  };
+
+  const handleDeleteImportedRow = (featureId: string) => {
+    setImportedLayer((prev) =>
+      prev ? removeImportedFeature(prev, featureId) : prev
+    );
+  };
+
+  const handleZoomImportedLayer = () => {
+    if (!importedLayer || importedLayer.features.length === 0) return;
+    setShowImportedLayer(true);
+    issueViewport({
+      kind: 'filtered',
+      features: importedLayer.features,
+      boundaries: [],
+    });
+  };
+
+  const handleClearImportedLayer = () => {
+    if (selected?.properties.layer === 'capa_importada') {
+      setSelected(null);
+    }
+    setImportedLayer(null);
+    setShowImportedLabels(false);
+    setIsEditingImported(false);
+  };
+
+  const legendWithImported = useMemo(() => {
+    const base = legendItems.length > 0 ? legendItems : DEFAULT_LEGEND;
+    if (!importedLayer) return base;
+    return [
+      ...base,
+      {
+        capa: 'capa_importada' as LayerKind,
+        categoria: `Importada: ${importedLayer.layerName} (solo navegador)`,
+        color: '#0D9488',
+        tipos: [],
+      },
+    ];
+  }, [legendItems, importedLayer]);
 
   const handleClearFilters = () => {
     setQ('');
@@ -373,7 +469,23 @@ export default function App() {
               onClear={handleClearFilters}
             />
           </details>
-          <SportsDetails feature={selected} />
+          <ShapefileImportPanel
+            importedLayer={importedLayer}
+            showLayer={showImportedLayer}
+            showLabels={showImportedLabels}
+            isEditing={isEditingImported}
+            onImport={handleImportShapefile}
+            onToggleLayer={() => setShowImportedLayer((v) => !v)}
+            onToggleLabels={() => setShowImportedLabels((v) => !v)}
+            onToggleEdit={() => setIsEditingImported((v) => !v)}
+            onZoomToLayer={handleZoomImportedLayer}
+            onClear={handleClearImportedLayer}
+          />
+          <SportsDetails
+            feature={activeSelected}
+            isEditingImported={isEditingImported}
+            onUpdateImportedAttr={handleUpdateImportedAttr}
+          />
           <p className="note">
             Inventario en preparación. No se publican candidatos sin verificar
             su pertenencia a la UAGRM.
@@ -400,6 +512,11 @@ export default function App() {
                     Límites OSM (ref.): <strong>{boundaries.length}</strong>
                   </span>
                 </>
+              )}
+              {importedLayer && (
+                <span className="counter counter-imported">
+                  Importada (local): <strong>{importedLayer.features.length}</strong>
+                </span>
               )}
             </div>
           </div>
@@ -479,18 +596,34 @@ export default function App() {
           <MapView
             layers={groupedLayers}
             boundaries={boundaries}
+            importedFeatures={importedLayer?.features || []}
             isLocalMode={isLocalMode}
             showPendingLayer={showPendingLayer}
             showBoundariesLayer={showBoundariesLayer}
-            selected={selected}
+            showImportedLayer={showImportedLayer}
+            showImportedLabels={showImportedLabels}
+            selected={activeSelected}
             viewportCommand={viewportCommand}
             onSelect={handleSelectFeature}
           />
-          <MapLegend items={legendItems} />
+          <MapLegend items={legendWithImported} />
+          {importedLayer && (
+            <ImportedAttributesTable
+              layerName={importedLayer.layerName}
+              features={importedLayer.features}
+              columns={importedLayer.columns}
+              isEditing={isEditingImported}
+              selected={activeSelected}
+              onSelect={handleSelectFeature}
+              onUpdateAttr={handleUpdateImportedAttr}
+              onAddColumn={handleAddImportedColumn}
+              onDeleteRow={handleDeleteImportedRow}
+            />
+          )}
           <SportsTable
             features={features}
             totalCount={all.length}
-            selected={selected}
+            selected={activeSelected}
             onSelect={handleSelectFeature}
           />
         </div>

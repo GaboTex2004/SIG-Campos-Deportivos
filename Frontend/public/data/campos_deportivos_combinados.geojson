@@ -1,0 +1,1986 @@
+{
+  "type": "FeatureCollection",
+  "name": "campos_deportivos_combinados",
+  "crs": "EPSG:4326",
+  "copyright": "Digitalización Grupo 18 + OpenStreetMap contributors (ODbL)",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "CAMPUS-CANCHA01",
+      "properties": {
+        "CODIGO": "CAMPUS-CANCHA01",
+        "NOMBRE": "Cancha de Fútbol Campus",
+        "SEDE": "CAMPUS",
+        "ENTIDAD": "area",
+        "CATEGORIA": "CANCHA_FUTBOL",
+        "DEPORTE": "soccer",
+        "MATERIAL": "cesped_natural",
+        "AREA_M2": 4394.8,
+        "LON": -63.1918706,
+        "LAT": -17.77658,
+        "ORIGEN": "Google Earth + OSM",
+        "OSM_ID": "way/310183794",
+        "REL_OSM": "coincide",
+        "ESTADO": "pendiente",
+        "ARCHIVO": "Cancha de Futbol Campus.kml",
+        "NOTA": "Digitalizado en Google Earth Pro; pendiente de verificación"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.19232191077597,
+                -17.77642529308589
+              ],
+              [
+                -63.19224763500986,
+                -17.77686824897448
+              ],
+              [
+                -63.19209255208435,
+                -17.77683431364092
+              ],
+              [
+                -63.19193324683228,
+                -17.77682401251199
+              ],
+              [
+                -63.19177863380788,
+                -17.77679804118093
+              ],
+              [
+                -63.19169477996265,
+                -17.77677136831583
+              ],
+              [
+                -63.19155696811882,
+                -17.77674643690241
+              ],
+              [
+                -63.19145230347651,
+                -17.77672546565767
+              ],
+              [
+                -63.19141913655621,
+                -17.77672329062143
+              ],
+              [
+                -63.19146774245981,
+                -17.77631817747973
+              ],
+              [
+                -63.19159840388244,
+                -17.77632488306669
+              ],
+              [
+                -63.19177655239788,
+                -17.77633826248032
+              ],
+              [
+                -63.19192521870236,
+                -17.77636449660548
+              ],
+              [
+                -63.19193090605087,
+                -17.77636486647562
+              ],
+              [
+                -63.19194390966828,
+                -17.77636937878295
+              ],
+              [
+                -63.19213442832584,
+                -17.77639280827177
+              ],
+              [
+                -63.19221157698155,
+                -17.77640338917345
+              ],
+              [
+                -63.19232191077597,
+                -17.77642529308589
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "CU-ESTADIO01",
+      "properties": {
+        "CODIGO": "CU-ESTADIO01",
+        "NOMBRE": "Cancha de Fútbol Estadio Universitario",
+        "SEDE": "CU",
+        "ENTIDAD": "area",
+        "CATEGORIA": "ESTADIO",
+        "DEPORTE": "soccer",
+        "MATERIAL": "cesped_natural",
+        "AREA_M2": 8922.33,
+        "LON": -63.198367,
+        "LAT": -17.7740241,
+        "ORIGEN": "Google Earth + OSM",
+        "OSM_ID": "way/250692718",
+        "REL_OSM": "coincide",
+        "ESTADO": "pendiente",
+        "ARCHIVO": "Cancha de Futbol Estadio Universitario.kml",
+        "NOTA": "Digitalizado en Google Earth Pro; pendiente de verificación"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.19869527831698,
+                -17.77351050255869
+              ],
+              [
+                -63.19870303584717,
+                -17.77376176508116
+              ],
+              [
+                -63.19870608847803,
+                -17.77392311530146
+              ],
+              [
+                -63.19870763983228,
+                -17.77398454316299
+              ],
+              [
+                -63.19870361048686,
+                -17.77405267753086
+              ],
+              [
+                -63.19869824371566,
+                -17.77413023200498
+              ],
+              [
+                -63.19877963777114,
+                -17.7741091881756
+              ],
+              [
+                -63.19887658913142,
+                -17.77410519208676
+              ],
+              [
+                -63.19887927937444,
+                -17.77439301197678
+              ],
+              [
+                -63.19876280978365,
+                -17.77439572397154
+              ],
+              [
+                -63.19868944497004,
+                -17.77440584992693
+              ],
+              [
+                -63.19870860749717,
+                -17.77449448142103
+              ],
+              [
+                -63.1979924199167,
+                -17.77449529467681
+              ],
+              [
+                -63.19797689742738,
+                -17.77435599563177
+              ],
+              [
+                -63.19797083833237,
+                -17.77422709309873
+              ],
+              [
+                -63.19796710461367,
+                -17.77408043294066
+              ],
+              [
+                -63.19796479279789,
+                -17.77397937043808
+              ],
+              [
+                -63.19796550415649,
+                -17.77383326641875
+              ],
+              [
+                -63.19796185123685,
+                -17.77370615427886
+              ],
+              [
+                -63.19795917535919,
+                -17.77359359849953
+              ],
+              [
+                -63.19795776934006,
+                -17.77354234403403
+              ],
+              [
+                -63.19869527831698,
+                -17.77351050255869
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "CU-CANCHA01",
+      "properties": {
+        "CODIGO": "CU-CANCHA01",
+        "NOMBRE": "Cancha de Futsal Arriba del Parqueo 2",
+        "SEDE": "CU",
+        "ENTIDAD": "area",
+        "CATEGORIA": "CANCHA_MULTIPLE",
+        "DEPORTE": "futsal;basketball",
+        "MATERIAL": "",
+        "AREA_M2": 428.92,
+        "LON": -63.1974596,
+        "LAT": -17.7766926,
+        "ORIGEN": "Google Earth + OSM",
+        "OSM_ID": "way/1210825969",
+        "REL_OSM": "solapa_principal",
+        "ESTADO": "pendiente",
+        "ARCHIVO": "Cancha de futsal Arriba del Parqueo 2.kml",
+        "NOTA": "Digitalizado en Google Earth Pro; pendiente de verificación"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.19759018707766,
+                -17.77661982393549
+              ],
+              [
+                -63.19759897022521,
+                -17.77675457795607
+              ],
+              [
+                -63.1973326504587,
+                -17.77676612616415
+              ],
+              [
+                -63.19731712577267,
+                -17.77663086335278
+              ],
+              [
+                -63.19759018707766,
+                -17.77661982393549
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "CU-CANCHA02",
+      "properties": {
+        "CODIGO": "CU-CANCHA02",
+        "NOMBRE": "Cancha de Fútbol Sala Arriba del Parqueo 1",
+        "SEDE": "CU",
+        "ENTIDAD": "area",
+        "CATEGORIA": "CANCHA_MULTIPLE",
+        "DEPORTE": "futsal;basketball",
+        "MATERIAL": "",
+        "AREA_M2": 402.46,
+        "LON": -63.1974374,
+        "LAT": -17.7763823,
+        "ORIGEN": "Google Earth + OSM",
+        "OSM_ID": "way/1210825968",
+        "REL_OSM": "solapa_principal",
+        "ESTADO": "pendiente",
+        "ARCHIVO": "Cancha Futbol Sala arriba del parqueo 1.kml",
+        "NOTA": "Digitalizado en Google Earth Pro; pendiente de verificación"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.19757261955326,
+                -17.77631139337263
+              ],
+              [
+                -63.19757692424277,
+                -17.77643521309466
+              ],
+              [
+                -63.19730253562842,
+                -17.77645426619723
+              ],
+              [
+                -63.19729931305611,
+                -17.77632812543176
+              ],
+              [
+                -63.19757261955326,
+                -17.77631139337263
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "CU-CANCHA03",
+      "properties": {
+        "CODIGO": "CU-CANCHA03",
+        "NOMBRE": "Cancha Polifuncional de Futsal y Básquetbol",
+        "SEDE": "CU",
+        "ENTIDAD": "area",
+        "CATEGORIA": "CANCHA_MULTIPLE",
+        "DEPORTE": "futsal;basketball",
+        "MATERIAL": "",
+        "AREA_M2": 587.4,
+        "LON": -63.1957335,
+        "LAT": -17.7783716,
+        "ORIGEN": "Google Earth + OSM",
+        "OSM_ID": "way/1210825959",
+        "REL_OSM": "coincide",
+        "ESTADO": "pendiente",
+        "ARCHIVO": "Cancha Polifuncional de Futsal y Basketball.kml",
+        "NOTA": "Digitalizado en Google Earth Pro; pendiente de verificación"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.19584705591527,
+                -17.77824693357127
+              ],
+              [
+                -63.19584868493811,
+                -17.77825092070022
+              ],
+              [
+                -63.19591095417459,
+                -17.77840097317583
+              ],
+              [
+                -63.19561882868008,
+                -17.77849281909295
+              ],
+              [
+                -63.19555258593294,
+                -17.77834843922902
+              ],
+              [
+                -63.19584705591527,
+                -17.77824693357127
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "CU-CANCHA04",
+      "properties": {
+        "CODIGO": "CU-CANCHA04",
+        "NOMBRE": "Cancha Polifuncional de Futsal y Básquetbol (2)",
+        "SEDE": "CU",
+        "ENTIDAD": "area",
+        "CATEGORIA": "CANCHA_MULTIPLE",
+        "DEPORTE": "futsal;basketball",
+        "MATERIAL": "",
+        "AREA_M2": 400.11,
+        "LON": -63.1935738,
+        "LAT": -17.7741413,
+        "ORIGEN": "Google Earth + OSM",
+        "OSM_ID": "way/1210826005",
+        "REL_OSM": "coincide",
+        "ESTADO": "pendiente",
+        "ARCHIVO": "Cancha Polifuncional de Futsal y de basketball.kml",
+        "NOTA": "Digitalizado en Google Earth Pro; pendiente de verificación"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.19364843291996,
+                -17.77401157383945
+              ],
+              [
+                -63.19364356928071,
+                -17.77425461172905
+              ],
+              [
+                -63.19349741286639,
+                -17.77426168744031
+              ],
+              [
+                -63.19350180943135,
+                -17.77403790372599
+              ],
+              [
+                -63.19364843291996,
+                -17.77401157383945
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "CU-CANCHA05",
+      "properties": {
+        "CODIGO": "CU-CANCHA05",
+        "NOMBRE": "Cancha Sintética Facultad de Contaduría Pública",
+        "SEDE": "CU",
+        "ENTIDAD": "area",
+        "CATEGORIA": "CANCHA_FUTBOL",
+        "DEPORTE": "soccer",
+        "MATERIAL": "cesped_sintetico",
+        "AREA_M2": 2139.83,
+        "LON": -63.1946805,
+        "LAT": -17.7763353,
+        "ORIGEN": "Google Earth + OSM",
+        "OSM_ID": "way/315893186",
+        "REL_OSM": "coincide",
+        "ESTADO": "pendiente",
+        "ARCHIVO": "Cancha Sintetica FAcultad de Contaduria Publica.kml",
+        "NOTA": "Digitalizado en Google Earth Pro; pendiente de verificación"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.19484965527143,
+                -17.77607182993494
+              ],
+              [
+                -63.1948795705033,
+                -17.77656097576326
+              ],
+              [
+                -63.1945197486463,
+                -17.77659464785843
+              ],
+              [
+                -63.19450865053889,
+                -17.77651212287322
+              ],
+              [
+                -63.19448719219124,
+                -17.77650520247042
+              ],
+              [
+                -63.19447268997865,
+                -17.77627329988655
+              ],
+              [
+                -63.19453119410435,
+                -17.77626216248098
+              ],
+              [
+                -63.19450317176994,
+                -17.77609031783148
+              ],
+              [
+                -63.19484965527143,
+                -17.77607182993494
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "CU-CANCHA06",
+      "properties": {
+        "CODIGO": "CU-CANCHA06",
+        "NOMBRE": "Cancha Sintética Facultad de Tecnología",
+        "SEDE": "CU",
+        "ENTIDAD": "area",
+        "CATEGORIA": "CANCHA_FUTBOL",
+        "DEPORTE": "soccer;basketball",
+        "MATERIAL": "cesped_sintetico",
+        "AREA_M2": 1036.84,
+        "LON": -63.1933599,
+        "LAT": -17.7742215,
+        "ORIGEN": "Google Earth + OSM",
+        "OSM_ID": "way/250729700",
+        "REL_OSM": "coincide",
+        "ESTADO": "pendiente",
+        "ARCHIVO": "Cancha Sintetica Facultad de Tecnologia.kml",
+        "NOTA": "Digitalizado en Google Earth Pro; pendiente de verificación"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.19348402028993,
+                -17.77403673424347
+              ],
+              [
+                -63.19348924455688,
+                -17.77438792243167
+              ],
+              [
+                -63.19323628318838,
+                -17.77440245557099
+              ],
+              [
+                -63.19322767192875,
+                -17.77406084871282
+              ],
+              [
+                -63.19348402028993,
+                -17.77403673424347
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "CU-CANCHA07",
+      "properties": {
+        "CODIGO": "CU-CANCHA07",
+        "NOMBRE": "Cancha Sintética Facultad de Veterinaria",
+        "SEDE": "CU",
+        "ENTIDAD": "area",
+        "CATEGORIA": "CANCHA_FUTBOL",
+        "DEPORTE": "soccer",
+        "MATERIAL": "cesped_sintetico",
+        "AREA_M2": 1368.6,
+        "LON": -63.1955671,
+        "LAT": -17.7780194,
+        "ORIGEN": "Google Earth + OSM",
+        "OSM_ID": "way/576077688",
+        "REL_OSM": "coincide",
+        "ESTADO": "pendiente",
+        "ARCHIVO": "Cancha Sintetica Facultad Veterinaria.kml",
+        "NOTA": "Digitalizado en Google Earth Pro; pendiente de verificación"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.19572295162666,
+                -17.7778218218027
+              ],
+              [
+                -63.19583357559272,
+                -17.77805725632463
+              ],
+              [
+                -63.19540977757501,
+                -17.77821580579173
+              ],
+              [
+                -63.19530041717436,
+                -17.77798324847722
+              ],
+              [
+                -63.19572295162666,
+                -17.7778218218027
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "CU-GIM01",
+      "properties": {
+        "CODIGO": "CU-GIM01",
+        "NOMBRE": "Gimnasio Universitario",
+        "SEDE": "CU",
+        "ENTIDAD": "edificio",
+        "CATEGORIA": "EDIFICIO_DEPORTIVO",
+        "DEPORTE": "fitness",
+        "MATERIAL": "",
+        "AREA_M2": 693.39,
+        "LON": -63.1986162,
+        "LAT": -17.7763278,
+        "ORIGEN": "Google Earth",
+        "OSM_ID": "",
+        "REL_OSM": "sin_coincidencia",
+        "ESTADO": "pendiente",
+        "ARCHIVO": "Gimnasio universitario.kml",
+        "NOTA": "Digitalizado en Google Earth Pro; pendiente de verificación"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.19867893467345,
+                -17.77613537498706
+              ],
+              [
+                -63.19870833302609,
+                -17.77650896868603
+              ],
+              [
+                -63.19855357036642,
+                -17.77652586268712
+              ],
+              [
+                -63.19852465104958,
+                -17.7761476082955
+              ],
+              [
+                -63.19859902773851,
+                -17.77613779654371
+              ],
+              [
+                -63.19863464233528,
+                -17.77613003530951
+              ],
+              [
+                -63.19867893467345,
+                -17.77613537498706
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "CU-FITNESS01",
+      "properties": {
+        "CODIGO": "CU-FITNESS01",
+        "NOMBRE": "Parque de Calistenia",
+        "SEDE": "CU",
+        "ENTIDAD": "area",
+        "CATEGORIA": "ESTACION_FITNESS",
+        "DEPORTE": "fitness",
+        "MATERIAL": "",
+        "AREA_M2": 117.26,
+        "LON": -63.1936991,
+        "LAT": -17.7741203,
+        "ORIGEN": "Google Earth",
+        "OSM_ID": "",
+        "REL_OSM": "solapa_parcial",
+        "ESTADO": "pendiente",
+        "ARCHIVO": "Parque de Calistenia.kml",
+        "NOTA": "Digitalizado en Google Earth Pro; pendiente de verificación"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.19373234089037,
+                -17.77404225575243
+              ],
+              [
+                -63.19373475745942,
+                -17.77419170239315
+              ],
+              [
+                -63.19366630347631,
+                -17.77419236824369
+              ],
+              [
+                -63.19366064417486,
+                -17.77405758064895
+              ],
+              [
+                -63.19373234089037,
+                -17.77404225575243
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "CU-FITNESS02",
+      "properties": {
+        "CODIGO": "CU-FITNESS02",
+        "NOMBRE": "Parque de Calistenia 2",
+        "SEDE": "CU",
+        "ENTIDAD": "area",
+        "CATEGORIA": "ESTACION_FITNESS",
+        "DEPORTE": "fitness",
+        "MATERIAL": "",
+        "AREA_M2": 415.66,
+        "LON": -63.1956079,
+        "LAT": -17.7777358,
+        "ORIGEN": "Google Earth",
+        "OSM_ID": "",
+        "REL_OSM": "cercano_10m",
+        "ESTADO": "pendiente",
+        "ARCHIVO": "Parque de Calistenia2.kml",
+        "NOTA": "Digitalizado en Google Earth Pro; pendiente de verificación"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.19574391023277,
+                -17.77764390274316
+              ],
+              [
+                -63.19572319951551,
+                -17.77777177005254
+              ],
+              [
+                -63.19564767642952,
+                -17.77780023982467
+              ],
+              [
+                -63.19557614929783,
+                -17.77782568000858
+              ],
+              [
+                -63.19550683364733,
+                -17.77783653527402
+              ],
+              [
+                -63.1954918768572,
+                -17.77777519246071
+              ],
+              [
+                -63.19547723921411,
+                -17.77773123787358
+              ],
+              [
+                -63.19547006394926,
+                -17.7776992257319
+              ],
+              [
+                -63.1955530867899,
+                -17.77767806218457
+              ],
+              [
+                -63.19555551693892,
+                -17.77767772260942
+              ],
+              [
+                -63.19562942165745,
+                -17.77765905001415
+              ],
+              [
+                -63.19567260995035,
+                -17.77764926607281
+              ],
+              [
+                -63.19574391023277,
+                -17.77764390274316
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "CAMPUS-POLI01",
+      "properties": {
+        "CODIGO": "CAMPUS-POLI01",
+        "NOMBRE": "Polideportivo Facultad de Derecho",
+        "SEDE": "CAMPUS",
+        "ENTIDAD": "area",
+        "CATEGORIA": "CENTRO_DEPORTIVO",
+        "DEPORTE": "multi;soccer;basketball;volleyball",
+        "MATERIAL": "",
+        "AREA_M2": 1630.0,
+        "LON": -63.1926548,
+        "LAT": -17.7772825,
+        "ORIGEN": "Google Earth + OSM",
+        "OSM_ID": "way/310141580",
+        "REL_OSM": "coincide",
+        "ESTADO": "pendiente",
+        "ARCHIVO": "Polideportivo Facultad de Derecho.kml",
+        "NOTA": "OSM: Cancha Municipal | Operador OSM: gobierno"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.19262307420105,
+                -17.77704664008826
+              ],
+              [
+                -63.19268073994331,
+                -17.77704936683043
+              ],
+              [
+                -63.19272448797729,
+                -17.77706044367027
+              ],
+              [
+                -63.19276037648493,
+                -17.77708671991977
+              ],
+              [
+                -63.19277258351347,
+                -17.77711915051773
+              ],
+              [
+                -63.1927881185015,
+                -17.77715030396605
+              ],
+              [
+                -63.19280016410838,
+                -17.77718274669737
+              ],
+              [
+                -63.19280848561511,
+                -17.77721954419311
+              ],
+              [
+                -63.19283153728311,
+                -17.77729483256205
+              ],
+              [
+                -63.19283810800292,
+                -17.77733275692131
+              ],
+              [
+                -63.19283962639648,
+                -17.77735311550288
+              ],
+              [
+                -63.19284361495297,
+                -17.77740159509153
+              ],
+              [
+                -63.1928303994501,
+                -17.77744094444533
+              ],
+              [
+                -63.19280489179638,
+                -17.77747158528569
+              ],
+              [
+                -63.19277371737796,
+                -17.77749249680395
+              ],
+              [
+                -63.19274121028586,
+                -17.77751020180453
+              ],
+              [
+                -63.19268016907684,
+                -17.77751810552333
+              ],
+              [
+                -63.19263136553412,
+                -17.7775160953998
+              ],
+              [
+                -63.19258888606642,
+                -17.77749602755276
+              ],
+              [
+                -63.19256374538499,
+                -17.77748338349426
+              ],
+              [
+                -63.19253689557779,
+                -17.77745049250314
+              ],
+              [
+                -63.19252531911352,
+                -17.7774310590808
+              ],
+              [
+                -63.19251631975651,
+                -17.77739937152669
+              ],
+              [
+                -63.19250286988457,
+                -17.77736109402032
+              ],
+              [
+                -63.19249383071233,
+                -17.77732927979922
+              ],
+              [
+                -63.19248094582609,
+                -17.77728306689858
+              ],
+              [
+                -63.19246872555151,
+                -17.77724931832368
+              ],
+              [
+                -63.19246748443313,
+                -17.77722259627148
+              ],
+              [
+                -63.19246236541089,
+                -17.77720339934779
+              ],
+              [
+                -63.19245442613302,
+                -17.77717768904593
+              ],
+              [
+                -63.19247544123283,
+                -17.7771587114148
+              ],
+              [
+                -63.19248204381054,
+                -17.77713549655694
+              ],
+              [
+                -63.19249894187359,
+                -17.77710659887287
+              ],
+              [
+                -63.19252064066715,
+                -17.77708288800051
+              ],
+              [
+                -63.19254667627796,
+                -17.77706914052069
+              ],
+              [
+                -63.19258257938684,
+                -17.77705619690913
+              ],
+              [
+                -63.19262307420105,
+                -17.77704664008826
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "CU-POLI01",
+      "properties": {
+        "CODIGO": "CU-POLI01",
+        "NOMBRE": "Polideportivo UAGRM",
+        "SEDE": "CU",
+        "ENTIDAD": "edificio",
+        "CATEGORIA": "EDIFICIO_DEPORTIVO",
+        "DEPORTE": "multi",
+        "MATERIAL": "",
+        "AREA_M2": 3942.78,
+        "LON": -63.1975923,
+        "LAT": -17.7737242,
+        "ORIGEN": "Google Earth",
+        "OSM_ID": "",
+        "REL_OSM": "cercano_50m",
+        "ESTADO": "pendiente",
+        "ARCHIVO": "Polideportivo UAGRM.kml",
+        "NOTA": "Digitalizado en Google Earth Pro; pendiente de verificación"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.19781009132441,
+                -17.77337541275983
+              ],
+              [
+                -63.19786330703757,
+                -17.77367913963816
+              ],
+              [
+                -63.1978771388253,
+                -17.7739691845623
+              ],
+              [
+                -63.197818268166,
+                -17.77402653307902
+              ],
+              [
+                -63.19739990625911,
+                -17.77405841495074
+              ],
+              [
+                -63.1973867009663,
+                -17.77393440790556
+              ],
+              [
+                -63.19731370141891,
+                -17.77393801710572
+              ],
+              [
+                -63.19727731841686,
+                -17.7735720054562
+              ],
+              [
+                -63.19732025743088,
+                -17.77354764938291
+              ],
+              [
+                -63.19740287146644,
+                -17.77354301875351
+              ],
+              [
+                -63.19739096385436,
+                -17.77341209551311
+              ],
+              [
+                -63.19781009132441,
+                -17.77337541275983
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "CAMPUS-CANCHA02",
+      "properties": {
+        "CODIGO": "CAMPUS-CANCHA02",
+        "NOMBRE": "Polideportivo — Cancha de Fútbol Sala — Marcelo Quiroga",
+        "SEDE": "CAMPUS",
+        "ENTIDAD": "area",
+        "CATEGORIA": "CANCHA_MULTIPLE",
+        "DEPORTE": "futsal",
+        "MATERIAL": "",
+        "AREA_M2": 1519.75,
+        "LON": -63.191793,
+        "LAT": -17.7790264,
+        "ORIGEN": "Google Earth",
+        "OSM_ID": "",
+        "REL_OSM": "sin_coincidencia",
+        "ESTADO": "pendiente",
+        "ARCHIVO": "Polideportivo-Cancha de Futbol sala- Marcelo Quiroga.kml",
+        "NOTA": "Digitalizado en Google Earth Pro; pendiente de verificación"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.19197826961689,
+                -17.77888114154696
+              ],
+              [
+                -63.19193657792164,
+                -17.77920885355856
+              ],
+              [
+                -63.19187925026946,
+                -17.77920988636682
+              ],
+              [
+                -63.19186185605965,
+                -17.77925413772692
+              ],
+              [
+                -63.1916765727084,
+                -17.77923081361126
+              ],
+              [
+                -63.19168642228836,
+                -17.7791799006559
+              ],
+              [
+                -63.19161308916542,
+                -17.77916808628273
+              ],
+              [
+                -63.19163978102404,
+                -17.77885647755831
+              ],
+              [
+                -63.19169727993494,
+                -17.77884778671397
+              ],
+              [
+                -63.19169916354902,
+                -17.77880672568917
+              ],
+              [
+                -63.19180084513009,
+                -17.77881358460025
+              ],
+              [
+                -63.19190808044881,
+                -17.77882660692259
+              ],
+              [
+                -63.19190766385931,
+                -17.7788671407593
+              ],
+              [
+                -63.19197826961689,
+                -17.77888114154696
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM-CU-01",
+      "properties": {
+        "CODIGO": "OSM-CU-01",
+        "NOMBRE": "Cancha Futbol OSM (way/403957510)",
+        "SEDE": "CU",
+        "ENTIDAD": "area",
+        "CATEGORIA": "CANCHA_FUTBOL",
+        "DEPORTE": "soccer",
+        "MATERIAL": "cesped_sintetico",
+        "AREA_M2": 519.73,
+        "LON": -63.1990543,
+        "LAT": -17.7773492,
+        "ORIGEN": "OSM candidato",
+        "OSM_ID": "way/403957510",
+        "REL_OSM": "cercano (65.86 m)",
+        "ESTADO": "pendiente",
+        "ARCHIVO": "campos_deportivos_osm_raw.geojson",
+        "NOTA": "Candidato espacial OSM; requiere confirmar si pertenece a UAGRM"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1989667,
+                -17.7774957
+              ],
+              [
+                -63.1988626,
+                -17.7773937
+              ],
+              [
+                -63.199086,
+                -17.7771869
+              ],
+              [
+                -63.1991901,
+                -17.777289
+              ],
+              [
+                -63.1989667,
+                -17.7774957
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM-CU-02",
+      "properties": {
+        "CODIGO": "OSM-CU-02",
+        "NOMBRE": "Cancha Futbol OSM (way/403957511)",
+        "SEDE": "CU",
+        "ENTIDAD": "area",
+        "CATEGORIA": "CANCHA_FUTBOL",
+        "DEPORTE": "soccer",
+        "MATERIAL": "cesped_sintetico",
+        "AREA_M2": 478.17,
+        "LON": -63.1987899,
+        "LAT": -17.7775404,
+        "ORIGEN": "OSM candidato",
+        "OSM_ID": "way/403957511",
+        "REL_OSM": "cercano (36.96 m)",
+        "ESTADO": "pendiente",
+        "ARCHIVO": "campos_deportivos_osm_raw.geojson",
+        "NOTA": "Candidato espacial OSM; requiere confirmar si pertenece a UAGRM"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1987272,
+                -17.7776822
+              ],
+              [
+                -63.1986273,
+                -17.7775751
+              ],
+              [
+                -63.19884,
+                -17.7773951
+              ],
+              [
+                -63.19894,
+                -17.7775022
+              ],
+              [
+                -63.1987272,
+                -17.7776822
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM-CU-03",
+      "properties": {
+        "CODIGO": "OSM-CU-03",
+        "NOMBRE": "Cancha Futbol OSM (way/403957514)",
+        "SEDE": "CU",
+        "ENTIDAD": "area",
+        "CATEGORIA": "CANCHA_FUTBOL",
+        "DEPORTE": "soccer",
+        "MATERIAL": "cesped_sintetico",
+        "AREA_M2": 675.32,
+        "LON": -63.1992382,
+        "LAT": -17.7771046,
+        "ORIGEN": "OSM candidato",
+        "OSM_ID": "way/403957514",
+        "REL_OSM": "cercano (69.42 m)",
+        "ESTADO": "pendiente",
+        "ARCHIVO": "campos_deportivos_osm_raw.geojson",
+        "NOTA": "Candidato espacial OSM; requiere confirmar si pertenece a UAGRM"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1992155,
+                -17.7772932
+              ],
+              [
+                -63.1991002,
+                -17.7771743
+              ],
+              [
+                -63.1993616,
+                -17.7769444
+              ],
+              [
+                -63.1994769,
+                -17.7770633
+              ],
+              [
+                -63.1992155,
+                -17.7772932
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM-CAMPUS-01",
+      "properties": {
+        "CODIGO": "OSM-CAMPUS-01",
+        "NOMBRE": "Cancha Futbol OSM (way/410580331)",
+        "SEDE": "CAMPUS",
+        "ENTIDAD": "area",
+        "CATEGORIA": "CANCHA_FUTBOL",
+        "DEPORTE": "soccer",
+        "MATERIAL": "",
+        "AREA_M2": 353.39,
+        "LON": -63.1899169,
+        "LAT": -17.7750993,
+        "ORIGEN": "OSM candidato",
+        "OSM_ID": "way/410580331",
+        "REL_OSM": "cercano (111.44 m)",
+        "ESTADO": "pendiente",
+        "ARCHIVO": "campos_deportivos_osm_raw.geojson",
+        "NOTA": "Candidato espacial OSM; requiere confirmar si pertenece a UAGRM"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1900151,
+                -17.7751371
+              ],
+              [
+                -63.1899097,
+                -17.7752184
+              ],
+              [
+                -63.1897628,
+                -17.7750458
+              ],
+              [
+                -63.1898682,
+                -17.7749645
+              ],
+              [
+                -63.1900151,
+                -17.7751371
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM-CU-04",
+      "properties": {
+        "CODIGO": "OSM-CU-04",
+        "NOMBRE": "Piscina OSM (way/1361963593)",
+        "SEDE": "CU",
+        "ENTIDAD": "area",
+        "CATEGORIA": "PISCINA",
+        "DEPORTE": "",
+        "MATERIAL": "",
+        "AREA_M2": 14.86,
+        "LON": -63.2008931,
+        "LAT": -17.7721545,
+        "ORIGEN": "OSM candidato",
+        "OSM_ID": "way/1361963593",
+        "REL_OSM": "cercano (142.81 m)",
+        "ESTADO": "pendiente",
+        "ARCHIVO": "campos_deportivos_osm_raw.geojson",
+        "NOTA": "Candidato espacial OSM; requiere confirmar si pertenece a UAGRM"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1986847,
+                -17.7715505
+              ],
+              [
+                -63.1986598,
+                -17.7715554
+              ],
+              [
+                -63.1986492,
+                -17.7715066
+              ],
+              [
+                -63.1986741,
+                -17.7715017
+              ],
+              [
+                -63.1986847,
+                -17.7715505
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM-CU-05",
+      "properties": {
+        "CODIGO": "OSM-CU-05",
+        "NOMBRE": "Piscina OSM (way/1362027509)",
+        "SEDE": "CU",
+        "ENTIDAD": "area",
+        "CATEGORIA": "PISCINA",
+        "DEPORTE": "",
+        "MATERIAL": "",
+        "AREA_M2": 30.35,
+        "LON": -63.194246,
+        "LAT": -17.772748,
+        "ORIGEN": "OSM candidato",
+        "OSM_ID": "way/1362027509",
+        "REL_OSM": "cercano (106.62 m)",
+        "ESTADO": "pendiente",
+        "ARCHIVO": "campos_deportivos_osm_raw.geojson",
+        "NOTA": "Candidato espacial OSM; requiere confirmar si pertenece a UAGRM"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1936665,
+                -17.7725611
+              ],
+              [
+                -63.1936752,
+                -17.7725777
+              ],
+              [
+                -63.1936678,
+                -17.7725981
+              ],
+              [
+                -63.1936437,
+                -17.7726084
+              ],
+              [
+                -63.1936249,
+                -17.7726045
+              ],
+              [
+                -63.1936169,
+                -17.772586
+              ],
+              [
+                -63.1936195,
+                -17.7725662
+              ],
+              [
+                -63.1936316,
+                -17.7725496
+              ],
+              [
+                -63.1936524,
+                -17.7725496
+              ],
+              [
+                -63.1936665,
+                -17.7725611
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM-CU-06",
+      "properties": {
+        "CODIGO": "OSM-CU-06",
+        "NOMBRE": "Piscina OSM (way/1362027510)",
+        "SEDE": "CU",
+        "ENTIDAD": "area",
+        "CATEGORIA": "PISCINA",
+        "DEPORTE": "",
+        "MATERIAL": "",
+        "AREA_M2": 56.34,
+        "LON": -63.1930091,
+        "LAT": -17.7724691,
+        "ORIGEN": "OSM candidato",
+        "OSM_ID": "way/1362027510",
+        "REL_OSM": "cercano (127.6 m)",
+        "ESTADO": "pendiente",
+        "ARCHIVO": "campos_deportivos_osm_raw.geojson",
+        "NOTA": "Candidato espacial OSM; requiere confirmar si pertenece a UAGRM"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.192831,
+                -17.7723772
+              ],
+              [
+                -63.1928216,
+                -17.77239
+              ],
+              [
+                -63.1928015,
+                -17.7723829
+              ],
+              [
+                -63.1927867,
+                -17.772404
+              ],
+              [
+                -63.1928283,
+                -17.7724347
+              ],
+              [
+                -63.1928068,
+                -17.7724647
+              ],
+              [
+                -63.1927525,
+                -17.7724264
+              ],
+              [
+                -63.1927505,
+                -17.7724008
+              ],
+              [
+                -63.1927867,
+                -17.7723485
+              ],
+              [
+                -63.192831,
+                -17.7723772
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM-CU-07",
+      "properties": {
+        "CODIGO": "OSM-CU-07",
+        "NOMBRE": "Piscina OSM (way/1362027511)",
+        "SEDE": "CU",
+        "ENTIDAD": "area",
+        "CATEGORIA": "PISCINA",
+        "DEPORTE": "",
+        "MATERIAL": "",
+        "AREA_M2": 10.51,
+        "LON": -63.1927955,
+        "LAT": -17.7726585,
+        "ORIGEN": "OSM candidato",
+        "OSM_ID": "way/1362027511",
+        "REL_OSM": "cercano (111.7 m)",
+        "ESTADO": "pendiente",
+        "ARCHIVO": "campos_deportivos_osm_raw.geojson",
+        "NOTA": "Candidato espacial OSM; requiere confirmar si pertenece a UAGRM"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1925635,
+                -17.7725719
+              ],
+              [
+                -63.1925674,
+                -17.7726057
+              ],
+              [
+                -63.1925412,
+                -17.7726084
+              ],
+              [
+                -63.1925373,
+                -17.7725746
+              ],
+              [
+                -63.1925635,
+                -17.7725719
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM-CU-08",
+      "properties": {
+        "CODIGO": "OSM-CU-08",
+        "NOMBRE": "Piscina OSM (way/1362027512)",
+        "SEDE": "CU",
+        "ENTIDAD": "area",
+        "CATEGORIA": "PISCINA",
+        "DEPORTE": "",
+        "MATERIAL": "",
+        "AREA_M2": 31.33,
+        "LON": -63.1920827,
+        "LAT": -17.7725961,
+        "ORIGEN": "OSM candidato",
+        "OSM_ID": "way/1362027512",
+        "REL_OSM": "cercano (99.97 m)",
+        "ESTADO": "pendiente",
+        "ARCHIVO": "campos_deportivos_osm_raw.geojson",
+        "NOTA": "Candidato espacial OSM; requiere confirmar si pertenece a UAGRM"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1925159,
+                -17.7727177
+              ],
+              [
+                -63.1924367,
+                -17.7727277
+              ],
+              [
+                -63.1924321,
+                -17.7726945
+              ],
+              [
+                -63.1925113,
+                -17.7726846
+              ],
+              [
+                -63.1925159,
+                -17.7727177
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM-CU-09",
+      "properties": {
+        "CODIGO": "OSM-CU-09",
+        "NOMBRE": "Piscina OSM (way/1363832285)",
+        "SEDE": "CU",
+        "ENTIDAD": "area",
+        "CATEGORIA": "PISCINA",
+        "DEPORTE": "",
+        "MATERIAL": "",
+        "AREA_M2": 35.3,
+        "LON": -63.1997269,
+        "LAT": -17.7733865,
+        "ORIGEN": "OSM candidato",
+        "OSM_ID": "way/1363832285",
+        "REL_OSM": "cercano (30.44 m)",
+        "ESTADO": "pendiente",
+        "ARCHIVO": "campos_deportivos_osm_raw.geojson",
+        "NOTA": "Candidato espacial OSM; requiere confirmar si pertenece a UAGRM"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.19932,
+                -17.7732328
+              ],
+              [
+                -63.1993239,
+                -17.7732967
+              ],
+              [
+                -63.199277,
+                -17.7732993
+              ],
+              [
+                -63.199273,
+                -17.7732354
+              ],
+              [
+                -63.19932,
+                -17.7732328
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM-VALLECITO-01",
+      "properties": {
+        "CODIGO": "OSM-VALLECITO-01",
+        "NOMBRE": "Cancha Futbol OSM (way/490056682)",
+        "SEDE": "VALLECITO",
+        "ENTIDAD": "area",
+        "CATEGORIA": "CANCHA_FUTBOL",
+        "DEPORTE": "soccer",
+        "MATERIAL": "",
+        "AREA_M2": 6816.61,
+        "LON": -63.1460451,
+        "LAT": -17.6989276,
+        "ORIGEN": "OSM candidato",
+        "OSM_ID": "way/490056682",
+        "REL_OSM": "contenido",
+        "ESTADO": "pendiente",
+        "ARCHIVO": "campos_deportivos_vallecito_raw.geojson",
+        "NOTA": "Candidato espacial OSM; requiere confirmar si pertenece a UAGRM"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1465308,
+                -17.6986328
+              ],
+              [
+                -63.1465183,
+                -17.6992415
+              ],
+              [
+                -63.1455641,
+                -17.6992237
+              ],
+              [
+                -63.1455766,
+                -17.698615
+              ],
+              [
+                -63.1465308,
+                -17.6986328
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM-VALLECITO-02",
+      "properties": {
+        "CODIGO": "OSM-VALLECITO-02",
+        "NOMBRE": "Centro Deportivo OSM (way/1098340800)",
+        "SEDE": "VALLECITO",
+        "ENTIDAD": "area",
+        "CATEGORIA": "CENTRO_DEPORTIVO",
+        "DEPORTE": "multi",
+        "MATERIAL": "",
+        "AREA_M2": 1661.66,
+        "LON": -63.1472312,
+        "LAT": -17.6967215,
+        "ORIGEN": "OSM candidato",
+        "OSM_ID": "way/1098340800",
+        "REL_OSM": "contenido",
+        "ESTADO": "pendiente",
+        "ARCHIVO": "campos_deportivos_vallecito_raw.geojson",
+        "NOTA": "Candidato espacial OSM; requiere confirmar si pertenece a UAGRM"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1474016,
+                -17.6967084
+              ],
+              [
+                -63.1472562,
+                -17.6965188
+              ],
+              [
+                -63.1471618,
+                -17.6964823
+              ],
+              [
+                -63.147098,
+                -17.6964848
+              ],
+              [
+                -63.1470291,
+                -17.6965237
+              ],
+              [
+                -63.1469857,
+                -17.6965869
+              ],
+              [
+                -63.1469755,
+                -17.6966525
+              ],
+              [
+                -63.1469908,
+                -17.6967254
+              ],
+              [
+                -63.1471899,
+                -17.6969369
+              ],
+              [
+                -63.1472664,
+                -17.6969442
+              ],
+              [
+                -63.1473327,
+                -17.6969321
+              ],
+              [
+                -63.1474068,
+                -17.6968616
+              ],
+              [
+                -63.1474246,
+                -17.6967813
+              ],
+              [
+                -63.1474016,
+                -17.6967084
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM-VALLECITO-03",
+      "properties": {
+        "CODIGO": "OSM-VALLECITO-03",
+        "NOMBRE": "Cancha Futbol OSM (way/1371898120)",
+        "SEDE": "VALLECITO",
+        "ENTIDAD": "area",
+        "CATEGORIA": "CANCHA_FUTBOL",
+        "DEPORTE": "soccer",
+        "MATERIAL": "",
+        "AREA_M2": 7265.57,
+        "LON": -63.1473415,
+        "LAT": -17.6939851,
+        "ORIGEN": "OSM candidato",
+        "OSM_ID": "way/1371898120",
+        "REL_OSM": "cercano (125.71 m)",
+        "ESTADO": "pendiente",
+        "ARCHIVO": "campos_deportivos_vallecito_raw.geojson",
+        "NOTA": "Candidato espacial OSM; requiere confirmar si pertenece a UAGRM"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1478588,
+                -17.6937066
+              ],
+              [
+                -63.1468754,
+                -17.6936381
+              ],
+              [
+                -63.1468273,
+                -17.6942645
+              ],
+              [
+                -63.1478107,
+                -17.694333
+              ],
+              [
+                -63.1478588,
+                -17.6937066
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM-VALLECITO-04",
+      "properties": {
+        "CODIGO": "OSM-VALLECITO-04",
+        "NOMBRE": "Cancha Multiple OSM (way/1371898121)",
+        "SEDE": "VALLECITO",
+        "ENTIDAD": "area",
+        "CATEGORIA": "CANCHA_MULTIPLE",
+        "DEPORTE": "multi",
+        "MATERIAL": "",
+        "AREA_M2": 557.3,
+        "LON": -63.1475475,
+        "LAT": -17.694708,
+        "ORIGEN": "OSM candidato",
+        "OSM_ID": "way/1371898121",
+        "REL_OSM": "cercano (116.0 m)",
+        "ESTADO": "pendiente",
+        "ARCHIVO": "campos_deportivos_vallecito_raw.geojson",
+        "NOTA": "Candidato espacial OSM; requiere confirmar si pertenece a UAGRM"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1476836,
+                -17.694629
+              ],
+              [
+                -63.1473778,
+                -17.694621
+              ],
+              [
+                -63.1473734,
+                -17.6947763
+              ],
+              [
+                -63.1476791,
+                -17.6947842
+              ],
+              [
+                -63.1476836,
+                -17.694629
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM-VALLECITO-05",
+      "properties": {
+        "CODIGO": "OSM-VALLECITO-05",
+        "NOMBRE": "Cancha Multiple OSM (way/1371898122)",
+        "SEDE": "VALLECITO",
+        "ENTIDAD": "area",
+        "CATEGORIA": "CANCHA_MULTIPLE",
+        "DEPORTE": "multi",
+        "MATERIAL": "",
+        "AREA_M2": 539.08,
+        "LON": -63.147503,
+        "LAT": -17.6949312,
+        "ORIGEN": "OSM candidato",
+        "OSM_ID": "way/1371898122",
+        "REL_OSM": "cercano (99.45 m)",
+        "ESTADO": "pendiente",
+        "ARCHIVO": "campos_deportivos_vallecito_raw.geojson",
+        "NOTA": "Candidato espacial OSM; requiere confirmar si pertenece a UAGRM"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1476761,
+                -17.6948637
+              ],
+              [
+                -63.1473727,
+                -17.6948584
+              ],
+              [
+                -63.1473698,
+                -17.6950098
+              ],
+              [
+                -63.1476732,
+                -17.6950151
+              ],
+              [
+                -63.1476761,
+                -17.6948637
+              ]
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

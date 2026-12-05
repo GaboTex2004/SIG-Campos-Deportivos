@@ -8,6 +8,7 @@ type MapLayersProps = {
   features: SportsFeature[];
   layerKind: LayerKind;
   selectedKey?: string | null;
+  showLabels?: boolean;
   onSelect: (feature: SportsFeature) => void;
 };
 
@@ -15,6 +16,7 @@ export default function MapLayers({
   features,
   layerKind,
   selectedKey,
+  showLabels = false,
   onSelect,
 }: MapLayersProps) {
   return (
@@ -25,14 +27,19 @@ export default function MapLayers({
         const color = f.properties.color || DEFAULT_COLORS[layerKind];
         return (
           <GeoJSON
-            key={`${key}-${isSelected ? 'sel' : 'base'}`}
+            key={`${key}-${isSelected ? 'sel' : 'base'}-${showLabels ? 'lbl' : 'nolbl'}`}
             data={f}
             style={() => styleForFeature(f, layerKind, isSelected)}
             pointToLayer={(_, latlng) =>
               L.circleMarker(latlng, {
                 radius: isSelected ? 10 : layerKind === 'candidato_pendiente' ? 8 : 7,
                 color: isSelected ? '#0F172A' : color,
-                fillColor: layerKind === 'candidato_pendiente' ? '#F59E0B' : color,
+                fillColor:
+                  layerKind === 'candidato_pendiente'
+                    ? '#F59E0B'
+                    : layerKind === 'capa_importada'
+                      ? '#14B8A6'
+                      : color,
                 fillOpacity: 0.88,
                 weight: isSelected ? 3 : 2,
                 dashArray:
@@ -42,23 +49,37 @@ export default function MapLayers({
               })
             }
             onEachFeature={(_, layer) => {
+              const labelText = f.properties.nombre || f.properties.codigo;
               const container = document.createElement('div');
               const title = document.createElement('strong');
-              title.textContent = f.properties.nombre || f.properties.codigo;
+              title.textContent = labelText;
               const sub = document.createElement('div');
               const parts = [
                 f.properties.osm_id || f.properties.codigo,
-                f.properties.categoria_nombre || f.properties.tipo_nombre || f.properties.tipo,
+                layerKind === 'capa_importada'
+                  ? f.properties.imported_layer_name || 'Capa importada (solo navegador)'
+                  : f.properties.categoria_nombre ||
+                    f.properties.tipo_nombre ||
+                    f.properties.tipo,
                 layerKind === 'candidato_pendiente'
                   ? 'PENDIENTE (candidato OSM)'
                   : layerKind === 'limite_candidato'
                     ? 'LÍMITE CANDIDATO (OSM)'
-                    : null,
+                    : layerKind === 'capa_importada'
+                      ? 'SOLO NAVEGADOR (NO BD)'
+                      : null,
               ].filter(Boolean);
               sub.textContent = parts.join(' · ');
               container.appendChild(title);
               container.appendChild(sub);
               layer.bindPopup(container);
+              if (showLabels && labelText) {
+                layer.bindTooltip(labelText, {
+                  permanent: true,
+                  direction: 'center',
+                  className: 'map-label-tooltip',
+                });
+              }
               layer.on('click', () => onSelect(f));
             }}
           />

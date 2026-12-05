@@ -6,9 +6,14 @@ export type LayerKind =
   | 'punto_interes'
   | 'via'
   | 'candidato_pendiente'
-  | 'limite_candidato';
+  | 'limite_candidato'
+  | 'capa_importada';
 
-export type VerificationStatus = 'confirmado' | 'pendiente' | 'candidato_no_oficial';
+export type VerificationStatus =
+  | 'confirmado'
+  | 'pendiente'
+  | 'candidato_no_oficial'
+  | 'temporal_importada';
 
 export type SportsProperties = {
   layer?: LayerKind;
@@ -63,6 +68,8 @@ export type SportsProperties = {
   bbox?: [number, number, number, number] | null;
   grupo_id?: number | null;
   fotos?: string[];
+  imported_layer_name?: string;
+  imported_attributes?: Record<string, unknown>;
 };
 
 export type SportsFeature = Feature<Geometry, SportsProperties>;

@@ -83,9 +83,12 @@ function ViewportController({ command }: { command: ViewportCommand | null }) {
 type MapViewProps = {
   layers: Record<LayerKind, SportsFeature[]>;
   boundaries: SportsFeature[];
+  importedFeatures?: SportsFeature[];
   isLocalMode: boolean;
   showPendingLayer: boolean;
   showBoundariesLayer: boolean;
+  showImportedLayer?: boolean;
+  showImportedLabels?: boolean;
   selected: SportsFeature | null;
   viewportCommand: ViewportCommand | null;
   onSelect: (feature: SportsFeature) => void;
@@ -94,9 +97,12 @@ type MapViewProps = {
 export default function MapView({
   layers,
   boundaries,
+  importedFeatures = [],
   isLocalMode,
   showPendingLayer,
   showBoundariesLayer,
+  showImportedLayer = true,
+  showImportedLabels = false,
   selected,
   viewportCommand,
   onSelect,
@@ -205,6 +211,16 @@ export default function MapView({
             features={[isolatedSelected]}
             layerKind="candidato_pendiente"
             selectedKey={selectedKey}
+            onSelect={onSelect}
+          />
+        )}
+
+        {showImportedLayer && importedFeatures.length > 0 && (
+          <MapLayers
+            features={importedFeatures}
+            layerKind="capa_importada"
+            selectedKey={selectedKey}
+            showLabels={showImportedLabels}
             onSelect={onSelect}
           />
         )}

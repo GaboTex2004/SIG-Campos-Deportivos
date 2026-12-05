@@ -17,7 +17,16 @@ const LAYER_TITLES: Record<LayerKind, string> = {
   via: 'SENDERO / VÍA DE ACCESO',
   candidato_pendiente: 'CANDIDATO PENDIENTE DE REVISIÓN (LOCAL)',
   limite_candidato: 'LÍMITE UNIVERSITARIO CANDIDATO (OSM)',
+  capa_importada: 'CAPA IMPORTADA EN NAVEGADOR (SOLO LECTURA)',
 };
+
+function formatImportedValue(val: unknown): string {
+  if (val === null || val === undefined || String(val).trim() === '') {
+    return '—';
+  }
+  if (typeof val === 'boolean') return val ? 'Sí' : 'No';
+  return String(val);
+}
 
 function formatBool(v?: boolean | null): string {
   if (v == null) return 'No registrado';
@@ -31,8 +40,16 @@ function formatNumber(val?: number | null, unit = ''): string | null {
 
 export default function SportsDetails({
   feature,
+  isEditingImported = false,
+  onUpdateImportedAttr,
 }: {
   feature: SportsFeature | null;
+  isEditingImported?: boolean;
+  onUpdateImportedAttr?: (
+    featureId: string,
+    column: string,
+    value: string
+  ) => void;
 }) {
   if (!feature) {
     return (
@@ -51,6 +68,7 @@ export default function SportsDetails({
   const isPending =
     layer === 'candidato_pendiente' || p.estado_verificacion === 'pendiente';
   const isBoundary = layer === 'limite_candidato';
+  const isImported = layer === 'capa_importada';
   const geomType = p.geom_type || feature.geometry.type;
 
   const sports = extractFeatureSports(feature);
@@ -115,6 +133,21 @@ export default function SportsDetails({
       ['Código de referencia', p.codigo || 'No registrado'],
       ['Procedencia', p.procedencia || 'OpenStreetMap (ODbL)']
     );
+  } else if (isImported) {
+    const attrs = p.imported_attributes || {};
+    rows.push(
+      ['Estado', 'Temporal en navegador (no guardado en BD)'],
+      ['Capa / archivo', p.imported_layer_name || 'Shapefile local'],
+      ['Geometría', geomType]
+    );
+    const entries = Object.entries(attrs);
+    if (entries.length === 0) {
+      rows.push(['Atributos (.dbf)', 'Sin columnas de atributos']);
+    } else {
+      for (const [col, val] of entries) {
+        rows.push([`Attr: ${col}`, formatImportedValue(val)]);
+      }
+    }
   } else {
     rows.push(
       ['Estado de verificación', 'Confirmado'],
@@ -172,7 +205,13 @@ export default function SportsDetails({
     <section aria-label="Ficha de infraestructura">
       <div
         className={`detail-pill ${
-          isPending ? 'pill-pending' : isBoundary ? 'pill-boundary' : 'pill-confirmed'
+          isPending
+            ? 'pill-pending'
+            : isBoundary
+              ? 'pill-boundary'
+              : isImported
+                ? 'pill-imported'
+                : 'pill-confirmed'
         }`}
       >
         {LAYER_TITLES[layer]}
@@ -184,14 +223,43 @@ export default function SportsDetails({
           nombre oficial universitario.
         </p>
       )}
-      <dl>
-        {rows.map(([label, value]) => (
-          <div key={label}>
-            <dt>{label}</dt>
-            <dd>{value}</dd>
-          </div>
-        ))}
-      </dl>
+      {isImported && isEditingImported && onUpdateImportedAttr ? (
+        <div className="detail-edit-list">
+          <dl>
+            {rows.slice(0, 3).map(([label, value]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+          {Object.entries(p.imported_attributes || {}).map(([col, val]) => (
+            <label key={col} className="detail-edit-field">
+              {col}
+              <input
+                type="text"
+                value={val === null || val === undefined ? '' : String(val)}
+                onChange={(e) =>
+                  onUpdateImportedAttr(
+                    String(feature.id || ''),
+                    col,
+                    e.target.value
+                  )
+                }
+              />
+            </label>
+          ))}
+        </div>
+      ) : (
+        <dl>
+          {rows.map(([label, value]) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
       {osmUrl && (
         <p className="osm-link-wrap">
           <a
