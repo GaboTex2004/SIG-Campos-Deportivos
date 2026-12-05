@@ -1,0 +1,1324 @@
+{
+  "type": "FeatureCollection",
+  "name": "areas_osm_only_preliminar",
+  "crs": "EPSG:4326",
+  "status": "PRELIMINAR_NO_CONFIRMADO_OSM_ONLY",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "OSM-CU-CANCHA01",
+      "properties": {
+        "CODIGO": "OSM-CU-CANCHA01",
+        "TIPO": "CANCHA_FUTBOL",
+        "NOMBRE": "Estadio Universitario (polígono OSM)",
+        "SEDE": "CU",
+        "SEDE_NOM": "Ciudadela Universitaria UAGRM",
+        "DEPORTE": "Fútbol",
+        "MATERIAL": "Césped natural",
+        "AREA_M2": 7127.69,
+        "FUENTE": "OSM_ODBL",
+        "OSM_ID": "way/250692718;node/4062511758",
+        "ESTADO": "pendiente",
+        "REL_ESP": "contenido",
+        "GRUPO": 18
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1980089,
+                -17.7744365
+              ],
+              [
+                -63.1980057,
+                -17.7735231
+              ],
+              [
+                -63.1986706,
+                -17.773521
+              ],
+              [
+                -63.1986738,
+                -17.7744344
+              ],
+              [
+                -63.1980089,
+                -17.7744365
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM-CU-CANCHA02",
+      "properties": {
+        "CODIGO": "OSM-CU-CANCHA02",
+        "TIPO": "CANCHA_MULTIPLE",
+        "NOMBRE": "Cancha polifuncional — Ciudadela Universitaria UAGRM (candidato OSM)",
+        "SEDE": "CU",
+        "SEDE_NOM": "Ciudadela Universitaria UAGRM",
+        "DEPORTE": "Fútbol, Básquet",
+        "MATERIAL": "Cemento",
+        "AREA_M2": 1004.82,
+        "FUENTE": "OSM_ODBL",
+        "OSM_ID": "way/250729700",
+        "ESTADO": "pendiente",
+        "REL_ESP": "contenido",
+        "GRUPO": 18
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1932819,
+                -17.7739989
+              ],
+              [
+                -63.1935087,
+                -17.7739939
+              ],
+              [
+                -63.1935178,
+                -17.7743712
+              ],
+              [
+                -63.193291,
+                -17.7743762
+              ],
+              [
+                -63.1932819,
+                -17.7739989
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM-CAMPUS-POLI01",
+      "properties": {
+        "CODIGO": "OSM-CAMPUS-POLI01",
+        "TIPO": "CENTRO_DEPORTIVO",
+        "NOMBRE": "Cancha Municipal",
+        "SEDE": "CAMPUS",
+        "SEDE_NOM": "Campus Universitario",
+        "DEPORTE": "Fútbol, Básquet, Voleibol",
+        "MATERIAL": "",
+        "AREA_M2": 1555.41,
+        "FUENTE": "OSM_ODBL",
+        "OSM_ID": "way/310141580",
+        "ESTADO": "pendiente",
+        "REL_ESP": "contenido",
+        "GRUPO": 18
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1926686,
+                -17.7770181
+              ],
+              [
+                -63.1927573,
+                -17.7770598
+              ],
+              [
+                -63.1928424,
+                -17.777324
+              ],
+              [
+                -63.1928405,
+                -17.7773888
+              ],
+              [
+                -63.1927924,
+                -17.7774575
+              ],
+              [
+                -63.1927088,
+                -17.7774917
+              ],
+              [
+                -63.1926394,
+                -17.7774911
+              ],
+              [
+                -63.1925671,
+                -17.7774551
+              ],
+              [
+                -63.1925489,
+                -17.7774317
+              ],
+              [
+                -63.1924617,
+                -17.7771568
+              ],
+              [
+                -63.1924773,
+                -17.7771219
+              ],
+              [
+                -63.1925173,
+                -17.7770614
+              ],
+              [
+                -63.1925823,
+                -17.7770239
+              ],
+              [
+                -63.1926686,
+                -17.7770181
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM-CAMPUS-CANCHA01",
+      "properties": {
+        "CODIGO": "OSM-CAMPUS-CANCHA01",
+        "TIPO": "CANCHA_FUTBOL",
+        "NOMBRE": "Cancha de fútbol — Campus Universitario (candidato OSM)",
+        "SEDE": "CAMPUS",
+        "SEDE_NOM": "Campus Universitario",
+        "DEPORTE": "Fútbol",
+        "MATERIAL": "Césped natural",
+        "AREA_M2": 5944.54,
+        "FUENTE": "OSM_ODBL",
+        "OSM_ID": "way/310183794",
+        "ESTADO": "pendiente",
+        "REL_ESP": "contenido",
+        "GRUPO": 18
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1914288,
+                -17.7767981
+              ],
+              [
+                -63.1914583,
+                -17.7762427
+              ],
+              [
+                -63.1923703,
+                -17.7762924
+              ],
+              [
+                -63.1923456,
+                -17.7768421
+              ],
+              [
+                -63.1914288,
+                -17.7767981
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM-CU-CANCHA03",
+      "properties": {
+        "CODIGO": "OSM-CU-CANCHA03",
+        "TIPO": "CANCHA_FUTBOL",
+        "NOMBRE": "Cancha de fútbol — Ciudadela Universitaria UAGRM (candidato OSM)",
+        "SEDE": "CU",
+        "SEDE_NOM": "Ciudadela Universitaria UAGRM",
+        "DEPORTE": "Fútbol",
+        "MATERIAL": "Césped sintético",
+        "AREA_M2": 1894.13,
+        "FUENTE": "OSM_ODBL",
+        "OSM_ID": "way/315893186",
+        "ESTADO": "pendiente",
+        "REL_ESP": "contenido",
+        "GRUPO": 18
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1948602,
+                -17.77604
+              ],
+              [
+                -63.1948914,
+                -17.7765492
+              ],
+              [
+                -63.1945755,
+                -17.7765667
+              ],
+              [
+                -63.1945577,
+                -17.7762757
+              ],
+              [
+                -63.1945443,
+                -17.7760575
+              ],
+              [
+                -63.1948602,
+                -17.77604
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM-CU-CANCHA04",
+      "properties": {
+        "CODIGO": "OSM-CU-CANCHA04",
+        "TIPO": "CANCHA_FUTBOL",
+        "NOMBRE": "Cancha de fútbol aledaña 4 (CU) — candidato OSM",
+        "SEDE": "CU",
+        "SEDE_NOM": "Ciudadela Universitaria UAGRM",
+        "DEPORTE": "Fútbol",
+        "MATERIAL": "Césped sintético",
+        "AREA_M2": 520.15,
+        "FUENTE": "OSM_ODBL",
+        "OSM_ID": "way/403957510",
+        "ESTADO": "pendiente",
+        "REL_ESP": "cercano",
+        "GRUPO": 18
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1989667,
+                -17.7774957
+              ],
+              [
+                -63.1988626,
+                -17.7773937
+              ],
+              [
+                -63.199086,
+                -17.7771869
+              ],
+              [
+                -63.1991901,
+                -17.777289
+              ],
+              [
+                -63.1989667,
+                -17.7774957
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM-CU-CANCHA05",
+      "properties": {
+        "CODIGO": "OSM-CU-CANCHA05",
+        "TIPO": "CANCHA_FUTBOL",
+        "NOMBRE": "Cancha de fútbol aledaña 5 (CU) — candidato OSM",
+        "SEDE": "CU",
+        "SEDE_NOM": "Ciudadela Universitaria UAGRM",
+        "DEPORTE": "Fútbol",
+        "MATERIAL": "Césped sintético",
+        "AREA_M2": 478.55,
+        "FUENTE": "OSM_ODBL",
+        "OSM_ID": "way/403957511",
+        "ESTADO": "pendiente",
+        "REL_ESP": "cercano",
+        "GRUPO": 18
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1987272,
+                -17.7776822
+              ],
+              [
+                -63.1986273,
+                -17.7775751
+              ],
+              [
+                -63.19884,
+                -17.7773951
+              ],
+              [
+                -63.19894,
+                -17.7775022
+              ],
+              [
+                -63.1987272,
+                -17.7776822
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM-CU-CANCHA06",
+      "properties": {
+        "CODIGO": "OSM-CU-CANCHA06",
+        "TIPO": "CANCHA_FUTBOL",
+        "NOMBRE": "Cancha de fútbol aledaña 6 (CU) — candidato OSM",
+        "SEDE": "CU",
+        "SEDE_NOM": "Ciudadela Universitaria UAGRM",
+        "DEPORTE": "Fútbol",
+        "MATERIAL": "Césped sintético",
+        "AREA_M2": 675.85,
+        "FUENTE": "OSM_ODBL",
+        "OSM_ID": "way/403957514",
+        "ESTADO": "pendiente",
+        "REL_ESP": "cercano",
+        "GRUPO": 18
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1992155,
+                -17.7772932
+              ],
+              [
+                -63.1991002,
+                -17.7771743
+              ],
+              [
+                -63.1993616,
+                -17.7769444
+              ],
+              [
+                -63.1994769,
+                -17.7770633
+              ],
+              [
+                -63.1992155,
+                -17.7772932
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM-CAMPUS-CANCHA02",
+      "properties": {
+        "CODIGO": "OSM-CAMPUS-CANCHA02",
+        "TIPO": "CANCHA_FUTBOL",
+        "NOMBRE": "Cancha de fútbol aledaña 2 (CAMPUS) — candidato OSM",
+        "SEDE": "CAMPUS",
+        "SEDE_NOM": "Campus Universitario",
+        "DEPORTE": "Fútbol",
+        "MATERIAL": "",
+        "AREA_M2": 353.67,
+        "FUENTE": "OSM_ODBL",
+        "OSM_ID": "way/410580331",
+        "ESTADO": "pendiente",
+        "REL_ESP": "cercano",
+        "GRUPO": 18
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1900151,
+                -17.7751371
+              ],
+              [
+                -63.1899097,
+                -17.7752184
+              ],
+              [
+                -63.1897628,
+                -17.7750458
+              ],
+              [
+                -63.1898682,
+                -17.7749645
+              ],
+              [
+                -63.1900151,
+                -17.7751371
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM-CU-CANCHA07",
+      "properties": {
+        "CODIGO": "OSM-CU-CANCHA07",
+        "TIPO": "CANCHA_FUTBOL",
+        "NOMBRE": "Cancha de fútbol — Ciudadela Universitaria UAGRM (candidato OSM)",
+        "SEDE": "CU",
+        "SEDE_NOM": "Ciudadela Universitaria UAGRM",
+        "DEPORTE": "Fútbol",
+        "MATERIAL": "Césped sintético",
+        "AREA_M2": 1324.11,
+        "FUENTE": "OSM_ODBL",
+        "OSM_ID": "way/576077688",
+        "ESTADO": "pendiente",
+        "REL_ESP": "contenido",
+        "GRUPO": 18
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1957442,
+                -17.7778111
+              ],
+              [
+                -63.1958428,
+                -17.7780387
+              ],
+              [
+                -63.1954193,
+                -17.7782052
+              ],
+              [
+                -63.1953206,
+                -17.7779776
+              ],
+              [
+                -63.1957442,
+                -17.7778111
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM-CU-CANCHA08",
+      "properties": {
+        "CODIGO": "OSM-CU-CANCHA08",
+        "TIPO": "CANCHA_MULTIPLE",
+        "NOMBRE": "Cancha de básquet — Ciudadela Universitaria UAGRM (candidato OSM)",
+        "SEDE": "CU",
+        "SEDE_NOM": "Ciudadela Universitaria UAGRM",
+        "DEPORTE": "Básquet",
+        "MATERIAL": "",
+        "AREA_M2": 596.9,
+        "FUENTE": "OSM_ODBL",
+        "OSM_ID": "way/1210825959",
+        "ESTADO": "pendiente",
+        "REL_ESP": "contenido",
+        "GRUPO": 18
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1958867,
+                -17.7782318
+              ],
+              [
+                -63.19595,
+                -17.7783898
+              ],
+              [
+                -63.195669,
+                -17.7784919
+              ],
+              [
+                -63.1956057,
+                -17.7783339
+              ],
+              [
+                -63.1958867,
+                -17.7782318
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM-CU-CANCHA09",
+      "properties": {
+        "CODIGO": "OSM-CU-CANCHA09",
+        "TIPO": "CANCHA_MULTIPLE",
+        "NOMBRE": "Cancha de básquet — Ciudadela Universitaria UAGRM (candidato OSM)",
+        "SEDE": "CU",
+        "SEDE_NOM": "Ciudadela Universitaria UAGRM",
+        "DEPORTE": "Básquet",
+        "MATERIAL": "",
+        "AREA_M2": 1176.87,
+        "FUENTE": "OSM_ODBL",
+        "OSM_ID": "way/1210825968",
+        "ESTADO": "pendiente",
+        "REL_ESP": "contenido",
+        "GRUPO": 18
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1975768,
+                -17.7762585
+              ],
+              [
+                -63.197593,
+                -17.7764886
+              ],
+              [
+                -63.1971593,
+                -17.7765164
+              ],
+              [
+                -63.197143,
+                -17.7762862
+              ],
+              [
+                -63.1975768,
+                -17.7762585
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM-CU-CANCHA10",
+      "properties": {
+        "CODIGO": "OSM-CU-CANCHA10",
+        "TIPO": "CANCHA_MULTIPLE",
+        "NOMBRE": "Cancha de básquet — Ciudadela Universitaria UAGRM (candidato OSM)",
+        "SEDE": "CU",
+        "SEDE_NOM": "Ciudadela Universitaria UAGRM",
+        "DEPORTE": "Básquet",
+        "MATERIAL": "",
+        "AREA_M2": 1176.87,
+        "FUENTE": "OSM_ODBL",
+        "OSM_ID": "way/1210825969",
+        "ESTADO": "pendiente",
+        "REL_ESP": "contenido",
+        "GRUPO": 18
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1976008,
+                -17.7765752
+              ],
+              [
+                -63.1976171,
+                -17.7768054
+              ],
+              [
+                -63.1971833,
+                -17.7768331
+              ],
+              [
+                -63.1971671,
+                -17.776603
+              ],
+              [
+                -63.1976008,
+                -17.7765752
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM-CU-CANCHA11",
+      "properties": {
+        "CODIGO": "OSM-CU-CANCHA11",
+        "TIPO": "CANCHA_MULTIPLE",
+        "NOMBRE": "Cancha de básquet — Ciudadela Universitaria UAGRM (candidato OSM)",
+        "SEDE": "CU",
+        "SEDE_NOM": "Ciudadela Universitaria UAGRM",
+        "DEPORTE": "Básquet",
+        "MATERIAL": "",
+        "AREA_M2": 476.03,
+        "FUENTE": "OSM_ODBL",
+        "OSM_ID": "way/1210826005",
+        "ESTADO": "pendiente",
+        "REL_ESP": "contenido",
+        "GRUPO": 18
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1936886,
+                -17.7739914
+              ],
+              [
+                -63.1936956,
+                -17.7742519
+              ],
+              [
+                -63.19354,
+                -17.7742557
+              ],
+              [
+                -63.1935344,
+                -17.7739927
+              ],
+              [
+                -63.1936886,
+                -17.7739914
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM-CU-PISC01",
+      "properties": {
+        "CODIGO": "OSM-CU-PISC01",
+        "TIPO": "PISCINA",
+        "NOMBRE": "Piscina aledaña 1 (CU) — candidato OSM",
+        "SEDE": "CU",
+        "SEDE_NOM": "Ciudadela Universitaria UAGRM",
+        "DEPORTE": "Natación",
+        "MATERIAL": "",
+        "AREA_M2": 14.87,
+        "FUENTE": "OSM_ODBL",
+        "OSM_ID": "way/1361963593",
+        "ESTADO": "pendiente",
+        "REL_ESP": "cercano",
+        "GRUPO": 18
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1986847,
+                -17.7715505
+              ],
+              [
+                -63.1986598,
+                -17.7715554
+              ],
+              [
+                -63.1986492,
+                -17.7715066
+              ],
+              [
+                -63.1986741,
+                -17.7715017
+              ],
+              [
+                -63.1986847,
+                -17.7715505
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM-CU-PISC02",
+      "properties": {
+        "CODIGO": "OSM-CU-PISC02",
+        "TIPO": "PISCINA",
+        "NOMBRE": "Piscina aledaña 2 (CU) — candidato OSM",
+        "SEDE": "CU",
+        "SEDE_NOM": "Ciudadela Universitaria UAGRM",
+        "DEPORTE": "Natación",
+        "MATERIAL": "",
+        "AREA_M2": 30.37,
+        "FUENTE": "OSM_ODBL",
+        "OSM_ID": "way/1362027509",
+        "ESTADO": "pendiente",
+        "REL_ESP": "cercano",
+        "GRUPO": 18
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1936665,
+                -17.7725611
+              ],
+              [
+                -63.1936752,
+                -17.7725777
+              ],
+              [
+                -63.1936678,
+                -17.7725981
+              ],
+              [
+                -63.1936437,
+                -17.7726084
+              ],
+              [
+                -63.1936249,
+                -17.7726045
+              ],
+              [
+                -63.1936169,
+                -17.772586
+              ],
+              [
+                -63.1936195,
+                -17.7725662
+              ],
+              [
+                -63.1936316,
+                -17.7725496
+              ],
+              [
+                -63.1936524,
+                -17.7725496
+              ],
+              [
+                -63.1936665,
+                -17.7725611
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM-CU-PISC03",
+      "properties": {
+        "CODIGO": "OSM-CU-PISC03",
+        "TIPO": "PISCINA",
+        "NOMBRE": "Piscina aledaña 3 (CU) — candidato OSM",
+        "SEDE": "CU",
+        "SEDE_NOM": "Ciudadela Universitaria UAGRM",
+        "DEPORTE": "Natación",
+        "MATERIAL": "",
+        "AREA_M2": 56.38,
+        "FUENTE": "OSM_ODBL",
+        "OSM_ID": "way/1362027510",
+        "ESTADO": "pendiente",
+        "REL_ESP": "cercano",
+        "GRUPO": 18
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.192831,
+                -17.7723772
+              ],
+              [
+                -63.1928216,
+                -17.77239
+              ],
+              [
+                -63.1928015,
+                -17.7723829
+              ],
+              [
+                -63.1927867,
+                -17.772404
+              ],
+              [
+                -63.1928283,
+                -17.7724347
+              ],
+              [
+                -63.1928068,
+                -17.7724647
+              ],
+              [
+                -63.1927525,
+                -17.7724264
+              ],
+              [
+                -63.1927505,
+                -17.7724008
+              ],
+              [
+                -63.1927867,
+                -17.7723485
+              ],
+              [
+                -63.192831,
+                -17.7723772
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM-CU-PISC04",
+      "properties": {
+        "CODIGO": "OSM-CU-PISC04",
+        "TIPO": "PISCINA",
+        "NOMBRE": "Piscina aledaña 4 (CU) — candidato OSM",
+        "SEDE": "CU",
+        "SEDE_NOM": "Ciudadela Universitaria UAGRM",
+        "DEPORTE": "Natación",
+        "MATERIAL": "",
+        "AREA_M2": 10.52,
+        "FUENTE": "OSM_ODBL",
+        "OSM_ID": "way/1362027511",
+        "ESTADO": "pendiente",
+        "REL_ESP": "cercano",
+        "GRUPO": 18
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1925635,
+                -17.7725719
+              ],
+              [
+                -63.1925674,
+                -17.7726057
+              ],
+              [
+                -63.1925412,
+                -17.7726084
+              ],
+              [
+                -63.1925373,
+                -17.7725746
+              ],
+              [
+                -63.1925635,
+                -17.7725719
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM-CU-PISC05",
+      "properties": {
+        "CODIGO": "OSM-CU-PISC05",
+        "TIPO": "PISCINA",
+        "NOMBRE": "Piscina aledaña 5 (CU) — candidato OSM",
+        "SEDE": "CU",
+        "SEDE_NOM": "Ciudadela Universitaria UAGRM",
+        "DEPORTE": "Natación",
+        "MATERIAL": "",
+        "AREA_M2": 31.35,
+        "FUENTE": "OSM_ODBL",
+        "OSM_ID": "way/1362027512",
+        "ESTADO": "pendiente",
+        "REL_ESP": "cercano",
+        "GRUPO": 18
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1925159,
+                -17.7727177
+              ],
+              [
+                -63.1924367,
+                -17.7727277
+              ],
+              [
+                -63.1924321,
+                -17.7726945
+              ],
+              [
+                -63.1925113,
+                -17.7726846
+              ],
+              [
+                -63.1925159,
+                -17.7727177
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM-CU-PISC06",
+      "properties": {
+        "CODIGO": "OSM-CU-PISC06",
+        "TIPO": "PISCINA",
+        "NOMBRE": "Piscina aledaña 6 (CU) — candidato OSM",
+        "SEDE": "CU",
+        "SEDE_NOM": "Ciudadela Universitaria UAGRM",
+        "DEPORTE": "Natación",
+        "MATERIAL": "",
+        "AREA_M2": 35.33,
+        "FUENTE": "OSM_ODBL",
+        "OSM_ID": "way/1363832285",
+        "ESTADO": "pendiente",
+        "REL_ESP": "cercano",
+        "GRUPO": 18
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.19932,
+                -17.7732328
+              ],
+              [
+                -63.1993239,
+                -17.7732967
+              ],
+              [
+                -63.199277,
+                -17.7732993
+              ],
+              [
+                -63.199273,
+                -17.7732354
+              ],
+              [
+                -63.19932,
+                -17.7732328
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM-VAL-CANCHA01",
+      "properties": {
+        "CODIGO": "OSM-VAL-CANCHA01",
+        "TIPO": "CANCHA_FUTBOL",
+        "NOMBRE": "Cancha de fútbol — UAGRM El Vallecito (candidato OSM)",
+        "SEDE": "VALLECITO",
+        "SEDE_NOM": "UAGRM El Vallecito",
+        "DEPORTE": "Fútbol",
+        "MATERIAL": "",
+        "AREA_M2": 6822.02,
+        "FUENTE": "OSM_ODBL",
+        "OSM_ID": "way/490056682",
+        "ESTADO": "pendiente",
+        "REL_ESP": "contenido",
+        "GRUPO": 18
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1465308,
+                -17.6986328
+              ],
+              [
+                -63.1465183,
+                -17.6992415
+              ],
+              [
+                -63.1455641,
+                -17.6992237
+              ],
+              [
+                -63.1455766,
+                -17.698615
+              ],
+              [
+                -63.1465308,
+                -17.6986328
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM-VAL-POLI01",
+      "properties": {
+        "CODIGO": "OSM-VAL-POLI01",
+        "TIPO": "CENTRO_DEPORTIVO",
+        "NOMBRE": "Centro deportivo — UAGRM El Vallecito (candidato OSM)",
+        "SEDE": "VALLECITO",
+        "SEDE_NOM": "UAGRM El Vallecito",
+        "DEPORTE": "Multideportivo",
+        "MATERIAL": "",
+        "AREA_M2": 1662.98,
+        "FUENTE": "OSM_ODBL",
+        "OSM_ID": "way/1098340800",
+        "ESTADO": "pendiente",
+        "REL_ESP": "contenido",
+        "GRUPO": 18
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1474016,
+                -17.6967084
+              ],
+              [
+                -63.1472562,
+                -17.6965188
+              ],
+              [
+                -63.1471618,
+                -17.6964823
+              ],
+              [
+                -63.147098,
+                -17.6964848
+              ],
+              [
+                -63.1470291,
+                -17.6965237
+              ],
+              [
+                -63.1469857,
+                -17.6965869
+              ],
+              [
+                -63.1469755,
+                -17.6966525
+              ],
+              [
+                -63.1469908,
+                -17.6967254
+              ],
+              [
+                -63.1471899,
+                -17.6969369
+              ],
+              [
+                -63.1472664,
+                -17.6969442
+              ],
+              [
+                -63.1473327,
+                -17.6969321
+              ],
+              [
+                -63.1474068,
+                -17.6968616
+              ],
+              [
+                -63.1474246,
+                -17.6967813
+              ],
+              [
+                -63.1474016,
+                -17.6967084
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM-VAL-CANCHA02",
+      "properties": {
+        "CODIGO": "OSM-VAL-CANCHA02",
+        "TIPO": "CANCHA_FUTBOL",
+        "NOMBRE": "Cancha de fútbol aledaña 2 (VAL) — candidato OSM",
+        "SEDE": "VALLECITO",
+        "SEDE_NOM": "UAGRM El Vallecito",
+        "DEPORTE": "Fútbol",
+        "MATERIAL": "",
+        "AREA_M2": 7271.34,
+        "FUENTE": "OSM_ODBL",
+        "OSM_ID": "way/1371898120",
+        "ESTADO": "pendiente",
+        "REL_ESP": "cercano",
+        "GRUPO": 18
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1478588,
+                -17.6937066
+              ],
+              [
+                -63.1468754,
+                -17.6936381
+              ],
+              [
+                -63.1468273,
+                -17.6942645
+              ],
+              [
+                -63.1478107,
+                -17.694333
+              ],
+              [
+                -63.1478588,
+                -17.6937066
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM-VAL-CANCHA03",
+      "properties": {
+        "CODIGO": "OSM-VAL-CANCHA03",
+        "TIPO": "CANCHA_MULTIPLE",
+        "NOMBRE": "Cancha polifuncional aledaña 3 (VAL) — candidato OSM",
+        "SEDE": "VALLECITO",
+        "SEDE_NOM": "UAGRM El Vallecito",
+        "DEPORTE": "Multideportivo",
+        "MATERIAL": "",
+        "AREA_M2": 557.75,
+        "FUENTE": "OSM_ODBL",
+        "OSM_ID": "way/1371898121",
+        "ESTADO": "pendiente",
+        "REL_ESP": "cercano",
+        "GRUPO": 18
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1476836,
+                -17.694629
+              ],
+              [
+                -63.1473778,
+                -17.694621
+              ],
+              [
+                -63.1473734,
+                -17.6947763
+              ],
+              [
+                -63.1476791,
+                -17.6947842
+              ],
+              [
+                -63.1476836,
+                -17.694629
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OSM-VAL-CANCHA04",
+      "properties": {
+        "CODIGO": "OSM-VAL-CANCHA04",
+        "TIPO": "CANCHA_MULTIPLE",
+        "NOMBRE": "Cancha polifuncional aledaña 4 (VAL) — candidato OSM",
+        "SEDE": "VALLECITO",
+        "SEDE_NOM": "UAGRM El Vallecito",
+        "DEPORTE": "Multideportivo",
+        "MATERIAL": "",
+        "AREA_M2": 539.51,
+        "FUENTE": "OSM_ODBL",
+        "OSM_ID": "way/1371898122",
+        "ESTADO": "pendiente",
+        "REL_ESP": "cercano",
+        "GRUPO": 18
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1476761,
+                -17.6948637
+              ],
+              [
+                -63.1473727,
+                -17.6948584
+              ],
+              [
+                -63.1473698,
+                -17.6950098
+              ],
+              [
+                -63.1476732,
+                -17.6950151
+              ],
+              [
+                -63.1476761,
+                -17.6948637
+              ]
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

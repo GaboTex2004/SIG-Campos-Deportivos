@@ -1,0 +1,29 @@
+﻿CODIGO,TIPO,NOMBRE,SEDE,SEDE_NOM,DEPORTE,MATERIAL,AREA_M2,FUENTE,OSM_ID,ESTADO,REL_ESP,GRUPO
+CAMPUS-CANCHA01,CANCHA_FUTBOL,Cancha de Fútbol Campus,CAMPUS,Campus Universitario,Fútbol,Césped natural,4394.8,DIG_MANUAL,way/310183794,pendiente,digitalizado,18
+CU-ESTADIO01,ESTADIO,Cancha de Fútbol Estadio Universitario,CU,Ciudadela Universitaria UAGRM,Fútbol,,8922.33,DIG_MANUAL,node/4062511758;way/250692718,pendiente,digitalizado,18
+CU-CANCHA01,CANCHA_MULTIPLE,Cancha de Futsal Arriba del Parqueo 2,CU,Ciudadela Universitaria UAGRM,Fútbol de salón,,428.92,DIG_MANUAL,way/1210825969,pendiente,digitalizado,18
+CU-CANCHA02,CANCHA_MULTIPLE,Cancha de Fútbol Sala Arriba del Parqueo 1,CU,Ciudadela Universitaria UAGRM,Fútbol de salón,,402.46,DIG_MANUAL,way/1210825968,pendiente,digitalizado,18
+CU-CANCHA03,CANCHA_MULTIPLE,Cancha Polifuncional de Futsal y Básquetbol,CU,Ciudadela Universitaria UAGRM,"Fútbol de salón, Básquet",,587.4,DIG_MANUAL,way/1210825959,pendiente,digitalizado,18
+CU-CANCHA04,CANCHA_MULTIPLE,Cancha Polifuncional de Futsal y Básquetbol (2),CU,Ciudadela Universitaria UAGRM,"Fútbol de salón, Básquet",,400.11,DIG_MANUAL,way/1210826005,pendiente,digitalizado,18
+CU-CANCHA05,CANCHA_FUTBOL,Cancha Sintética Facultad de Contaduría Pública,CU,Ciudadela Universitaria UAGRM,Fútbol,Césped sintético,2139.83,DIG_MANUAL,way/315893186,pendiente,digitalizado,18
+CU-CANCHA06,CANCHA_FUTBOL,Cancha Sintética Facultad de Tecnología,CU,Ciudadela Universitaria UAGRM,Fútbol,Césped sintético,1036.84,DIG_MANUAL,way/250729700,pendiente,digitalizado,18
+CU-CANCHA07,CANCHA_FUTBOL,Cancha Sintética Facultad de Veterinaria,CU,Ciudadela Universitaria UAGRM,Fútbol,Césped sintético,1368.6,DIG_MANUAL,way/576077688,pendiente,digitalizado,18
+CU-FITNESS01,ESTACION_FITNESS,Parque de Calistenia,CU,Ciudadela Universitaria UAGRM,Ejercicio,,117.26,DIG_MANUAL,,pendiente,digitalizado,18
+CU-FITNESS02,ESTACION_FITNESS,Parque de Calistenia 2,CU,Ciudadela Universitaria UAGRM,Ejercicio,,415.66,DIG_MANUAL,,pendiente,digitalizado,18
+CAMPUS-POLI01,CENTRO_DEPORTIVO,Polideportivo Facultad de Derecho,CAMPUS,Campus Universitario,Multideportivo,,1630.0,DIG_MANUAL,way/310141580,pendiente,digitalizado,18
+CAMPUS-CANCHA02,CANCHA_MULTIPLE,Polideportivo — Cancha de Fútbol Sala — Marcelo Quiroga,CAMPUS,Campus Universitario,Fútbol de salón,,1519.75,DIG_MANUAL,,pendiente,digitalizado,18
+CU-EXT-CANCHA01,CANCHA_FUTBOL,Cancha de fútbol aledaña 1 (CU) — candidato OSM,CU,Ciudadela Universitaria UAGRM,Fútbol,Césped sintético,520.15,OSM_ODBL,way/403957510,pendiente,cercano,18
+CU-EXT-CANCHA02,CANCHA_FUTBOL,Cancha de fútbol aledaña 2 (CU) — candidato OSM,CU,Ciudadela Universitaria UAGRM,Fútbol,Césped sintético,478.55,OSM_ODBL,way/403957511,pendiente,cercano,18
+CU-EXT-CANCHA03,CANCHA_FUTBOL,Cancha de fútbol aledaña 3 (CU) — candidato OSM,CU,Ciudadela Universitaria UAGRM,Fútbol,Césped sintético,675.85,OSM_ODBL,way/403957514,pendiente,cercano,18
+CAMPUS-EXT-CANCHA01,CANCHA_FUTBOL,Cancha de fútbol aledaña 1 (CAMPUS) — candidato OSM,CAMPUS,Campus Universitario,Fútbol,,353.67,OSM_ODBL,way/410580331,pendiente,cercano,18
+CU-PISC01,PISCINA,Piscina aledaña 1 (CU) — candidato OSM,CU,Ciudadela Universitaria UAGRM,Natación,,14.87,OSM_ODBL,way/1361963593,pendiente,cercano,18
+CU-PISC02,PISCINA,Piscina aledaña 2 (CU) — candidato OSM,CU,Ciudadela Universitaria UAGRM,Natación,,30.37,OSM_ODBL,way/1362027509,pendiente,cercano,18
+CU-PISC03,PISCINA,Piscina aledaña 3 (CU) — candidato OSM,CU,Ciudadela Universitaria UAGRM,Natación,,56.38,OSM_ODBL,way/1362027510,pendiente,cercano,18
+CU-PISC04,PISCINA,Piscina aledaña 4 (CU) — candidato OSM,CU,Ciudadela Universitaria UAGRM,Natación,,10.52,OSM_ODBL,way/1362027511,pendiente,cercano,18
+CU-PISC05,PISCINA,Piscina aledaña 5 (CU) — candidato OSM,CU,Ciudadela Universitaria UAGRM,Natación,,31.35,OSM_ODBL,way/1362027512,pendiente,cercano,18
+CU-PISC06,PISCINA,Piscina aledaña 6 (CU) — candidato OSM,CU,Ciudadela Universitaria UAGRM,Natación,,35.33,OSM_ODBL,way/1363832285,pendiente,cercano,18
+VAL-CANCHA01,CANCHA_FUTBOL,Cancha de fútbol — UAGRM El Vallecito (candidato OSM),VALLECITO,UAGRM El Vallecito,Fútbol,,6822.02,OSM_ODBL,way/490056682,pendiente,contenido,18
+VAL-POLI01,CENTRO_DEPORTIVO,Centro deportivo — UAGRM El Vallecito (candidato OSM),VALLECITO,UAGRM El Vallecito,Multideportivo,,1662.98,OSM_ODBL,way/1098340800,pendiente,contenido,18
+VAL-EXT-CANCHA01,CANCHA_FUTBOL,Cancha de fútbol aledaña 1 (VAL) — candidato OSM,VALLECITO,UAGRM El Vallecito,Fútbol,,7271.34,OSM_ODBL,way/1371898120,pendiente,cercano,18
+VAL-EXT-CANCHA02,CANCHA_MULTIPLE,Cancha polifuncional aledaña 2 (VAL) — candidato OSM,VALLECITO,UAGRM El Vallecito,Multideportivo,,557.75,OSM_ODBL,way/1371898121,pendiente,cercano,18
+VAL-EXT-CANCHA03,CANCHA_MULTIPLE,Cancha polifuncional aledaña 3 (VAL) — candidato OSM,VALLECITO,UAGRM El Vallecito,Multideportivo,,539.51,OSM_ODBL,way/1371898122,pendiente,cercano,18

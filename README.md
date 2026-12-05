@@ -97,22 +97,28 @@ docker compose run --rm -p 127.0.0.1:8085:8085 gis python -m http.server 8085 --
 # 6) Reconciliación OSM vs digitalización (auditoría, no confirma pertenencia)
 docker compose run --rm gis python scripts/reconcile_osm.py
 
-# 7) Preflight dry-run de importación y exportaciones académicas (solo confirmados)
-docker compose run --rm gis python scripts/import_data.py
-docker compose run --rm gis python scripts/export_data.py --layer all --format all
+# 7) Comando único canónico Web + ArcGIS (fuente única en GIS/data/canonical/, Shapefiles/CSV/GeoJSON/ZIP + informe de consistencia)
+docker compose run --rm gis python scripts/sync_canonical.py
+# Importación controlada de correcciones hechas en ArcMap/ArcGIS Pro (dry-run por defecto; agregar --apply para guardar en review_manifest.json)
+# docker compose run --rm gis python scripts/review.py import-arcgis --input <archivo.shp|.zip|.geojson> --reviewer g18-arcmap
 
-# 8) Carga transaccional (solo con autorización expresa y DATABASE_URL de escritura)
+# 8) Preflight dry-run de importación y exportaciones académicas definitivas (solo confirmados con evidencia)
+docker compose run --rm gis python scripts/import_data.py
+docker compose run --rm gis python scripts/export_data.py --layer all --format all --boundaries data/raw/boundaries/limites_universitarios_osm_raw.geojson --with-zip
+
+# 9) Carga transaccional (solo con autorización expresa y DATABASE_URL de escritura)
 # SIG_ALLOW_DB_WRITE=1 docker compose run --rm -e SIG_ALLOW_DB_WRITE=1 gis python scripts/import_data.py --execute
 
-# 9) Suite completa de pruebas
+# 10) Suite completa de pruebas (43/43)
 docker compose run --rm backend python -m pytest -q
 docker compose run --rm gis python -m pytest -q
 docker build --target build -t sig-deportivo-frontend-test ./Frontend
 docker run --rm sig-deportivo-frontend-test npm test
 ```
 
-## Datos, bloqueadores y licencias
+## Datos, interoperabilidad ArcGIS, bloqueadores y licencias
 
 - Raw canónico inmutable: `GIS/data/raw/campos_deportivos_osm_raw.geojson` (SHA-256 `c1524f394f9afe4201c2c13a3832183c9f323d57499bc30b7d893e4b1a126fe6`, datos OpenStreetMap ODbL).
-- Bloqueadores pendientes: instalación autorizada del esquema propio en Supabase, verificación de campo con evidencia para las 15 instalaciones, digitalización de accesos/senderos reales y elaboración del plano final en ArcMap/QGIS (`GIS/cartography/GUIA_PLANO_FINAL.md`). El esquema ya se validó en PostGIS local y el importador `--execute` ya es transaccional e idempotente; falta ejecutarlo contra Supabase con autorización.
+- Interoperabilidad Web ↔ ArcGIS: la aplicación web y los Shapefiles de ArcGIS comparten una única fuente canónica (`GIS/data/canonical/`). Ver `Docs/INFORME_CONSISTENCIA_WEB_ARCGIS.md` (paridad 30/30 códigos + 3/3 límites, 0 discrepancias) y `Docs/GUIA_ARCGIS_ARCMAP_PRO.md` (paso a paso para ArcMap 10.8 y ArcGIS Pro).
+- Bloqueadores pendientes: instalación autorizada del esquema propio en Supabase, verificación de campo con evidencia para las instalaciones, digitalización de accesos/senderos reales y elaboración del plano final en ArcMap/QGIS (`GIS/cartography/GUIA_PLANO_FINAL.md`). El esquema ya se validó en PostGIS local y el importador `--execute` ya es transaccional e idempotente; falta ejecutarlo contra Supabase con autorización.
 - Licencias y atribuciones: ver `THIRD_PARTY_NOTICES.md` y `LICENSES/`.

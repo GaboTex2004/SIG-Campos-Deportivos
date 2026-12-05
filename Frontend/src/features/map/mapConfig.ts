@@ -108,13 +108,16 @@ export function styleForFeature(
     };
   }
   if (layerKind === 'candidato_pendiente') {
+    const isManual =
+      feature.properties.origen_datos === 'digitalizacion_manual';
+    const baseColor = isManual ? '#C2410C' : color;
     return {
-      color: isSelected ? '#92400E' : color,
-      fillColor: isSelected ? '#EA580C' : '#F59E0B',
-      weight: isSelected ? 4 : 2.2,
+      color: isSelected ? '#7C2D12' : baseColor,
+      fillColor: isSelected ? '#EA580C' : isManual ? '#FB923C' : '#F59E0B',
+      weight: isSelected ? 4 : 2.3,
       opacity: 0.95,
-      fillOpacity: isSelected ? 0.52 : 0.25,
-      dashArray: isSelected ? undefined : '6 4',
+      fillOpacity: isSelected ? 0.52 : isManual ? 0.3 : 0.22,
+      dashArray: isSelected ? undefined : isManual ? '4 3' : '6 4',
     };
   }
   if (layerKind === 'capa_importada') {
@@ -163,6 +166,78 @@ export type ViewportCommandPayload =
     };
 
 export type ViewportCommand = ViewportCommandPayload & { seq: number };
+
+export type ViewportResolutionInput = {
+  sede: string;
+  visibleFeatures: SportsFeature[];
+  visibleBoundaries: SportsFeature[];
+  sedesWithBbox: { codigo: string; bbox: [number, number, number, number] }[];
+  hasActiveFilters: boolean;
+};
+
+/**
+ * Single deterministic viewport resolver.
+ * - If a sede is selected, NEVER frames other sedes; if no facilities are visible,
+ *   falls back EXCLUSIVELY to that sede's boundary or bbox.
+ * - If "Ver todas" (sede === '') is active, frames pertinent visible features or all sedes.
+ */
+export function computeViewportForState({
+  sede,
+  visibleFeatures,
+  visibleBoundaries,
+  sedesWithBbox,
+  hasActiveFilters,
+}: ViewportResolutionInput): ViewportCommandPayload | null {
+  if (sede) {
+    if (visibleFeatures.length > 0) {
+      return {
+        kind: 'filtered',
+        features: visibleFeatures,
+        boundaries: visibleBoundaries,
+      };
+    }
+    if (visibleBoundaries.length > 0) {
+      return {
+        kind: 'filtered',
+        features: [],
+        boundaries: visibleBoundaries,
+      };
+    }
+    const matched = sedesWithBbox.find((s) => s.codigo === sede);
+    if (matched) {
+      return { kind: 'sede', bbox: matched.bbox };
+    }
+    return null;
+  }
+
+  if (visibleFeatures.length > 0) {
+    return {
+      kind: 'filtered',
+      features: visibleFeatures,
+      boundaries: visibleBoundaries,
+    };
+  }
+  if (!hasActiveFilters && sedesWithBbox.length > 0) {
+    return {
+      kind: 'all_sedes',
+      bboxes: sedesWithBbox.map((s) => s.bbox),
+    };
+  }
+  if (sedesWithBbox.length > 0) {
+    return {
+      kind: 'all_sedes',
+      bboxes: sedesWithBbox.map((s) => s.bbox),
+    };
+  }
+  if (visibleBoundaries.length > 0) {
+    return {
+      kind: 'filtered',
+      features: [],
+      boundaries: visibleBoundaries,
+    };
+  }
+  return null;
+}
 
 /**
  * Computes rendered feature groups guaranteeing ZERO duplicate rendering of any geometry.

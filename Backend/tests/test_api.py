@@ -573,3 +573,466 @@ def test_local_geojson_mode_separation_filters_and_missing_files(tmp_path):
         settings.data_source = prev_source
         settings.app_env = prev_env
         settings.gis_data_dir = prev_dir
+
+
+def test_local_geojson_distinguishes_manual_digitization_from_osm_and_filters_boundaries(tmp_path):
+    prev_source = settings.data_source
+    prev_env = settings.app_env
+    prev_dir = settings.gis_data_dir
+    try:
+        settings.data_source = "geojson"
+        settings.app_env = "development"
+
+        gis_dir = tmp_path / "gis_sources"
+        (gis_dir / "processed").mkdir(parents=True)
+        (gis_dir / "review/qgis_work").mkdir(parents=True)
+        (gis_dir / "review/digitized").mkdir(parents=True)
+        (gis_dir / "raw/boundaries").mkdir(parents=True)
+
+        poly_coords = [
+            [
+                [
+                    [-63.1987, -17.7745],
+                    [-63.1979, -17.7745],
+                    [-63.1979, -17.7735],
+                    [-63.1987, -17.7735],
+                    [-63.1987, -17.7745],
+                ]
+            ]
+        ]
+
+        (gis_dir / "review/review_manifest.json").write_text(
+            json.dumps(
+                {
+                    "schema_version": 1,
+                    "reviews": {
+                        "survey/CU-ESTADIO01": {
+                            "record_id": "survey/CU-ESTADIO01",
+                            "source_type": "manual_survey",
+                            "osm_origin": "node/4062511758",
+                            "status": "pendiente",
+                            "entity_type": "area",
+                            "codigo": "CU-ESTADIO01",
+                            "nombre": "Cancha de Fútbol Estadio Universitario",
+                            "sede": "CU",
+                            "tipo": "ESTADIO",
+                            "sports": ["soccer"],
+                            "notes": "Digitalizado en Google Earth Pro",
+                            "grupo_id": 18,
+                        },
+                        "survey/CU-GIM01": {
+                            "record_id": "survey/CU-GIM01",
+                            "source_type": "manual_survey",
+                            "osm_origin": None,
+                            "status": "pendiente",
+                            "entity_type": "edificio",
+                            "codigo": "CU-GIM01",
+                            "nombre": "Gimnasio Universitario",
+                            "sede": "CU",
+                            "tipo": None,
+                            "uso": "deportivo",
+                            "sports": ["fitness"],
+                            "grupo_id": 18,
+                        },
+                    },
+                }
+            ),
+            encoding="utf-8",
+        )
+        (gis_dir / "processed/candidates.geojson").write_text(
+            json.dumps(
+                {
+                    "type": "FeatureCollection",
+                    "features": [
+                        {
+                            "type": "Feature",
+                            "id": "survey/CU-ESTADIO01",
+                            "properties": {
+                                "@id": "survey/CU-ESTADIO01",
+                                "name": "Cancha de Fútbol Estadio Universitario",
+                                "_review": {
+                                    "status": "pendiente",
+                                    "source_type": "manual_survey",
+                                    "entity_type": "area",
+                                    "codigo": "CU-ESTADIO01",
+                                    "nombre": "Cancha de Fútbol Estadio Universitario",
+                                    "sede": "CU",
+                                    "tipo": "ESTADIO",
+                                    "sports": ["soccer"],
+                                },
+                            },
+                            "geometry": {"type": "MultiPolygon", "coordinates": poly_coords},
+                        },
+                        {
+                            "type": "Feature",
+                            "id": "survey/CU-GIM01",
+                            "properties": {
+                                "@id": "survey/CU-GIM01",
+                                "name": "Gimnasio Universitario",
+                                "_review": {
+                                    "status": "pendiente",
+                                    "source_type": "manual_survey",
+                                    "entity_type": "edificio",
+                                    "codigo": "CU-GIM01",
+                                    "nombre": "Gimnasio Universitario",
+                                    "sede": "CU",
+                                    "uso": "deportivo",
+                                    "sports": ["fitness"],
+                                },
+                            },
+                            "geometry": {"type": "MultiPolygon", "coordinates": poly_coords},
+                        },
+                    ],
+                }
+            ),
+            encoding="utf-8",
+        )
+        (gis_dir / "processed/transformed_pending.geojson").write_text(
+            json.dumps(
+                {
+                    "type": "FeatureCollection",
+                    "features": [
+                        {
+                            "type": "Feature",
+                            "id": "survey/CU-ESTADIO01",
+                            "properties": {
+                                "@id": "survey/CU-ESTADIO01",
+                                "_normalized": {
+                                    "area_m2_preliminar": 8915.29,
+                                    "area_metodo_preliminar": "EPSG:32720",
+                                },
+                            },
+                            "geometry": {"type": "MultiPolygon", "coordinates": poly_coords},
+                        },
+                        {
+                            "type": "Feature",
+                            "id": "survey/CU-GIM01",
+                            "properties": {
+                                "@id": "survey/CU-GIM01",
+                                "_normalized": {
+                                    "area_m2_preliminar": 692.85,
+                                    "area_metodo_preliminar": "EPSG:32720",
+                                },
+                            },
+                            "geometry": {"type": "MultiPolygon", "coordinates": poly_coords},
+                        },
+                    ],
+                }
+            ),
+            encoding="utf-8",
+        )
+        (gis_dir / "review/digitized/osm_reconciliation_report.json").write_text(
+            json.dumps(
+                {
+                    "records": [
+                        {
+                            "codigo": "CU-ESTADIO01",
+                            "best_match": {
+                                "osm_id": "way/250692718",
+                                "relationship": "coincide",
+                            },
+                        }
+                    ]
+                }
+            ),
+            encoding="utf-8",
+        )
+        (gis_dir / "review/qgis_work/spatial_candidates_work.geojson").write_text(
+            json.dumps(
+                {
+                    "type": "FeatureCollection",
+                    "features": [
+                        {
+                            "type": "Feature",
+                            "id": "way/250692718",
+                            "properties": {
+                                "osm_id": "way/250692718",
+                                "leisure": "pitch",
+                                "sport": "soccer",
+                                "area_m2_preliminar": 7122.07,
+                                "spatial_rel": "contenido",
+                                "distance_m": 0.0,
+                                "boundary_ref": "Ciudadela Universitaria UAGRM",
+                            },
+                            "geometry": {"type": "Polygon", "coordinates": poly_coords[0]},
+                        },
+                        {
+                            "type": "Feature",
+                            "id": "node/4062511758",
+                            "properties": {
+                                "osm_id": "node/4062511758",
+                                "name": "Estadio Universitario",
+                                "leisure": "stadium",
+                                "sport": "multi",
+                                "area_m2_preliminar": None,
+                                "spatial_rel": "contenido",
+                                "distance_m": 0.0,
+                                "boundary_ref": "Ciudadela Universitaria UAGRM",
+                            },
+                            "geometry": {"type": "Point", "coordinates": [-63.1983, -17.774]},
+                        },
+                    ],
+                }
+            ),
+            encoding="utf-8",
+        )
+        (gis_dir / "raw/boundaries/limites_universitarios_osm_raw.geojson").write_text(
+            json.dumps(
+                {
+                    "type": "FeatureCollection",
+                    "features": [
+                        {
+                            "type": "Feature",
+                            "id": "way/326801503",
+                            "properties": {"@id": "way/326801503", "name": "Ciudadela Universitaria UAGRM"},
+                            "geometry": {"type": "Polygon", "coordinates": poly_coords[0]},
+                        },
+                        {
+                            "type": "Feature",
+                            "id": "way/165843591",
+                            "properties": {"@id": "way/165843591", "name": "Campus Universitario UAGRM"},
+                            "geometry": {"type": "Polygon", "coordinates": poly_coords[0]},
+                        },
+                    ],
+                }
+            ),
+            encoding="utf-8",
+        )
+
+        settings.gis_data_dir = str(gis_dir)
+        with TestClient(app) as c:
+            bundle = c.get("/api/mapa/geojson").json()
+            assert not bundle["warning"].startswith("MODO DE TRABAJO LOCAL")
+            assert bundle["counts"]["osm_candidates"] == 2
+            assert bundle["counts"]["manual_digitized"] == 2
+            assert bundle["counts"]["reconciled_unique"] == 2
+
+            by_code = {
+                f["properties"]["codigo"]: f["properties"]
+                for f in bundle["layers"]["candidatos_pendientes"]["features"]
+            }
+            estadio = by_code["CU-ESTADIO01"]
+            assert estadio["origen_datos"] == "digitalizacion_manual"
+            assert estadio["sede"] == "CU"
+            assert estadio["categoria"] == "ESTADIO"
+            assert estadio["area_m2_preliminar"] == 8915.29
+            assert estadio["osm_id"] is None
+            assert estadio["osm_url"] is None
+            assert set(estadio["osm_refs"]) == {"node/4062511758", "way/250692718"}
+            assert "OpenStreetMap" not in estadio["procedencia"]
+
+            gim = by_code["CU-GIM01"]
+            assert gim["categoria"] == "EDIFICIO_DEPORTIVO"
+            assert gim["entity_type"] == "edificio"
+            assert gim["area_m2_preliminar"] == 692.85
+
+            # Reconciled filter excludes duplicate overlapping OSM records
+            rec_bundle = c.get("/api/mapa/geojson?fuente=conciliado").json()
+            assert [
+                f["properties"]["codigo"]
+                for f in rec_bundle["layers"]["candidatos_pendientes"]["features"]
+            ] == ["CU-ESTADIO01", "CU-GIM01"]
+
+            # OSM-only filter keeps both OSM source records separable
+            osm_bundle = c.get("/api/mapa/geojson?fuente=osm").json()
+            assert {
+                f["properties"]["osm_id"]
+                for f in osm_bundle["layers"]["candidatos_pendientes"]["features"]
+            } == {"way/250692718", "node/4062511758"}
+
+            # Sede filter isolates boundaries strictly to CU (excludes CAMPUS)
+            cu_bundle = c.get("/api/mapa/geojson?sede=CU").json()
+            assert cu_bundle["counts"]["boundaries"] == 1
+            assert [
+                b["properties"]["sede"]
+                for b in cu_bundle["layers"]["limites_candidatos"]["features"]
+            ] == ["CU"]
+    finally:
+        settings.data_source = prev_source
+        settings.app_env = prev_env
+        settings.gis_data_dir = prev_dir
+
+
+def test_arcgis_package_endpoints_preliminar_definitivo_and_prod_guard(tmp_path):
+    import zipfile
+
+    prev_env = settings.app_env
+    prev_cart = settings.gis_cartography_dir
+    try:
+        cart_dir = tmp_path / "cartography"
+        (cart_dir / "preliminar").mkdir(parents=True)
+        (cart_dir / "exports").mkdir(parents=True)
+        settings.gis_cartography_dir = str(cart_dir)
+        settings.app_env = "development"
+
+        # 1) Create preliminary conciliado and osm ZIPs + provenance
+        concil_zip = cart_dir / "preliminar/paquete_arcgis_preliminar_uagrm_g18.zip"
+        with zipfile.ZipFile(concil_zip, "w") as zf:
+            zf.writestr("LEEME_PRELIMINAR.txt", "preliminar conciliado")
+        osm_zip = cart_dir / "preliminar/paquete_arcgis_osm_only_preliminar_uagrm_g18.zip"
+        with zipfile.ZipFile(osm_zip, "w") as zf:
+            zf.writestr("LEEME_PRELIMINAR.txt", "preliminar osm")
+        (cart_dir / "preliminar/preliminar_provenance.json").write_text(
+            json.dumps(
+                {
+                    "status": "PRELIMINAR_NO_CONFIRMADO",
+                    "generated_at": "2026-12-05T04:00:00Z",
+                    "counts": {
+                        "reconciled_unique_total": 30,
+                        "areas_preliminar": 28,
+                        "edificios_preliminar": 2,
+                        "limites_universitarios_ref": 3,
+                        "areas_osm_only_preliminar": 25,
+                        "confirmed": 0,
+                    },
+                }
+            ),
+            encoding="utf-8",
+        )
+
+        with TestClient(app) as c:
+            info = c.get("/api/cartografia/paquete-arcgis/info").json()
+            assert info["available"] is True
+            assert info["status"] == "preliminar"
+            assert info["variants"] == ["conciliado", "osm"]
+            assert info["filename"] == "paquete_arcgis_preliminar_uagrm_g18.zip"
+            assert info["counts"]["reconciled_unique_total"] == 30
+
+            resp_zip = c.get("/api/cartografia/paquete-arcgis.zip")
+            assert resp_zip.status_code == 200
+            assert resp_zip.headers["content-type"] == "application/zip"
+            assert resp_zip.headers["x-sig-package-status"] == "preliminar"
+            assert resp_zip.headers["x-sig-package-variant"] == "conciliado"
+            assert resp_zip.content[:2] == b"PK"
+
+            resp_osm = c.get("/api/cartografia/paquete-arcgis.zip?variant=osm")
+            assert resp_osm.status_code == 200
+            assert resp_osm.headers["x-sig-package-variant"] == "osm"
+
+            # Production must refuse preliminary package when no definitive export exists
+            settings.app_env = "production"
+            prod_info = c.get("/api/cartografia/paquete-arcgis/info").json()
+            assert prod_info["available"] is False
+            assert prod_info["status"] == "no_disponible_en_produccion"
+            prod_zip = c.get("/api/cartografia/paquete-arcgis.zip")
+            assert prod_zip.status_code == 503
+            assert prod_zip.json()["detail"]["code"] == "LOCAL_MODE_FORBIDDEN_IN_PROD"
+
+            # Once confirmed definitive package exists, BOTH prod and dev serve it as definitivo
+            def_zip = cart_dir / "exports/paquete_arcgis_definitivo_uagrm_g18.zip"
+            with zipfile.ZipFile(def_zip, "w") as zf:
+                zf.writestr("export_provenance.json", '{"confirmed_total": 2}')
+            (cart_dir / "exports/export_provenance.json").write_text(
+                json.dumps(
+                    {
+                        "generated_at": "2026-12-05T05:00:00Z",
+                        "counts_by_layer": {"area": 2, "edificio": 0, "punto_interes": 0, "via": 0},
+                        "confirmed_total": 2,
+                    }
+                ),
+                encoding="utf-8",
+            )
+            def_info = c.get("/api/cartografia/paquete-arcgis/info").json()
+            assert def_info["available"] is True
+            assert def_info["status"] == "definitivo"
+            def_resp = c.get("/api/cartografia/paquete-arcgis.zip")
+            assert def_resp.status_code == 200
+            assert def_resp.headers["x-sig-package-status"] == "definitivo"
+    finally:
+        settings.app_env = prev_env
+        settings.gis_cartography_dir = prev_cart
+
+
+def test_local_geojson_reads_canonical_source_directly(tmp_path):
+    prev_source = settings.data_source
+    prev_env = settings.app_env
+    prev_dir = settings.gis_data_dir
+    try:
+        settings.data_source = "geojson"
+        settings.app_env = "development"
+        gis_dir = tmp_path / "gis_canonical"
+        (gis_dir / "processed").mkdir(parents=True)
+        (gis_dir / "canonical").mkdir(parents=True)
+
+        poly = [[[-63.195, -17.775], [-63.194, -17.775], [-63.194, -17.774], [-63.195, -17.774], [-63.195, -17.775]]]
+        (gis_dir / "processed/transformed_confirmed.geojson").write_text(
+            json.dumps({"type": "FeatureCollection", "features": []}),
+            encoding="utf-8",
+        )
+        (gis_dir / "canonical/canonical_origin_records.geojson").write_text(
+            json.dumps(
+                {
+                    "type": "FeatureCollection",
+                    "features": [
+                        {
+                            "type": "Feature",
+                            "id": "survey/CU-ESTADIO01",
+                            "properties": {
+                                "layer": "candidato_pendiente",
+                                "entity_type": "area",
+                                "estado_verificacion": "pendiente",
+                                "es_nombre_oficial": False,
+                                "codigo": "CU-ESTADIO01",
+                                "record_id": "survey/CU-ESTADIO01",
+                                "osm_id": None,
+                                "osm_url": None,
+                                "osm_refs": ["way/250692718"],
+                                "origen_datos": "digitalizacion_manual",
+                                "reconciliado_unico": True,
+                                "nombre": "Cancha de Fútbol Estadio Universitario",
+                                "sede": "CU",
+                                "sede_nombre": "Ciudadela Universitaria UAGRM",
+                                "categoria": "ESTADIO",
+                                "categoria_nombre": "Estadio",
+                                "tipo": "ESTADIO",
+                                "sports": ["soccer"],
+                                "sports_es": ["fútbol"],
+                                "area_m2_preliminar": 8922.33,
+                            },
+                            "geometry": {"type": "MultiPolygon", "coordinates": [poly]},
+                        }
+                    ],
+                }
+            ),
+            encoding="utf-8",
+        )
+        (gis_dir / "canonical/canonical_boundaries.geojson").write_text(
+            json.dumps(
+                {
+                    "type": "FeatureCollection",
+                    "features": [
+                        {
+                            "type": "Feature",
+                            "id": "way/326801503",
+                            "properties": {
+                                "layer": "limite_candidato",
+                                "codigo": "CU",
+                                "sede": "CU",
+                                "nombre": "Ciudadela Universitaria UAGRM",
+                                "osm_id": "way/326801503",
+                                "es_oficial": False,
+                                "estado_verificacion": "candidato_no_oficial",
+                            },
+                            "geometry": {"type": "MultiPolygon", "coordinates": [poly]},
+                        }
+                    ],
+                }
+            ),
+            encoding="utf-8",
+        )
+
+        settings.gis_data_dir = str(gis_dir)
+        with TestClient(app) as c:
+            bundle = c.get("/api/mapa/geojson?fuente=conciliado").json()
+            feats = bundle["layers"]["candidatos_pendientes"]["features"]
+            assert len(feats) == 1
+            assert feats[0]["properties"]["codigo"] == "CU-ESTADIO01"
+            assert feats[0]["properties"]["area_m2_preliminar"] == 8922.33
+            bnds = bundle["layers"]["limites_candidatos"]["features"]
+            assert len(bnds) == 1
+            assert bnds[0]["properties"]["es_oficial"] is False
+            assert len(bnds[0]["properties"]["bbox"]) == 4
+    finally:
+        settings.data_source = prev_source
+        settings.app_env = prev_env
+        settings.gis_data_dir = prev_dir

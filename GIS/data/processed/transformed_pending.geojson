@@ -48148,7 +48148,7 @@
             "soccer"
           ],
           "crs": "EPSG:4326",
-          "osm_origin": "survey/CAMPUS-CANCHA01",
+          "osm_origin": null,
           "source_type": "manual_survey",
           "transformations": []
         }
@@ -48452,7 +48452,7 @@
             "futsal"
           ],
           "crs": "EPSG:4326",
-          "osm_origin": "survey/CU-CANCHA01",
+          "osm_origin": null,
           "source_type": "manual_survey",
           "transformations": []
         }
@@ -48544,7 +48544,7 @@
             "futsal"
           ],
           "crs": "EPSG:4326",
-          "osm_origin": "survey/CU-CANCHA02",
+          "osm_origin": null,
           "source_type": "manual_survey",
           "transformations": []
         }
@@ -48638,7 +48638,7 @@
             "basketball"
           ],
           "crs": "EPSG:4326",
-          "osm_origin": "survey/CU-CANCHA03",
+          "osm_origin": null,
           "source_type": "manual_survey",
           "transformations": []
         }
@@ -48736,7 +48736,7 @@
             "basketball"
           ],
           "crs": "EPSG:4326",
-          "osm_origin": "survey/CU-CANCHA04",
+          "osm_origin": null,
           "source_type": "manual_survey",
           "transformations": []
         }
@@ -48828,7 +48828,7 @@
             "soccer"
           ],
           "crs": "EPSG:4326",
-          "osm_origin": "survey/CU-CANCHA05",
+          "osm_origin": null,
           "source_type": "manual_survey",
           "transformations": []
         }
@@ -48936,7 +48936,7 @@
             "soccer"
           ],
           "crs": "EPSG:4326",
-          "osm_origin": "survey/CU-CANCHA06",
+          "osm_origin": null,
           "source_type": "manual_survey",
           "transformations": []
         }
@@ -49028,7 +49028,7 @@
             "soccer"
           ],
           "crs": "EPSG:4326",
-          "osm_origin": "survey/CU-CANCHA07",
+          "osm_origin": null,
           "source_type": "manual_survey",
           "transformations": []
         }
@@ -49120,7 +49120,7 @@
             "fitness"
           ],
           "crs": "EPSG:4326",
-          "osm_origin": "survey/CU-GIM01",
+          "osm_origin": null,
           "source_type": "manual_survey",
           "transformations": []
         }
@@ -49220,7 +49220,7 @@
             "fitness"
           ],
           "crs": "EPSG:4326",
-          "osm_origin": "survey/CU-FITNESS01",
+          "osm_origin": null,
           "source_type": "manual_survey",
           "transformations": []
         }
@@ -49312,7 +49312,7 @@
             "fitness"
           ],
           "crs": "EPSG:4326",
-          "osm_origin": "survey/CU-FITNESS02",
+          "osm_origin": null,
           "source_type": "manual_survey",
           "transformations": []
         }
@@ -49436,7 +49436,7 @@
             "multi"
           ],
           "crs": "EPSG:4326",
-          "osm_origin": "survey/CAMPUS-POLI01",
+          "osm_origin": null,
           "source_type": "manual_survey",
           "transformations": []
         }
@@ -49656,7 +49656,7 @@
             "multi"
           ],
           "crs": "EPSG:4326",
-          "osm_origin": "survey/CU-POLI01",
+          "osm_origin": null,
           "source_type": "manual_survey",
           "transformations": []
         }
@@ -49776,7 +49776,7 @@
             "futsal"
           ],
           "crs": "EPSG:4326",
-          "osm_origin": "survey/CAMPUS-CANCHA02",
+          "osm_origin": null,
           "source_type": "manual_survey",
           "transformations": []
         }

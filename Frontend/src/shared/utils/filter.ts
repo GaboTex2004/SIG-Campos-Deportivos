@@ -1,4 +1,8 @@
-import type { LayerKind, SportsFeature } from '../../features/sports/sports.types';
+import type {
+  LayerKind,
+  SourceViewMode,
+  SportsFeature,
+} from '../../features/sports/sports.types';
 import {
   CATEGORY_LABELS,
   CATEGORY_SYNONYMS,
@@ -14,6 +18,7 @@ export type FilterCriteria = {
   sport?: string;
   layer?: LayerKind | '';
   status?: '' | 'confirmado' | 'pendiente';
+  sourceView?: SourceViewMode;
 };
 
 export function featureKey(feature: SportsFeature): string {
@@ -21,8 +26,34 @@ export function featureKey(feature: SportsFeature): string {
   if (layer === 'capa_importada' && feature.id) {
     return String(feature.id);
   }
-  const id = feature.properties.codigo || feature.properties.osm_id || String(feature.id || '');
+  const id =
+    feature.properties.record_id ||
+    feature.properties.codigo ||
+    feature.properties.osm_id ||
+    String(feature.id || '');
   return `${layer}::${id}`;
+}
+
+export function extractFeatureOrigin(feature: SportsFeature): string {
+  const p = feature.properties;
+  if (p.origen_datos) return p.origen_datos;
+  if (p.layer === 'capa_importada') return 'archivo_importado';
+  const rec = p.record_id || p.codigo || '';
+  if (typeof rec === 'string' && rec.startsWith('survey/')) {
+    return 'digitalizacion_manual';
+  }
+  return 'osm';
+}
+
+export function filterBoundariesBySede(
+  boundaries: SportsFeature[],
+  sede: string
+): SportsFeature[] {
+  const cleanSede = (sede || '').trim();
+  if (!cleanSede) return boundaries;
+  return boundaries.filter(
+    (b) => (b.properties.sede || b.properties.codigo || '') === cleanSede
+  );
 }
 
 export function normalizeText(value: string): string {
@@ -105,7 +136,10 @@ function buildSearchIndex(feature: SportsFeature): {
   push(p.nombre);
   push(p.nombre_registrado);
   push(p.codigo);
+  push(p.record_id);
   push(p.osm_id);
+  for (const ref of p.osm_refs || []) push(ref);
+  for (const ref of p.fuentes_relacionadas || []) push(ref);
   push(p.tipo);
   push(p.tipo_nombre);
   push(p.categoria);
@@ -115,6 +149,7 @@ function buildSearchIndex(feature: SportsFeature): {
   push(p.sport);
   push(p.material);
   push(p.operator);
+  push(p.origen_datos_nombre);
   push(p.sede);
   // Intentionally use normalized SEDE_SYNONYMS rather than raw overlapping strings
   // so Campus Universitario never collides with Ciudad Universitaria.
@@ -188,11 +223,31 @@ export function filterFeatures(
   features: SportsFeature[],
   criteria: FilterCriteria
 ): SportsFeature[] {
-  const { q = '', sede = '', categoria = '', sport = '', layer = '', status = '' } = criteria;
+  const {
+    q = '',
+    sede = '',
+    categoria = '',
+    sport = '',
+    layer = '',
+    status = '',
+    sourceView = '',
+  } = criteria;
   return features.filter((f) => {
     const p = f.properties;
     const featureLayer = p.layer || 'area';
     if (featureLayer === 'limite_candidato') return false;
+    if (sourceView === 'reconciled') {
+      if (
+        extractFeatureStatus(f) === 'pendiente' &&
+        p.reconciliado_unico === false
+      ) {
+        return false;
+      }
+    } else if (sourceView === 'osm') {
+      if (extractFeatureOrigin(f) !== 'osm') return false;
+    } else if (sourceView === 'digitalizacion_manual') {
+      if (extractFeatureOrigin(f) !== 'digitalizacion_manual') return false;
+    }
     if (layer && featureLayer !== layer) return false;
     if (status && extractFeatureStatus(f) !== status) return false;
     if (sede && (p.sede || '') !== sede) return false;
@@ -270,11 +325,20 @@ export function computeFacetOptions(
     const c = extractFeatureCategory(f);
     catMap.set(c, (catMap.get(c) || 0) + 1);
   }
+  if (criteria.categoria && !catMap.has(criteria.categoria)) {
+    catMap.set(criteria.categoria, 0);
+  }
 
   const sportMap = new Map<string, number>();
   for (const f of forSport) {
     for (const sp of extractFeatureSports(f)) {
       sportMap.set(sp, (sportMap.get(sp) || 0) + 1);
+    }
+  }
+  if (criteria.sport) {
+    const selectedSport = criteria.sport.toLowerCase();
+    if (!sportMap.has(selectedSport)) {
+      sportMap.set(selectedSport, 0);
     }
   }
 

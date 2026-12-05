@@ -1,0 +1,27 @@
+{
+  "status": "PRELIMINAR_NO_CONFIRMADO",
+  "canonical_source": "GIS/data/canonical/canonical_facilities.geojson",
+  "generated_at": "2026-12-05T04:45:27Z",
+  "crs": "EPSG:4326",
+  "area_method": "WGS84 Geod (pyproj.Geod, equivalente a PostGIS ST_Area(geom::geography))",
+  "source_sha256": {
+    "osm_raw": "c1524f394f9afe4201c2c13a3832183c9f323d57499bc30b7d893e4b1a126fe6",
+    "vallecito_raw": "892930c39916ccd48a77109c922509608531ff30d5197a63e1fa7886796fe55a",
+    "boundaries_raw": "f2ebf9652740a3056a43c09f4638ff8158bfc710b54d58ad09a2f871f015dcb7",
+    "review_manifest": "304116138aa494ed2e738c70c11780324f7970e698c025fe02eb0ef3b816afb0"
+  },
+  "counts": {
+    "reconciled_unique_total": 30,
+    "areas_preliminar": 28,
+    "edificios_preliminar": 2,
+    "puntos_interes_preliminar": 0,
+    "vias_preliminar": 0,
+    "limites_universitarios_ref": 3,
+    "areas_osm_only_preliminar": 25,
+    "confirmed": 0
+  },
+  "packages": {
+    "conciliado": "paquete_arcgis_preliminar_uagrm_g18.zip",
+    "osm_only": "paquete_arcgis_osm_only_preliminar_uagrm_g18.zip"
+  }
+}

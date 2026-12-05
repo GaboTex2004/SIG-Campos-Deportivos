@@ -59,6 +59,9 @@ def list_puntos_interes(db: Session, filters: Filters) -> dict:
             p.area_m2,
             p.nota,
             p.verificado_en,
+            p.evidencia,
+            p.fuente,
+            p.osm_id,
             p.grupo_id,
             ST_AsGeoJSON(p.geom) AS geom_json
         FROM public.punto_interes p
@@ -80,7 +83,12 @@ def list_puntos_interes(db: Session, filters: Filters) -> dict:
                 "geometry": geom,
                 "properties": {
                     "layer": "punto_interes",
+                    "estado_verificacion": "confirmado",
+                    "es_nombre_oficial": True,
                     "codigo": row["codigo"],
+                    "osm_id": row.get("osm_id"),
+                    "procedencia": row.get("fuente") or "Esquema propio SIG UAGRM (Grupo 18)",
+                    "evidencia": row.get("evidencia"),
                     "nombre": row["nombre"] or row.get("tipo_nombre") or row["codigo"],
                     "sede": row["sede"],
                     "sede_nombre": row.get("sede_nombre"),
@@ -141,6 +149,9 @@ def list_vias(db: Session, filters: Filters) -> dict:
             v.area_m2,
             v.perimetro_m,
             v.verificado_en,
+            v.evidencia,
+            v.fuente,
+            v.osm_id,
             v.grupo_id,
             ST_AsGeoJSON(v.geom) AS geom_json
         FROM public.via v
@@ -162,7 +173,12 @@ def list_vias(db: Session, filters: Filters) -> dict:
                 "geometry": geom,
                 "properties": {
                     "layer": "via",
+                    "estado_verificacion": "confirmado",
+                    "es_nombre_oficial": True,
                     "codigo": row["codigo"],
+                    "osm_id": row.get("osm_id"),
+                    "procedencia": row.get("fuente") or "Esquema propio SIG UAGRM (Grupo 18)",
+                    "evidencia": row.get("evidencia"),
                     "nombre": row["nombre"] or row.get("tipo_nombre") or row["codigo"],
                     "sede": row["sede"],
                     "sede_nombre": row.get("sede_nombre"),

@@ -805,3 +805,378 @@ def test_multi_source_deduplication_and_overpass_converter(tmp_path):
             assert rep_all["spatial_candidates_total"] >= 21
             assert rep_all["total_sports_evaluated"] == 515 + len(read(VALLECITO_RAW)["features"])
 
+
+def test_transform_never_leaks_survey_id_into_osm_origin():
+    manual_feature = {
+        "type": "Feature",
+        "id": "survey/CU-GIM01",
+        "properties": {
+            "@id": "survey/CU-GIM01",
+            "_review": {
+                "status": "pendiente",
+                "source_type": "manual_survey",
+                "entity_type": "edificio",
+                "codigo": "CU-GIM01",
+                "nombre": "Gimnasio Universitario",
+                "sede": "CU",
+                "osm_origin": None,
+            },
+        },
+        "geometry": {
+            "type": "MultiPolygon",
+            "coordinates": [
+                [[[-63.1986, -17.7765], [-63.1985, -17.7765], [-63.1985, -17.7761], [-63.1986, -17.7761], [-63.1986, -17.7765]]]
+            ],
+        },
+    }
+    out = transform(manual_feature)
+    assert out["properties"]["_normalized"]["osm_origin"] is None
+
+
+def test_web_edited_geojson_controlled_review_import_never_auto_confirms(tmp_path):
+    manifest_file = tmp_path / "review_manifest.json"
+    init_manifest(manifest_file)
+
+    edited_gj = tmp_path / "campos_editado.geojson"
+    write(
+        edited_gj,
+        {
+            "type": "FeatureCollection",
+            "crs": "EPSG:4326",
+            "features": [
+                {
+                    "type": "Feature",
+                    "id": "CU-CANCHA06",
+                    "properties": {
+                        "CODIGO": "CU-CANCHA06",
+                        "NOMBRE": "Cancha Sintética Facultad de Tecnología",
+                        "CAPA": "area",
+                        "TIPO": "Cancha de Fútbol",
+                        "DEPORTE": "Fútbol, Básquetbol",
+                        "SUPERFICIE": "Césped sintético",
+                        "SEDE": "Ciudadela Universitaria",
+                        "ESTADO": "confirmado",
+                        "OSM_ID": "way/250729700",
+                    },
+                    "geometry": {
+                        "type": "MultiPolygon",
+                        "coordinates": [
+                            [[[-63.1935, -17.7744], [-63.1932, -17.7744], [-63.1932, -17.7740], [-63.1935, -17.7740], [-63.1935, -17.7744]]]
+                        ],
+                    },
+                }
+            ],
+        },
+    )
+    ids = import_digitized_geojson(
+        edited_gj, default_reviewer="g18-web-edit", manifest_path=manifest_file
+    )
+    assert ids == ["survey/CU-CANCHA06"]
+    saved = read(manifest_file)["reviews"]["survey/CU-CANCHA06"]
+    # Missing evidence/verified_at MUST keep status as pendiente
+    assert saved["status"] == "pendiente"
+    assert saved["sede"] == "CU"
+    assert saved["tipo"] == "CANCHA_FUTBOL"
+    assert saved["material"] == "cesped_sintetico"
+    assert saved["sports"] == ["soccer", "basketball"]
+    assert saved["osm_origin"] == "way/250729700"
+
+
+def test_reconciled_inventory_and_preliminary_shapefile_packages(tmp_path):
+    from build_combined_table import (
+        COLUMNS,
+        build_combined_dataset,
+        export_preliminary_layer_packages,
+    )
+
+    assert all(len(c) <= 10 for c in COLUMNS)
+    rows, gj, rec_rows, rec_gj, osm_only_rows, osm_only_gj = build_combined_dataset()
+    assert len(rows) == 30
+    assert len(rec_rows) == 30
+    assert len(osm_only_rows) == 25
+
+    # Estadio Universitario appears ONCE with all 3 source IDs documented
+    estadios = [r for r in rec_rows if r["CODIGO"] == "CU-ESTADIO01"]
+    assert len(estadios) == 1
+    assert estadios[0]["SURVEY_ID"] == "survey/CU-ESTADIO01"
+    assert "way/250692718" in estadios[0]["OSM_IDS"]
+    assert "node/4062511758" in estadios[0]["OSM_IDS"]
+    assert estadios[0]["ESTADO"] == "pendiente"
+
+    # Preliminary layer shapefiles export cleanly and preserve EPSG:4326 + geometry separation
+    prelim_dir = tmp_path / "preliminar"
+    summary = export_preliminary_layer_packages(
+        rec_gj["features"], osm_only_rows, osm_only_gj, prelim_dir
+    )
+    assert summary["counts"]["areas_preliminar"] == 28
+    assert summary["counts"]["edificios_preliminar"] == 2
+    assert summary["counts"]["areas_osm_only_preliminar"] == 25
+    assert summary["counts"]["confirmed"] == 0
+    assert (prelim_dir / "paquete_preliminar_uagrm_g18.zip").exists()
+
+    import geopandas as gpd
+
+    areas_gdf = gpd.read_file(prelim_dir / "areas_preliminar.shp")
+    edif_gdf = gpd.read_file(prelim_dir / "edificios_preliminar.shp")
+    assert len(areas_gdf) == 28
+    assert len(edif_gdf) == 2
+    assert areas_gdf.crs.to_epsg() == 4326
+    assert all(len(c) <= 10 for c in areas_gdf.columns if c != "geometry")
+
+
+def test_canonical_sync_all_and_consistency_parity(tmp_path):
+    import zipfile
+    import geopandas as gpd
+    from sync_canonical import sync_all
+    from verify_consistency import run_consistency_check
+
+    canonical_dir = tmp_path / "canonical"
+    tabla_dir = tmp_path / "tabla"
+    prelim_dir = tmp_path / "preliminar"
+    review_dir = tmp_path / "review"
+
+    res = sync_all(
+        dataset="conciliado",
+        canonical_dir=canonical_dir,
+        tabla_dir=tabla_dir,
+        prelim_dir=prelim_dir,
+        review_dir=review_dir,
+        sync_frontend=False,
+        write_docs=False,
+    )
+    assert res["status"] == "ok"
+    assert res["consistency_status"] == "consistent"
+    assert res["counts"]["unique_reconciled"] == 30
+    assert res["counts"]["origin_records"] == 41
+    assert res["counts"]["osm_only_unique_polygons"] == 25
+    assert res["counts"]["by_layer"] == {
+        "area": 28,
+        "edificio": 2,
+        "punto_interes": 0,
+        "via": 0,
+        "limites_universitarios": 3,
+    }
+    assert res["consistency_totals"]["facility_discrepancies"] == 0
+    assert res["consistency_totals"]["boundary_discrepancies"] == 0
+    assert res["consistency_totals"]["matched_codes"] == 30
+
+    # Verify all 5 shapefile components exist for every layer including boundaries
+    for base_dir, stem in [
+        (prelim_dir, "areas_preliminar"),
+        (prelim_dir, "edificios_preliminar"),
+        (prelim_dir, "limites_universitarios_ref"),
+        (prelim_dir, "areas_osm_only_preliminar"),
+        (tabla_dir, "campos_deportivos_combinados"),
+    ]:
+        for ext in (".shp", ".shx", ".dbf", ".prj", ".cpg", ".csv", ".geojson"):
+            assert (base_dir / f"{stem}{ext}").exists(), f"Missing {stem}{ext}"
+
+    # Boundaries shapefile explicitly marked referential (OFICIAL=N, ESTADO=REF_OSM)
+    bnd_gdf = gpd.read_file(prelim_dir / "limites_universitarios_ref.shp")
+    assert len(bnd_gdf) == 3
+    assert bnd_gdf.crs.to_epsg() == 4326
+    assert set(bnd_gdf["OFICIAL"].tolist()) == {"N"}
+    assert set(bnd_gdf["ESTADO"].tolist()) == {"REF_OSM"}
+
+    # Both ArcGIS ZIP packages (conciliado + osm_only) exist and contain valid layers
+    concil_zip = prelim_dir / "paquete_arcgis_preliminar_uagrm_g18.zip"
+    osm_zip = prelim_dir / "paquete_arcgis_osm_only_preliminar_uagrm_g18.zip"
+    assert concil_zip.exists()
+    assert osm_zip.exists()
+    with zipfile.ZipFile(concil_zip) as zf:
+        names = set(zf.namelist())
+        assert "areas_preliminar.shp" in names
+        assert "areas_preliminar.cpg" in names
+        assert "edificios_preliminar.shp" in names
+        assert "limites_universitarios_ref.shp" in names
+        assert "LEEME_PRELIMINAR.txt" in names
+    with zipfile.ZipFile(osm_zip) as zf:
+        names = set(zf.namelist())
+        assert "areas_osm_only_preliminar.shp" in names
+        assert "limites_universitarios_ref.shp" in names
+
+    # Standalone consistency check confirms 0 discrepancies
+    rep = run_consistency_check(
+        canonical_dir=canonical_dir,
+        prelim_dir=prelim_dir,
+        tabla_dir=tabla_dir,
+        write_docs=False,
+    )
+    assert rep["status"] == "consistent"
+    assert rep["totals"]["matched_codes"] == 30
+
+
+def test_export_definitive_with_boundaries_and_zip(tmp_path):
+    import zipfile
+    import geopandas as gpd
+
+    confirmed_fc = {
+        "type": "FeatureCollection",
+        "features": [
+            {
+                "type": "Feature",
+                "id": "survey/CU-CANCHA01",
+                "properties": {
+                    "@id": "survey/CU-CANCHA01",
+                    "_review": {
+                        "status": "confirmado",
+                        "entity_type": "area",
+                        "codigo": "CU-CANCHA01",
+                        "evidence": "Acta oficial UAGRM",
+                        "verified_at": "2026-12-05",
+                    },
+                    "_normalized": {
+                        "entity_type": "area",
+                        "codigo": "CU-CANCHA01",
+                        "nombre": "Cancha Oficial Confirmada",
+                        "sede": "CU",
+                        "tipo_propuesto": "CANCHA_FUTBOL",
+                        "material": "cesped_natural",
+                        "acceso": "publico",
+                        "area_m2": 4500.0,
+                        "sports": ["soccer"],
+                        "grupo_id": 18,
+                    },
+                },
+                "geometry": {
+                    "type": "MultiPolygon",
+                    "coordinates": [
+                        [[[-63.195, -17.775], [-63.194, -17.775], [-63.194, -17.774], [-63.195, -17.774], [-63.195, -17.775]]]
+                    ],
+                },
+            }
+        ],
+    }
+    bnd_file = tmp_path / "limites.geojson"
+    write(
+        bnd_file,
+        {
+            "type": "FeatureCollection",
+            "features": [
+                {
+                    "type": "Feature",
+                    "id": "way/326801503",
+                    "properties": {"@id": "way/326801503", "name": "Ciudadela Universitaria UAGRM"},
+                    "geometry": {
+                        "type": "Polygon",
+                        "coordinates": [
+                            [[-63.20, -17.78], [-63.19, -17.78], [-63.19, -17.77], [-63.20, -17.77], [-63.20, -17.78]]
+                        ],
+                    },
+                }
+            ],
+        },
+    )
+    out_dir = tmp_path / "exports"
+    prov = export(
+        confirmed_fc,
+        out_dir,
+        fmt="all",
+        layer="all",
+        boundaries_path=bnd_file,
+        boundaries_official=False,
+        with_zip=True,
+    )
+    assert prov["status"] == "definitivo"
+    assert prov["counts_by_layer"]["area"] == 1
+    assert prov["counts_by_layer"]["limites_universitarios"] == 1
+    assert prov["zip"] == "paquete_arcgis_definitivo_uagrm_g18.zip"
+    zip_path = out_dir / "paquete_arcgis_definitivo_uagrm_g18.zip"
+    assert zip_path.exists()
+    with zipfile.ZipFile(zip_path) as zf:
+        names = set(zf.namelist())
+        assert "areas.shp" in names
+        assert "areas.cpg" in names
+        assert "limites_universitarios_ref.shp" in names
+        assert "export_provenance.json" in names
+
+    bnd_gdf = gpd.read_file(out_dir / "limites_universitarios_ref.shp")
+    assert bnd_gdf.iloc[0]["OFICIAL"] == "N"
+    assert bnd_gdf.crs.to_epsg() == 4326
+
+
+def test_import_arcgis_edits_reprojects_dry_run_and_never_auto_confirms(tmp_path):
+    import geopandas as gpd
+    from shapely.geometry import Polygon
+    from review import import_arcgis_edits
+
+    manifest_file = tmp_path / "review_manifest.json"
+    init_manifest(manifest_file)
+    poly_4326 = Polygon(
+        [
+            (-63.1950, -17.7750),
+            (-63.1945, -17.7750),
+            (-63.1945, -17.7745),
+            (-63.1950, -17.7745),
+            (-63.1950, -17.7750),
+        ]
+    )
+    upsert_review(
+        "survey/CU-CANCHA01",
+        "pendiente",
+        entity_type="area",
+        codigo="CU-CANCHA01",
+        nombre="Nombre Original",
+        sede="CU",
+        tipo="CANCHA_MULTIPLE",
+        material="cemento",
+        geometry_dict={
+            "type": "MultiPolygon",
+            "coordinates": [[[list(pt) for pt in poly_4326.exterior.coords]]],
+        },
+        manifest_path=manifest_file,
+    )
+
+    # Simulate ArcGIS editor exporting in UTM Zone 20S (EPSG:32720) with edited attributes
+    gdf_utm = gpd.GeoDataFrame(
+        [
+            {
+                "CODIGO": "CU-CANCHA01",
+                "NOMBRE": "Cancha Corregida en ArcMap",
+                "CAPA": "area",
+                "TIPO": "CANCHA_MULTIPLE",
+                "DEPORTE": "Fútbol de salón, Básquet",
+                "MATERIAL": "Césped sintético",
+                "SEDE": "CU",
+                "ESTADO": "confirmado",  # MUST stay pendiente because EVIDENCIA is absent
+            }
+        ],
+        geometry=[poly_4326],
+        crs="EPSG:4326",
+    ).to_crs("EPSG:32720")
+
+    shp_utm = tmp_path / "edicion_arcmap_utm20s.shp"
+    gdf_utm.to_file(shp_utm, engine="pyogrio", encoding="UTF-8")
+
+    # 1) Dry-run must reproject in memory, report changes, and leave manifest untouched
+    dry = import_arcgis_edits(shp_utm, apply=False, manifest_path=manifest_file)
+    assert dry["mode"] == "dry-run"
+    assert dry["error_count"] == 0
+    assert dry["updated"] == 1
+    assert dry["reprojected_from"] is not None
+    assert "32720" in dry["reprojected_from"]
+    assert read(manifest_file)["reviews"]["survey/CU-CANCHA01"]["nombre"] == "Nombre Original"
+
+    # 2) Apply updates manifest in EPSG:4326 and refuses to auto-confirm without evidence
+    applied = import_arcgis_edits(shp_utm, apply=True, default_reviewer="g18-arcmap", manifest_path=manifest_file)
+    assert applied["mode"] == "applied"
+    assert applied["error_count"] == 0
+    saved = read(manifest_file)["reviews"]["survey/CU-CANCHA01"]
+    assert saved["nombre"] == "Cancha Corregida en ArcMap"
+    assert saved["material"] == "cesped_sintetico"
+    assert saved["status"] == "pendiente"
+    assert saved["reviewer"] == "g18-arcmap"
+    # Coordinates saved back in WGS84 degrees (Santa Cruz)
+    lon0, lat0 = saved["geometry"]["coordinates"][0][0][0]
+    assert -64.0 < lon0 < -62.0
+    assert -18.5 < lat0 < -17.0
+
+    # 3) Shapefile without .prj / CRS must be rejected cleanly
+    no_prj = tmp_path / "sin_crs.shp"
+    gdf_utm.to_file(no_prj, engine="pyogrio", encoding="UTF-8")
+    no_prj.with_suffix(".prj").unlink()
+    with pytest.raises(ValueError, match="CRS"):
+        import_arcgis_edits(no_prj, apply=False, manifest_path=manifest_file)
+
+
+

@@ -17,6 +17,7 @@ import {
   parseShapefileFiles,
   type ImportedShapefileResult,
 } from '../../shared/utils/shapefileImport';
+import { exportImportedToShapefileZip } from '../../shared/utils/shapefileExport';
 
 type ShapefileImportPanelProps = {
   importedLayer: ImportedShapefileResult | null;
@@ -31,8 +32,14 @@ type ShapefileImportPanelProps = {
   onClear: () => void;
 };
 
-function triggerDownload(content: string, filename: string, mime: string) {
-  const blob = new Blob([content], { type: mime });
+function triggerDownload(
+  content: string | Uint8Array,
+  filename: string,
+  mime: string
+) {
+  const blobPart: BlobPart =
+    content instanceof Uint8Array ? new Uint8Array(content) : content;
+  const blob = new Blob([blobPart], { type: mime });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
@@ -103,8 +110,10 @@ export default function ShapefileImportPanel({
       <p className="import-desc">
         Carga un <code>.zip</code> de ArcGIS, archivos{' '}
         <code>.shp + .dbf + .prj</code>, un <code>.geojson</code>, o abre la
-        tabla combinada del proyecto. Todo se edita solo en tu navegador;{' '}
-        <strong>no se guarda en la BD</strong>.
+        tabla combinada preliminar. Esta capa es{' '}
+        <strong>independiente de los filtros de sede/deporte</strong>, se edita
+        solo en memoria del navegador y <strong>no modifica la BD</strong>:
+        descarga CSV, GeoJSON o Shapefile (.zip) para conservar cambios.
       </p>
 
       <input
@@ -135,7 +144,7 @@ export default function ShapefileImportPanel({
           onClick={handleLoadProjectCombined}
         >
           <Layers size={15} />
-          Cargar tabla combinada (15 dig. + OSM)
+          Cargar tabla preliminar conciliada (30 políg.)
         </button>
       </div>
 
@@ -222,6 +231,29 @@ export default function ShapefileImportPanel({
             >
               <Download size={14} />
               Descargar GeoJSON
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setError(null);
+                try {
+                  const { bytes } = exportImportedToShapefileZip(importedLayer);
+                  triggerDownload(
+                    bytes,
+                    `${importedLayer.layerName}_preliminar_shp.zip`,
+                    'application/zip'
+                  );
+                } catch (err) {
+                  setError(
+                    err instanceof Error
+                      ? err.message
+                      : 'No se pudo generar el archivo Shapefile (.zip).'
+                  );
+                }
+              }}
+            >
+              <Download size={14} />
+              Descargar Shapefile (.zip)
             </button>
           </div>
         </div>

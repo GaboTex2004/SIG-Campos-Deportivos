@@ -1,4 +1,4 @@
-import type { LayerKind } from '../sports/sports.types';
+import type { LayerKind, SourceViewMode } from '../sports/sports.types';
 import type { FacetOption } from '../../shared/utils/filter';
 
 const BASE_LAYER_LABELS: { value: LayerKind; label: string }[] = [
@@ -11,16 +11,24 @@ const BASE_LAYER_LABELS: { value: LayerKind; label: string }[] = [
 type FilterPanelProps = {
   layer: LayerKind | '';
   status: '' | 'confirmado' | 'pendiente';
+  sourceView: SourceViewMode;
   sede: string;
   categoria: string;
   sport: string;
   isLocalMode: boolean;
+  sourceCounts?: {
+    reconciled: number;
+    osm: number;
+    manual: number;
+    all: number;
+  };
   sedes: FacetOption[];
   categories: FacetOption[];
   sports: FacetOption[];
   notice?: string | null;
   onLayer: (layer: LayerKind | '') => void;
   onStatus: (status: '' | 'confirmado' | 'pendiente') => void;
+  onSourceView: (sourceView: SourceViewMode) => void;
   onSede: (sede: string) => void;
   onCategoria: (categoria: string) => void;
   onSport: (sport: string) => void;
@@ -30,16 +38,19 @@ type FilterPanelProps = {
 export default function FilterPanel({
   layer,
   status,
+  sourceView,
   sede,
   categoria,
   sport,
   isLocalMode,
+  sourceCounts,
   sedes,
   categories,
   sports,
   notice,
   onLayer,
   onStatus,
+  onSourceView,
   onSede,
   onCategoria,
   onSport,
@@ -50,13 +61,40 @@ export default function FilterPanel({
         ...BASE_LAYER_LABELS,
         {
           value: 'candidato_pendiente' as LayerKind,
-          label: 'Candidatos pendientes (local)',
+          label: 'Candidatos y digitalizaciones pendientes (local)',
         },
       ]
     : BASE_LAYER_LABELS;
 
   return (
     <>
+      {isLocalMode && (
+        <label>
+          Fuente / Vista de inventario
+          <select
+            value={sourceView}
+            onChange={(e) => onSourceView(e.target.value as SourceViewMode)}
+          >
+            <option value="reconciled">
+              Conciliado único sin duplicados
+              {sourceCounts ? ` (${sourceCounts.reconciled})` : ''}
+            </option>
+            <option value="osm">
+              Solo OpenStreetMap (ODbL)
+              {sourceCounts ? ` (${sourceCounts.osm})` : ''}
+            </option>
+            <option value="digitalizacion_manual">
+              Solo Digitalización manual (Google Earth)
+              {sourceCounts ? ` (${sourceCounts.manual})` : ''}
+            </option>
+            <option value="">
+              Todos los registros de origen
+              {sourceCounts ? ` (${sourceCounts.all})` : ''}
+            </option>
+          </select>
+        </label>
+      )}
+
       <label>
         Sede / Recinto
         <select value={sede} onChange={(e) => onSede(e.target.value)}>
@@ -119,7 +157,7 @@ export default function FilterPanel({
           >
             <option value="">Todos los estados</option>
             <option value="confirmado">Solo confirmados</option>
-            <option value="pendiente">Solo candidatos pendientes</option>
+            <option value="pendiente">Solo pendientes de revisión</option>
           </select>
         </label>
       )}

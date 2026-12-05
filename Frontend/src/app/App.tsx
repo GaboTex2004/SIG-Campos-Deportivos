@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Compass, Eye, EyeOff, MapPinned, RefreshCw } from 'lucide-react';
+import { Compass, Download, Eye, EyeOff, MapPinned, RefreshCw } from 'lucide-react';
 import MapView from '../features/map/MapView';
 import MapLegend from '../features/map/MapLegend';
 import SportsDetails from '../features/sports/SportsDetails';
@@ -8,7 +8,7 @@ import ShapefileImportPanel from '../features/sports/ShapefileImportPanel';
 import ImportedAttributesTable from '../features/sports/ImportedAttributesTable';
 import SearchBar from '../features/search/SearchBar';
 import FilterPanel from '../features/search/FilterPanel';
-import { fetchMapBundle } from '../features/sports/sports.api';
+import { fetchArcGisPackageInfo, fetchMapBundle } from '../features/sports/sports.api';
 import {
   addImportedColumn,
   removeImportedFeature,
@@ -16,23 +16,32 @@ import {
   type ImportedShapefileResult,
 } from '../shared/utils/shapefileImport';
 import type {
+  ArcGisPackageInfo,
   LayerKind,
   LegendItem,
   SedeItem,
+  SourceViewMode,
   SportsFeature,
 } from '../features/sports/sports.types';
 import {
   computeFacetOptions,
+  extractFeatureOrigin,
   extractFeatureStatus,
   featureKey,
+  filterBoundariesBySede,
   filterFeatures,
   groupByLayer,
   type FilterCriteria,
 } from '../shared/utils/filter';
 import { ApiError } from '../shared/api/client';
 import {
+  CATEGORY_LABELS,
+  formatSportLabel,
+} from '../shared/utils/searchDictionary';
+import {
   DEFAULT_LEGEND,
   STATUS_MESSAGES,
+  computeViewportForState,
   type ViewportCommand,
   type ViewportCommandPayload,
 } from '../features/map/mapConfig';
@@ -44,6 +53,15 @@ function tagLayer(features: SportsFeature[], layer: LayerKind): SportsFeature[] 
   }));
 }
 
+function cleanModeWarning(raw?: string | null): string {
+  const fallback =
+    'Visualización de trabajo con candidatos OSM (ODbL) y digitalizaciones manuales pendientes de verificación. No constituye publicación oficial UAGRM.';
+  if (!raw || !raw.trim()) return fallback;
+  return raw
+    .replace(/^MODO DE TRABAJO LOCAL\s*\(GeoJSON\)\s*[—–-]\s*/i, '')
+    .trim();
+}
+
 export default function App() {
   const [all, setAll] = useState<SportsFeature[]>([]);
   const [boundaries, setBoundaries] = useState<SportsFeature[]>([]);
@@ -51,13 +69,15 @@ export default function App() {
   const [legendItems, setLegendItems] = useState<LegendItem[]>([]);
   const [mode, setMode] = useState<'postgis' | 'local_geojson'>('postgis');
   const [modeWarning, setModeWarning] = useState<string | null>(null);
+  const [arcgisPkg, setArcgisPkg] = useState<ArcGisPackageInfo | null>(null);
   const [state, setState] = useState('loading');
   const [retry, setRetry] = useState(0);
 
-  // Filters
+  // Filters (single source of truth for top sede bar + sidebar filters)
   const [q, setQ] = useState('');
   const [layer, setLayer] = useState<LayerKind | ''>('');
   const [statusFilter, setStatusFilter] = useState<'' | 'confirmado' | 'pendiente'>('');
+  const [sourceView, setSourceView] = useState<SourceViewMode>('reconciled');
   const [sede, setSede] = useState('');
   const [categoria, setCategoria] = useState('');
   const [sport, setSport] = useState('');
@@ -68,7 +88,7 @@ export default function App() {
   const [pendingManuallyHidden, setPendingManuallyHidden] = useState(false);
   const [showBoundariesLayer, setShowBoundariesLayer] = useState(true);
 
-  // Client-only imported Shapefile layer (never persisted to backend/DB)
+  // Client-only imported Shapefile layer (never persisted to backend/DB; independent of main filters)
   const [importedLayer, setImportedLayer] =
     useState<ImportedShapefileResult | null>(null);
   const [showImportedLayer, setShowImportedLayer] = useState(true);
@@ -80,7 +100,8 @@ export default function App() {
   const seqRef = useRef(1);
   const [viewportCommand, setViewportCommand] = useState<ViewportCommand | null>(null);
 
-  const issueViewport = (cmd: ViewportCommandPayload) => {
+  const issueViewport = (cmd: ViewportCommandPayload | null) => {
+    if (!cmd) return;
     seqRef.current += 1;
     setViewportCommand({ ...cmd, seq: seqRef.current });
   };
@@ -88,6 +109,9 @@ export default function App() {
   useEffect(() => {
     const controller = new AbortController();
     setState('loading');
+    fetchArcGisPackageInfo(controller.signal)
+      .then((info) => setArcgisPkg(info))
+      .catch(() => setArcgisPkg(null));
     fetchMapBundle(controller.signal)
       .then((bundle) => {
         const isLocal = bundle.mode === 'local_geojson';
@@ -112,20 +136,31 @@ export default function App() {
               'limite_candidato'
             )
           : [];
+        const loadedSedes = bundle.sedes || [];
         setAll(merged);
         setBoundaries(loadedBoundaries);
-        setSedesCatalog(bundle.sedes || []);
+        setSedesCatalog(loadedSedes);
         setLegendItems(bundle.leyenda || []);
         setMode(isLocal ? 'local_geojson' : 'postgis');
         setModeWarning(bundle.warning || null);
         setState('ready');
-        // Initial single viewport framing on confirmed features or boundaries
-        const confirmedInit = merged.filter((f) => extractFeatureStatus(f) === 'confirmado');
-        issueViewport({
-          kind: 'filtered',
-          features: confirmedInit,
-          boundaries: loadedBoundaries,
-        });
+        // Initial single viewport framing on confirmed features or sedes/boundaries
+        const confirmedInit = merged.filter(
+          (f) => extractFeatureStatus(f) === 'confirmado'
+        );
+        const sedesInit = loadedSedes.filter(
+          (s): s is SedeItem & { bbox: [number, number, number, number] } =>
+            Boolean(s.bbox)
+        );
+        issueViewport(
+          computeViewportForState({
+            sede: '',
+            visibleFeatures: confirmedInit,
+            visibleBoundaries: loadedBoundaries,
+            sedesWithBbox: sedesInit,
+            hasActiveFilters: false,
+          })
+        );
       })
       .catch((e) => {
         if (e.name !== 'AbortError') {
@@ -136,13 +171,35 @@ export default function App() {
   }, [retry]);
 
   const isLocalMode = mode === 'local_geojson';
+  const effectiveSourceView: SourceViewMode = isLocalMode ? sourceView : '';
   const hasActiveFilters = Boolean(
     q.trim() || layer || statusFilter || sede || categoria || sport
   );
 
+  const visibleBoundaries = useMemo(
+    () => filterBoundariesBySede(boundaries, sede),
+    [boundaries, sede]
+  );
+
   const criteria: FilterCriteria = useMemo(
-    () => ({ q, sede, categoria, sport, layer, status: statusFilter }),
-    [q, sede, categoria, sport, layer, statusFilter]
+    () => ({
+      q,
+      sede,
+      categoria,
+      sport,
+      layer,
+      status: statusFilter,
+      sourceView: effectiveSourceView,
+    }),
+    [q, sede, categoria, sport, layer, statusFilter, effectiveSourceView]
+  );
+
+  const sourceScopedAll = useMemo(
+    () =>
+      filterFeatures(all, {
+        sourceView: effectiveSourceView,
+      }),
+    [all, effectiveSourceView]
   );
 
   const features = useMemo(
@@ -163,86 +220,34 @@ export default function App() {
     [all, criteria, sedeNames]
   );
 
-  // Explicit incompatible filter handling (e.g. selecting Piscina while Fútbol was active)
-  useEffect(() => {
-    const resets: string[] = [];
-    if (sport && !facets.sports.some((o) => o.code === sport && o.count > 0)) {
-      setSport('');
-      resets.push('Deporte');
-    }
-    if (
-      categoria &&
-      !facets.categories.some((o) => o.code === categoria && o.count > 0)
-    ) {
-      setCategoria('');
-      resets.push('Categoría');
-    }
-    if (resets.length > 0) {
-      setFilterNotice(
-        `Se ajustó automáticamente ${resets.join(' y ')} por incompatibilidad con los demás filtros activos.`
-      );
-    }
-  }, [facets, sport, categoria]);
+  // Source counts for transparent reporting (never conflating raw origin, unique reconciled, and confirmed)
+  const sourceCounts = useMemo(() => {
+    const reconciled = all.filter(
+      (f) =>
+        extractFeatureStatus(f) === 'confirmado' ||
+        f.properties.reconciliado_unico !== false
+    ).length;
+    const osm = all.filter((f) => extractFeatureOrigin(f) === 'osm').length;
+    const manual = all.filter(
+      (f) => extractFeatureOrigin(f) === 'digitalizacion_manual'
+    ).length;
+    return { reconciled, osm, manual, all: all.length };
+  }, [all]);
 
-  // Clear selection only if it was filtered out (boundaries and imported layers stay inspectable)
+  // Clear selection if it was filtered out (including boundaries of other sedes; imported layers stay inspectable)
   useEffect(() => {
-    if (
-      selected &&
-      selected.properties.layer !== 'limite_candidato' &&
-      selected.properties.layer !== 'capa_importada' &&
-      !features.some((f) => featureKey(f) === featureKey(selected))
-    ) {
+    if (!selected) return;
+    if (selected.properties.layer === 'capa_importada') return;
+    if (selected.properties.layer === 'limite_candidato') {
+      if (!visibleBoundaries.some((b) => featureKey(b) === featureKey(selected))) {
+        setSelected(null);
+      }
+      return;
+    }
+    if (!features.some((f) => featureKey(f) === featureKey(selected))) {
       setSelected(null);
     }
-  }, [features, selected]);
-
-  // When an active search/filter matches pending candidates in local mode, auto-reveal the layer
-  // unless the user manually hid it, and fit the viewport to the filtered results.
-  const prevFilterSig = useRef('');
-  useEffect(() => {
-    const sig = JSON.stringify(criteria);
-    if (sig === prevFilterSig.current) return;
-    prevFilterSig.current = sig;
-
-    if (!hasActiveFilters) return;
-    if (
-      isLocalMode &&
-      groupedLayers.candidato_pendiente.length > 0 &&
-      !pendingManuallyHidden
-    ) {
-      setShowPendingLayer(true);
-    }
-    if (features.length > 0) {
-      issueViewport({
-        kind: 'filtered',
-        features,
-        boundaries,
-      });
-    }
-  }, [
-    criteria,
-    hasActiveFilters,
-    isLocalMode,
-    groupedLayers.candidato_pendiente.length,
-    pendingManuallyHidden,
-    features,
-    boundaries,
-  ]);
-
-  const totalConfirmed = useMemo(
-    () => all.filter((f) => extractFeatureStatus(f) === 'confirmado').length,
-    [all]
-  );
-  const totalPending = useMemo(
-    () => all.filter((f) => extractFeatureStatus(f) === 'pendiente').length,
-    [all]
-  );
-  const confirmedFilteredCount =
-    groupedLayers.area.length +
-    groupedLayers.edificio.length +
-    groupedLayers.punto_interes.length +
-    groupedLayers.via.length;
-  const pendingFilteredCount = groupedLayers.candidato_pendiente.length;
+  }, [features, visibleBoundaries, selected]);
 
   const sedesWithBbox = useMemo(
     () =>
@@ -252,6 +257,72 @@ export default function App() {
       ),
     [sedesCatalog]
   );
+
+  // Single unified viewport controller for filter/sede changes (zero competing effects)
+  const prevFilterSig = useRef<string | null>(null);
+  useEffect(() => {
+    if (state !== 'ready') return;
+    const sig = JSON.stringify(criteria);
+    if (prevFilterSig.current === null) {
+      prevFilterSig.current = sig;
+      return;
+    }
+    if (sig === prevFilterSig.current) return;
+    prevFilterSig.current = sig;
+
+    let effectiveShowPending = showPendingLayer;
+    if (
+      isLocalMode &&
+      hasActiveFilters &&
+      groupedLayers.candidato_pendiente.length > 0 &&
+      !pendingManuallyHidden
+    ) {
+      effectiveShowPending = true;
+      setShowPendingLayer(true);
+    }
+
+    const visibleOnMap = [
+      ...groupedLayers.area,
+      ...groupedLayers.edificio,
+      ...groupedLayers.punto_interes,
+      ...groupedLayers.via,
+      ...(isLocalMode && effectiveShowPending
+        ? groupedLayers.candidato_pendiente
+        : []),
+    ];
+
+    issueViewport(
+      computeViewportForState({
+        sede,
+        visibleFeatures: visibleOnMap,
+        visibleBoundaries,
+        sedesWithBbox,
+        hasActiveFilters,
+      })
+    );
+  }, [
+    state,
+    criteria,
+    hasActiveFilters,
+    isLocalMode,
+    groupedLayers,
+    showPendingLayer,
+    pendingManuallyHidden,
+    sede,
+    visibleBoundaries,
+    sedesWithBbox,
+  ]);
+
+  const totalConfirmed = useMemo(
+    () => all.filter((f) => extractFeatureStatus(f) === 'confirmado').length,
+    [all]
+  );
+  const confirmedFilteredCount =
+    groupedLayers.area.length +
+    groupedLayers.edificio.length +
+    groupedLayers.punto_interes.length +
+    groupedLayers.via.length;
+  const pendingFilteredCount = groupedLayers.candidato_pendiente.length;
 
   const activeSelected = useMemo(() => {
     if (!selected) return null;
@@ -270,18 +341,59 @@ export default function App() {
     issueViewport({ kind: 'selected', feature });
   };
 
-  const handleCenterSede = (bbox: [number, number, number, number]) => {
-    setSelected(null);
-    issueViewport({ kind: 'sede', bbox });
+  const reframeCurrentState = (targetSede: string) => {
+    const targetBoundaries = filterBoundariesBySede(boundaries, targetSede);
+    const targetFeatures = filterFeatures(all, { ...criteria, sede: targetSede });
+    const targetGrouped = groupByLayer(targetFeatures);
+    const effectiveShowPending =
+      showPendingLayer ||
+      (isLocalMode &&
+        Boolean(targetSede || q.trim() || layer || statusFilter || categoria || sport) &&
+        targetGrouped.candidato_pendiente.length > 0 &&
+        !pendingManuallyHidden);
+    const visibleOnMap = [
+      ...targetGrouped.area,
+      ...targetGrouped.edificio,
+      ...targetGrouped.punto_interes,
+      ...targetGrouped.via,
+      ...(isLocalMode && effectiveShowPending
+        ? targetGrouped.candidato_pendiente
+        : []),
+    ];
+    issueViewport(
+      computeViewportForState({
+        sede: targetSede,
+        visibleFeatures: visibleOnMap,
+        visibleBoundaries: targetBoundaries,
+        sedesWithBbox,
+        hasActiveFilters: Boolean(
+          q.trim() || layer || statusFilter || targetSede || categoria || sport
+        ),
+      })
+    );
   };
 
-  const handleCenterAllSedes = () => {
-    if (!sedesWithBbox.length) return;
+  // Top sede bar & sidebar sede dropdown share ONE state (`sede`)
+  const handleSelectSede = (nextSede: string) => {
+    setFilterNotice(null);
+    if (nextSede === sede) {
+      setSelected(null);
+      reframeCurrentState(nextSede);
+      return;
+    }
     setSelected(null);
-    issueViewport({
-      kind: 'all_sedes',
-      bboxes: sedesWithBbox.map((s) => s.bbox),
-    });
+    setSede(nextSede);
+  };
+
+  const handleShowAllSedes = () => {
+    setFilterNotice(null);
+    if (sede === '') {
+      setSelected(null);
+      reframeCurrentState('');
+      return;
+    }
+    setSelected(null);
+    setSede('');
   };
 
   const handleTogglePendingLayer = () => {
@@ -370,18 +482,48 @@ export default function App() {
     setSelected(null);
     setShowPendingLayer(false);
     setPendingManuallyHidden(false);
-    if (sedesWithBbox.length > 0) {
-      issueViewport({
-        kind: 'all_sedes',
-        bboxes: sedesWithBbox.map((s) => s.bbox),
-      });
-    } else {
-      issueViewport({ kind: 'filtered', features: all, boundaries });
-    }
+    const clearedCriteria: FilterCriteria = {
+      q: '',
+      sede: '',
+      categoria: '',
+      sport: '',
+      layer: '',
+      status: '',
+      sourceView: effectiveSourceView,
+    };
+    prevFilterSig.current = JSON.stringify(clearedCriteria);
+    const confirmedOnly = all.filter(
+      (f) => extractFeatureStatus(f) === 'confirmado'
+    );
+    issueViewport(
+      computeViewportForState({
+        sede: '',
+        visibleFeatures: confirmedOnly,
+        visibleBoundaries: boundaries,
+        sedesWithBbox,
+        hasActiveFilters: false,
+      })
+    );
   };
 
   const hiddenMatchWarning =
     isLocalMode && !showPendingLayer && pendingFilteredCount > 0;
+
+  const emptyCombinationDetail = useMemo(() => {
+    const parts: string[] = [];
+    if (sede) parts.push(`Sede: ${sedeNames[sede] || sede}`);
+    if (sport) parts.push(`Deporte: ${formatSportLabel(sport)}`);
+    if (categoria) {
+      parts.push(`Categoría: ${CATEGORY_LABELS[categoria] || categoria}`);
+    }
+    if (q.trim()) parts.push(`Búsqueda: "${q.trim()}"`);
+    if (statusFilter === 'confirmado') parts.push('Estado: Solo confirmados');
+    if (statusFilter === 'pendiente') parts.push('Estado: Solo pendientes');
+    if (parts.length === 0) {
+      return 'No se encontraron instalaciones para los filtros seleccionados.';
+    }
+    return `Sin resultados para ${parts.join(' · ')}.${sede ? ' El mapa permanece centrado únicamente en la sede seleccionada.' : ''}`;
+  }, [sede, sedeNames, sport, categoria, q, statusFilter]);
 
   const statusText =
     state === 'loading'
@@ -390,10 +532,10 @@ export default function App() {
         ? STATUS_MESSAGES[state] || STATUS_MESSAGES.SERVER_ERROR
         : features.length === 0
           ? hasActiveFilters
-            ? 'Sin resultados para los filtros actuales.'
+            ? emptyCombinationDetail
             : 'Sin instalaciones verificadas publicadas. El inventario está en preparación.'
           : isLocalMode
-            ? `Mostrando ${features.length} de ${all.length} registros (${confirmedFilteredCount} confirmados · ${pendingFilteredCount} candidatos pendientes).`
+            ? `Mostrando ${features.length} de ${sourceScopedAll.length} registros en la vista actual (${confirmedFilteredCount} confirmados · ${pendingFilteredCount} pendientes${sede ? ` · Sede ${sede}` : ''}).`
             : `Capas verificadas: ${groupedLayers.area.length} campos · ${groupedLayers.edificio.length} edificios · ${groupedLayers.punto_interes.length} accesos/puntos · ${groupedLayers.via.length} senderos`;
 
   return (
@@ -414,9 +556,8 @@ export default function App() {
       </header>
       {isLocalMode && (
         <div role="note" className="local-mode-banner">
-          <strong>MODO DE TRABAJO LOCAL (GeoJSON)</strong> —{' '}
-          {modeWarning ||
-            'Visualización local con límites y candidatos OSM pendientes de verificación. No constituye publicación oficial UAGRM.'}
+          <strong>Modo de trabajo local (GeoJSON):</strong>{' '}
+          {cleanModeWarning(modeWarning)}
         </div>
       )}
       <main>
@@ -425,7 +566,7 @@ export default function App() {
             <summary>Buscar y explorar</summary>
             <p>
               {isLocalMode
-                ? 'Explora instalaciones confirmadas y candidatos OSM diferenciados por estado.'
+                ? 'Explora instalaciones confirmadas, digitalizaciones manuales y candidatos OSM diferenciados por fuente y estado.'
                 : 'Consulta campos deportivos, coliseos, accesos y senderos universitarios verificados.'}
             </p>
             <SearchBar
@@ -438,10 +579,12 @@ export default function App() {
             <FilterPanel
               layer={layer}
               status={statusFilter}
+              sourceView={sourceView}
               sede={sede}
               categoria={categoria}
               sport={sport}
               isLocalMode={isLocalMode}
+              sourceCounts={sourceCounts}
               sedes={facets.sedes}
               categories={facets.categories}
               sports={facets.sports}
@@ -454,10 +597,11 @@ export default function App() {
                 setFilterNotice(null);
                 setStatusFilter(val);
               }}
-              onSede={(val) => {
+              onSourceView={(val) => {
                 setFilterNotice(null);
-                setSede(val);
+                setSourceView(val);
               }}
+              onSede={handleSelectSede}
               onCategoria={(val) => {
                 setFilterNotice(null);
                 setCategoria(val);
@@ -487,8 +631,8 @@ export default function App() {
             onUpdateImportedAttr={handleUpdateImportedAttr}
           />
           <p className="note">
-            Inventario en preparación. No se publican candidatos sin verificar
-            su pertenencia a la UAGRM.
+            Inventario en preparación. No se publican candidatos ni
+            digitalizaciones sin verificar su pertenencia a la UAGRM.
           </p>
         </aside>
         <div className="content">
@@ -496,7 +640,7 @@ export default function App() {
             <h2>Mapa de infraestructura</h2>
             <div className="counters" aria-label="Contadores de instalaciones">
               <span className="counter counter-total">
-                Filtrados: <strong>{features.length}</strong> / {all.length}
+                Filtrados: <strong>{features.length}</strong> / {sourceScopedAll.length}
               </span>
               <span className="counter counter-confirmed">
                 Confirmados: <strong>{confirmedFilteredCount}</strong>
@@ -504,18 +648,34 @@ export default function App() {
               </span>
               {isLocalMode && (
                 <>
-                  <span className="counter counter-pending">
-                    Candidatos pendientes: <strong>{pendingFilteredCount}</strong>
-                    {totalPending !== pendingFilteredCount ? ` / ${totalPending}` : ''}
+                  <span
+                    className="counter counter-pending"
+                    title="Instalaciones únicas sin duplicar solapes entre OSM y digitalización manual"
+                  >
+                    Únicas conciliadas: <strong>{sourceCounts.reconciled}</strong>
+                  </span>
+                  <span
+                    className="counter counter-origin"
+                    title="Registros brutos por fuente original antes de conciliar"
+                  >
+                    Origen: <strong>{sourceCounts.osm}</strong> OSM ·{' '}
+                    <strong>{sourceCounts.manual}</strong> dig.
                   </span>
                   <span className="counter counter-boundary">
-                    Límites OSM (ref.): <strong>{boundaries.length}</strong>
+                    Límites OSM (ref.): <strong>{visibleBoundaries.length}</strong>
+                    {sede && boundaries.length > visibleBoundaries.length
+                      ? ` / ${boundaries.length}`
+                      : ''}
                   </span>
                 </>
               )}
               {importedLayer && (
-                <span className="counter counter-imported">
-                  Importada (local): <strong>{importedLayer.features.length}</strong>
+                <span
+                  className="counter counter-imported"
+                  title="Capa temporal en navegador; independiente de los filtros de sede/deporte"
+                >
+                  Importada (independiente):{' '}
+                  <strong>{importedLayer.features.length}</strong>
                 </span>
               )}
             </div>
@@ -523,7 +683,7 @@ export default function App() {
 
           <div className="toolbar-row">
             {sedesWithBbox.length > 0 && (
-              <div className="sede-bar" aria-label="Centrar en sedes universitarias">
+              <div className="sede-bar" aria-label="Filtrar y centrar por sede universitaria">
                 <span className="sede-bar-label">
                   <Compass size={14} /> Sedes:
                 </span>
@@ -531,38 +691,78 @@ export default function App() {
                   <button
                     key={s.codigo}
                     type="button"
-                    onClick={() => handleCenterSede(s.bbox)}
+                    aria-pressed={sede === s.codigo}
+                    className={sede === s.codigo ? 'btn-active-sede' : undefined}
+                    onClick={() => handleSelectSede(s.codigo)}
                     title={s.nombre}
                   >
                     {s.codigo}
                   </button>
                 ))}
-                <button type="button" onClick={handleCenterAllSedes}>
+                <button
+                  type="button"
+                  aria-pressed={sede === ''}
+                  className={sede === '' ? 'btn-active-sede' : undefined}
+                  onClick={handleShowAllSedes}
+                >
                   Ver todas
                 </button>
               </div>
             )}
 
-            {isLocalMode && (
-              <div className="layer-toggles" aria-label="Capas de trabajo local">
-                <button
-                  type="button"
-                  className={showPendingLayer ? 'btn-active-pending' : undefined}
-                  onClick={handleTogglePendingLayer}
+            <div className="layer-toggles" aria-label="Capas y exportación cartográfica">
+              {isLocalMode && (
+                <>
+                  <button
+                    type="button"
+                    aria-pressed={showPendingLayer}
+                    className={showPendingLayer ? 'btn-active-pending' : undefined}
+                    onClick={handleTogglePendingLayer}
+                  >
+                    {showPendingLayer ? <Eye size={14} /> : <EyeOff size={14} />}
+                    Pendientes ({pendingFilteredCount})
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={showBoundariesLayer}
+                    className={showBoundariesLayer ? 'btn-active-boundary' : undefined}
+                    onClick={() => setShowBoundariesLayer((v) => !v)}
+                  >
+                    {showBoundariesLayer ? <Eye size={14} /> : <EyeOff size={14} />}
+                    Límites OSM ({visibleBoundaries.length})
+                  </button>
+                </>
+              )}
+              {arcgisPkg?.available && arcgisPkg.download_url && (
+                <a
+                  href={
+                    arcgisPkg.status === 'definitivo'
+                      ? arcgisPkg.download_url
+                      : `${arcgisPkg.download_url}?variant=${sourceView === 'osm' ? 'osm' : 'conciliado'}`
+                  }
+                  download
+                  className={
+                    arcgisPkg.status === 'definitivo'
+                      ? 'btn-download-arcgis btn-download-definitive'
+                      : 'btn-download-arcgis'
+                  }
+                  title={
+                    arcgisPkg.warning ||
+                    'Paquete definitivo ArcGIS (.shp/.shx/.dbf/.prj/.cpg + CSV + GeoJSON, EPSG:4326)'
+                  }
                 >
-                  {showPendingLayer ? <Eye size={14} /> : <EyeOff size={14} />}
-                  Candidatos pendientes ({pendingFilteredCount})
-                </button>
-                <button
-                  type="button"
-                  className={showBoundariesLayer ? 'btn-active-boundary' : undefined}
-                  onClick={() => setShowBoundariesLayer((v) => !v)}
-                >
-                  {showBoundariesLayer ? <Eye size={14} /> : <EyeOff size={14} />}
-                  Límites OSM ({boundaries.length})
-                </button>
-              </div>
-            )}
+                  <Download size={14} />
+                  Descargar paquete ArcGIS (.zip)
+                  <span className="pkg-status-tag">
+                    {arcgisPkg.status === 'definitivo'
+                      ? 'Definitivo'
+                      : sourceView === 'osm'
+                        ? 'Preliminar · OSM'
+                        : 'Preliminar'}
+                  </span>
+                </a>
+              )}
+            </div>
           </div>
 
           <div role="status" className="status">
@@ -578,8 +778,8 @@ export default function App() {
             <div role="note" className="layer-hidden-banner">
               <span>
                 {hasActiveFilters
-                  ? `Hay ${pendingFilteredCount} candidatos que coinciden con tu búsqueda, pero la capa de candidatos está oculta.`
-                  : `Capa de trabajo de candidatos (${pendingFilteredCount}) deshabilitada por defecto.`}
+                  ? `Hay ${pendingFilteredCount} registros pendientes que coinciden con tu filtro, pero la capa de pendientes está oculta.`
+                  : `Capa de trabajo pendiente (${pendingFilteredCount}) deshabilitada por defecto para no mezclarla con datos confirmados.`}
               </span>
               <button
                 type="button"
@@ -595,7 +795,7 @@ export default function App() {
 
           <MapView
             layers={groupedLayers}
-            boundaries={boundaries}
+            boundaries={visibleBoundaries}
             importedFeatures={importedLayer?.features || []}
             isLocalMode={isLocalMode}
             showPendingLayer={showPendingLayer}
@@ -622,7 +822,8 @@ export default function App() {
           )}
           <SportsTable
             features={features}
-            totalCount={all.length}
+            totalCount={sourceScopedAll.length}
+            emptyMessage={hasActiveFilters ? emptyCombinationDetail : undefined}
             selected={activeSelected}
             onSelect={handleSelectFeature}
           />

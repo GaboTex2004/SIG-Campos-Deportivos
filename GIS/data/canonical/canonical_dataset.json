@@ -1,0 +1,36 @@
+{
+  "schema_version": 2,
+  "generated_at": "2026-12-05T04:45:27Z",
+  "status": "preliminar",
+  "crs": "EPSG:4326",
+  "area_method": "WGS84 Geod (pyproj.Geod, equivalente a PostGIS ST_Area(geom::geography))",
+  "metric_reference_epsg": "EPSG:32720",
+  "source_sha256": {
+    "osm_raw": "c1524f394f9afe4201c2c13a3832183c9f323d57499bc30b7d893e4b1a126fe6",
+    "vallecito_raw": "892930c39916ccd48a77109c922509608531ff30d5197a63e1fa7886796fe55a",
+    "boundaries_raw": "f2ebf9652740a3056a43c09f4638ff8158bfc710b54d58ad09a2f871f015dcb7",
+    "review_manifest": "304116138aa494ed2e738c70c11780324f7970e698c025fe02eb0ef3b816afb0"
+  },
+  "counts": {
+    "unique_reconciled": 30,
+    "origin_records": 41,
+    "osm_origin_candidates": 26,
+    "manual_digitized": 15,
+    "osm_only_unique_polygons": 25,
+    "by_layer": {
+      "area": 28,
+      "edificio": 2,
+      "punto_interes": 0,
+      "via": 0,
+      "limites_universitarios": 3
+    },
+    "by_sede": {
+      "CU": 21,
+      "CAMPUS": 4,
+      "VALLECITO": 5
+    },
+    "confirmed": 0,
+    "pending": 30,
+    "discarded": 0
+  }
+}

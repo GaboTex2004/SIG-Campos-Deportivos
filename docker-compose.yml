@@ -19,10 +19,12 @@ services:
       - "${BIND_HOST:-127.0.0.1}:${BACKEND_PORT:-8000}:8000"
     volumes:
       - ./GIS/data:/gis-data:ro
+      - ./GIS/cartography:/gis-cartography:ro
     environment:
       DATABASE_URL: ${DATABASE_URL:-}
       DATA_SOURCE: ${DATA_SOURCE:-postgis}
       GIS_DATA_DIR: /gis-data
+      GIS_CARTOGRAPHY_DIR: /gis-cartography
       APP_ENV: ${APP_ENV:-development}
       LOG_LEVEL: ${LOG_LEVEL:-info}
     restart: unless-stopped
@@ -37,6 +39,8 @@ services:
     volumes:
       - ./GIS/data:/app/data
       - ./GIS/cartography:/app/cartography
+      - ./Frontend/public/data:/app/frontend_public_data
+      - ./Docs:/app/docs
     environment:
       DATABASE_URL: ${DATABASE_URL:-}
 # Compose creates a dedicated project network. No local database.

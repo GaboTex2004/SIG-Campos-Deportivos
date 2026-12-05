@@ -1,0 +1,18 @@
+PAQUETE ARCGIS PRELIMINAR (DE TRABAJO) — SIG DEPORTIVO UAGRM (GRUPO 18)
+=======================================================================
+ESTADO: PRELIMINAR / NO CONFIRMADO (0 instalaciones confirmadas con evidencia).
+Este paquete comparte exactamente la misma fuente canonica que la aplicacion web.
+NO sustituye la entrega oficial confirmada de GIS/cartography/exports/.
+
+Capas incluidas (EPSG:4326, UTF-8, .shp/.shx/.dbf/.prj/.cpg + .csv + .geojson):
+- areas_preliminar.shp             (28 MultiPolygon: 13 dig. manual + 15 OSM adicionales)
+- edificios_preliminar.shp         (2 MultiPolygon: CU-GIM01 y CU-POLI01)
+- limites_universitarios_ref.shp   (3 MultiPolygon: OFICIAL=N, ESTADO=REF_OSM)
+- puntos_interes                   (0 registros: sin accesos verificados; no se inventan)
+- vias                             (0 registros: sin senderos verificados; no se inventan)
+
+Variante 100% OpenStreetMap (ODbL, sin trazados de Google Earth Pro):
+- areas_osm_only_preliminar.shp    (25 MultiPolygon)
+
+Superficies calculadas con WGS84 Geod (equivalente a PostGIS ST_Area(geom::geography)).
+En ArcMap 10.8 / ArcGIS Pro proyectar el Data Frame a EPSG:32720 (UTM 20S) para layout metrico.

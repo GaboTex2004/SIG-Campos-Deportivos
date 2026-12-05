@@ -3,9 +3,11 @@
 import argparse
 import csv
 import json
+import zipfile
 from pathlib import Path
 
 from common import (
+    BOUNDARIES_RAW,
     CODE_RE,
     PROCESSED_DIR,
     RAW,
@@ -192,7 +194,101 @@ def _validate_confirmed_features(features: list):
             raise ValueError(f"Geometría/feature inválido en exportación: {'; '.join(errs)}")
 
 
-def export(data, target, fmt="all", layer="all"):
+def _export_boundaries_layer(
+    boundaries_path: Path,
+    target: Path,
+    selected_formats: list[str],
+    official: bool = False,
+) -> tuple[list[str], int]:
+    from pyproj import Geod
+    from shapely.geometry import shape
+
+    data = read(boundaries_path)
+    feats = data.get("features", [])
+    if not feats:
+        return [], 0
+
+    fields = ["CODIGO", "NOMBRE", "SEDE", "OFICIAL", "ESTADO", "AREA_M2", "FUENTE", "OSM_ID", "GRUPO"]
+    assert all(len(c) <= 10 for c in fields)
+
+    geod = Geod(ellps="WGS84")
+    rows = []
+    geoms = []
+    name_to_sede = {
+        "Campus Universitario Universidad Autónoma Gabriel René Moreno": "CAMPUS",
+        "Ciudadela Universitaria UAGRM": "CU",
+        "UAGRM El Vallecito": "VALLECITO",
+    }
+    for idx, feat in enumerate(feats):
+        p = feat.get("properties", {})
+        osm_id = str(feat.get("id") or p.get("@id") or "")
+        nombre = str(p.get("name") or p.get("nombre") or osm_id or f"Sede {idx + 1}")
+        sede = p.get("codigo") or p.get("sede") or name_to_sede.get(nombre) or f"SEDE-{idx + 1}"
+        geom = feat["geometry"]
+        if geom.get("type") == "Polygon":
+            geom = {"type": "MultiPolygon", "coordinates": [geom["coordinates"]]}
+        area_m2, _ = geod.geometry_area_perimeter(shape(geom))
+        rows.append(
+            {
+                "CODIGO": sede,
+                "NOMBRE": nombre,
+                "SEDE": sede,
+                "OFICIAL": "S" if official else "N",
+                "ESTADO": "OFICIAL" if official else "REF_OSM",
+                "AREA_M2": round(abs(float(area_m2)), 2),
+                "FUENTE": "OFICIAL_UAGRM" if official else "OSM_ODBL",
+                "OSM_ID": osm_id,
+                "GRUPO": 18,
+            }
+        )
+        geoms.append(geom)
+
+    stem = "limites_universitarios" if official else "limites_universitarios_ref"
+    files = []
+    if "geojson" in selected_formats:
+        out_gj = target / f"{stem}.geojson"
+        write(
+            out_gj,
+            {
+                "type": "FeatureCollection",
+                "name": stem,
+                "crs": "EPSG:4326",
+                "features": [
+                    {"type": "Feature", "id": r["CODIGO"], "properties": r, "geometry": g}
+                    for r, g in zip(rows, geoms)
+                ],
+            },
+        )
+        files.append(out_gj.name)
+    if "csv" in selected_formats:
+        out_csv = target / f"{stem}.csv"
+        with out_csv.open("w", encoding="utf-8-sig", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=fields)
+            w.writeheader()
+            w.writerows(rows)
+        files.append(out_csv.name)
+    if "shapefile" in selected_formats:
+        import geopandas as gpd
+
+        out_shp = target / f"{stem}.shp"
+        gdf = gpd.GeoDataFrame(rows, geometry=[shape(g) for g in geoms], crs="EPSG:4326")
+        gdf.to_file(out_shp, engine="pyogrio", encoding="UTF-8")
+        for ext in (".shp", ".shx", ".dbf", ".prj", ".cpg"):
+            if (target / f"{stem}{ext}").exists():
+                files.append(f"{stem}{ext}")
+    return files, len(rows)
+
+
+def export(
+    data,
+    target,
+    fmt="all",
+    layer="all",
+    *,
+    boundaries_path: Path | None = None,
+    boundaries_official: bool = False,
+    with_zip: bool = False,
+):
     features = data.get("features", [])
     if not features:
         raise ValueError(
@@ -266,20 +362,29 @@ def export(data, target, fmt="all", layer="all"):
                 crs="EPSG:4326",
             )
             gdf.to_file(out_shp, engine="pyogrio", encoding="UTF-8")
-            exported_files.append(str(out_shp.name))
+            for ext in (".shp", ".shx", ".dbf", ".prj", ".cpg"):
+                if (target / f"{base}{ext}").exists():
+                    exported_files.append(f"{base}{ext}")
 
     if not any(exported_counts.values()):
         raise ValueError(
             f"No hay elementos confirmados para la capa solicitada ({layer})."
         )
 
+    if boundaries_path is not None and Path(boundaries_path).exists():
+        bnd_files, bnd_count = _export_boundaries_layer(
+            Path(boundaries_path), target, selected_formats, official=boundaries_official
+        )
+        exported_files.extend(bnd_files)
+        exported_counts["limites_universitarios"] = bnd_count
+
     provenance = {
-        "status": "exported",
+        "status": "definitivo",
         "crs": "EPSG:4326",
         "source_sha256": digest(RAW) if RAW.exists() else None,
         "copyright": data.get("copyright", "OpenStreetMap contributors, ODbL"),
         "counts_by_layer": exported_counts,
-        "files": exported_files,
+        "files": sorted(set(exported_files)),
         "records": [
             {
                 "record_id": f["properties"].get("@id"),
@@ -292,12 +397,23 @@ def export(data, target, fmt="all", layer="all"):
         ],
     }
     write(target / "export_provenance.json", provenance)
+
+    if with_zip:
+        zip_path = target / "paquete_arcgis_definitivo_uagrm_g18.zip"
+        with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+            for fname in sorted(set(exported_files + ["export_provenance.json"])):
+                fpath = target / fname
+                if fpath.exists():
+                    zf.write(fpath, arcname=fname)
+        provenance["zip"] = zip_path.name
+        write(target / "export_provenance.json", provenance)
+
     return provenance
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(
-        description="Exportación académica separada por capa (GeoJSON, CSV, Shapefile EPSG:4326)."
+        description="Exportación académica definitiva separada por capa (GeoJSON, CSV, Shapefile EPSG:4326 y ZIP)."
     )
     p.add_argument(
         "--input",
@@ -319,12 +435,36 @@ if __name__ == "__main__":
         type=Path,
         default=ROOT / "cartography/exports",
     )
+    p.add_argument(
+        "--boundaries",
+        type=Path,
+        default=BOUNDARIES_RAW,
+        help="Opcional: exportar también capa de límites universitarios.",
+    )
+    p.add_argument(
+        "--boundaries-official",
+        action="store_true",
+        help="Marcar límites como oficiales (por defecto son referenciales OSM).",
+    )
+    p.add_argument(
+        "--with-zip",
+        action="store_true",
+        help="Empaquetar todas las capas exportadas en paquete_arcgis_definitivo_uagrm_g18.zip.",
+    )
     a = p.parse_args()
     input_path = a.input
     if not input_path.exists() and input_path == PROCESSED_DIR / "transformed_confirmed.geojson":
         input_path = PROCESSED_DIR / "confirmed.geojson"
     try:
-        result = export(read(input_path), a.output, a.format, a.layer)
+        result = export(
+            read(input_path),
+            a.output,
+            a.format,
+            a.layer,
+            boundaries_path=a.boundaries if a.boundaries and a.boundaries.exists() else None,
+            boundaries_official=a.boundaries_official,
+            with_zip=a.with_zip,
+        )
         print(json.dumps(result, ensure_ascii=False))
     except ValueError as exc:
         print(

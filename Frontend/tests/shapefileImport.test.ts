@@ -8,6 +8,10 @@ import {
   removeImportedFeature,
   updateImportedFeatureAttr,
 } from '../src/shared/utils/shapefileImport';
+import {
+  exportImportedToShapefileZip,
+  normalizeDbfFieldNames,
+} from '../src/shared/utils/shapefileExport';
 import { featureKey } from '../src/shared/utils/filter';
 import { styleForFeature } from '../src/features/map/mapConfig';
 import type { ShpGeoJson } from 'shpjs';
@@ -200,5 +204,115 @@ describe('Client-side Shapefile import helpers', () => {
     const exportedGj = JSON.parse(exportImportedToGeoJson(layer));
     expect(exportedGj.features).toHaveLength(1);
     expect(exportedGj.features[0].properties.NOMBRE).toBe('Cancha Editada');
+  });
+
+  test('exports valid Shapefile (.zip) preserving geometry separation, DBF <=10 chars, CRS and UTF-8 accents', async () => {
+    const fieldMap = normalizeDbfFieldNames([
+      'CODIGO',
+      'NOMBRE_COMPLETO_LARGO',
+      'NOMBRE_COMPLETO_OTRO',
+      'AREA_M2',
+      'DESCRIPCIÓN',
+    ]);
+    for (const dbfCol of fieldMap.values()) {
+      expect(dbfCol.length).toBeLessThanOrEqual(10);
+      expect(/^[A-Z0-9_]+$/.test(dbfCol)).toBe(true);
+    }
+    expect(new Set(fieldMap.values()).size).toBe(5);
+
+    const mixedInput: ShpGeoJson = {
+      type: 'FeatureCollection',
+      fileName: 'capas_mixtas',
+      features: [
+        {
+          type: 'Feature',
+          geometry: {
+            type: 'Polygon',
+            coordinates: [
+              [
+                [-63.196, -17.776],
+                [-63.194, -17.776],
+                [-63.194, -17.774],
+                [-63.196, -17.774],
+                [-63.196, -17.776],
+              ],
+              [
+                [-63.1955, -17.7755],
+                [-63.1955, -17.7745],
+                [-63.1945, -17.7745],
+                [-63.1945, -17.7755],
+                [-63.1955, -17.7755],
+              ],
+            ],
+          },
+          properties: {
+            CODIGO: 'CU-CANCHA01',
+            NOMBRE_INSTALACION: 'Cancha de Fútbol Ñuflo',
+            AREA_M2: 4394.8,
+          },
+        },
+        {
+          type: 'Feature',
+          geometry: {
+            type: 'Point',
+            coordinates: [-63.195, -17.775],
+          },
+          properties: {
+            CODIGO: 'CU-ENT01',
+            NOMBRE_INSTALACION: 'Entrada Principal',
+            AREA_M2: '',
+          },
+        },
+        {
+          type: 'Feature',
+          geometry: {
+            type: 'LineString',
+            coordinates: [
+              [-63.196, -17.775],
+              [-63.195, -17.775],
+            ],
+          },
+          properties: {
+            CODIGO: 'CU-V001',
+            NOMBRE_INSTALACION: 'Sendero Peatonal',
+            AREA_M2: '',
+          },
+        },
+      ],
+    };
+
+    const normalized = normalizeImportedCollections(mixedInput, 'capas_mixtas');
+    const { bytes, exportedLayers, skippedUnsupported } =
+      exportImportedToShapefileZip(normalized);
+
+    // Mixed geometries MUST be separated into distinct shapefiles inside the ZIP
+    expect(skippedUnsupported).toBe(0);
+    expect(exportedLayers).toEqual([
+      'capas_mixtas_polygons',
+      'capas_mixtas_lines',
+      'capas_mixtas_points',
+    ]);
+    expect(bytes.length).toBeGreaterThan(200);
+
+    // Round-trip validation: re-import the exported ZIP using shpjs!
+    const zipFile = new File([new Uint8Array(bytes)], 'capas_mixtas_shp.zip', {
+      type: 'application/zip',
+    });
+    const reimported = await parseShapefileFiles([zipFile]);
+    expect(reimported.features).toHaveLength(3);
+    const geomTypes = reimported.features.map((f) => f.geometry.type).sort();
+    expect(geomTypes).toEqual(['LineString', 'Point', 'Polygon']);
+
+    const polyFeat = reimported.features.find(
+      (f) => f.geometry.type === 'Polygon'
+    );
+    expect(polyFeat?.properties.imported_attributes?.CODIGO).toBe('CU-CANCHA01');
+    expect(polyFeat?.properties.imported_attributes?.NOMBRE_INS).toBe(
+      'Cancha de Fútbol Ñuflo'
+    );
+    expect(Number(polyFeat?.properties.imported_attributes?.AREA_M2)).toBeCloseTo(
+      4394.8,
+      1
+    );
   });
 });

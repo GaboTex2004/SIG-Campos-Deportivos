@@ -6,6 +6,7 @@ from pathlib import Path
 from common import (
     DEFAULT_METRIC_EPSG,
     EXPECTED_GEOM_TYPES,
+    OSM_ID_RE,
     PROCESSED_DIR,
     REJECTED_DIR,
     ROOT,
@@ -122,6 +123,13 @@ def transform(feature):
         raw_sport = tags.get("sport")
         sports = [s.strip().lower() for s in str(raw_sport).split(";") if s.strip()] if raw_sport else []
 
+    raw_osm_origin = review.get("osm_origin") or tags.get("@id")
+    valid_osm_origin = (
+        str(raw_osm_origin)
+        if isinstance(raw_osm_origin, str) and OSM_ID_RE.fullmatch(raw_osm_origin)
+        else None
+    )
+
     tags["_normalized"] = {
         "entity_type": entity_type,
         "nombre": review.get("nombre") or tags.get("name"),
@@ -143,7 +151,7 @@ def transform(feature):
         "longitud_m": longitud_m,
         "sports": sports,
         "crs": "EPSG:4326",
-        "osm_origin": review.get("osm_origin") or tags.get("@id"),
+        "osm_origin": valid_osm_origin,
         "source_type": review.get("source_type", "osm"),
         "transformations": changes,
     }

@@ -1,31 +1,31 @@
-﻿CODIGO,NOMBRE,TIPO,DEPORTE,SUPERFICIE,SEDE,UBICACION,AREA_M2
-CAMPUS-CANCHA01,Cancha de Fútbol Campus Central,Cancha de Fútbol,Fútbol,Césped natural,Campus Universitario,Campus Central,4394.8
-CU-ESTADIO01,Estadio Universitario UAGRM,Estadio,Fútbol,Césped natural,Ciudadela Universitaria,Complejo Estadio Universitario,8922.33
-CU-CANCHA01,Cancha de Futsal Parqueo 2,Cancha Polifuncional,"Futsal, Básquetbol",,Ciudadela Universitaria,Sobre Parqueo 2,428.92
-CU-CANCHA02,Cancha de Futsal Parqueo 1,Cancha Polifuncional,"Futsal, Básquetbol",,Ciudadela Universitaria,Sobre Parqueo 1,402.46
-CU-CANCHA03,Cancha Polifuncional Norte,Cancha Polifuncional,"Futsal, Básquetbol",,Ciudadela Universitaria,Módulos Ciudadela Universitaria,587.4
-CU-CANCHA04,Cancha Polifuncional Este,Cancha Polifuncional,"Futsal, Básquetbol",,Ciudadela Universitaria,Módulos Ciudadela Universitaria,400.11
-CU-CANCHA05,Cancha Sintética Contaduría Pública,Cancha de Fútbol,Fútbol,Césped sintético,Ciudadela Universitaria,Facultad de Contaduría Pública,2139.83
-CU-CANCHA06,Cancha Sintética Facultad de Tecnología,Cancha de Fútbol,"Fútbol, Básquetbol",Césped sintético,Ciudadela Universitaria,Facultad de Tecnología,1036.84
-CU-CANCHA07,Cancha Sintética Veterinaria,Cancha de Fútbol,Fútbol,Césped sintético,Ciudadela Universitaria,Facultad de Veterinaria,1368.6
-CU-GIM01,Gimnasio Universitario UAGRM,Gimnasio,Acondicionamiento Físico,,Ciudadela Universitaria,Ciudadela Universitaria,693.39
-CU-FITNESS01,Parque de Calistenia Norte,Área de Calistenia,Calistenia,,Ciudadela Universitaria,Ciudadela Universitaria,117.26
-CU-FITNESS02,Parque de Calistenia Sur,Área de Calistenia,Calistenia,,Ciudadela Universitaria,Ciudadela Universitaria,415.66
-CAMPUS-POLI01,Polideportivo Facultad de Derecho,Polideportivo,"Fútbol, Básquetbol, Voleibol",,Campus Universitario,Facultad de Derecho,1630.0
-CU-POLI01,Coliseo Polideportivo UAGRM,Coliseo / Polideportivo,Multideportivo,,Ciudadela Universitaria,Ciudadela Universitaria,3942.78
-CAMPUS-CANCHA02,Cancha de Futsal Marcelo Quiroga,Cancha de Futsal,Futsal,,Campus Universitario,Módulo Marcelo Quiroga,1519.75
-CU-EXT-CANCHA01,Cancha Sintética Aledaña 1 (CU),Cancha de Fútbol,Fútbol,Césped sintético,Ciudadela Universitaria,Zona aledaña,519.73
-CU-EXT-CANCHA02,Cancha Sintética Aledaña 2 (CU),Cancha de Fútbol,Fútbol,Césped sintético,Ciudadela Universitaria,Zona aledaña,478.17
-CU-EXT-CANCHA03,Cancha Sintética Aledaña 3 (CU),Cancha de Fútbol,Fútbol,Césped sintético,Ciudadela Universitaria,Zona aledaña,675.32
-CAMPUS-EXT-CANCHA01,Cancha de Fútbol Aledaña 1 (CAMPUS),Cancha de Fútbol,Fútbol,,Campus Universitario,Zona aledaña,353.39
-CU-PISC01,Piscina Aledaña 1 (CU),Piscina,Natación,,Ciudadela Universitaria,Zona aledaña,14.86
-CU-PISC02,Piscina Aledaña 2 (CU),Piscina,Natación,,Ciudadela Universitaria,Zona aledaña,30.35
-CU-PISC03,Piscina Aledaña 3 (CU),Piscina,Natación,,Ciudadela Universitaria,Zona aledaña,56.34
-CU-PISC04,Piscina Aledaña 4 (CU),Piscina,Natación,,Ciudadela Universitaria,Zona aledaña,10.51
-CU-PISC05,Piscina Aledaña 5 (CU),Piscina,Natación,,Ciudadela Universitaria,Zona aledaña,31.33
-CU-PISC06,Piscina Aledaña 6 (CU),Piscina,Natación,,Ciudadela Universitaria,Zona aledaña,35.3
-VAL-CANCHA01,Cancha de Fútbol — El Vallecito,Cancha de Fútbol,Fútbol,,El Vallecito,Dentro del predio,6816.61
-VAL-POLI01,Polideportivo — El Vallecito,Polideportivo,Multideportivo,,El Vallecito,Dentro del predio,1661.66
-VAL-EXT-CANCHA01,Cancha de Fútbol Aledaña 1 (VAL),Cancha de Fútbol,Fútbol,,El Vallecito,Zona aledaña,7265.57
-VAL-EXT-CANCHA02,Cancha Polifuncional Aledaña 2 (VAL),Cancha Polifuncional,Multideportivo,,El Vallecito,Zona aledaña,557.3
-VAL-EXT-CANCHA03,Cancha Polifuncional Aledaña 3 (VAL),Cancha Polifuncional,Multideportivo,,El Vallecito,Zona aledaña,539.08
+﻿CODIGO,NOMBRE,CAPA,TIPO,DEPORTE,MATERIAL,SEDE,SEDE_NOM,AREA_M2,FUENTE,OSM_ID,ESTADO,REL_ESP
+CAMPUS-CANCHA01,Cancha de Fútbol Campus,area,CANCHA_FUTBOL,Fútbol,Césped natural,CAMPUS,Campus Universitario,4394.8,DIG_MANUAL,way/310183794,pendiente,digitalizado
+CU-ESTADIO01,Cancha de Fútbol Estadio Universitario,area,ESTADIO,Fútbol,,CU,Ciudadela Universitaria UAGRM,8922.33,DIG_MANUAL,node/4062511758;way/250692718,pendiente,digitalizado
+CU-CANCHA01,Cancha de Futsal Arriba del Parqueo 2,area,CANCHA_MULTIPLE,Fútbol de salón,,CU,Ciudadela Universitaria UAGRM,428.92,DIG_MANUAL,way/1210825969,pendiente,digitalizado
+CU-CANCHA02,Cancha de Fútbol Sala Arriba del Parqueo 1,area,CANCHA_MULTIPLE,Fútbol de salón,,CU,Ciudadela Universitaria UAGRM,402.46,DIG_MANUAL,way/1210825968,pendiente,digitalizado
+CU-CANCHA03,Cancha Polifuncional de Futsal y Básquetbol,area,CANCHA_MULTIPLE,"Fútbol de salón, Básquet",,CU,Ciudadela Universitaria UAGRM,587.4,DIG_MANUAL,way/1210825959,pendiente,digitalizado
+CU-CANCHA04,Cancha Polifuncional de Futsal y Básquetbol (2),area,CANCHA_MULTIPLE,"Fútbol de salón, Básquet",,CU,Ciudadela Universitaria UAGRM,400.11,DIG_MANUAL,way/1210826005,pendiente,digitalizado
+CU-CANCHA05,Cancha Sintética Facultad de Contaduría Pública,area,CANCHA_FUTBOL,Fútbol,Césped sintético,CU,Ciudadela Universitaria UAGRM,2139.83,DIG_MANUAL,way/315893186,pendiente,digitalizado
+CU-CANCHA06,Cancha Sintética Facultad de Tecnología,area,CANCHA_FUTBOL,Fútbol,Césped sintético,CU,Ciudadela Universitaria UAGRM,1036.84,DIG_MANUAL,way/250729700,pendiente,digitalizado
+CU-CANCHA07,Cancha Sintética Facultad de Veterinaria,area,CANCHA_FUTBOL,Fútbol,Césped sintético,CU,Ciudadela Universitaria UAGRM,1368.6,DIG_MANUAL,way/576077688,pendiente,digitalizado
+CU-GIM01,Gimnasio Universitario,edificio,EDIFICIO_DEPORTIVO,Ejercicio,,CU,Ciudadela Universitaria UAGRM,693.39,DIG_MANUAL,,pendiente,digitalizado
+CU-FITNESS01,Parque de Calistenia,area,ESTACION_FITNESS,Ejercicio,,CU,Ciudadela Universitaria UAGRM,117.26,DIG_MANUAL,,pendiente,digitalizado
+CU-FITNESS02,Parque de Calistenia 2,area,ESTACION_FITNESS,Ejercicio,,CU,Ciudadela Universitaria UAGRM,415.66,DIG_MANUAL,,pendiente,digitalizado
+CAMPUS-POLI01,Polideportivo Facultad de Derecho,area,CENTRO_DEPORTIVO,Multideportivo,,CAMPUS,Campus Universitario,1630.0,DIG_MANUAL,way/310141580,pendiente,digitalizado
+CU-POLI01,Polideportivo UAGRM,edificio,EDIFICIO_DEPORTIVO,Multideportivo,,CU,Ciudadela Universitaria UAGRM,3942.78,DIG_MANUAL,,pendiente,digitalizado
+CAMPUS-CANCHA02,Polideportivo — Cancha de Fútbol Sala — Marcelo Quiroga,area,CANCHA_MULTIPLE,Fútbol de salón,,CAMPUS,Campus Universitario,1519.75,DIG_MANUAL,,pendiente,digitalizado
+CU-EXT-CANCHA01,Cancha de fútbol aledaña 1 (CU) — candidato OSM,area,CANCHA_FUTBOL,Fútbol,Césped sintético,CU,Ciudadela Universitaria UAGRM,520.15,OSM_ODBL,way/403957510,pendiente,cercano
+CU-EXT-CANCHA02,Cancha de fútbol aledaña 2 (CU) — candidato OSM,area,CANCHA_FUTBOL,Fútbol,Césped sintético,CU,Ciudadela Universitaria UAGRM,478.55,OSM_ODBL,way/403957511,pendiente,cercano
+CU-EXT-CANCHA03,Cancha de fútbol aledaña 3 (CU) — candidato OSM,area,CANCHA_FUTBOL,Fútbol,Césped sintético,CU,Ciudadela Universitaria UAGRM,675.85,OSM_ODBL,way/403957514,pendiente,cercano
+CAMPUS-EXT-CANCHA01,Cancha de fútbol aledaña 1 (CAMPUS) — candidato OSM,area,CANCHA_FUTBOL,Fútbol,,CAMPUS,Campus Universitario,353.67,OSM_ODBL,way/410580331,pendiente,cercano
+CU-PISC01,Piscina aledaña 1 (CU) — candidato OSM,area,PISCINA,Natación,,CU,Ciudadela Universitaria UAGRM,14.87,OSM_ODBL,way/1361963593,pendiente,cercano
+CU-PISC02,Piscina aledaña 2 (CU) — candidato OSM,area,PISCINA,Natación,,CU,Ciudadela Universitaria UAGRM,30.37,OSM_ODBL,way/1362027509,pendiente,cercano
+CU-PISC03,Piscina aledaña 3 (CU) — candidato OSM,area,PISCINA,Natación,,CU,Ciudadela Universitaria UAGRM,56.38,OSM_ODBL,way/1362027510,pendiente,cercano
+CU-PISC04,Piscina aledaña 4 (CU) — candidato OSM,area,PISCINA,Natación,,CU,Ciudadela Universitaria UAGRM,10.52,OSM_ODBL,way/1362027511,pendiente,cercano
+CU-PISC05,Piscina aledaña 5 (CU) — candidato OSM,area,PISCINA,Natación,,CU,Ciudadela Universitaria UAGRM,31.35,OSM_ODBL,way/1362027512,pendiente,cercano
+CU-PISC06,Piscina aledaña 6 (CU) — candidato OSM,area,PISCINA,Natación,,CU,Ciudadela Universitaria UAGRM,35.33,OSM_ODBL,way/1363832285,pendiente,cercano
+VAL-CANCHA01,Cancha de fútbol — UAGRM El Vallecito (candidato OSM),area,CANCHA_FUTBOL,Fútbol,,VALLECITO,UAGRM El Vallecito,6822.02,OSM_ODBL,way/490056682,pendiente,contenido
+VAL-POLI01,Centro deportivo — UAGRM El Vallecito (candidato OSM),area,CENTRO_DEPORTIVO,Multideportivo,,VALLECITO,UAGRM El Vallecito,1662.98,OSM_ODBL,way/1098340800,pendiente,contenido
+VAL-EXT-CANCHA01,Cancha de fútbol aledaña 1 (VAL) — candidato OSM,area,CANCHA_FUTBOL,Fútbol,,VALLECITO,UAGRM El Vallecito,7271.34,OSM_ODBL,way/1371898120,pendiente,cercano
+VAL-EXT-CANCHA02,Cancha polifuncional aledaña 2 (VAL) — candidato OSM,area,CANCHA_MULTIPLE,Multideportivo,,VALLECITO,UAGRM El Vallecito,557.75,OSM_ODBL,way/1371898121,pendiente,cercano
+VAL-EXT-CANCHA03,Cancha polifuncional aledaña 3 (VAL) — candidato OSM,area,CANCHA_MULTIPLE,Multideportivo,,VALLECITO,UAGRM El Vallecito,539.51,OSM_ODBL,way/1371898122,pendiente,cercano

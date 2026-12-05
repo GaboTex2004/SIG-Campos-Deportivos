@@ -17,6 +17,7 @@ from pathlib import Path
 
 from common import (
     CODE_RE,
+    OSM_ID_RE,
     PROCESSED_DIR,
     ROOT,
     VALID_ENTITY_TYPES,
@@ -168,15 +169,30 @@ def _row_context(feature):
     p = feature.get("properties", {})
     n = p.get("_normalized", {})
     rev = p.get("_review", {})
+    raw_osm = n.get("osm_origin") or rev.get("osm_origin")
+    valid_osm = (
+        str(raw_osm)
+        if isinstance(raw_osm, str) and OSM_ID_RE.fullmatch(raw_osm)
+        else None
+    )
+    alias_raw = n.get("alias") if n.get("alias") is not None else rev.get("alias")
+    alias_list = (
+        [str(a).strip() for a in alias_raw if str(a).strip()]
+        if isinstance(alias_raw, list)
+        else []
+    )
     return {
         "codigo": n.get("codigo") or rev.get("codigo"),
         "nombre": n.get("nombre") or rev.get("nombre") or p.get("name"),
+        "alias": alias_list,
         "sede": n.get("sede") or rev.get("sede"),
         "tipo": n.get("tipo_propuesto") or rev.get("tipo"),
         "material": n.get("material") or rev.get("material"),
+        "capacidad": n.get("capacidad") if n.get("capacidad") is not None else rev.get("capacidad"),
         "acceso": _norm_access(n.get("acceso") or rev.get("acceso")),
         "uso": n.get("uso") or rev.get("uso") or "deportivo",
         "pisos": n.get("pisos") if n.get("pisos") is not None else rev.get("pisos"),
+        "piso": n.get("piso") if n.get("piso") is not None else rev.get("piso"),
         "ascensor": n.get("ascensor") if n.get("ascensor") is not None else rev.get("ascensor"),
         "accesible": n.get("accesible") if n.get("accesible") is not None else rev.get("accesible"),
         "techado": n.get("techado") if n.get("techado") is not None else rev.get("techado"),
@@ -186,11 +202,11 @@ def _row_context(feature):
         "sports": _sport_codes(n.get("sports")),
         "evidencia": rev.get("evidence"),
         "verificado_en": rev.get("verified_at"),
-        "osm_id": n.get("osm_origin") or rev.get("osm_origin"),
+        "osm_id": valid_osm,
         "fuente": (
-            "Digitalización Grupo 18"
+            "Digitalización manual Grupo 18"
             if rev.get("source_type") == "manual_survey"
-            else "OpenStreetMap"
+            else "OpenStreetMap (ODbL)"
         ),
         "geom": json.dumps(feature["geometry"], ensure_ascii=False, allow_nan=False),
     }
@@ -263,7 +279,7 @@ def execute(data, *, source_path: Path, database_url: str | None = None, allow_w
                             evidencia, verificado_en, fuente, osm_id, nota, geom, grupo_id
                         ) VALUES (
                             :codigo, :nombre, :tipo_id, :sede_id, :deporte_principal_id,
-                            :material, NULL, :acceso, :techado, :area_m2, TRUE,
+                            :material, :capacidad, :acceso, :techado, :area_m2, TRUE,
                             :evidencia, :verificado_en, :fuente, :osm_id, :nota,
                             ST_SetSRID(ST_GeomFromGeoJSON(:geom), 4326), 18
                         )
@@ -273,6 +289,7 @@ def execute(data, *, source_path: Path, database_url: str | None = None, allow_w
                             sede_id = EXCLUDED.sede_id,
                             deporte_principal_id = EXCLUDED.deporte_principal_id,
                             material = EXCLUDED.material,
+                            capacidad = EXCLUDED.capacidad,
                             acceso = EXCLUDED.acceso,
                             techado = EXCLUDED.techado,
                             area_m2 = EXCLUDED.area_m2,
@@ -342,7 +359,6 @@ def execute(data, *, source_path: Path, database_url: str | None = None, allow_w
                     {
                         **ctx,
                         "nombre": ctx["nombre"] or codigo,
-                        "alias": [],
                         "sede_id": sede_id,
                         "descripcion": ctx["nota"],
                     },
@@ -360,7 +376,7 @@ def execute(data, *, source_path: Path, database_url: str | None = None, allow_w
                             area_m2, nota, verificado, evidencia, verificado_en, fuente,
                             osm_id, geom, grupo_id
                         ) VALUES (
-                            :codigo, :nombre, :tipo_id, :sede_id, NULL, :accesible,
+                            :codigo, :nombre, :tipo_id, :sede_id, :piso, :accesible,
                             NULL, :nota, TRUE, :evidencia, :verificado_en, :fuente,
                             :osm_id, ST_SetSRID(ST_GeomFromGeoJSON(:geom), 4326), 18
                         )
@@ -368,6 +384,7 @@ def execute(data, *, source_path: Path, database_url: str | None = None, allow_w
                             nombre = EXCLUDED.nombre,
                             tipo_punto_id = EXCLUDED.tipo_punto_id,
                             sede_id = EXCLUDED.sede_id,
+                            piso = EXCLUDED.piso,
                             accesible = EXCLUDED.accesible,
                             nota = EXCLUDED.nota,
                             verificado = EXCLUDED.verificado,

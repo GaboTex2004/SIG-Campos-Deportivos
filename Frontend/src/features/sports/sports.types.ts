@@ -15,13 +15,37 @@ export type VerificationStatus =
   | 'candidato_no_oficial'
   | 'temporal_importada';
 
+export type DataOrigin =
+  | 'osm'
+  | 'digitalizacion_manual'
+  | 'levantamiento_campo'
+  | 'archivo_importado'
+  | 'institucional';
+
+export type SourceViewMode =
+  | ''
+  | 'reconciled'
+  | 'osm'
+  | 'digitalizacion_manual';
+
 export type SportsProperties = {
   layer?: LayerKind;
+  entity_type?: 'area' | 'edificio' | 'punto_interes' | 'via' | string;
   estado_verificacion?: VerificationStatus;
   es_nombre_oficial?: boolean;
   codigo: string;
-  osm_id?: string;
+  record_id?: string | null;
+  osm_id?: string | null;
   osm_url?: string | null;
+  osm_refs?: string[];
+  fuentes_relacionadas?: string[];
+  origen_datos?: DataOrigin | string | null;
+  origen_datos_nombre?: string | null;
+  reconciliado_unico?: boolean;
+  conciliacion_codigo?: string | null;
+  conciliacion_estado?: string | null;
+  conciliacion_motivo?: string | null;
+  alerta_revision?: string | null;
   geom_type?: string;
   nombre?: string;
   nombre_registrado?: string | null;
@@ -106,6 +130,9 @@ export type MapLayersBundle = {
   counts?: {
     confirmed: number;
     pending_candidates: number;
+    osm_candidates?: number;
+    manual_digitized?: number;
+    reconciled_unique?: number;
     discarded_excluded: number;
     boundaries: number;
   };
@@ -119,4 +146,16 @@ export type MapLayersBundle = {
   };
   sedes: SedeItem[];
   leyenda: LegendItem[];
+};
+
+export type ArcGisPackageInfo = {
+  available: boolean;
+  status: 'definitivo' | 'preliminar' | 'no_generado' | 'no_disponible_en_produccion' | string;
+  filename: string | null;
+  size_bytes: number;
+  crs: string;
+  counts: Record<string, number>;
+  variants: string[];
+  warning: string | null;
+  download_url: string | null;
 };

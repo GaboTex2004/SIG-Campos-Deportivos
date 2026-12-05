@@ -1,5 +1,6 @@
 import { get } from '../../shared/api/client';
 import type {
+  ArcGisPackageInfo,
   LegendItem,
   MapLayersBundle,
   SedeItem,
@@ -30,6 +31,9 @@ export const fetchLeyenda = (signal?: AbortSignal) =>
 
 export const fetchMapBundle = (signal?: AbortSignal) =>
   get<MapLayersBundle>('/api/mapa/geojson', signal);
+
+export const fetchArcGisPackageInfo = (signal?: AbortSignal) =>
+  get<ArcGisPackageInfo>('/api/cartografia/paquete-arcgis/info', signal);
 
 // Backward-compatible alias
 export const fetchSports = fetchAreas;

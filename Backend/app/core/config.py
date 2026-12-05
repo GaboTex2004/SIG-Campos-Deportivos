@@ -8,6 +8,7 @@ class Settings(BaseSettings):
     database_url: SecretStr = SecretStr("")
     data_source: Literal["postgis", "geojson"] = "postgis"
     gis_data_dir: str = "/gis-data"
+    gis_cartography_dir: str = "/gis-cartography"
     app_env: str = "development"
     log_level: str = "info"
     model_config = SettingsConfigDict(extra="ignore")

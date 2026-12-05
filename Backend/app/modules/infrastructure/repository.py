@@ -1,9 +1,29 @@
 import json
+import re
 from fastapi import HTTPException
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 from app.core.database import require_schema
 from .schemas import DEPORTE_TO_SPORT, Filters, normalize_deporte, parse_bbox
+
+VALID_OSM_ID_RE = re.compile(r"^(node|way|relation)/[0-9]+$")
+
+
+def _valid_osm_id(value) -> str | None:
+    if isinstance(value, str) and VALID_OSM_ID_RE.fullmatch(value.strip()):
+        return value.strip()
+    return None
+
+
+def _origin_from_fuente(fuente: str | None) -> str:
+    low = (fuente or "").lower()
+    if "digitaliz" in low or "google earth" in low:
+        return "digitalizacion_manual"
+    if "campo" in low or "levantamiento" in low:
+        return "levantamiento_campo"
+    if "institucional" in low or "oficial" in low:
+        return "institucional"
+    return "osm"
 
 
 def _serialize_date(value):
@@ -45,9 +65,18 @@ def _area_feature_from_row(row, fotos: list[str] | None = None) -> dict:
     geom = row["geom_json"]
     if isinstance(geom, str):
         geom = json.loads(geom)
+    osm_id = _valid_osm_id(row.get("osm_id"))
+    fuente = row.get("fuente") or "Esquema propio SIG UAGRM (Grupo 18)"
     props = {
         "layer": "area",
+        "estado_verificacion": "confirmado",
+        "es_nombre_oficial": True,
         "codigo": row["codigo"],
+        "osm_id": osm_id,
+        "osm_url": f"https://www.openstreetmap.org/{osm_id}" if osm_id else None,
+        "origen_datos": _origin_from_fuente(fuente),
+        "procedencia": fuente,
+        "evidencia": row.get("evidencia"),
         "nombre": row["nombre"],
         "sede": row["sede"],
         "sede_nombre": row.get("sede_nombre"),
@@ -132,6 +161,9 @@ def list_areas(db: Session, filters: Filters) -> dict:
                 ''
             ) AS deportes,
             a.verificado_en,
+            a.evidencia,
+            a.fuente,
+            a.osm_id,
             a.grupo_id,
             ST_AsGeoJSON(a.geom) AS geom_json
         FROM public.area a
@@ -178,6 +210,9 @@ def get_area_by_code(db: Session, codigo: str) -> dict:
                 ''
             ) AS deportes,
             a.verificado_en,
+            a.evidencia,
+            a.fuente,
+            a.osm_id,
             a.grupo_id,
             ST_AsGeoJSON(a.geom) AS geom_json
         FROM public.area a
@@ -233,6 +268,10 @@ def list_edificios(db: Session, filters: Filters) -> dict:
             e.ascensor,
             e.descripcion,
             COALESCE(e.area_m2, ROUND(ST_Area(e.geom::geography)::numeric, 2)) AS area_m2,
+            e.verificado_en,
+            e.evidencia,
+            e.fuente,
+            e.osm_id,
             e.grupo_id,
             ST_AsGeoJSON(e.geom) AS geom_json
         FROM public.edificio e
@@ -246,6 +285,8 @@ def list_edificios(db: Session, filters: Filters) -> dict:
         geom = row["geom_json"]
         if isinstance(geom, str):
             geom = json.loads(geom)
+        osm_id = _valid_osm_id(row.get("osm_id"))
+        fuente = row.get("fuente") or "Esquema propio SIG UAGRM (Grupo 18)"
         features.append(
             {
                 "type": "Feature",
@@ -253,7 +294,15 @@ def list_edificios(db: Session, filters: Filters) -> dict:
                 "geometry": geom,
                 "properties": {
                     "layer": "edificio",
+                    "estado_verificacion": "confirmado",
+                    "es_nombre_oficial": True,
                     "codigo": row["codigo"],
+                    "osm_id": osm_id,
+                    "osm_url": f"https://www.openstreetmap.org/{osm_id}" if osm_id else None,
+                    "origen_datos": _origin_from_fuente(fuente),
+                    "procedencia": fuente,
+                    "evidencia": row.get("evidencia"),
+                    "verificado_en": _serialize_date(row.get("verificado_en")),
                     "nombre": row["nombre"],
                     "alias": row.get("alias") or [],
                     "sede": row["sede"],

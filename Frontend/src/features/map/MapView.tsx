@@ -68,6 +68,11 @@ function ViewportController({ command }: { command: ViewportCommand | null }) {
     if (command.kind === 'filtered') {
       const target =
         command.features.length > 0 ? command.features : command.boundaries;
+      if (target.length === 1 && target[0].geometry.type === 'Point') {
+        const [lon, lat] = target[0].geometry.coordinates;
+        map.setView([lat, lon], 17);
+        return;
+      }
       if (target.length > 0) {
         const bounds = L.geoJSON(target).getBounds();
         if (bounds.isValid()) {

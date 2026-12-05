@@ -304,8 +304,8 @@ export async function parseShapefileFiles(
     const [shpBuf, dbfBuf, prjText, cpgText] = await Promise.all([
       shpFile.arrayBuffer(),
       group.dbf ? group.dbf.arrayBuffer() : Promise.resolve(undefined),
-      group.prj ? group.prj.text() : Promise.resolve(undefined),
-      group.cpg ? group.cpg.text() : Promise.resolve(undefined),
+      group.prj ? group.prj.text().then((t) => t.trim()) : Promise.resolve(undefined),
+      group.cpg ? group.cpg.text().then((t) => t.trim()) : Promise.resolve(undefined),
     ]);
 
     const parsed = await getShapefile({

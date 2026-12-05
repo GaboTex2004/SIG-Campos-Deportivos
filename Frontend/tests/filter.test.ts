@@ -1,8 +1,10 @@
 import { describe, expect, test } from 'vitest';
 import {
   computeFacetOptions,
+  extractFeatureOrigin,
   extractFeatureSports,
   featureKey,
+  filterBoundariesBySede,
   filterFeatures,
   filterSports,
   groupByLayer,
@@ -13,6 +15,7 @@ import {
   OSM_ATTRIBUTION,
   STATUS_MESSAGES,
   collectRenderedKeys,
+  computeViewportForState,
   resolveTileConfig,
   styleForFeature,
 } from '../src/features/map/mapConfig';
@@ -262,5 +265,202 @@ describe('Map rendering deduplication, keys, styles, and OSM policy', () => {
     expect(DEFAULT_LEGEND.map((l) => l.capa)).toEqual(['area', 'edificio', 'punto_interes', 'via']);
     expect(STATUS_MESSAGES.LOCAL_MODE_FORBIDDEN_IN_PROD).toContain('producción');
     expect(new ApiError('GIS_FILES_MISSING').code).toBe('GIS_FILES_MISSING');
+  });
+});
+
+describe('Sede boundary isolation, unified viewport framing, empty filters, and source separation', () => {
+  const BOUNDARIES_3: SportsFeature[] = [
+    {
+      type: 'Feature',
+      id: 'way/165843591',
+      geometry: {
+        type: 'Polygon',
+        coordinates: [[[-63.193, -17.779], [-63.191, -17.779], [-63.191, -17.776], [-63.193, -17.776], [-63.193, -17.779]]],
+      },
+      properties: {
+        layer: 'limite_candidato',
+        codigo: 'CAMPUS',
+        sede: 'CAMPUS',
+        nombre: 'Campus Universitario',
+      },
+    },
+    {
+      type: 'Feature',
+      id: 'way/326801503',
+      geometry: {
+        type: 'Polygon',
+        coordinates: [[[-63.199, -17.779], [-63.193, -17.779], [-63.193, -17.773], [-63.199, -17.773], [-63.199, -17.779]]],
+      },
+      properties: {
+        layer: 'limite_candidato',
+        codigo: 'CU',
+        sede: 'CU',
+        nombre: 'Ciudadela Universitaria UAGRM',
+      },
+    },
+    {
+      type: 'Feature',
+      id: 'way/352339564',
+      geometry: {
+        type: 'Polygon',
+        coordinates: [[[-63.149, -17.701], [-63.141, -17.701], [-63.141, -17.695], [-63.149, -17.695], [-63.149, -17.701]]],
+      },
+      properties: {
+        layer: 'limite_candidato',
+        codigo: 'VALLECITO',
+        sede: 'VALLECITO',
+        nombre: 'UAGRM El Vallecito',
+      },
+    },
+  ];
+
+  const SEDES_BBOX = [
+    { codigo: 'CAMPUS', bbox: [-63.193, -17.779, -63.191, -17.776] as [number, number, number, number] },
+    { codigo: 'CU', bbox: [-63.199, -17.779, -63.193, -17.773] as [number, number, number, number] },
+    { codigo: 'VALLECITO', bbox: [-63.149, -17.701, -63.141, -17.695] as [number, number, number, number] },
+  ];
+
+  test('filters boundaries strictly to the selected sede and returns all for Ver todas', () => {
+    expect(filterBoundariesBySede(BOUNDARIES_3, 'CU').map((b) => b.properties.sede)).toEqual(['CU']);
+    expect(filterBoundariesBySede(BOUNDARIES_3, 'CAMPUS').map((b) => b.properties.sede)).toEqual(['CAMPUS']);
+    expect(filterBoundariesBySede(BOUNDARIES_3, 'VALLECITO').map((b) => b.properties.sede)).toEqual(['VALLECITO']);
+    expect(filterBoundariesBySede(BOUNDARIES_3, '').map((b) => b.properties.sede)).toEqual([
+      'CAMPUS',
+      'CU',
+      'VALLECITO',
+    ]);
+  });
+
+  test('frames exclusively the selected sede boundary when no facilities match and never zooms to other sedes', () => {
+    const vallecitoBoundaries = filterBoundariesBySede(BOUNDARIES_3, 'VALLECITO');
+    const vallecitoBasket = filterFeatures(ALL_26_CANDIDATES, {
+      sede: 'VALLECITO',
+      sport: 'basketball',
+    });
+    expect(vallecitoBasket).toHaveLength(0);
+
+    const vp = computeViewportForState({
+      sede: 'VALLECITO',
+      visibleFeatures: vallecitoBasket,
+      visibleBoundaries: vallecitoBoundaries,
+      sedesWithBbox: SEDES_BBOX,
+      hasActiveFilters: true,
+    });
+    expect(vp).toEqual({
+      kind: 'filtered',
+      features: [],
+      boundaries: vallecitoBoundaries,
+    });
+
+    // Facets preserve the user's selected sport with count 0 rather than silently wiping it
+    const facets = computeFacetOptions(
+      ALL_26_CANDIDATES,
+      { sede: 'VALLECITO', sport: 'basketball' },
+      { CAMPUS: 'Campus', CU: 'CU', VALLECITO: 'El Vallecito' }
+    );
+    expect(facets.sports.find((s) => s.code === 'basketball')?.count).toBe(0);
+    expect(facets.sports.find((s) => s.code === 'soccer')?.count).toBe(2);
+
+    // "Ver todas" with no filters frames all sedes
+    const vpAll = computeViewportForState({
+      sede: '',
+      visibleFeatures: [],
+      visibleBoundaries: BOUNDARIES_3,
+      sedesWithBbox: SEDES_BBOX,
+      hasActiveFilters: false,
+    });
+    expect(vpAll?.kind).toBe('all_sedes');
+  });
+
+  test('separates OSM, manual digitization, and unique reconciled views without duplicating Estadio', () => {
+    const manualEstadio: SportsFeature = {
+      type: 'Feature',
+      id: 'survey/CU-ESTADIO01',
+      geometry: ORIGINAL_21_CANDIDATES[0].geometry,
+      properties: {
+        layer: 'candidato_pendiente',
+        estado_verificacion: 'pendiente',
+        codigo: 'CU-ESTADIO01',
+        record_id: 'survey/CU-ESTADIO01',
+        osm_id: null,
+        osm_url: null,
+        osm_refs: ['node/4062511758', 'way/250692718'],
+        origen_datos: 'digitalizacion_manual',
+        reconciliado_unico: true,
+        nombre: 'Cancha de Fútbol Estadio Universitario',
+        sede: 'CU',
+        categoria: 'ESTADIO',
+        sports: ['soccer'],
+        area_m2_preliminar: 8915.29,
+      },
+    };
+    const osmEstadioPoly: SportsFeature = {
+      ...ORIGINAL_21_CANDIDATES[0],
+      properties: {
+        ...ORIGINAL_21_CANDIDATES[0].properties,
+        origen_datos: 'osm',
+        reconciliado_unico: false,
+      },
+    };
+    const osmEstadioPt: SportsFeature = {
+      ...ORIGINAL_21_CANDIDATES[20],
+      properties: {
+        ...ORIGINAL_21_CANDIDATES[20].properties,
+        origen_datos: 'osm',
+        reconciliado_unico: false,
+      },
+    };
+    const campusManualFutsal: SportsFeature = {
+      type: 'Feature',
+      id: 'survey/CAMPUS-CANCHA02',
+      geometry: ORIGINAL_21_CANDIDATES[3].geometry,
+      properties: {
+        layer: 'candidato_pendiente',
+        estado_verificacion: 'pendiente',
+        codigo: 'CAMPUS-CANCHA02',
+        record_id: 'survey/CAMPUS-CANCHA02',
+        origen_datos: 'digitalizacion_manual',
+        reconciliado_unico: true,
+        nombre: 'Polideportivo — Cancha de Fútbol Sala — Marcelo Quiroga',
+        sede: 'CAMPUS',
+        categoria: 'CANCHA',
+        sports: ['futsal'],
+        area_m2_preliminar: 1518.55,
+      },
+    };
+    const pool = [manualEstadio, osmEstadioPoly, osmEstadioPt, campusManualFutsal];
+
+    expect(extractFeatureOrigin(manualEstadio)).toBe('digitalizacion_manual');
+    expect(extractFeatureOrigin(osmEstadioPoly)).toBe('osm');
+
+    // Reconciled view returns Estadio ONCE + Campus Futsal (no OSM overlap duplicate)
+    const reconciled = filterFeatures(pool, { sourceView: 'reconciled' });
+    expect(reconciled.map((f) => f.properties.codigo)).toEqual([
+      'CU-ESTADIO01',
+      'CAMPUS-CANCHA02',
+    ]);
+
+    // OSM-only view keeps strictly OSM geometries
+    const osmOnly = filterFeatures(pool, { sourceView: 'osm' });
+    expect(osmOnly.map((f) => f.properties.osm_id)).toEqual([
+      'way/250692718',
+      'node/4062511758',
+    ]);
+
+    // Manual-only view + CAMPUS + Futsal combination
+    const campusFutsal = filterFeatures(pool, {
+      sourceView: 'digitalizacion_manual',
+      sede: 'CAMPUS',
+      sport: 'futsal',
+    });
+    expect(campusFutsal.map((f) => f.properties.codigo)).toEqual(['CAMPUS-CANCHA02']);
+
+    // Searching by related OSM ID finds the reconciled manual Estadio too
+    expect(filterFeatures(reconciled, { q: '250692718' })).toHaveLength(1);
+    expect(filterFeatures(reconciled, { q: 'CU-ESTADIO01' })).toHaveLength(1);
+
+    // Distinct styling for manual vs OSM pending candidates
+    expect(styleForFeature(manualEstadio, 'candidato_pendiente', false).color).toBe('#C2410C');
+    expect(styleForFeature(osmEstadioPoly, 'candidato_pendiente', false).color).toBe('#D97706');
   });
 });

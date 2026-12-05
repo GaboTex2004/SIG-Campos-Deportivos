@@ -1,0 +1,136 @@
+{
+  "type": "FeatureCollection",
+  "name": "edificios_preliminar",
+  "crs": "EPSG:4326",
+  "status": "PRELIMINAR_NO_CONFIRMADO",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "CU-GIM01",
+      "properties": {
+        "CODIGO": "CU-GIM01",
+        "NOMBRE": "Gimnasio Universitario",
+        "SEDE": "CU",
+        "SEDE_NOM": "Ciudadela Universitaria UAGRM",
+        "USO": "deportivo",
+        "DEPORTE": "Ejercicio",
+        "AREA_M2": 693.39,
+        "FUENTE": "DIG_MANUAL",
+        "OSM_ID": "",
+        "ESTADO": "pendiente",
+        "GRUPO": 18
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.19867893467345,
+                -17.77613537498706
+              ],
+              [
+                -63.19870833302609,
+                -17.77650896868603
+              ],
+              [
+                -63.19855357036642,
+                -17.77652586268712
+              ],
+              [
+                -63.19852465104958,
+                -17.7761476082955
+              ],
+              [
+                -63.19859902773851,
+                -17.77613779654371
+              ],
+              [
+                -63.19863464233528,
+                -17.77613003530951
+              ],
+              [
+                -63.19867893467345,
+                -17.77613537498706
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "CU-POLI01",
+      "properties": {
+        "CODIGO": "CU-POLI01",
+        "NOMBRE": "Polideportivo UAGRM",
+        "SEDE": "CU",
+        "SEDE_NOM": "Ciudadela Universitaria UAGRM",
+        "USO": "deportivo",
+        "DEPORTE": "Multideportivo",
+        "AREA_M2": 3942.78,
+        "FUENTE": "DIG_MANUAL",
+        "OSM_ID": "",
+        "ESTADO": "pendiente",
+        "GRUPO": 18
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.19781009132441,
+                -17.77337541275983
+              ],
+              [
+                -63.19786330703757,
+                -17.77367913963816
+              ],
+              [
+                -63.1978771388253,
+                -17.7739691845623
+              ],
+              [
+                -63.197818268166,
+                -17.77402653307902
+              ],
+              [
+                -63.19739990625911,
+                -17.77405841495074
+              ],
+              [
+                -63.1973867009663,
+                -17.77393440790556
+              ],
+              [
+                -63.19731370141891,
+                -17.77393801710572
+              ],
+              [
+                -63.19727731841686,
+                -17.7735720054562
+              ],
+              [
+                -63.19732025743088,
+                -17.77354764938291
+              ],
+              [
+                -63.19740287146644,
+                -17.77354301875351
+              ],
+              [
+                -63.19739096385436,
+                -17.77341209551311
+              ],
+              [
+                -63.19781009132441,
+                -17.77337541275983
+              ]
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

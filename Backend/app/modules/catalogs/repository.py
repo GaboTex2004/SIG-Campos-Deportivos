@@ -9,7 +9,22 @@ def list_sedes(db: Session) -> dict:
         db.execute(
             text(
                 """
-                SELECT codigo, nombre, tipo, municipio, direccion, area_m2
+                SELECT
+                    codigo,
+                    nombre,
+                    tipo,
+                    municipio,
+                    direccion,
+                    area_m2,
+                    CASE
+                        WHEN geom IS NOT NULL THEN ARRAY[
+                            ST_XMin(geom),
+                            ST_YMin(geom),
+                            ST_XMax(geom),
+                            ST_YMax(geom)
+                        ]
+                        ELSE NULL
+                    END AS bbox
                 FROM public.sede
                 ORDER BY codigo
                 """
@@ -26,6 +41,7 @@ def list_sedes(db: Session) -> dict:
             "municipio": r.get("municipio"),
             "direccion": r.get("direccion"),
             "area_m2": float(r["area_m2"]) if r.get("area_m2") is not None else None,
+            "bbox": list(r["bbox"]) if r.get("bbox") else None,
         }
         for r in rows
     ]

@@ -98,6 +98,15 @@ input:focus-visible,
 select:focus-visible {
   outline: 3px solid #3b82f6;
 }
+.btn-active-sede {
+  background: #123e68;
+  border-color: #123e68;
+  color: #ffffff;
+  font-weight: 600;
+}
+.btn-active-sede:hover {
+  background: #184e82;
+}
 .btn-active-pending {
   background: #fef3c7;
   border-color: #d97706;
@@ -109,6 +118,36 @@ select:focus-visible {
   border-color: #7c3aed;
   color: #5b21b6;
   font-weight: 600;
+}
+.btn-download-arcgis {
+  border: 1px solid #0f766e;
+  border-radius: 6px;
+  padding: 7px 12px;
+  color: #115e59;
+  background: #f0fdfa;
+  text-decoration: none;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.btn-download-arcgis:hover {
+  background: #ccfbf1;
+}
+.btn-download-definitive {
+  border-color: #15803d;
+  color: #166534;
+  background: #dcfce7;
+}
+.btn-download-definitive:hover {
+  background: #bbf7d0;
+}
+.pkg-status-tag {
+  font-size: 10.5px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.08);
 }
 .filter-notice {
   background: #eff6ff;
@@ -156,6 +195,10 @@ small,
 .pill-pending {
   background: #fef3c7;
   color: #92400e;
+}
+.pill-manual {
+  background: #ffedd5;
+  color: #9a3412;
 }
 .pill-boundary {
   background: #ede9fe;
@@ -338,10 +381,14 @@ small,
   background: rgba(255, 255, 255, 0.92);
   border: 1px solid #0d9488;
   color: #134e4a;
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
-  padding: 1px 6px;
+  padding: 1px 5px;
   border-radius: 4px;
+  max-width: 170px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.2);
 }
 .osm-link-wrap {
@@ -393,6 +440,11 @@ small,
   background: #fef3c7;
   color: #92400e;
   border-color: #fcd34d;
+}
+.counter-origin {
+  background: #ffedd5;
+  color: #9a3412;
+  border-color: #fdba74;
 }
 .counter-boundary {
   background: #ede9fe;
@@ -552,6 +604,10 @@ tr.selected-row {
   color: #64748b;
   margin-top: 3px;
 }
+.sub-cell-warn {
+  color: #b45309;
+  font-weight: 600;
+}
 .tag {
   display: inline-block;
   padding: 2px 8px;
@@ -567,6 +623,16 @@ tr.selected-row {
 .tag-pending {
   background: #fef3c7;
   color: #92400e;
+}
+.tag-manual {
+  background: #ffedd5;
+  color: #9a3412;
+  margin-top: 4px;
+}
+.tag-osm {
+  background: #e0f2fe;
+  color: #075985;
+  margin-top: 4px;
 }
 dl > div {
   padding: 8px 0;

@@ -1,0 +1,3378 @@
+{
+  "type": "FeatureCollection",
+  "name": "canonical_facilities",
+  "crs": "EPSG:4326",
+  "status": "preliminar",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "survey/CAMPUS-CANCHA01",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.19232191077597,
+                -17.77642529308589
+              ],
+              [
+                -63.19224763500986,
+                -17.77686824897448
+              ],
+              [
+                -63.19209255208435,
+                -17.77683431364092
+              ],
+              [
+                -63.19193324683228,
+                -17.77682401251199
+              ],
+              [
+                -63.19177863380788,
+                -17.77679804118093
+              ],
+              [
+                -63.19169477996265,
+                -17.77677136831583
+              ],
+              [
+                -63.19155696811882,
+                -17.77674643690241
+              ],
+              [
+                -63.19145230347651,
+                -17.77672546565767
+              ],
+              [
+                -63.19141913655621,
+                -17.77672329062143
+              ],
+              [
+                -63.19146774245981,
+                -17.77631817747973
+              ],
+              [
+                -63.19159840388244,
+                -17.77632488306669
+              ],
+              [
+                -63.19177655239788,
+                -17.77633826248032
+              ],
+              [
+                -63.19192521870236,
+                -17.77636449660548
+              ],
+              [
+                -63.19193090605087,
+                -17.77636486647562
+              ],
+              [
+                -63.19194390966828,
+                -17.77636937878295
+              ],
+              [
+                -63.19213442832584,
+                -17.77639280827177
+              ],
+              [
+                -63.19221157698155,
+                -17.77640338917345
+              ],
+              [
+                -63.19232191077597,
+                -17.77642529308589
+              ]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "candidato_pendiente",
+        "entity_type": "area",
+        "estado_verificacion": "pendiente",
+        "es_nombre_oficial": false,
+        "codigo": "CAMPUS-CANCHA01",
+        "record_id": "survey/CAMPUS-CANCHA01",
+        "osm_id": null,
+        "osm_url": null,
+        "osm_refs": [
+          "way/310183794"
+        ],
+        "fuentes_relacionadas": [
+          "survey/CAMPUS-CANCHA01",
+          "way/310183794"
+        ],
+        "origen_datos": "digitalizacion_manual",
+        "origen_datos_nombre": "Digitalización manual (Google Earth Pro)",
+        "fuente_codigo": "DIG_MANUAL",
+        "reconciliado_unico": true,
+        "conciliacion_codigo": "CAMPUS-CANCHA01",
+        "conciliacion_estado": "conciliado_osm_coincide",
+        "conciliacion_motivo": "Geometría digitalizada (survey/CAMPUS-CANCHA01) asociada referencialmente a OSM way/310183794 (coincide); se conserva un solo registro.",
+        "alerta_revision": null,
+        "revision_flag": "pendiente_evidencia_uagrm",
+        "geom_type": "MultiPolygon",
+        "nombre": "Cancha de Fútbol Campus",
+        "nombre_registrado": "Cancha de Fútbol Campus",
+        "sede": "CAMPUS",
+        "sede_nombre": "Campus Universitario",
+        "categoria": "CANCHA",
+        "categoria_nombre": "Cancha deportiva",
+        "tipo": "CANCHA_FUTBOL",
+        "tipo_nombre": "Cancha de fútbol",
+        "sports": [
+          "soccer"
+        ],
+        "sports_es": [
+          "fútbol"
+        ],
+        "deporte_texto": "Fútbol",
+        "color": "#C2410C",
+        "leisure": null,
+        "sport": "soccer",
+        "building": null,
+        "material": "grass",
+        "material_nombre": "Césped natural",
+        "superficie": "grass",
+        "acceso": null,
+        "uso": null,
+        "nota": "Digitalizado por Grupo 18 en Google Earth Pro; perfil de cancha de fútbol del Campus. Archivo KML: Cancha de Futbol Campus.kml. Coincidencia OSM solo referencial: way/310183794 (la cercanía o coincidencia espacial no prueba pertenencia). Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
+        "operator": null,
+        "source": "Google Earth Pro (digitalización Grupo 18)",
+        "source_file": "data/review/digitized/survey_CAMPUS-CANCHA01.geojson",
+        "area_m2": null,
+        "area_m2_preliminar": 4394.8,
+        "area_m2_utm20s": 4391.33,
+        "area_metodo": "WGS84 Geod",
+        "spatial_rel": "digitalizacion_manual",
+        "distance_m": 0.0,
+        "boundary_ref": "Campus Universitario",
+        "evidencia": null,
+        "verificado_en": null,
+        "procedencia": "Digitalización manual Grupo 18 (Google Earth Pro) — pendiente de verificación de campo y revisión de redistribución",
+        "grupo_id": 18
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "survey/CU-ESTADIO01",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.19869527831698,
+                -17.77351050255869
+              ],
+              [
+                -63.19870303584717,
+                -17.77376176508116
+              ],
+              [
+                -63.19870608847803,
+                -17.77392311530146
+              ],
+              [
+                -63.19870763983228,
+                -17.77398454316299
+              ],
+              [
+                -63.19870361048686,
+                -17.77405267753086
+              ],
+              [
+                -63.19869824371566,
+                -17.77413023200498
+              ],
+              [
+                -63.19877963777114,
+                -17.7741091881756
+              ],
+              [
+                -63.19887658913142,
+                -17.77410519208676
+              ],
+              [
+                -63.19887927937444,
+                -17.77439301197678
+              ],
+              [
+                -63.19876280978365,
+                -17.77439572397154
+              ],
+              [
+                -63.19868944497004,
+                -17.77440584992693
+              ],
+              [
+                -63.19870860749717,
+                -17.77449448142103
+              ],
+              [
+                -63.1979924199167,
+                -17.77449529467681
+              ],
+              [
+                -63.19797689742738,
+                -17.77435599563177
+              ],
+              [
+                -63.19797083833237,
+                -17.77422709309873
+              ],
+              [
+                -63.19796710461367,
+                -17.77408043294066
+              ],
+              [
+                -63.19796479279789,
+                -17.77397937043808
+              ],
+              [
+                -63.19796550415649,
+                -17.77383326641875
+              ],
+              [
+                -63.19796185123685,
+                -17.77370615427886
+              ],
+              [
+                -63.19795917535919,
+                -17.77359359849953
+              ],
+              [
+                -63.19795776934006,
+                -17.77354234403403
+              ],
+              [
+                -63.19869527831698,
+                -17.77351050255869
+              ]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "candidato_pendiente",
+        "entity_type": "area",
+        "estado_verificacion": "pendiente",
+        "es_nombre_oficial": false,
+        "codigo": "CU-ESTADIO01",
+        "record_id": "survey/CU-ESTADIO01",
+        "osm_id": null,
+        "osm_url": null,
+        "osm_refs": [
+          "node/4062511758",
+          "way/250692718"
+        ],
+        "fuentes_relacionadas": [
+          "survey/CU-ESTADIO01",
+          "node/4062511758",
+          "way/250692718"
+        ],
+        "origen_datos": "digitalizacion_manual",
+        "origen_datos_nombre": "Digitalización manual (Google Earth Pro)",
+        "fuente_codigo": "DIG_MANUAL",
+        "reconciliado_unico": true,
+        "conciliacion_codigo": "CU-ESTADIO01",
+        "conciliacion_estado": "conciliado_multipunto_osm",
+        "conciliacion_motivo": "Geometría poligonal digitalizada (survey/CU-ESTADIO01) conciliada con node/4062511758, way/250692718 en un único código (CU-ESTADIO01); superficies no sumadas.",
+        "alerta_revision": "Consolida punto y polígono OSM en un solo registro sin duplicar superficie",
+        "revision_flag": "consolidado_3_fuentes_pendiente_evidencia",
+        "geom_type": "MultiPolygon",
+        "nombre": "Cancha de Fútbol Estadio Universitario",
+        "nombre_registrado": "Cancha de Fútbol Estadio Universitario",
+        "sede": "CU",
+        "sede_nombre": "Ciudadela Universitaria UAGRM",
+        "categoria": "ESTADIO",
+        "categoria_nombre": "Estadio",
+        "tipo": "ESTADIO",
+        "tipo_nombre": "Estadio",
+        "sports": [
+          "soccer"
+        ],
+        "sports_es": [
+          "fútbol"
+        ],
+        "deporte_texto": "Fútbol",
+        "color": "#C2410C",
+        "leisure": null,
+        "sport": "soccer",
+        "building": null,
+        "material": null,
+        "material_nombre": null,
+        "superficie": null,
+        "acceso": null,
+        "uso": null,
+        "nota": "Huella digitalizada del estadio; el punto OSM node/4062511758 se usa solo como referencia. Archivo KML: Cancha de Futbol Estadio Universitario.kml. Coincidencia OSM solo referencial: way/250692718 (la cercanía o coincidencia espacial no prueba pertenencia). Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
+        "operator": null,
+        "source": "Google Earth Pro (digitalización Grupo 18)",
+        "source_file": "data/review/digitized/survey_CU-ESTADIO01.geojson",
+        "area_m2": null,
+        "area_m2_preliminar": 8922.33,
+        "area_m2_utm20s": 8915.29,
+        "area_metodo": "WGS84 Geod",
+        "spatial_rel": "digitalizacion_manual",
+        "distance_m": 0.0,
+        "boundary_ref": "Ciudadela Universitaria UAGRM",
+        "evidencia": null,
+        "verificado_en": null,
+        "procedencia": "Digitalización manual Grupo 18 (Google Earth Pro) — pendiente de verificación de campo y revisión de redistribución",
+        "grupo_id": 18
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "survey/CU-CANCHA01",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.19759018707766,
+                -17.77661982393549
+              ],
+              [
+                -63.19759897022521,
+                -17.77675457795607
+              ],
+              [
+                -63.1973326504587,
+                -17.77676612616415
+              ],
+              [
+                -63.19731712577267,
+                -17.77663086335278
+              ],
+              [
+                -63.19759018707766,
+                -17.77661982393549
+              ]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "candidato_pendiente",
+        "entity_type": "area",
+        "estado_verificacion": "pendiente",
+        "es_nombre_oficial": false,
+        "codigo": "CU-CANCHA01",
+        "record_id": "survey/CU-CANCHA01",
+        "osm_id": null,
+        "osm_url": null,
+        "osm_refs": [
+          "way/1210825969"
+        ],
+        "fuentes_relacionadas": [
+          "survey/CU-CANCHA01",
+          "way/1210825969"
+        ],
+        "origen_datos": "digitalizacion_manual",
+        "origen_datos_nombre": "Digitalización manual (Google Earth Pro)",
+        "fuente_codigo": "DIG_MANUAL",
+        "reconciliado_unico": true,
+        "conciliacion_codigo": "CU-CANCHA01",
+        "conciliacion_estado": "conciliado_osm_solapa_principal",
+        "conciliacion_motivo": "Geometría digitalizada (survey/CU-CANCHA01) asociada referencialmente a OSM way/1210825969 (solapa_principal); se conserva un solo registro.",
+        "alerta_revision": null,
+        "revision_flag": "pendiente_evidencia_uagrm",
+        "geom_type": "MultiPolygon",
+        "nombre": "Cancha de Futsal Arriba del Parqueo 2",
+        "nombre_registrado": "Cancha de Futsal Arriba del Parqueo 2",
+        "sede": "CU",
+        "sede_nombre": "Ciudadela Universitaria UAGRM",
+        "categoria": "CANCHA",
+        "categoria_nombre": "Cancha deportiva",
+        "tipo": "CANCHA_MULTIPLE",
+        "tipo_nombre": "Cancha múltiple",
+        "sports": [
+          "futsal"
+        ],
+        "sports_es": [
+          "fútbol de salón"
+        ],
+        "deporte_texto": "Fútbol de salón",
+        "color": "#C2410C",
+        "leisure": null,
+        "sport": "futsal",
+        "building": null,
+        "material": null,
+        "material_nombre": null,
+        "superficie": null,
+        "acceso": null,
+        "uso": null,
+        "nota": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Cancha de futsal Arriba del Parqueo 2.kml. Coincidencia OSM solo referencial: way/1210825969 (la cercanía o coincidencia espacial no prueba pertenencia). Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
+        "operator": null,
+        "source": "Google Earth Pro (digitalización Grupo 18)",
+        "source_file": "data/review/digitized/survey_CU-CANCHA01.geojson",
+        "area_m2": null,
+        "area_m2_preliminar": 428.92,
+        "area_m2_utm20s": 428.59,
+        "area_metodo": "WGS84 Geod",
+        "spatial_rel": "digitalizacion_manual",
+        "distance_m": 0.0,
+        "boundary_ref": "Ciudadela Universitaria UAGRM",
+        "evidencia": null,
+        "verificado_en": null,
+        "procedencia": "Digitalización manual Grupo 18 (Google Earth Pro) — pendiente de verificación de campo y revisión de redistribución",
+        "grupo_id": 18
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "survey/CU-CANCHA02",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.19757261955326,
+                -17.77631139337263
+              ],
+              [
+                -63.19757692424277,
+                -17.77643521309466
+              ],
+              [
+                -63.19730253562842,
+                -17.77645426619723
+              ],
+              [
+                -63.19729931305611,
+                -17.77632812543176
+              ],
+              [
+                -63.19757261955326,
+                -17.77631139337263
+              ]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "candidato_pendiente",
+        "entity_type": "area",
+        "estado_verificacion": "pendiente",
+        "es_nombre_oficial": false,
+        "codigo": "CU-CANCHA02",
+        "record_id": "survey/CU-CANCHA02",
+        "osm_id": null,
+        "osm_url": null,
+        "osm_refs": [
+          "way/1210825968"
+        ],
+        "fuentes_relacionadas": [
+          "survey/CU-CANCHA02",
+          "way/1210825968"
+        ],
+        "origen_datos": "digitalizacion_manual",
+        "origen_datos_nombre": "Digitalización manual (Google Earth Pro)",
+        "fuente_codigo": "DIG_MANUAL",
+        "reconciliado_unico": true,
+        "conciliacion_codigo": "CU-CANCHA02",
+        "conciliacion_estado": "conciliado_osm_solapa_principal",
+        "conciliacion_motivo": "Geometría digitalizada (survey/CU-CANCHA02) asociada referencialmente a OSM way/1210825968 (solapa_principal); se conserva un solo registro.",
+        "alerta_revision": null,
+        "revision_flag": "pendiente_evidencia_uagrm",
+        "geom_type": "MultiPolygon",
+        "nombre": "Cancha de Fútbol Sala Arriba del Parqueo 1",
+        "nombre_registrado": "Cancha de Fútbol Sala Arriba del Parqueo 1",
+        "sede": "CU",
+        "sede_nombre": "Ciudadela Universitaria UAGRM",
+        "categoria": "CANCHA",
+        "categoria_nombre": "Cancha deportiva",
+        "tipo": "CANCHA_MULTIPLE",
+        "tipo_nombre": "Cancha múltiple",
+        "sports": [
+          "futsal"
+        ],
+        "sports_es": [
+          "fútbol de salón"
+        ],
+        "deporte_texto": "Fútbol de salón",
+        "color": "#C2410C",
+        "leisure": null,
+        "sport": "futsal",
+        "building": null,
+        "material": null,
+        "material_nombre": null,
+        "superficie": null,
+        "acceso": null,
+        "uso": null,
+        "nota": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Cancha Futbol Sala arriba del parqueo 1.kml. Coincidencia OSM solo referencial: way/1210825968 (la cercanía o coincidencia espacial no prueba pertenencia). Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
+        "operator": null,
+        "source": "Google Earth Pro (digitalización Grupo 18)",
+        "source_file": "data/review/digitized/survey_CU-CANCHA02.geojson",
+        "area_m2": null,
+        "area_m2_preliminar": 402.46,
+        "area_m2_utm20s": 402.14,
+        "area_metodo": "WGS84 Geod",
+        "spatial_rel": "digitalizacion_manual",
+        "distance_m": 0.0,
+        "boundary_ref": "Ciudadela Universitaria UAGRM",
+        "evidencia": null,
+        "verificado_en": null,
+        "procedencia": "Digitalización manual Grupo 18 (Google Earth Pro) — pendiente de verificación de campo y revisión de redistribución",
+        "grupo_id": 18
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "survey/CU-CANCHA03",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.19584705591527,
+                -17.77824693357127
+              ],
+              [
+                -63.19584868493811,
+                -17.77825092070022
+              ],
+              [
+                -63.19591095417459,
+                -17.77840097317583
+              ],
+              [
+                -63.19561882868008,
+                -17.77849281909295
+              ],
+              [
+                -63.19555258593294,
+                -17.77834843922902
+              ],
+              [
+                -63.19584705591527,
+                -17.77824693357127
+              ]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "candidato_pendiente",
+        "entity_type": "area",
+        "estado_verificacion": "pendiente",
+        "es_nombre_oficial": false,
+        "codigo": "CU-CANCHA03",
+        "record_id": "survey/CU-CANCHA03",
+        "osm_id": null,
+        "osm_url": null,
+        "osm_refs": [
+          "way/1210825959"
+        ],
+        "fuentes_relacionadas": [
+          "survey/CU-CANCHA03",
+          "way/1210825959"
+        ],
+        "origen_datos": "digitalizacion_manual",
+        "origen_datos_nombre": "Digitalización manual (Google Earth Pro)",
+        "fuente_codigo": "DIG_MANUAL",
+        "reconciliado_unico": true,
+        "conciliacion_codigo": "CU-CANCHA03",
+        "conciliacion_estado": "conciliado_osm_coincide",
+        "conciliacion_motivo": "Geometría digitalizada (survey/CU-CANCHA03) asociada referencialmente a OSM way/1210825959 (coincide); se conserva un solo registro.",
+        "alerta_revision": null,
+        "revision_flag": "pendiente_evidencia_uagrm",
+        "geom_type": "MultiPolygon",
+        "nombre": "Cancha Polifuncional de Futsal y Básquetbol",
+        "nombre_registrado": "Cancha Polifuncional de Futsal y Básquetbol",
+        "sede": "CU",
+        "sede_nombre": "Ciudadela Universitaria UAGRM",
+        "categoria": "CANCHA",
+        "categoria_nombre": "Cancha deportiva",
+        "tipo": "CANCHA_MULTIPLE",
+        "tipo_nombre": "Cancha múltiple",
+        "sports": [
+          "futsal",
+          "basketball"
+        ],
+        "sports_es": [
+          "fútbol de salón",
+          "básquet"
+        ],
+        "deporte_texto": "Fútbol de salón, Básquet",
+        "color": "#C2410C",
+        "leisure": null,
+        "sport": "futsal;basketball",
+        "building": null,
+        "material": null,
+        "material_nombre": null,
+        "superficie": null,
+        "acceso": null,
+        "uso": null,
+        "nota": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Cancha Polifuncional de Futsal y Basketball.kml. Coincidencia OSM solo referencial: way/1210825959 (la cercanía o coincidencia espacial no prueba pertenencia). Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
+        "operator": null,
+        "source": "Google Earth Pro (digitalización Grupo 18)",
+        "source_file": "data/review/digitized/survey_CU-CANCHA03.geojson",
+        "area_m2": null,
+        "area_m2_preliminar": 587.4,
+        "area_m2_utm20s": 586.94,
+        "area_metodo": "WGS84 Geod",
+        "spatial_rel": "digitalizacion_manual",
+        "distance_m": 0.0,
+        "boundary_ref": "Ciudadela Universitaria UAGRM",
+        "evidencia": null,
+        "verificado_en": null,
+        "procedencia": "Digitalización manual Grupo 18 (Google Earth Pro) — pendiente de verificación de campo y revisión de redistribución",
+        "grupo_id": 18
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "survey/CU-CANCHA04",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.19364843291996,
+                -17.77401157383945
+              ],
+              [
+                -63.19364356928071,
+                -17.77425461172905
+              ],
+              [
+                -63.19349741286639,
+                -17.77426168744031
+              ],
+              [
+                -63.19350180943135,
+                -17.77403790372599
+              ],
+              [
+                -63.19364843291996,
+                -17.77401157383945
+              ]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "candidato_pendiente",
+        "entity_type": "area",
+        "estado_verificacion": "pendiente",
+        "es_nombre_oficial": false,
+        "codigo": "CU-CANCHA04",
+        "record_id": "survey/CU-CANCHA04",
+        "osm_id": null,
+        "osm_url": null,
+        "osm_refs": [
+          "way/1210826005"
+        ],
+        "fuentes_relacionadas": [
+          "survey/CU-CANCHA04",
+          "way/1210826005"
+        ],
+        "origen_datos": "digitalizacion_manual",
+        "origen_datos_nombre": "Digitalización manual (Google Earth Pro)",
+        "fuente_codigo": "DIG_MANUAL",
+        "reconciliado_unico": true,
+        "conciliacion_codigo": "CU-CANCHA04",
+        "conciliacion_estado": "conciliado_osm_coincide",
+        "conciliacion_motivo": "Geometría digitalizada (survey/CU-CANCHA04) asociada referencialmente a OSM way/1210826005 (coincide); se conserva un solo registro.",
+        "alerta_revision": null,
+        "revision_flag": "pendiente_evidencia_uagrm",
+        "geom_type": "MultiPolygon",
+        "nombre": "Cancha Polifuncional de Futsal y Básquetbol (2)",
+        "nombre_registrado": "Cancha Polifuncional de Futsal y Básquetbol (2)",
+        "sede": "CU",
+        "sede_nombre": "Ciudadela Universitaria UAGRM",
+        "categoria": "CANCHA",
+        "categoria_nombre": "Cancha deportiva",
+        "tipo": "CANCHA_MULTIPLE",
+        "tipo_nombre": "Cancha múltiple",
+        "sports": [
+          "futsal",
+          "basketball"
+        ],
+        "sports_es": [
+          "fútbol de salón",
+          "básquet"
+        ],
+        "deporte_texto": "Fútbol de salón, Básquet",
+        "color": "#C2410C",
+        "leisure": null,
+        "sport": "futsal;basketball",
+        "building": null,
+        "material": null,
+        "material_nombre": null,
+        "superficie": null,
+        "acceso": null,
+        "uso": null,
+        "nota": "Digitalizado por Grupo 18 en Google Earth Pro; segunda cancha polifuncional. Archivo KML: Cancha Polifuncional de Futsal y de basketball.kml. Coincidencia OSM solo referencial: way/1210826005 (la cercanía o coincidencia espacial no prueba pertenencia). Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
+        "operator": null,
+        "source": "Google Earth Pro (digitalización Grupo 18)",
+        "source_file": "data/review/digitized/survey_CU-CANCHA04.geojson",
+        "area_m2": null,
+        "area_m2_preliminar": 400.11,
+        "area_m2_utm20s": 399.79,
+        "area_metodo": "WGS84 Geod",
+        "spatial_rel": "digitalizacion_manual",
+        "distance_m": 0.0,
+        "boundary_ref": "Ciudadela Universitaria UAGRM",
+        "evidencia": null,
+        "verificado_en": null,
+        "procedencia": "Digitalización manual Grupo 18 (Google Earth Pro) — pendiente de verificación de campo y revisión de redistribución",
+        "grupo_id": 18
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "survey/CU-CANCHA05",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.19484965527143,
+                -17.77607182993494
+              ],
+              [
+                -63.1948795705033,
+                -17.77656097576326
+              ],
+              [
+                -63.1945197486463,
+                -17.77659464785843
+              ],
+              [
+                -63.19450865053889,
+                -17.77651212287322
+              ],
+              [
+                -63.19448719219124,
+                -17.77650520247042
+              ],
+              [
+                -63.19447268997865,
+                -17.77627329988655
+              ],
+              [
+                -63.19453119410435,
+                -17.77626216248098
+              ],
+              [
+                -63.19450317176994,
+                -17.77609031783148
+              ],
+              [
+                -63.19484965527143,
+                -17.77607182993494
+              ]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "candidato_pendiente",
+        "entity_type": "area",
+        "estado_verificacion": "pendiente",
+        "es_nombre_oficial": false,
+        "codigo": "CU-CANCHA05",
+        "record_id": "survey/CU-CANCHA05",
+        "osm_id": null,
+        "osm_url": null,
+        "osm_refs": [
+          "way/315893186"
+        ],
+        "fuentes_relacionadas": [
+          "survey/CU-CANCHA05",
+          "way/315893186"
+        ],
+        "origen_datos": "digitalizacion_manual",
+        "origen_datos_nombre": "Digitalización manual (Google Earth Pro)",
+        "fuente_codigo": "DIG_MANUAL",
+        "reconciliado_unico": true,
+        "conciliacion_codigo": "CU-CANCHA05",
+        "conciliacion_estado": "conciliado_osm_coincide",
+        "conciliacion_motivo": "Geometría digitalizada (survey/CU-CANCHA05) asociada referencialmente a OSM way/315893186 (coincide); se conserva un solo registro.",
+        "alerta_revision": null,
+        "revision_flag": "pendiente_evidencia_uagrm",
+        "geom_type": "MultiPolygon",
+        "nombre": "Cancha Sintética Facultad de Contaduría Pública",
+        "nombre_registrado": "Cancha Sintética Facultad de Contaduría Pública",
+        "sede": "CU",
+        "sede_nombre": "Ciudadela Universitaria UAGRM",
+        "categoria": "CANCHA",
+        "categoria_nombre": "Cancha deportiva",
+        "tipo": "CANCHA_FUTBOL",
+        "tipo_nombre": "Cancha de fútbol",
+        "sports": [
+          "soccer"
+        ],
+        "sports_es": [
+          "fútbol"
+        ],
+        "deporte_texto": "Fútbol",
+        "color": "#C2410C",
+        "leisure": null,
+        "sport": "soccer",
+        "building": null,
+        "material": "cesped_sintetico",
+        "material_nombre": "Césped sintético",
+        "superficie": "cesped_sintetico",
+        "acceso": null,
+        "uso": null,
+        "nota": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Cancha Sintetica FAcultad de Contaduria Publica.kml. Coincidencia OSM solo referencial: way/315893186 (la cercanía o coincidencia espacial no prueba pertenencia). Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
+        "operator": null,
+        "source": "Google Earth Pro (digitalización Grupo 18)",
+        "source_file": "data/review/digitized/survey_CU-CANCHA05.geojson",
+        "area_m2": null,
+        "area_m2_preliminar": 2139.83,
+        "area_m2_utm20s": 2138.14,
+        "area_metodo": "WGS84 Geod",
+        "spatial_rel": "digitalizacion_manual",
+        "distance_m": 0.0,
+        "boundary_ref": "Ciudadela Universitaria UAGRM",
+        "evidencia": null,
+        "verificado_en": null,
+        "procedencia": "Digitalización manual Grupo 18 (Google Earth Pro) — pendiente de verificación de campo y revisión de redistribución",
+        "grupo_id": 18
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "survey/CU-CANCHA06",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.19348402028993,
+                -17.77403673424347
+              ],
+              [
+                -63.19348924455688,
+                -17.77438792243167
+              ],
+              [
+                -63.19323628318838,
+                -17.77440245557099
+              ],
+              [
+                -63.19322767192875,
+                -17.77406084871282
+              ],
+              [
+                -63.19348402028993,
+                -17.77403673424347
+              ]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "candidato_pendiente",
+        "entity_type": "area",
+        "estado_verificacion": "pendiente",
+        "es_nombre_oficial": false,
+        "codigo": "CU-CANCHA06",
+        "record_id": "survey/CU-CANCHA06",
+        "osm_id": null,
+        "osm_url": null,
+        "osm_refs": [
+          "way/250729700"
+        ],
+        "fuentes_relacionadas": [
+          "survey/CU-CANCHA06",
+          "way/250729700"
+        ],
+        "origen_datos": "digitalizacion_manual",
+        "origen_datos_nombre": "Digitalización manual (Google Earth Pro)",
+        "fuente_codigo": "DIG_MANUAL",
+        "reconciliado_unico": true,
+        "conciliacion_codigo": "CU-CANCHA06",
+        "conciliacion_estado": "conciliado_osm_coincide",
+        "conciliacion_motivo": "Geometría digitalizada (survey/CU-CANCHA06) asociada referencialmente a OSM way/250729700 (coincide); se conserva un solo registro.",
+        "alerta_revision": "Revisar superficie en campo: OSM indica cemento vs. KML césped sintético",
+        "revision_flag": "revisar_superficie_osm_cemento_vs_sintetica",
+        "geom_type": "MultiPolygon",
+        "nombre": "Cancha Sintética Facultad de Tecnología",
+        "nombre_registrado": "Cancha Sintética Facultad de Tecnología",
+        "sede": "CU",
+        "sede_nombre": "Ciudadela Universitaria UAGRM",
+        "categoria": "CANCHA",
+        "categoria_nombre": "Cancha deportiva",
+        "tipo": "CANCHA_FUTBOL",
+        "tipo_nombre": "Cancha de fútbol",
+        "sports": [
+          "soccer"
+        ],
+        "sports_es": [
+          "fútbol"
+        ],
+        "deporte_texto": "Fútbol",
+        "color": "#C2410C",
+        "leisure": null,
+        "sport": "soccer",
+        "building": null,
+        "material": "cesped_sintetico",
+        "material_nombre": "Césped sintético",
+        "superficie": "cesped_sintetico",
+        "acceso": null,
+        "uso": null,
+        "nota": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Cancha Sintetica Facultad de Tecnologia.kml. Coincidencia OSM solo referencial: way/250729700 (la cercanía o coincidencia espacial no prueba pertenencia). Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
+        "operator": null,
+        "source": "Google Earth Pro (digitalización Grupo 18)",
+        "source_file": "data/review/digitized/survey_CU-CANCHA06.geojson",
+        "area_m2": null,
+        "area_m2_preliminar": 1036.84,
+        "area_m2_utm20s": 1036.02,
+        "area_metodo": "WGS84 Geod",
+        "spatial_rel": "digitalizacion_manual",
+        "distance_m": 0.0,
+        "boundary_ref": "Ciudadela Universitaria UAGRM",
+        "evidencia": null,
+        "verificado_en": null,
+        "procedencia": "Digitalización manual Grupo 18 (Google Earth Pro) — pendiente de verificación de campo y revisión de redistribución",
+        "grupo_id": 18
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "survey/CU-CANCHA07",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.19572295162666,
+                -17.7778218218027
+              ],
+              [
+                -63.19583357559272,
+                -17.77805725632463
+              ],
+              [
+                -63.19540977757501,
+                -17.77821580579173
+              ],
+              [
+                -63.19530041717436,
+                -17.77798324847722
+              ],
+              [
+                -63.19572295162666,
+                -17.7778218218027
+              ]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "candidato_pendiente",
+        "entity_type": "area",
+        "estado_verificacion": "pendiente",
+        "es_nombre_oficial": false,
+        "codigo": "CU-CANCHA07",
+        "record_id": "survey/CU-CANCHA07",
+        "osm_id": null,
+        "osm_url": null,
+        "osm_refs": [
+          "way/576077688"
+        ],
+        "fuentes_relacionadas": [
+          "survey/CU-CANCHA07",
+          "way/576077688"
+        ],
+        "origen_datos": "digitalizacion_manual",
+        "origen_datos_nombre": "Digitalización manual (Google Earth Pro)",
+        "fuente_codigo": "DIG_MANUAL",
+        "reconciliado_unico": true,
+        "conciliacion_codigo": "CU-CANCHA07",
+        "conciliacion_estado": "conciliado_osm_coincide",
+        "conciliacion_motivo": "Geometría digitalizada (survey/CU-CANCHA07) asociada referencialmente a OSM way/576077688 (coincide); se conserva un solo registro.",
+        "alerta_revision": null,
+        "revision_flag": "pendiente_evidencia_uagrm",
+        "geom_type": "MultiPolygon",
+        "nombre": "Cancha Sintética Facultad de Veterinaria",
+        "nombre_registrado": "Cancha Sintética Facultad de Veterinaria",
+        "sede": "CU",
+        "sede_nombre": "Ciudadela Universitaria UAGRM",
+        "categoria": "CANCHA",
+        "categoria_nombre": "Cancha deportiva",
+        "tipo": "CANCHA_FUTBOL",
+        "tipo_nombre": "Cancha de fútbol",
+        "sports": [
+          "soccer"
+        ],
+        "sports_es": [
+          "fútbol"
+        ],
+        "deporte_texto": "Fútbol",
+        "color": "#C2410C",
+        "leisure": null,
+        "sport": "soccer",
+        "building": null,
+        "material": "cesped_sintetico",
+        "material_nombre": "Césped sintético",
+        "superficie": "cesped_sintetico",
+        "acceso": null,
+        "uso": null,
+        "nota": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Cancha Sintetica Facultad Veterinaria.kml. Coincidencia OSM solo referencial: way/576077688 (la cercanía o coincidencia espacial no prueba pertenencia). Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
+        "operator": null,
+        "source": "Google Earth Pro (digitalización Grupo 18)",
+        "source_file": "data/review/digitized/survey_CU-CANCHA07.geojson",
+        "area_m2": null,
+        "area_m2_preliminar": 1368.6,
+        "area_m2_utm20s": 1367.52,
+        "area_metodo": "WGS84 Geod",
+        "spatial_rel": "digitalizacion_manual",
+        "distance_m": 0.0,
+        "boundary_ref": "Ciudadela Universitaria UAGRM",
+        "evidencia": null,
+        "verificado_en": null,
+        "procedencia": "Digitalización manual Grupo 18 (Google Earth Pro) — pendiente de verificación de campo y revisión de redistribución",
+        "grupo_id": 18
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "survey/CU-GIM01",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.19867893467345,
+                -17.77613537498706
+              ],
+              [
+                -63.19870833302609,
+                -17.77650896868603
+              ],
+              [
+                -63.19855357036642,
+                -17.77652586268712
+              ],
+              [
+                -63.19852465104958,
+                -17.7761476082955
+              ],
+              [
+                -63.19859902773851,
+                -17.77613779654371
+              ],
+              [
+                -63.19863464233528,
+                -17.77613003530951
+              ],
+              [
+                -63.19867893467345,
+                -17.77613537498706
+              ]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "candidato_pendiente",
+        "entity_type": "edificio",
+        "estado_verificacion": "pendiente",
+        "es_nombre_oficial": false,
+        "codigo": "CU-GIM01",
+        "record_id": "survey/CU-GIM01",
+        "osm_id": null,
+        "osm_url": null,
+        "osm_refs": [],
+        "fuentes_relacionadas": [
+          "survey/CU-GIM01"
+        ],
+        "origen_datos": "digitalizacion_manual",
+        "origen_datos_nombre": "Digitalización manual (Google Earth Pro)",
+        "fuente_codigo": "DIG_MANUAL",
+        "reconciliado_unico": true,
+        "conciliacion_codigo": "CU-GIM01",
+        "conciliacion_estado": "solo_digitalizacion",
+        "conciliacion_motivo": "Geometría digitalizada manualmente (survey/CU-GIM01) sin equivalente poligonal en OSM.",
+        "alerta_revision": "Sin polígono equivalente en OSM; verificar en campo con evidencia",
+        "revision_flag": "sin_equivalente_osm_verificar_en_campo",
+        "geom_type": "MultiPolygon",
+        "nombre": "Gimnasio Universitario",
+        "nombre_registrado": "Gimnasio Universitario",
+        "sede": "CU",
+        "sede_nombre": "Ciudadela Universitaria UAGRM",
+        "categoria": "EDIFICIO_DEPORTIVO",
+        "categoria_nombre": "Edificio deportivo",
+        "tipo": "EDIFICIO_DEPORTIVO",
+        "tipo_nombre": "Edificio deportivo",
+        "sports": [
+          "fitness"
+        ],
+        "sports_es": [
+          "ejercicio"
+        ],
+        "deporte_texto": "Ejercicio",
+        "color": "#C2410C",
+        "leisure": null,
+        "sport": "fitness",
+        "building": "yes",
+        "material": null,
+        "material_nombre": null,
+        "superficie": null,
+        "acceso": null,
+        "uso": "deportivo",
+        "nota": "Digitalizado por Grupo 18; huella del gimnasio. Archivo KML: Gimnasio universitario.kml. Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
+        "operator": null,
+        "source": "Google Earth Pro (digitalización Grupo 18)",
+        "source_file": "data/review/digitized/survey_CU-GIM01.geojson",
+        "area_m2": null,
+        "area_m2_preliminar": 693.39,
+        "area_m2_utm20s": 692.85,
+        "area_metodo": "WGS84 Geod",
+        "spatial_rel": "digitalizacion_manual",
+        "distance_m": 0.0,
+        "boundary_ref": "Ciudadela Universitaria UAGRM",
+        "evidencia": null,
+        "verificado_en": null,
+        "procedencia": "Digitalización manual Grupo 18 (Google Earth Pro) — pendiente de verificación de campo y revisión de redistribución",
+        "grupo_id": 18
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "survey/CU-FITNESS01",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.19373234089037,
+                -17.77404225575243
+              ],
+              [
+                -63.19373475745942,
+                -17.77419170239315
+              ],
+              [
+                -63.19366630347631,
+                -17.77419236824369
+              ],
+              [
+                -63.19366064417486,
+                -17.77405758064895
+              ],
+              [
+                -63.19373234089037,
+                -17.77404225575243
+              ]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "candidato_pendiente",
+        "entity_type": "area",
+        "estado_verificacion": "pendiente",
+        "es_nombre_oficial": false,
+        "codigo": "CU-FITNESS01",
+        "record_id": "survey/CU-FITNESS01",
+        "osm_id": null,
+        "osm_url": null,
+        "osm_refs": [],
+        "fuentes_relacionadas": [
+          "survey/CU-FITNESS01"
+        ],
+        "origen_datos": "digitalizacion_manual",
+        "origen_datos_nombre": "Digitalización manual (Google Earth Pro)",
+        "fuente_codigo": "DIG_MANUAL",
+        "reconciliado_unico": true,
+        "conciliacion_codigo": "CU-FITNESS01",
+        "conciliacion_estado": "solo_digitalizacion",
+        "conciliacion_motivo": "Geometría digitalizada manualmente (survey/CU-FITNESS01) sin equivalente poligonal en OSM.",
+        "alerta_revision": "Sin polígono equivalente en OSM; verificar en campo con evidencia",
+        "revision_flag": "sin_equivalente_osm_verificar_en_campo",
+        "geom_type": "MultiPolygon",
+        "nombre": "Parque de Calistenia",
+        "nombre_registrado": "Parque de Calistenia",
+        "sede": "CU",
+        "sede_nombre": "Ciudadela Universitaria UAGRM",
+        "categoria": "ESTACION_FITNESS",
+        "categoria_nombre": "Estación de ejercicio",
+        "tipo": "ESTACION_FITNESS",
+        "tipo_nombre": "Estación de ejercicio",
+        "sports": [
+          "fitness"
+        ],
+        "sports_es": [
+          "ejercicio"
+        ],
+        "deporte_texto": "Ejercicio",
+        "color": "#C2410C",
+        "leisure": null,
+        "sport": "fitness",
+        "building": null,
+        "material": null,
+        "material_nombre": null,
+        "superficie": null,
+        "acceso": null,
+        "uso": null,
+        "nota": "Digitalizado por Grupo 18 en Google Earth Pro. Archivo KML: Parque de Calistenia.kml. Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
+        "operator": null,
+        "source": "Google Earth Pro (digitalización Grupo 18)",
+        "source_file": "data/review/digitized/survey_CU-FITNESS01.geojson",
+        "area_m2": null,
+        "area_m2_preliminar": 117.26,
+        "area_m2_utm20s": 117.17,
+        "area_metodo": "WGS84 Geod",
+        "spatial_rel": "digitalizacion_manual",
+        "distance_m": 0.0,
+        "boundary_ref": "Ciudadela Universitaria UAGRM",
+        "evidencia": null,
+        "verificado_en": null,
+        "procedencia": "Digitalización manual Grupo 18 (Google Earth Pro) — pendiente de verificación de campo y revisión de redistribución",
+        "grupo_id": 18
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "survey/CU-FITNESS02",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.19574391023277,
+                -17.77764390274316
+              ],
+              [
+                -63.19572319951551,
+                -17.77777177005254
+              ],
+              [
+                -63.19564767642952,
+                -17.77780023982467
+              ],
+              [
+                -63.19557614929783,
+                -17.77782568000858
+              ],
+              [
+                -63.19550683364733,
+                -17.77783653527402
+              ],
+              [
+                -63.1954918768572,
+                -17.77777519246071
+              ],
+              [
+                -63.19547723921411,
+                -17.77773123787358
+              ],
+              [
+                -63.19547006394926,
+                -17.7776992257319
+              ],
+              [
+                -63.1955530867899,
+                -17.77767806218457
+              ],
+              [
+                -63.19555551693892,
+                -17.77767772260942
+              ],
+              [
+                -63.19562942165745,
+                -17.77765905001415
+              ],
+              [
+                -63.19567260995035,
+                -17.77764926607281
+              ],
+              [
+                -63.19574391023277,
+                -17.77764390274316
+              ]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "candidato_pendiente",
+        "entity_type": "area",
+        "estado_verificacion": "pendiente",
+        "es_nombre_oficial": false,
+        "codigo": "CU-FITNESS02",
+        "record_id": "survey/CU-FITNESS02",
+        "osm_id": null,
+        "osm_url": null,
+        "osm_refs": [],
+        "fuentes_relacionadas": [
+          "survey/CU-FITNESS02"
+        ],
+        "origen_datos": "digitalizacion_manual",
+        "origen_datos_nombre": "Digitalización manual (Google Earth Pro)",
+        "fuente_codigo": "DIG_MANUAL",
+        "reconciliado_unico": true,
+        "conciliacion_codigo": "CU-FITNESS02",
+        "conciliacion_estado": "solo_digitalizacion",
+        "conciliacion_motivo": "Geometría digitalizada manualmente (survey/CU-FITNESS02) sin equivalente poligonal en OSM.",
+        "alerta_revision": "Sin polígono equivalente en OSM; verificar en campo con evidencia",
+        "revision_flag": "sin_equivalente_osm_verificar_en_campo",
+        "geom_type": "MultiPolygon",
+        "nombre": "Parque de Calistenia 2",
+        "nombre_registrado": "Parque de Calistenia 2",
+        "sede": "CU",
+        "sede_nombre": "Ciudadela Universitaria UAGRM",
+        "categoria": "ESTACION_FITNESS",
+        "categoria_nombre": "Estación de ejercicio",
+        "tipo": "ESTACION_FITNESS",
+        "tipo_nombre": "Estación de ejercicio",
+        "sports": [
+          "fitness"
+        ],
+        "sports_es": [
+          "ejercicio"
+        ],
+        "deporte_texto": "Ejercicio",
+        "color": "#C2410C",
+        "leisure": null,
+        "sport": "fitness",
+        "building": null,
+        "material": null,
+        "material_nombre": null,
+        "superficie": null,
+        "acceso": null,
+        "uso": null,
+        "nota": "Digitalizado por Grupo 18 en Google Earth Pro; segunda estación de calistenia. Archivo KML: Parque de Calistenia2.kml. Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
+        "operator": null,
+        "source": "Google Earth Pro (digitalización Grupo 18)",
+        "source_file": "data/review/digitized/survey_CU-FITNESS02.geojson",
+        "area_m2": null,
+        "area_m2_preliminar": 415.66,
+        "area_m2_utm20s": 415.34,
+        "area_metodo": "WGS84 Geod",
+        "spatial_rel": "digitalizacion_manual",
+        "distance_m": 0.0,
+        "boundary_ref": "Ciudadela Universitaria UAGRM",
+        "evidencia": null,
+        "verificado_en": null,
+        "procedencia": "Digitalización manual Grupo 18 (Google Earth Pro) — pendiente de verificación de campo y revisión de redistribución",
+        "grupo_id": 18
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "survey/CAMPUS-POLI01",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.19262307420105,
+                -17.77704664008826
+              ],
+              [
+                -63.19268073994331,
+                -17.77704936683043
+              ],
+              [
+                -63.19272448797729,
+                -17.77706044367027
+              ],
+              [
+                -63.19276037648493,
+                -17.77708671991977
+              ],
+              [
+                -63.19277258351347,
+                -17.77711915051773
+              ],
+              [
+                -63.1927881185015,
+                -17.77715030396605
+              ],
+              [
+                -63.19280016410838,
+                -17.77718274669737
+              ],
+              [
+                -63.19280848561511,
+                -17.77721954419311
+              ],
+              [
+                -63.19283153728311,
+                -17.77729483256205
+              ],
+              [
+                -63.19283810800292,
+                -17.77733275692131
+              ],
+              [
+                -63.19283962639648,
+                -17.77735311550288
+              ],
+              [
+                -63.19284361495297,
+                -17.77740159509153
+              ],
+              [
+                -63.1928303994501,
+                -17.77744094444533
+              ],
+              [
+                -63.19280489179638,
+                -17.77747158528569
+              ],
+              [
+                -63.19277371737796,
+                -17.77749249680395
+              ],
+              [
+                -63.19274121028586,
+                -17.77751020180453
+              ],
+              [
+                -63.19268016907684,
+                -17.77751810552333
+              ],
+              [
+                -63.19263136553412,
+                -17.7775160953998
+              ],
+              [
+                -63.19258888606642,
+                -17.77749602755276
+              ],
+              [
+                -63.19256374538499,
+                -17.77748338349426
+              ],
+              [
+                -63.19253689557779,
+                -17.77745049250314
+              ],
+              [
+                -63.19252531911352,
+                -17.7774310590808
+              ],
+              [
+                -63.19251631975651,
+                -17.77739937152669
+              ],
+              [
+                -63.19250286988457,
+                -17.77736109402032
+              ],
+              [
+                -63.19249383071233,
+                -17.77732927979922
+              ],
+              [
+                -63.19248094582609,
+                -17.77728306689858
+              ],
+              [
+                -63.19246872555151,
+                -17.77724931832368
+              ],
+              [
+                -63.19246748443313,
+                -17.77722259627148
+              ],
+              [
+                -63.19246236541089,
+                -17.77720339934779
+              ],
+              [
+                -63.19245442613302,
+                -17.77717768904593
+              ],
+              [
+                -63.19247544123283,
+                -17.7771587114148
+              ],
+              [
+                -63.19248204381054,
+                -17.77713549655694
+              ],
+              [
+                -63.19249894187359,
+                -17.77710659887287
+              ],
+              [
+                -63.19252064066715,
+                -17.77708288800051
+              ],
+              [
+                -63.19254667627796,
+                -17.77706914052069
+              ],
+              [
+                -63.19258257938684,
+                -17.77705619690913
+              ],
+              [
+                -63.19262307420105,
+                -17.77704664008826
+              ]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "candidato_pendiente",
+        "entity_type": "area",
+        "estado_verificacion": "pendiente",
+        "es_nombre_oficial": false,
+        "codigo": "CAMPUS-POLI01",
+        "record_id": "survey/CAMPUS-POLI01",
+        "osm_id": null,
+        "osm_url": null,
+        "osm_refs": [
+          "way/310141580"
+        ],
+        "fuentes_relacionadas": [
+          "survey/CAMPUS-POLI01",
+          "way/310141580"
+        ],
+        "origen_datos": "digitalizacion_manual",
+        "origen_datos_nombre": "Digitalización manual (Google Earth Pro)",
+        "fuente_codigo": "DIG_MANUAL",
+        "reconciliado_unico": true,
+        "conciliacion_codigo": "CAMPUS-POLI01",
+        "conciliacion_estado": "conflicto_osm_municipal",
+        "conciliacion_motivo": "Geometría digitalizada (survey/CAMPUS-POLI01) asociada referencialmente a OSM way/310141580 (coincide); se conserva un solo registro.",
+        "alerta_revision": "Conflicto con OSM way/310141580 ('Cancha Municipal', operator=gobierno); requiere evidencia institucional antes de confirmar",
+        "revision_flag": "conflicto_osm_municipal_verificar",
+        "geom_type": "MultiPolygon",
+        "nombre": "Polideportivo Facultad de Derecho",
+        "nombre_registrado": "Polideportivo Facultad de Derecho",
+        "sede": "CAMPUS",
+        "sede_nombre": "Campus Universitario",
+        "categoria": "CENTRO_DEPORTIVO",
+        "categoria_nombre": "Centro deportivo",
+        "tipo": "CENTRO_DEPORTIVO",
+        "tipo_nombre": "Centro deportivo",
+        "sports": [
+          "multi"
+        ],
+        "sports_es": [
+          "multideportivo"
+        ],
+        "deporte_texto": "Multideportivo",
+        "color": "#C2410C",
+        "leisure": null,
+        "sport": "multi",
+        "building": null,
+        "material": null,
+        "material_nombre": null,
+        "superficie": null,
+        "acceso": null,
+        "uso": null,
+        "nota": "Digitalizado por Grupo 18; clasificación provisional como área/centro deportivo. Confirmar si es edificio techado. Archivo KML: Polideportivo Facultad de Derecho.kml. Coincidencia OSM solo referencial: way/310141580 (la cercanía o coincidencia espacial no prueba pertenencia). OSM way/310141580 figura como 'Cancha Municipal' con operator=gobierno; el Grupo 18 declara que este polígono corresponde al Polideportivo de la Facultad de Derecho. Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
+        "operator": null,
+        "source": "Google Earth Pro (digitalización Grupo 18)",
+        "source_file": "data/review/digitized/survey_CAMPUS-POLI01.geojson",
+        "area_m2": null,
+        "area_m2_preliminar": 1630.0,
+        "area_m2_utm20s": 1628.72,
+        "area_metodo": "WGS84 Geod",
+        "spatial_rel": "digitalizacion_manual",
+        "distance_m": 0.0,
+        "boundary_ref": "Campus Universitario",
+        "evidencia": null,
+        "verificado_en": null,
+        "procedencia": "Digitalización manual Grupo 18 (Google Earth Pro) — pendiente de verificación de campo y revisión de redistribución",
+        "grupo_id": 18
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "survey/CU-POLI01",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.19781009132441,
+                -17.77337541275983
+              ],
+              [
+                -63.19786330703757,
+                -17.77367913963816
+              ],
+              [
+                -63.1978771388253,
+                -17.7739691845623
+              ],
+              [
+                -63.197818268166,
+                -17.77402653307902
+              ],
+              [
+                -63.19739990625911,
+                -17.77405841495074
+              ],
+              [
+                -63.1973867009663,
+                -17.77393440790556
+              ],
+              [
+                -63.19731370141891,
+                -17.77393801710572
+              ],
+              [
+                -63.19727731841686,
+                -17.7735720054562
+              ],
+              [
+                -63.19732025743088,
+                -17.77354764938291
+              ],
+              [
+                -63.19740287146644,
+                -17.77354301875351
+              ],
+              [
+                -63.19739096385436,
+                -17.77341209551311
+              ],
+              [
+                -63.19781009132441,
+                -17.77337541275983
+              ]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "candidato_pendiente",
+        "entity_type": "edificio",
+        "estado_verificacion": "pendiente",
+        "es_nombre_oficial": false,
+        "codigo": "CU-POLI01",
+        "record_id": "survey/CU-POLI01",
+        "osm_id": null,
+        "osm_url": null,
+        "osm_refs": [],
+        "fuentes_relacionadas": [
+          "survey/CU-POLI01"
+        ],
+        "origen_datos": "digitalizacion_manual",
+        "origen_datos_nombre": "Digitalización manual (Google Earth Pro)",
+        "fuente_codigo": "DIG_MANUAL",
+        "reconciliado_unico": true,
+        "conciliacion_codigo": "CU-POLI01",
+        "conciliacion_estado": "solo_digitalizacion",
+        "conciliacion_motivo": "Geometría digitalizada manualmente (survey/CU-POLI01) sin equivalente poligonal en OSM.",
+        "alerta_revision": "Sin polígono equivalente en OSM; verificar en campo con evidencia",
+        "revision_flag": "sin_equivalente_osm_verificar_en_campo",
+        "geom_type": "MultiPolygon",
+        "nombre": "Polideportivo UAGRM",
+        "nombre_registrado": "Polideportivo UAGRM",
+        "sede": "CU",
+        "sede_nombre": "Ciudadela Universitaria UAGRM",
+        "categoria": "EDIFICIO_DEPORTIVO",
+        "categoria_nombre": "Edificio deportivo",
+        "tipo": "EDIFICIO_DEPORTIVO",
+        "tipo_nombre": "Edificio deportivo",
+        "sports": [
+          "multi"
+        ],
+        "sports_es": [
+          "multideportivo"
+        ],
+        "deporte_texto": "Multideportivo",
+        "color": "#C2410C",
+        "leisure": null,
+        "sport": "multi",
+        "building": "yes",
+        "material": null,
+        "material_nombre": null,
+        "superficie": null,
+        "acceso": null,
+        "uso": "deportivo",
+        "nota": "Digitalizado por Grupo 18; clasificación provisional como edificio/coliseo. Confirmar si es área abierta. Archivo KML: Polideportivo UAGRM.kml. Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
+        "operator": null,
+        "source": "Google Earth Pro (digitalización Grupo 18)",
+        "source_file": "data/review/digitized/survey_CU-POLI01.geojson",
+        "area_m2": null,
+        "area_m2_preliminar": 3942.78,
+        "area_m2_utm20s": 3939.67,
+        "area_metodo": "WGS84 Geod",
+        "spatial_rel": "digitalizacion_manual",
+        "distance_m": 0.0,
+        "boundary_ref": "Ciudadela Universitaria UAGRM",
+        "evidencia": null,
+        "verificado_en": null,
+        "procedencia": "Digitalización manual Grupo 18 (Google Earth Pro) — pendiente de verificación de campo y revisión de redistribución",
+        "grupo_id": 18
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "survey/CAMPUS-CANCHA02",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.19197826961689,
+                -17.77888114154696
+              ],
+              [
+                -63.19193657792164,
+                -17.77920885355856
+              ],
+              [
+                -63.19187925026946,
+                -17.77920988636682
+              ],
+              [
+                -63.19186185605965,
+                -17.77925413772692
+              ],
+              [
+                -63.1916765727084,
+                -17.77923081361126
+              ],
+              [
+                -63.19168642228836,
+                -17.7791799006559
+              ],
+              [
+                -63.19161308916542,
+                -17.77916808628273
+              ],
+              [
+                -63.19163978102404,
+                -17.77885647755831
+              ],
+              [
+                -63.19169727993494,
+                -17.77884778671397
+              ],
+              [
+                -63.19169916354902,
+                -17.77880672568917
+              ],
+              [
+                -63.19180084513009,
+                -17.77881358460025
+              ],
+              [
+                -63.19190808044881,
+                -17.77882660692259
+              ],
+              [
+                -63.19190766385931,
+                -17.7788671407593
+              ],
+              [
+                -63.19197826961689,
+                -17.77888114154696
+              ]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "candidato_pendiente",
+        "entity_type": "area",
+        "estado_verificacion": "pendiente",
+        "es_nombre_oficial": false,
+        "codigo": "CAMPUS-CANCHA02",
+        "record_id": "survey/CAMPUS-CANCHA02",
+        "osm_id": null,
+        "osm_url": null,
+        "osm_refs": [],
+        "fuentes_relacionadas": [
+          "survey/CAMPUS-CANCHA02"
+        ],
+        "origen_datos": "digitalizacion_manual",
+        "origen_datos_nombre": "Digitalización manual (Google Earth Pro)",
+        "fuente_codigo": "DIG_MANUAL",
+        "reconciliado_unico": true,
+        "conciliacion_codigo": "CAMPUS-CANCHA02",
+        "conciliacion_estado": "solo_digitalizacion",
+        "conciliacion_motivo": "Geometría digitalizada manualmente (survey/CAMPUS-CANCHA02) sin equivalente poligonal en OSM.",
+        "alerta_revision": "Sin polígono equivalente en OSM; verificar en campo con evidencia",
+        "revision_flag": "sin_equivalente_osm_verificar_en_campo",
+        "geom_type": "MultiPolygon",
+        "nombre": "Polideportivo — Cancha de Fútbol Sala — Marcelo Quiroga",
+        "nombre_registrado": "Polideportivo — Cancha de Fútbol Sala — Marcelo Quiroga",
+        "sede": "CAMPUS",
+        "sede_nombre": "Campus Universitario",
+        "categoria": "CANCHA",
+        "categoria_nombre": "Cancha deportiva",
+        "tipo": "CANCHA_MULTIPLE",
+        "tipo_nombre": "Cancha múltiple",
+        "sports": [
+          "futsal"
+        ],
+        "sports_es": [
+          "fútbol de salón"
+        ],
+        "deporte_texto": "Fútbol de salón",
+        "color": "#C2410C",
+        "leisure": null,
+        "sport": "futsal",
+        "building": null,
+        "material": null,
+        "material_nombre": null,
+        "superficie": null,
+        "acceso": null,
+        "uso": null,
+        "nota": "Digitalizado por Grupo 18; cancha de fútbol sala dentro del polideportivo. Archivo KML: Polideportivo-Cancha de Futbol sala- Marcelo Quiroga.kml. Pendiente de evidencia verificable (acta, foto de campo o documento institucional). La digitalización en Google Earth Pro no sustituye la verificación de pertenencia.",
+        "operator": null,
+        "source": "Google Earth Pro (digitalización Grupo 18)",
+        "source_file": "data/review/digitized/survey_CAMPUS-CANCHA02.geojson",
+        "area_m2": null,
+        "area_m2_preliminar": 1519.75,
+        "area_m2_utm20s": 1518.55,
+        "area_metodo": "WGS84 Geod",
+        "spatial_rel": "digitalizacion_manual",
+        "distance_m": 0.0,
+        "boundary_ref": "Campus Universitario",
+        "evidencia": null,
+        "verificado_en": null,
+        "procedencia": "Digitalización manual Grupo 18 (Google Earth Pro) — pendiente de verificación de campo y revisión de redistribución",
+        "grupo_id": 18
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/403957510",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1989667,
+                -17.7774957
+              ],
+              [
+                -63.1988626,
+                -17.7773937
+              ],
+              [
+                -63.199086,
+                -17.7771869
+              ],
+              [
+                -63.1991901,
+                -17.777289
+              ],
+              [
+                -63.1989667,
+                -17.7774957
+              ]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "candidato_pendiente",
+        "entity_type": "area",
+        "estado_verificacion": "pendiente",
+        "es_nombre_oficial": false,
+        "codigo": "CU-EXT-CANCHA01",
+        "record_id": "way/403957510",
+        "osm_id": "way/403957510",
+        "osm_url": "https://www.openstreetmap.org/way/403957510",
+        "osm_refs": [
+          "way/403957510"
+        ],
+        "fuentes_relacionadas": [
+          "way/403957510"
+        ],
+        "origen_datos": "osm",
+        "origen_datos_nombre": "OpenStreetMap (Overpass API · ODbL)",
+        "fuente_codigo": "OSM_ODBL",
+        "reconciliado_unico": true,
+        "conciliacion_codigo": "CU-EXT-CANCHA01",
+        "conciliacion_estado": "verificar_pertenencia_aledana",
+        "conciliacion_motivo": "Polígono OSM (way/403957510) a 65.86 m del límite candidato; verificar pertenencia.",
+        "alerta_revision": "Zona aledaña fuera del límite candidato; la cercanía no prueba pertenencia UAGRM",
+        "revision_flag": "aledana_fuera_de_limite_verificar_pertenencia",
+        "geom_type": "MultiPolygon",
+        "nombre": "Cancha de fútbol aledaña 1 (CU) — candidato OSM",
+        "nombre_registrado": null,
+        "sede": "CU",
+        "sede_nombre": "Ciudadela Universitaria UAGRM",
+        "categoria": "CANCHA",
+        "categoria_nombre": "Cancha deportiva",
+        "tipo": "CANCHA_FUTBOL",
+        "tipo_nombre": "Cancha de fútbol",
+        "sports": [
+          "soccer"
+        ],
+        "sports_es": [
+          "fútbol"
+        ],
+        "deporte_texto": "Fútbol",
+        "color": "#D97706",
+        "leisure": "pitch",
+        "sport": "soccer",
+        "building": null,
+        "material": "artificial_turf",
+        "material_nombre": "Césped sintético",
+        "superficie": "artificial_turf",
+        "acceso": null,
+        "uso": null,
+        "nota": null,
+        "operator": null,
+        "source": "Bing",
+        "source_file": "data/raw/campos_deportivos_osm_raw.geojson",
+        "area_m2": null,
+        "area_m2_preliminar": 520.15,
+        "area_m2_utm20s": 519.73,
+        "area_metodo": "WGS84 Geod",
+        "spatial_rel": "cercano",
+        "distance_m": 65.86,
+        "boundary_ref": "Ciudadela Universitaria UAGRM",
+        "evidencia": null,
+        "verificado_en": null,
+        "procedencia": "OpenStreetMap (ODbL) — candidato espacial sin verificar (NO oficial)",
+        "grupo_id": 18
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/403957511",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1987272,
+                -17.7776822
+              ],
+              [
+                -63.1986273,
+                -17.7775751
+              ],
+              [
+                -63.19884,
+                -17.7773951
+              ],
+              [
+                -63.19894,
+                -17.7775022
+              ],
+              [
+                -63.1987272,
+                -17.7776822
+              ]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "candidato_pendiente",
+        "entity_type": "area",
+        "estado_verificacion": "pendiente",
+        "es_nombre_oficial": false,
+        "codigo": "CU-EXT-CANCHA02",
+        "record_id": "way/403957511",
+        "osm_id": "way/403957511",
+        "osm_url": "https://www.openstreetmap.org/way/403957511",
+        "osm_refs": [
+          "way/403957511"
+        ],
+        "fuentes_relacionadas": [
+          "way/403957511"
+        ],
+        "origen_datos": "osm",
+        "origen_datos_nombre": "OpenStreetMap (Overpass API · ODbL)",
+        "fuente_codigo": "OSM_ODBL",
+        "reconciliado_unico": true,
+        "conciliacion_codigo": "CU-EXT-CANCHA02",
+        "conciliacion_estado": "verificar_pertenencia_aledana",
+        "conciliacion_motivo": "Polígono OSM (way/403957511) a 36.96 m del límite candidato; verificar pertenencia.",
+        "alerta_revision": "Zona aledaña fuera del límite candidato; la cercanía no prueba pertenencia UAGRM",
+        "revision_flag": "aledana_fuera_de_limite_verificar_pertenencia",
+        "geom_type": "MultiPolygon",
+        "nombre": "Cancha de fútbol aledaña 2 (CU) — candidato OSM",
+        "nombre_registrado": null,
+        "sede": "CU",
+        "sede_nombre": "Ciudadela Universitaria UAGRM",
+        "categoria": "CANCHA",
+        "categoria_nombre": "Cancha deportiva",
+        "tipo": "CANCHA_FUTBOL",
+        "tipo_nombre": "Cancha de fútbol",
+        "sports": [
+          "soccer"
+        ],
+        "sports_es": [
+          "fútbol"
+        ],
+        "deporte_texto": "Fútbol",
+        "color": "#D97706",
+        "leisure": "pitch",
+        "sport": "soccer",
+        "building": null,
+        "material": "artificial_turf",
+        "material_nombre": "Césped sintético",
+        "superficie": "artificial_turf",
+        "acceso": null,
+        "uso": null,
+        "nota": null,
+        "operator": null,
+        "source": "Bing",
+        "source_file": "data/raw/campos_deportivos_osm_raw.geojson",
+        "area_m2": null,
+        "area_m2_preliminar": 478.55,
+        "area_m2_utm20s": 478.17,
+        "area_metodo": "WGS84 Geod",
+        "spatial_rel": "cercano",
+        "distance_m": 36.96,
+        "boundary_ref": "Ciudadela Universitaria UAGRM",
+        "evidencia": null,
+        "verificado_en": null,
+        "procedencia": "OpenStreetMap (ODbL) — candidato espacial sin verificar (NO oficial)",
+        "grupo_id": 18
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/403957514",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1992155,
+                -17.7772932
+              ],
+              [
+                -63.1991002,
+                -17.7771743
+              ],
+              [
+                -63.1993616,
+                -17.7769444
+              ],
+              [
+                -63.1994769,
+                -17.7770633
+              ],
+              [
+                -63.1992155,
+                -17.7772932
+              ]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "candidato_pendiente",
+        "entity_type": "area",
+        "estado_verificacion": "pendiente",
+        "es_nombre_oficial": false,
+        "codigo": "CU-EXT-CANCHA03",
+        "record_id": "way/403957514",
+        "osm_id": "way/403957514",
+        "osm_url": "https://www.openstreetmap.org/way/403957514",
+        "osm_refs": [
+          "way/403957514"
+        ],
+        "fuentes_relacionadas": [
+          "way/403957514"
+        ],
+        "origen_datos": "osm",
+        "origen_datos_nombre": "OpenStreetMap (Overpass API · ODbL)",
+        "fuente_codigo": "OSM_ODBL",
+        "reconciliado_unico": true,
+        "conciliacion_codigo": "CU-EXT-CANCHA03",
+        "conciliacion_estado": "verificar_pertenencia_aledana",
+        "conciliacion_motivo": "Polígono OSM (way/403957514) a 69.42 m del límite candidato; verificar pertenencia.",
+        "alerta_revision": "Zona aledaña fuera del límite candidato; la cercanía no prueba pertenencia UAGRM",
+        "revision_flag": "aledana_fuera_de_limite_verificar_pertenencia",
+        "geom_type": "MultiPolygon",
+        "nombre": "Cancha de fútbol aledaña 3 (CU) — candidato OSM",
+        "nombre_registrado": null,
+        "sede": "CU",
+        "sede_nombre": "Ciudadela Universitaria UAGRM",
+        "categoria": "CANCHA",
+        "categoria_nombre": "Cancha deportiva",
+        "tipo": "CANCHA_FUTBOL",
+        "tipo_nombre": "Cancha de fútbol",
+        "sports": [
+          "soccer"
+        ],
+        "sports_es": [
+          "fútbol"
+        ],
+        "deporte_texto": "Fútbol",
+        "color": "#D97706",
+        "leisure": "pitch",
+        "sport": "soccer",
+        "building": null,
+        "material": "artificial_turf",
+        "material_nombre": "Césped sintético",
+        "superficie": "artificial_turf",
+        "acceso": null,
+        "uso": null,
+        "nota": null,
+        "operator": null,
+        "source": "Bing",
+        "source_file": "data/raw/campos_deportivos_osm_raw.geojson",
+        "area_m2": null,
+        "area_m2_preliminar": 675.85,
+        "area_m2_utm20s": 675.32,
+        "area_metodo": "WGS84 Geod",
+        "spatial_rel": "cercano",
+        "distance_m": 69.42,
+        "boundary_ref": "Ciudadela Universitaria UAGRM",
+        "evidencia": null,
+        "verificado_en": null,
+        "procedencia": "OpenStreetMap (ODbL) — candidato espacial sin verificar (NO oficial)",
+        "grupo_id": 18
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/410580331",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1900151,
+                -17.7751371
+              ],
+              [
+                -63.1899097,
+                -17.7752184
+              ],
+              [
+                -63.1897628,
+                -17.7750458
+              ],
+              [
+                -63.1898682,
+                -17.7749645
+              ],
+              [
+                -63.1900151,
+                -17.7751371
+              ]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "candidato_pendiente",
+        "entity_type": "area",
+        "estado_verificacion": "pendiente",
+        "es_nombre_oficial": false,
+        "codigo": "CAMPUS-EXT-CANCHA01",
+        "record_id": "way/410580331",
+        "osm_id": "way/410580331",
+        "osm_url": "https://www.openstreetmap.org/way/410580331",
+        "osm_refs": [
+          "way/410580331"
+        ],
+        "fuentes_relacionadas": [
+          "way/410580331"
+        ],
+        "origen_datos": "osm",
+        "origen_datos_nombre": "OpenStreetMap (Overpass API · ODbL)",
+        "fuente_codigo": "OSM_ODBL",
+        "reconciliado_unico": true,
+        "conciliacion_codigo": "CAMPUS-EXT-CANCHA01",
+        "conciliacion_estado": "verificar_pertenencia_aledana",
+        "conciliacion_motivo": "Polígono OSM (way/410580331) a 111.44 m del límite candidato; verificar pertenencia.",
+        "alerta_revision": "Zona aledaña fuera del límite candidato; la cercanía no prueba pertenencia UAGRM",
+        "revision_flag": "aledana_fuera_de_limite_verificar_pertenencia",
+        "geom_type": "MultiPolygon",
+        "nombre": "Cancha de fútbol aledaña 1 (CAMPUS) — candidato OSM",
+        "nombre_registrado": null,
+        "sede": "CAMPUS",
+        "sede_nombre": "Campus Universitario",
+        "categoria": "CANCHA",
+        "categoria_nombre": "Cancha deportiva",
+        "tipo": "CANCHA_FUTBOL",
+        "tipo_nombre": "Cancha de fútbol",
+        "sports": [
+          "soccer"
+        ],
+        "sports_es": [
+          "fútbol"
+        ],
+        "deporte_texto": "Fútbol",
+        "color": "#D97706",
+        "leisure": "pitch",
+        "sport": "soccer",
+        "building": null,
+        "material": null,
+        "material_nombre": null,
+        "superficie": null,
+        "acceso": null,
+        "uso": null,
+        "nota": null,
+        "operator": null,
+        "source": "Reconocimiento cartográfico de campo 2016 por KG",
+        "source_file": "data/raw/campos_deportivos_osm_raw.geojson",
+        "area_m2": null,
+        "area_m2_preliminar": 353.67,
+        "area_m2_utm20s": 353.39,
+        "area_metodo": "WGS84 Geod",
+        "spatial_rel": "cercano",
+        "distance_m": 111.44,
+        "boundary_ref": "Campus Universitario Universidad Autónoma Gabriel René Moreno",
+        "evidencia": null,
+        "verificado_en": null,
+        "procedencia": "OpenStreetMap (ODbL) — candidato espacial sin verificar (NO oficial)",
+        "grupo_id": 18
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1361963593",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1986847,
+                -17.7715505
+              ],
+              [
+                -63.1986598,
+                -17.7715554
+              ],
+              [
+                -63.1986492,
+                -17.7715066
+              ],
+              [
+                -63.1986741,
+                -17.7715017
+              ],
+              [
+                -63.1986847,
+                -17.7715505
+              ]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "candidato_pendiente",
+        "entity_type": "area",
+        "estado_verificacion": "pendiente",
+        "es_nombre_oficial": false,
+        "codigo": "CU-PISC01",
+        "record_id": "way/1361963593",
+        "osm_id": "way/1361963593",
+        "osm_url": "https://www.openstreetmap.org/way/1361963593",
+        "osm_refs": [
+          "way/1361963593"
+        ],
+        "fuentes_relacionadas": [
+          "way/1361963593"
+        ],
+        "origen_datos": "osm",
+        "origen_datos_nombre": "OpenStreetMap (Overpass API · ODbL)",
+        "fuente_codigo": "OSM_ODBL",
+        "reconciliado_unico": true,
+        "conciliacion_codigo": "CU-PISC01",
+        "conciliacion_estado": "probable_privada_externa",
+        "conciliacion_motivo": "Polígono OSM (way/1361963593) externo al límite candidato; probable piscina residencial privada.",
+        "alerta_revision": "Piscina aledaña fuera del recinto; verificar si es residencial privada (no UAGRM)",
+        "revision_flag": "probable_piscina_residencial_externa",
+        "geom_type": "MultiPolygon",
+        "nombre": "Piscina aledaña 1 (CU) — candidato OSM",
+        "nombre_registrado": null,
+        "sede": "CU",
+        "sede_nombre": "Ciudadela Universitaria UAGRM",
+        "categoria": "PISCINA",
+        "categoria_nombre": "Piscina",
+        "tipo": "PISCINA",
+        "tipo_nombre": "Piscina",
+        "sports": [],
+        "sports_es": [],
+        "deporte_texto": "Natación",
+        "color": "#D97706",
+        "leisure": "swimming_pool",
+        "sport": null,
+        "building": null,
+        "material": null,
+        "material_nombre": null,
+        "superficie": null,
+        "acceso": null,
+        "uso": null,
+        "nota": null,
+        "operator": null,
+        "source": "OpenStreetMap (Overpass API)",
+        "source_file": "data/raw/campos_deportivos_osm_raw.geojson",
+        "area_m2": null,
+        "area_m2_preliminar": 14.87,
+        "area_m2_utm20s": 14.86,
+        "area_metodo": "WGS84 Geod",
+        "spatial_rel": "cercano",
+        "distance_m": 142.81,
+        "boundary_ref": "Ciudadela Universitaria UAGRM",
+        "evidencia": null,
+        "verificado_en": null,
+        "procedencia": "OpenStreetMap (ODbL) — candidato espacial sin verificar (NO oficial)",
+        "grupo_id": 18
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1362027509",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1936665,
+                -17.7725611
+              ],
+              [
+                -63.1936752,
+                -17.7725777
+              ],
+              [
+                -63.1936678,
+                -17.7725981
+              ],
+              [
+                -63.1936437,
+                -17.7726084
+              ],
+              [
+                -63.1936249,
+                -17.7726045
+              ],
+              [
+                -63.1936169,
+                -17.772586
+              ],
+              [
+                -63.1936195,
+                -17.7725662
+              ],
+              [
+                -63.1936316,
+                -17.7725496
+              ],
+              [
+                -63.1936524,
+                -17.7725496
+              ],
+              [
+                -63.1936665,
+                -17.7725611
+              ]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "candidato_pendiente",
+        "entity_type": "area",
+        "estado_verificacion": "pendiente",
+        "es_nombre_oficial": false,
+        "codigo": "CU-PISC02",
+        "record_id": "way/1362027509",
+        "osm_id": "way/1362027509",
+        "osm_url": "https://www.openstreetmap.org/way/1362027509",
+        "osm_refs": [
+          "way/1362027509"
+        ],
+        "fuentes_relacionadas": [
+          "way/1362027509"
+        ],
+        "origen_datos": "osm",
+        "origen_datos_nombre": "OpenStreetMap (Overpass API · ODbL)",
+        "fuente_codigo": "OSM_ODBL",
+        "reconciliado_unico": true,
+        "conciliacion_codigo": "CU-PISC02",
+        "conciliacion_estado": "probable_privada_externa",
+        "conciliacion_motivo": "Polígono OSM (way/1362027509) externo al límite candidato; probable piscina residencial privada.",
+        "alerta_revision": "Piscina aledaña fuera del recinto; verificar si es residencial privada (no UAGRM)",
+        "revision_flag": "probable_piscina_residencial_externa",
+        "geom_type": "MultiPolygon",
+        "nombre": "Piscina aledaña 2 (CU) — candidato OSM",
+        "nombre_registrado": null,
+        "sede": "CU",
+        "sede_nombre": "Ciudadela Universitaria UAGRM",
+        "categoria": "PISCINA",
+        "categoria_nombre": "Piscina",
+        "tipo": "PISCINA",
+        "tipo_nombre": "Piscina",
+        "sports": [],
+        "sports_es": [],
+        "deporte_texto": "Natación",
+        "color": "#D97706",
+        "leisure": "swimming_pool",
+        "sport": null,
+        "building": null,
+        "material": null,
+        "material_nombre": null,
+        "superficie": null,
+        "acceso": null,
+        "uso": null,
+        "nota": null,
+        "operator": null,
+        "source": "OpenStreetMap (Overpass API)",
+        "source_file": "data/raw/campos_deportivos_osm_raw.geojson",
+        "area_m2": null,
+        "area_m2_preliminar": 30.37,
+        "area_m2_utm20s": 30.35,
+        "area_metodo": "WGS84 Geod",
+        "spatial_rel": "cercano",
+        "distance_m": 106.62,
+        "boundary_ref": "Ciudadela Universitaria UAGRM",
+        "evidencia": null,
+        "verificado_en": null,
+        "procedencia": "OpenStreetMap (ODbL) — candidato espacial sin verificar (NO oficial)",
+        "grupo_id": 18
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1362027510",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.192831,
+                -17.7723772
+              ],
+              [
+                -63.1928216,
+                -17.77239
+              ],
+              [
+                -63.1928015,
+                -17.7723829
+              ],
+              [
+                -63.1927867,
+                -17.772404
+              ],
+              [
+                -63.1928283,
+                -17.7724347
+              ],
+              [
+                -63.1928068,
+                -17.7724647
+              ],
+              [
+                -63.1927525,
+                -17.7724264
+              ],
+              [
+                -63.1927505,
+                -17.7724008
+              ],
+              [
+                -63.1927867,
+                -17.7723485
+              ],
+              [
+                -63.192831,
+                -17.7723772
+              ]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "candidato_pendiente",
+        "entity_type": "area",
+        "estado_verificacion": "pendiente",
+        "es_nombre_oficial": false,
+        "codigo": "CU-PISC03",
+        "record_id": "way/1362027510",
+        "osm_id": "way/1362027510",
+        "osm_url": "https://www.openstreetmap.org/way/1362027510",
+        "osm_refs": [
+          "way/1362027510"
+        ],
+        "fuentes_relacionadas": [
+          "way/1362027510"
+        ],
+        "origen_datos": "osm",
+        "origen_datos_nombre": "OpenStreetMap (Overpass API · ODbL)",
+        "fuente_codigo": "OSM_ODBL",
+        "reconciliado_unico": true,
+        "conciliacion_codigo": "CU-PISC03",
+        "conciliacion_estado": "probable_privada_externa",
+        "conciliacion_motivo": "Polígono OSM (way/1362027510) externo al límite candidato; probable piscina residencial privada.",
+        "alerta_revision": "Piscina aledaña fuera del recinto; verificar si es residencial privada (no UAGRM)",
+        "revision_flag": "probable_piscina_residencial_externa",
+        "geom_type": "MultiPolygon",
+        "nombre": "Piscina aledaña 3 (CU) — candidato OSM",
+        "nombre_registrado": null,
+        "sede": "CU",
+        "sede_nombre": "Ciudadela Universitaria UAGRM",
+        "categoria": "PISCINA",
+        "categoria_nombre": "Piscina",
+        "tipo": "PISCINA",
+        "tipo_nombre": "Piscina",
+        "sports": [],
+        "sports_es": [],
+        "deporte_texto": "Natación",
+        "color": "#D97706",
+        "leisure": "swimming_pool",
+        "sport": null,
+        "building": null,
+        "material": null,
+        "material_nombre": null,
+        "superficie": null,
+        "acceso": null,
+        "uso": null,
+        "nota": null,
+        "operator": null,
+        "source": "OpenStreetMap (Overpass API)",
+        "source_file": "data/raw/campos_deportivos_osm_raw.geojson",
+        "area_m2": null,
+        "area_m2_preliminar": 56.38,
+        "area_m2_utm20s": 56.34,
+        "area_metodo": "WGS84 Geod",
+        "spatial_rel": "cercano",
+        "distance_m": 127.6,
+        "boundary_ref": "Ciudadela Universitaria UAGRM",
+        "evidencia": null,
+        "verificado_en": null,
+        "procedencia": "OpenStreetMap (ODbL) — candidato espacial sin verificar (NO oficial)",
+        "grupo_id": 18
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1362027511",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1925635,
+                -17.7725719
+              ],
+              [
+                -63.1925674,
+                -17.7726057
+              ],
+              [
+                -63.1925412,
+                -17.7726084
+              ],
+              [
+                -63.1925373,
+                -17.7725746
+              ],
+              [
+                -63.1925635,
+                -17.7725719
+              ]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "candidato_pendiente",
+        "entity_type": "area",
+        "estado_verificacion": "pendiente",
+        "es_nombre_oficial": false,
+        "codigo": "CU-PISC04",
+        "record_id": "way/1362027511",
+        "osm_id": "way/1362027511",
+        "osm_url": "https://www.openstreetmap.org/way/1362027511",
+        "osm_refs": [
+          "way/1362027511"
+        ],
+        "fuentes_relacionadas": [
+          "way/1362027511"
+        ],
+        "origen_datos": "osm",
+        "origen_datos_nombre": "OpenStreetMap (Overpass API · ODbL)",
+        "fuente_codigo": "OSM_ODBL",
+        "reconciliado_unico": true,
+        "conciliacion_codigo": "CU-PISC04",
+        "conciliacion_estado": "probable_privada_externa",
+        "conciliacion_motivo": "Polígono OSM (way/1362027511) externo al límite candidato; probable piscina residencial privada.",
+        "alerta_revision": "Piscina aledaña fuera del recinto; verificar si es residencial privada (no UAGRM)",
+        "revision_flag": "probable_piscina_residencial_externa",
+        "geom_type": "MultiPolygon",
+        "nombre": "Piscina aledaña 4 (CU) — candidato OSM",
+        "nombre_registrado": null,
+        "sede": "CU",
+        "sede_nombre": "Ciudadela Universitaria UAGRM",
+        "categoria": "PISCINA",
+        "categoria_nombre": "Piscina",
+        "tipo": "PISCINA",
+        "tipo_nombre": "Piscina",
+        "sports": [],
+        "sports_es": [],
+        "deporte_texto": "Natación",
+        "color": "#D97706",
+        "leisure": "swimming_pool",
+        "sport": null,
+        "building": null,
+        "material": null,
+        "material_nombre": null,
+        "superficie": null,
+        "acceso": null,
+        "uso": null,
+        "nota": null,
+        "operator": null,
+        "source": "OpenStreetMap (Overpass API)",
+        "source_file": "data/raw/campos_deportivos_osm_raw.geojson",
+        "area_m2": null,
+        "area_m2_preliminar": 10.52,
+        "area_m2_utm20s": 10.51,
+        "area_metodo": "WGS84 Geod",
+        "spatial_rel": "cercano",
+        "distance_m": 111.7,
+        "boundary_ref": "Ciudadela Universitaria UAGRM",
+        "evidencia": null,
+        "verificado_en": null,
+        "procedencia": "OpenStreetMap (ODbL) — candidato espacial sin verificar (NO oficial)",
+        "grupo_id": 18
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1362027512",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1925159,
+                -17.7727177
+              ],
+              [
+                -63.1924367,
+                -17.7727277
+              ],
+              [
+                -63.1924321,
+                -17.7726945
+              ],
+              [
+                -63.1925113,
+                -17.7726846
+              ],
+              [
+                -63.1925159,
+                -17.7727177
+              ]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "candidato_pendiente",
+        "entity_type": "area",
+        "estado_verificacion": "pendiente",
+        "es_nombre_oficial": false,
+        "codigo": "CU-PISC05",
+        "record_id": "way/1362027512",
+        "osm_id": "way/1362027512",
+        "osm_url": "https://www.openstreetmap.org/way/1362027512",
+        "osm_refs": [
+          "way/1362027512"
+        ],
+        "fuentes_relacionadas": [
+          "way/1362027512"
+        ],
+        "origen_datos": "osm",
+        "origen_datos_nombre": "OpenStreetMap (Overpass API · ODbL)",
+        "fuente_codigo": "OSM_ODBL",
+        "reconciliado_unico": true,
+        "conciliacion_codigo": "CU-PISC05",
+        "conciliacion_estado": "probable_privada_externa",
+        "conciliacion_motivo": "Polígono OSM (way/1362027512) externo al límite candidato; probable piscina residencial privada.",
+        "alerta_revision": "Piscina aledaña fuera del recinto; verificar si es residencial privada (no UAGRM)",
+        "revision_flag": "probable_piscina_residencial_externa",
+        "geom_type": "MultiPolygon",
+        "nombre": "Piscina aledaña 5 (CU) — candidato OSM",
+        "nombre_registrado": null,
+        "sede": "CU",
+        "sede_nombre": "Ciudadela Universitaria UAGRM",
+        "categoria": "PISCINA",
+        "categoria_nombre": "Piscina",
+        "tipo": "PISCINA",
+        "tipo_nombre": "Piscina",
+        "sports": [],
+        "sports_es": [],
+        "deporte_texto": "Natación",
+        "color": "#D97706",
+        "leisure": "swimming_pool",
+        "sport": null,
+        "building": null,
+        "material": null,
+        "material_nombre": null,
+        "superficie": null,
+        "acceso": null,
+        "uso": null,
+        "nota": null,
+        "operator": null,
+        "source": "OpenStreetMap (Overpass API)",
+        "source_file": "data/raw/campos_deportivos_osm_raw.geojson",
+        "area_m2": null,
+        "area_m2_preliminar": 31.35,
+        "area_m2_utm20s": 31.33,
+        "area_metodo": "WGS84 Geod",
+        "spatial_rel": "cercano",
+        "distance_m": 99.97,
+        "boundary_ref": "Ciudadela Universitaria UAGRM",
+        "evidencia": null,
+        "verificado_en": null,
+        "procedencia": "OpenStreetMap (ODbL) — candidato espacial sin verificar (NO oficial)",
+        "grupo_id": 18
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1363832285",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.19932,
+                -17.7732328
+              ],
+              [
+                -63.1993239,
+                -17.7732967
+              ],
+              [
+                -63.199277,
+                -17.7732993
+              ],
+              [
+                -63.199273,
+                -17.7732354
+              ],
+              [
+                -63.19932,
+                -17.7732328
+              ]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "candidato_pendiente",
+        "entity_type": "area",
+        "estado_verificacion": "pendiente",
+        "es_nombre_oficial": false,
+        "codigo": "CU-PISC06",
+        "record_id": "way/1363832285",
+        "osm_id": "way/1363832285",
+        "osm_url": "https://www.openstreetmap.org/way/1363832285",
+        "osm_refs": [
+          "way/1363832285"
+        ],
+        "fuentes_relacionadas": [
+          "way/1363832285"
+        ],
+        "origen_datos": "osm",
+        "origen_datos_nombre": "OpenStreetMap (Overpass API · ODbL)",
+        "fuente_codigo": "OSM_ODBL",
+        "reconciliado_unico": true,
+        "conciliacion_codigo": "CU-PISC06",
+        "conciliacion_estado": "probable_privada_externa",
+        "conciliacion_motivo": "Polígono OSM (way/1363832285) externo al límite candidato; probable piscina residencial privada.",
+        "alerta_revision": "Piscina aledaña fuera del recinto; verificar si es residencial privada (no UAGRM)",
+        "revision_flag": "probable_piscina_residencial_externa",
+        "geom_type": "MultiPolygon",
+        "nombre": "Piscina aledaña 6 (CU) — candidato OSM",
+        "nombre_registrado": null,
+        "sede": "CU",
+        "sede_nombre": "Ciudadela Universitaria UAGRM",
+        "categoria": "PISCINA",
+        "categoria_nombre": "Piscina",
+        "tipo": "PISCINA",
+        "tipo_nombre": "Piscina",
+        "sports": [],
+        "sports_es": [],
+        "deporte_texto": "Natación",
+        "color": "#D97706",
+        "leisure": "swimming_pool",
+        "sport": null,
+        "building": null,
+        "material": null,
+        "material_nombre": null,
+        "superficie": null,
+        "acceso": null,
+        "uso": null,
+        "nota": null,
+        "operator": null,
+        "source": "OpenStreetMap (Overpass API)",
+        "source_file": "data/raw/campos_deportivos_osm_raw.geojson",
+        "area_m2": null,
+        "area_m2_preliminar": 35.33,
+        "area_m2_utm20s": 35.3,
+        "area_metodo": "WGS84 Geod",
+        "spatial_rel": "cercano",
+        "distance_m": 30.44,
+        "boundary_ref": "Ciudadela Universitaria UAGRM",
+        "evidencia": null,
+        "verificado_en": null,
+        "procedencia": "OpenStreetMap (ODbL) — candidato espacial sin verificar (NO oficial)",
+        "grupo_id": 18
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/490056682",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1465308,
+                -17.6986328
+              ],
+              [
+                -63.1465183,
+                -17.6992415
+              ],
+              [
+                -63.1455641,
+                -17.6992237
+              ],
+              [
+                -63.1455766,
+                -17.698615
+              ],
+              [
+                -63.1465308,
+                -17.6986328
+              ]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "candidato_pendiente",
+        "entity_type": "area",
+        "estado_verificacion": "pendiente",
+        "es_nombre_oficial": false,
+        "codigo": "VAL-CANCHA01",
+        "record_id": "way/490056682",
+        "osm_id": "way/490056682",
+        "osm_url": "https://www.openstreetmap.org/way/490056682",
+        "osm_refs": [
+          "way/490056682"
+        ],
+        "fuentes_relacionadas": [
+          "way/490056682"
+        ],
+        "origen_datos": "osm",
+        "origen_datos_nombre": "OpenStreetMap (Overpass API · ODbL)",
+        "fuente_codigo": "OSM_ODBL",
+        "reconciliado_unico": true,
+        "conciliacion_codigo": "VAL-CANCHA01",
+        "conciliacion_estado": "pendiente_vallecito",
+        "conciliacion_motivo": "Polígono OSM (way/490056682) dentro de El Vallecito (sede diferida pendiente de evidencia).",
+        "alerta_revision": "Sede El Vallecito pendiente de verificación de campo",
+        "revision_flag": "vallecito_diferido_pendiente_verificacion",
+        "geom_type": "MultiPolygon",
+        "nombre": "Cancha de fútbol — UAGRM El Vallecito (candidato OSM)",
+        "nombre_registrado": null,
+        "sede": "VALLECITO",
+        "sede_nombre": "UAGRM El Vallecito",
+        "categoria": "CANCHA",
+        "categoria_nombre": "Cancha deportiva",
+        "tipo": "CANCHA_FUTBOL",
+        "tipo_nombre": "Cancha de fútbol",
+        "sports": [
+          "soccer"
+        ],
+        "sports_es": [
+          "fútbol"
+        ],
+        "deporte_texto": "Fútbol",
+        "color": "#D97706",
+        "leisure": "pitch",
+        "sport": "soccer",
+        "building": null,
+        "material": null,
+        "material_nombre": null,
+        "superficie": null,
+        "acceso": null,
+        "uso": null,
+        "nota": null,
+        "operator": null,
+        "source": "OpenStreetMap (Overpass API)",
+        "source_file": "data/raw/vallecito/campos_deportivos_vallecito_raw.geojson",
+        "area_m2": null,
+        "area_m2_preliminar": 6822.02,
+        "area_m2_utm20s": 6816.61,
+        "area_metodo": "WGS84 Geod",
+        "spatial_rel": "contenido",
+        "distance_m": 0.0,
+        "boundary_ref": "UAGRM El Vallecito",
+        "evidencia": null,
+        "verificado_en": null,
+        "procedencia": "OpenStreetMap (ODbL) — candidato espacial sin verificar (NO oficial)",
+        "grupo_id": 18
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1098340800",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1474016,
+                -17.6967084
+              ],
+              [
+                -63.1472562,
+                -17.6965188
+              ],
+              [
+                -63.1471618,
+                -17.6964823
+              ],
+              [
+                -63.147098,
+                -17.6964848
+              ],
+              [
+                -63.1470291,
+                -17.6965237
+              ],
+              [
+                -63.1469857,
+                -17.6965869
+              ],
+              [
+                -63.1469755,
+                -17.6966525
+              ],
+              [
+                -63.1469908,
+                -17.6967254
+              ],
+              [
+                -63.1471899,
+                -17.6969369
+              ],
+              [
+                -63.1472664,
+                -17.6969442
+              ],
+              [
+                -63.1473327,
+                -17.6969321
+              ],
+              [
+                -63.1474068,
+                -17.6968616
+              ],
+              [
+                -63.1474246,
+                -17.6967813
+              ],
+              [
+                -63.1474016,
+                -17.6967084
+              ]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "candidato_pendiente",
+        "entity_type": "area",
+        "estado_verificacion": "pendiente",
+        "es_nombre_oficial": false,
+        "codigo": "VAL-POLI01",
+        "record_id": "way/1098340800",
+        "osm_id": "way/1098340800",
+        "osm_url": "https://www.openstreetmap.org/way/1098340800",
+        "osm_refs": [
+          "way/1098340800"
+        ],
+        "fuentes_relacionadas": [
+          "way/1098340800"
+        ],
+        "origen_datos": "osm",
+        "origen_datos_nombre": "OpenStreetMap (Overpass API · ODbL)",
+        "fuente_codigo": "OSM_ODBL",
+        "reconciliado_unico": true,
+        "conciliacion_codigo": "VAL-POLI01",
+        "conciliacion_estado": "pendiente_vallecito",
+        "conciliacion_motivo": "Polígono OSM (way/1098340800) dentro de El Vallecito (sede diferida pendiente de evidencia).",
+        "alerta_revision": "Sede El Vallecito pendiente de verificación de campo",
+        "revision_flag": "vallecito_diferido_pendiente_verificacion",
+        "geom_type": "MultiPolygon",
+        "nombre": "Centro deportivo — UAGRM El Vallecito (candidato OSM)",
+        "nombre_registrado": null,
+        "sede": "VALLECITO",
+        "sede_nombre": "UAGRM El Vallecito",
+        "categoria": "CENTRO_DEPORTIVO",
+        "categoria_nombre": "Centro deportivo",
+        "tipo": "CENTRO_DEPORTIVO",
+        "tipo_nombre": "Centro deportivo",
+        "sports": [
+          "multi"
+        ],
+        "sports_es": [
+          "multideportivo"
+        ],
+        "deporte_texto": "Multideportivo",
+        "color": "#D97706",
+        "leisure": "sports_centre",
+        "sport": "multi",
+        "building": "yes",
+        "material": null,
+        "material_nombre": null,
+        "superficie": null,
+        "acceso": null,
+        "uso": null,
+        "nota": null,
+        "operator": null,
+        "source": "OpenStreetMap (Overpass API)",
+        "source_file": "data/raw/vallecito/campos_deportivos_vallecito_raw.geojson",
+        "area_m2": null,
+        "area_m2_preliminar": 1662.98,
+        "area_m2_utm20s": 1661.66,
+        "area_metodo": "WGS84 Geod",
+        "spatial_rel": "contenido",
+        "distance_m": 0.0,
+        "boundary_ref": "UAGRM El Vallecito",
+        "evidencia": null,
+        "verificado_en": null,
+        "procedencia": "OpenStreetMap (ODbL) — candidato espacial sin verificar (NO oficial)",
+        "grupo_id": 18
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1371898120",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1478588,
+                -17.6937066
+              ],
+              [
+                -63.1468754,
+                -17.6936381
+              ],
+              [
+                -63.1468273,
+                -17.6942645
+              ],
+              [
+                -63.1478107,
+                -17.694333
+              ],
+              [
+                -63.1478588,
+                -17.6937066
+              ]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "candidato_pendiente",
+        "entity_type": "area",
+        "estado_verificacion": "pendiente",
+        "es_nombre_oficial": false,
+        "codigo": "VAL-EXT-CANCHA01",
+        "record_id": "way/1371898120",
+        "osm_id": "way/1371898120",
+        "osm_url": "https://www.openstreetmap.org/way/1371898120",
+        "osm_refs": [
+          "way/1371898120"
+        ],
+        "fuentes_relacionadas": [
+          "way/1371898120"
+        ],
+        "origen_datos": "osm",
+        "origen_datos_nombre": "OpenStreetMap (Overpass API · ODbL)",
+        "fuente_codigo": "OSM_ODBL",
+        "reconciliado_unico": true,
+        "conciliacion_codigo": "VAL-EXT-CANCHA01",
+        "conciliacion_estado": "verificar_pertenencia_aledana",
+        "conciliacion_motivo": "Polígono OSM (way/1371898120) a 125.71 m del límite candidato; verificar pertenencia.",
+        "alerta_revision": "Zona aledaña fuera del límite candidato; la cercanía no prueba pertenencia UAGRM",
+        "revision_flag": "aledana_fuera_de_limite_verificar_pertenencia",
+        "geom_type": "MultiPolygon",
+        "nombre": "Cancha de fútbol aledaña 1 (VAL) — candidato OSM",
+        "nombre_registrado": null,
+        "sede": "VALLECITO",
+        "sede_nombre": "UAGRM El Vallecito",
+        "categoria": "CANCHA",
+        "categoria_nombre": "Cancha deportiva",
+        "tipo": "CANCHA_FUTBOL",
+        "tipo_nombre": "Cancha de fútbol",
+        "sports": [
+          "soccer"
+        ],
+        "sports_es": [
+          "fútbol"
+        ],
+        "deporte_texto": "Fútbol",
+        "color": "#D97706",
+        "leisure": "pitch",
+        "sport": "soccer",
+        "building": null,
+        "material": null,
+        "material_nombre": null,
+        "superficie": null,
+        "acceso": null,
+        "uso": null,
+        "nota": null,
+        "operator": null,
+        "source": "OpenStreetMap (Overpass API)",
+        "source_file": "data/raw/vallecito/campos_deportivos_vallecito_raw.geojson",
+        "area_m2": null,
+        "area_m2_preliminar": 7271.34,
+        "area_m2_utm20s": 7265.57,
+        "area_metodo": "WGS84 Geod",
+        "spatial_rel": "cercano",
+        "distance_m": 125.71,
+        "boundary_ref": "UAGRM El Vallecito",
+        "evidencia": null,
+        "verificado_en": null,
+        "procedencia": "OpenStreetMap (ODbL) — candidato espacial sin verificar (NO oficial)",
+        "grupo_id": 18
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1371898121",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1476836,
+                -17.694629
+              ],
+              [
+                -63.1473778,
+                -17.694621
+              ],
+              [
+                -63.1473734,
+                -17.6947763
+              ],
+              [
+                -63.1476791,
+                -17.6947842
+              ],
+              [
+                -63.1476836,
+                -17.694629
+              ]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "candidato_pendiente",
+        "entity_type": "area",
+        "estado_verificacion": "pendiente",
+        "es_nombre_oficial": false,
+        "codigo": "VAL-EXT-CANCHA02",
+        "record_id": "way/1371898121",
+        "osm_id": "way/1371898121",
+        "osm_url": "https://www.openstreetmap.org/way/1371898121",
+        "osm_refs": [
+          "way/1371898121"
+        ],
+        "fuentes_relacionadas": [
+          "way/1371898121"
+        ],
+        "origen_datos": "osm",
+        "origen_datos_nombre": "OpenStreetMap (Overpass API · ODbL)",
+        "fuente_codigo": "OSM_ODBL",
+        "reconciliado_unico": true,
+        "conciliacion_codigo": "VAL-EXT-CANCHA02",
+        "conciliacion_estado": "verificar_pertenencia_aledana",
+        "conciliacion_motivo": "Polígono OSM (way/1371898121) a 116.0 m del límite candidato; verificar pertenencia.",
+        "alerta_revision": "Zona aledaña fuera del límite candidato; la cercanía no prueba pertenencia UAGRM",
+        "revision_flag": "aledana_fuera_de_limite_verificar_pertenencia",
+        "geom_type": "MultiPolygon",
+        "nombre": "Cancha polifuncional aledaña 2 (VAL) — candidato OSM",
+        "nombre_registrado": null,
+        "sede": "VALLECITO",
+        "sede_nombre": "UAGRM El Vallecito",
+        "categoria": "CANCHA",
+        "categoria_nombre": "Cancha deportiva",
+        "tipo": "CANCHA_MULTIPLE",
+        "tipo_nombre": "Cancha múltiple",
+        "sports": [
+          "multi"
+        ],
+        "sports_es": [
+          "multideportivo"
+        ],
+        "deporte_texto": "Multideportivo",
+        "color": "#D97706",
+        "leisure": "pitch",
+        "sport": "multi",
+        "building": null,
+        "material": null,
+        "material_nombre": null,
+        "superficie": null,
+        "acceso": null,
+        "uso": null,
+        "nota": null,
+        "operator": null,
+        "source": "OpenStreetMap (Overpass API)",
+        "source_file": "data/raw/vallecito/campos_deportivos_vallecito_raw.geojson",
+        "area_m2": null,
+        "area_m2_preliminar": 557.75,
+        "area_m2_utm20s": 557.3,
+        "area_metodo": "WGS84 Geod",
+        "spatial_rel": "cercano",
+        "distance_m": 116.0,
+        "boundary_ref": "UAGRM El Vallecito",
+        "evidencia": null,
+        "verificado_en": null,
+        "procedencia": "OpenStreetMap (ODbL) — candidato espacial sin verificar (NO oficial)",
+        "grupo_id": 18
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1371898122",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -63.1476761,
+                -17.6948637
+              ],
+              [
+                -63.1473727,
+                -17.6948584
+              ],
+              [
+                -63.1473698,
+                -17.6950098
+              ],
+              [
+                -63.1476732,
+                -17.6950151
+              ],
+              [
+                -63.1476761,
+                -17.6948637
+              ]
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "layer": "candidato_pendiente",
+        "entity_type": "area",
+        "estado_verificacion": "pendiente",
+        "es_nombre_oficial": false,
+        "codigo": "VAL-EXT-CANCHA03",
+        "record_id": "way/1371898122",
+        "osm_id": "way/1371898122",
+        "osm_url": "https://www.openstreetmap.org/way/1371898122",
+        "osm_refs": [
+          "way/1371898122"
+        ],
+        "fuentes_relacionadas": [
+          "way/1371898122"
+        ],
+        "origen_datos": "osm",
+        "origen_datos_nombre": "OpenStreetMap (Overpass API · ODbL)",
+        "fuente_codigo": "OSM_ODBL",
+        "reconciliado_unico": true,
+        "conciliacion_codigo": "VAL-EXT-CANCHA03",
+        "conciliacion_estado": "verificar_pertenencia_aledana",
+        "conciliacion_motivo": "Polígono OSM (way/1371898122) a 99.45 m del límite candidato; verificar pertenencia.",
+        "alerta_revision": "Zona aledaña fuera del límite candidato; la cercanía no prueba pertenencia UAGRM",
+        "revision_flag": "aledana_fuera_de_limite_verificar_pertenencia",
+        "geom_type": "MultiPolygon",
+        "nombre": "Cancha polifuncional aledaña 3 (VAL) — candidato OSM",
+        "nombre_registrado": null,
+        "sede": "VALLECITO",
+        "sede_nombre": "UAGRM El Vallecito",
+        "categoria": "CANCHA",
+        "categoria_nombre": "Cancha deportiva",
+        "tipo": "CANCHA_MULTIPLE",
+        "tipo_nombre": "Cancha múltiple",
+        "sports": [
+          "multi"
+        ],
+        "sports_es": [
+          "multideportivo"
+        ],
+        "deporte_texto": "Multideportivo",
+        "color": "#D97706",
+        "leisure": "pitch",
+        "sport": "multi",
+        "building": null,
+        "material": null,
+        "material_nombre": null,
+        "superficie": null,
+        "acceso": null,
+        "uso": null,
+        "nota": null,
+        "operator": null,
+        "source": "OpenStreetMap (Overpass API)",
+        "source_file": "data/raw/vallecito/campos_deportivos_vallecito_raw.geojson",
+        "area_m2": null,
+        "area_m2_preliminar": 539.51,
+        "area_m2_utm20s": 539.08,
+        "area_metodo": "WGS84 Geod",
+        "spatial_rel": "cercano",
+        "distance_m": 99.45,
+        "boundary_ref": "UAGRM El Vallecito",
+        "evidencia": null,
+        "verificado_en": null,
+        "procedencia": "OpenStreetMap (ODbL) — candidato espacial sin verificar (NO oficial)",
+        "grupo_id": 18
+      }
+    }
+  ]
+}

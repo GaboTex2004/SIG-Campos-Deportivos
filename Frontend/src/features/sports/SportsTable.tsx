@@ -12,6 +12,7 @@ import {
 type SportsTableProps = {
   features: SportsFeature[];
   totalCount: number;
+  emptyMessage?: string;
   selected?: SportsFeature | null;
   onSelect: (feature: SportsFeature) => void;
 };
@@ -25,12 +26,18 @@ function formatMeasure(f: SportsFeature): string {
     const areaPart =
       geomType === 'Point'
         ? 'Sin superficie (punto)'
-        : typeof p.area_m2_preliminar === 'number' && Number.isFinite(p.area_m2_preliminar)
-          ? `${p.area_m2_preliminar.toLocaleString('es-BO', { maximumFractionDigits: 2 })} m² (prelim.)`
-          : 'Sin superficie';
-    const relPart = p.spatial_rel
-      ? `${p.spatial_rel}${typeof p.distance_m === 'number' ? ` · ${p.distance_m} m` : ''}`
-      : null;
+        : geomType === 'LineString'
+          ? 'Sin superficie (línea)'
+          : typeof p.area_m2_preliminar === 'number' &&
+              Number.isFinite(p.area_m2_preliminar)
+            ? `${p.area_m2_preliminar.toLocaleString('es-BO', { maximumFractionDigits: 2 })} m² (prelim.)`
+            : 'Sin superficie';
+    const relPart =
+      p.origen_datos === 'digitalizacion_manual'
+        ? 'Digitalización manual'
+        : p.spatial_rel
+          ? `${p.spatial_rel}${typeof p.distance_m === 'number' ? ` · ${p.distance_m} m` : ''}`
+          : null;
     return relPart ? `${areaPart} · ${relPart}` : areaPart;
   }
 
@@ -43,9 +50,24 @@ function formatMeasure(f: SportsFeature): string {
   return 'No registrado';
 }
 
+function originShortTag(f: SportsFeature): { label: string; cls: string } {
+  const origin = f.properties.origen_datos;
+  if (origin === 'digitalizacion_manual') {
+    return { label: 'Digitalización', cls: 'tag-manual' };
+  }
+  if (origin === 'levantamiento_campo') {
+    return { label: 'Campo', cls: 'tag-confirmed' };
+  }
+  if (origin === 'institucional') {
+    return { label: 'Institucional', cls: 'tag-confirmed' };
+  }
+  return { label: 'OSM', cls: 'tag-osm' };
+}
+
 export default function SportsTable({
   features,
   totalCount,
+  emptyMessage,
   selected,
   onSelect,
 }: SportsTableProps) {
@@ -55,15 +77,15 @@ export default function SportsTable({
     <div className="table-wrap">
       <table>
         <caption>
-          Tabla de infraestructura y candidatos · {features.length} mostrados de{' '}
-          {totalCount} totales
+          Tabla de infraestructura · {features.length} mostrados de{' '}
+          {totalCount} en la vista actual
         </caption>
         <thead>
           <tr>
             <th>Instalación</th>
             <th>Estado / Categoría</th>
             <th>Deportes</th>
-            <th>OSM / Código</th>
+            <th>Código / Fuente</th>
             <th>Sede</th>
             <th>Superficie / Relación</th>
           </tr>
@@ -72,8 +94,8 @@ export default function SportsTable({
           {features.length === 0 ? (
             <tr>
               <td colSpan={6} className="empty-cell">
-                No se encontraron instalaciones que coincidan con los filtros
-                seleccionados.
+                {emptyMessage ||
+                  'No se encontraron instalaciones que coincidan con los filtros seleccionados.'}
               </td>
             </tr>
           ) : (
@@ -84,12 +106,19 @@ export default function SportsTable({
               const isPending = p.layer === 'candidato_pendiente';
               const catCode = extractFeatureCategory(f);
               const catLabel =
-                p.categoria_nombre || CATEGORY_LABELS[catCode] || 'No registrado';
+                p.tipo_nombre ||
+                p.categoria_nombre ||
+                CATEGORY_LABELS[catCode] ||
+                'No registrado';
               const sports = extractFeatureSports(f);
               const sportsText =
                 sports.length > 0
                   ? sports.map(formatSportLabel).join(', ')
                   : 'No registrado';
+              const origin = originShortTag(f);
+              const displayCode = p.codigo || p.osm_id || 'No registrado';
+              const secondaryOsm =
+                p.osm_id && p.osm_id !== displayCode ? p.osm_id : null;
 
               return (
                 <tr
@@ -100,6 +129,11 @@ export default function SportsTable({
                     <button type="button" onClick={() => onSelect(f)}>
                       {p.nombre || p.codigo || 'No registrado'}
                     </button>
+                    {p.alerta_revision && (
+                      <div className="sub-cell sub-cell-warn">
+                        {p.alerta_revision}
+                      </div>
+                    )}
                   </td>
                   <td>
                     <span
@@ -110,7 +144,11 @@ export default function SportsTable({
                     <div className="sub-cell">{catLabel}</div>
                   </td>
                   <td>{sportsText}</td>
-                  <td>{p.osm_id || p.codigo || 'No registrado'}</td>
+                  <td>
+                    <div>{displayCode}</div>
+                    {secondaryOsm && <div className="sub-cell">{secondaryOsm}</div>}
+                    <span className={`tag ${origin.cls}`}>{origin.label}</span>
+                  </td>
                   <td>{p.sede || 'No registrado'}</td>
                   <td>{formatMeasure(f)}</td>
                 </tr>

@@ -35,6 +35,7 @@ class Filters(BaseModel):
     sede: str = Field(default="", max_length=60, pattern=r"^[A-Z0-9-]*$")
     tipo: str = Field(default="", max_length=60, pattern=r"^[A-Z0-9_-]*$")
     deporte: str = Field(default="", max_length=60, pattern=r"^[A-Za-z0-9_-]*$")
+    fuente: str = Field(default="", max_length=40, pattern=r"^[a-z_]*$")
     bbox: str | None = None
 
     @field_validator("bbox")

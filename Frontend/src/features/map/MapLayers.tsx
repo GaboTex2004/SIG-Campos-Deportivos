@@ -54,15 +54,22 @@ export default function MapLayers({
               const title = document.createElement('strong');
               title.textContent = labelText;
               const sub = document.createElement('div');
+              const originBadge =
+                f.properties.origen_datos === 'digitalizacion_manual'
+                  ? 'PENDIENTE (digitalización manual)'
+                  : f.properties.origen_datos === 'levantamiento_campo'
+                    ? 'PENDIENTE (levantamiento de campo)'
+                    : 'PENDIENTE (candidato OSM)';
+              const displayCode = f.properties.codigo || f.properties.osm_id;
               const parts = [
-                f.properties.osm_id || f.properties.codigo,
+                displayCode,
                 layerKind === 'capa_importada'
                   ? f.properties.imported_layer_name || 'Capa importada (solo navegador)'
-                  : f.properties.categoria_nombre ||
-                    f.properties.tipo_nombre ||
+                  : f.properties.tipo_nombre ||
+                    f.properties.categoria_nombre ||
                     f.properties.tipo,
                 layerKind === 'candidato_pendiente'
-                  ? 'PENDIENTE (candidato OSM)'
+                  ? originBadge
                   : layerKind === 'limite_candidato'
                     ? 'LÍMITE CANDIDATO (OSM)'
                     : layerKind === 'capa_importada'

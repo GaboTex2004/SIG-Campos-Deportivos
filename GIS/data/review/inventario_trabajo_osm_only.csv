@@ -1,0 +1,26 @@
+﻿CODIGO,TIPO,NOMBRE,SEDE,SEDE_NOM,DEPORTE,MATERIAL,AREA_M2,FUENTE,OSM_ID,ESTADO,REL_ESP,GRUPO
+OSM-CU-CANCHA01,CANCHA_FUTBOL,Estadio Universitario (polígono OSM),CU,Ciudadela Universitaria UAGRM,Fútbol,Césped natural,7127.69,OSM_ODBL,way/250692718;node/4062511758,pendiente,contenido,18
+OSM-CU-CANCHA02,CANCHA_MULTIPLE,Cancha polifuncional — Ciudadela Universitaria UAGRM (candidato OSM),CU,Ciudadela Universitaria UAGRM,"Fútbol, Básquet",Cemento,1004.82,OSM_ODBL,way/250729700,pendiente,contenido,18
+OSM-CAMPUS-POLI01,CENTRO_DEPORTIVO,Cancha Municipal,CAMPUS,Campus Universitario,"Fútbol, Básquet, Voleibol",,1555.41,OSM_ODBL,way/310141580,pendiente,contenido,18
+OSM-CAMPUS-CANCHA01,CANCHA_FUTBOL,Cancha de fútbol — Campus Universitario (candidato OSM),CAMPUS,Campus Universitario,Fútbol,Césped natural,5944.54,OSM_ODBL,way/310183794,pendiente,contenido,18
+OSM-CU-CANCHA03,CANCHA_FUTBOL,Cancha de fútbol — Ciudadela Universitaria UAGRM (candidato OSM),CU,Ciudadela Universitaria UAGRM,Fútbol,Césped sintético,1894.13,OSM_ODBL,way/315893186,pendiente,contenido,18
+OSM-CU-CANCHA04,CANCHA_FUTBOL,Cancha de fútbol aledaña 4 (CU) — candidato OSM,CU,Ciudadela Universitaria UAGRM,Fútbol,Césped sintético,520.15,OSM_ODBL,way/403957510,pendiente,cercano,18
+OSM-CU-CANCHA05,CANCHA_FUTBOL,Cancha de fútbol aledaña 5 (CU) — candidato OSM,CU,Ciudadela Universitaria UAGRM,Fútbol,Césped sintético,478.55,OSM_ODBL,way/403957511,pendiente,cercano,18
+OSM-CU-CANCHA06,CANCHA_FUTBOL,Cancha de fútbol aledaña 6 (CU) — candidato OSM,CU,Ciudadela Universitaria UAGRM,Fútbol,Césped sintético,675.85,OSM_ODBL,way/403957514,pendiente,cercano,18
+OSM-CAMPUS-CANCHA02,CANCHA_FUTBOL,Cancha de fútbol aledaña 2 (CAMPUS) — candidato OSM,CAMPUS,Campus Universitario,Fútbol,,353.67,OSM_ODBL,way/410580331,pendiente,cercano,18
+OSM-CU-CANCHA07,CANCHA_FUTBOL,Cancha de fútbol — Ciudadela Universitaria UAGRM (candidato OSM),CU,Ciudadela Universitaria UAGRM,Fútbol,Césped sintético,1324.11,OSM_ODBL,way/576077688,pendiente,contenido,18
+OSM-CU-CANCHA08,CANCHA_MULTIPLE,Cancha de básquet — Ciudadela Universitaria UAGRM (candidato OSM),CU,Ciudadela Universitaria UAGRM,Básquet,,596.9,OSM_ODBL,way/1210825959,pendiente,contenido,18
+OSM-CU-CANCHA09,CANCHA_MULTIPLE,Cancha de básquet — Ciudadela Universitaria UAGRM (candidato OSM),CU,Ciudadela Universitaria UAGRM,Básquet,,1176.87,OSM_ODBL,way/1210825968,pendiente,contenido,18
+OSM-CU-CANCHA10,CANCHA_MULTIPLE,Cancha de básquet — Ciudadela Universitaria UAGRM (candidato OSM),CU,Ciudadela Universitaria UAGRM,Básquet,,1176.87,OSM_ODBL,way/1210825969,pendiente,contenido,18
+OSM-CU-CANCHA11,CANCHA_MULTIPLE,Cancha de básquet — Ciudadela Universitaria UAGRM (candidato OSM),CU,Ciudadela Universitaria UAGRM,Básquet,,476.03,OSM_ODBL,way/1210826005,pendiente,contenido,18
+OSM-CU-PISC01,PISCINA,Piscina aledaña 1 (CU) — candidato OSM,CU,Ciudadela Universitaria UAGRM,Natación,,14.87,OSM_ODBL,way/1361963593,pendiente,cercano,18
+OSM-CU-PISC02,PISCINA,Piscina aledaña 2 (CU) — candidato OSM,CU,Ciudadela Universitaria UAGRM,Natación,,30.37,OSM_ODBL,way/1362027509,pendiente,cercano,18
+OSM-CU-PISC03,PISCINA,Piscina aledaña 3 (CU) — candidato OSM,CU,Ciudadela Universitaria UAGRM,Natación,,56.38,OSM_ODBL,way/1362027510,pendiente,cercano,18
+OSM-CU-PISC04,PISCINA,Piscina aledaña 4 (CU) — candidato OSM,CU,Ciudadela Universitaria UAGRM,Natación,,10.52,OSM_ODBL,way/1362027511,pendiente,cercano,18
+OSM-CU-PISC05,PISCINA,Piscina aledaña 5 (CU) — candidato OSM,CU,Ciudadela Universitaria UAGRM,Natación,,31.35,OSM_ODBL,way/1362027512,pendiente,cercano,18
+OSM-CU-PISC06,PISCINA,Piscina aledaña 6 (CU) — candidato OSM,CU,Ciudadela Universitaria UAGRM,Natación,,35.33,OSM_ODBL,way/1363832285,pendiente,cercano,18
+OSM-VAL-CANCHA01,CANCHA_FUTBOL,Cancha de fútbol — UAGRM El Vallecito (candidato OSM),VALLECITO,UAGRM El Vallecito,Fútbol,,6822.02,OSM_ODBL,way/490056682,pendiente,contenido,18
+OSM-VAL-POLI01,CENTRO_DEPORTIVO,Centro deportivo — UAGRM El Vallecito (candidato OSM),VALLECITO,UAGRM El Vallecito,Multideportivo,,1662.98,OSM_ODBL,way/1098340800,pendiente,contenido,18
+OSM-VAL-CANCHA02,CANCHA_FUTBOL,Cancha de fútbol aledaña 2 (VAL) — candidato OSM,VALLECITO,UAGRM El Vallecito,Fútbol,,7271.34,OSM_ODBL,way/1371898120,pendiente,cercano,18
+OSM-VAL-CANCHA03,CANCHA_MULTIPLE,Cancha polifuncional aledaña 3 (VAL) — candidato OSM,VALLECITO,UAGRM El Vallecito,Multideportivo,,557.75,OSM_ODBL,way/1371898121,pendiente,cercano,18
+OSM-VAL-CANCHA04,CANCHA_MULTIPLE,Cancha polifuncional aledaña 4 (VAL) — candidato OSM,VALLECITO,UAGRM El Vallecito,Multideportivo,,539.51,OSM_ODBL,way/1371898122,pendiente,cercano,18
