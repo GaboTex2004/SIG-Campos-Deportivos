@@ -10,10 +10,16 @@ import {
   groupByLayer,
 } from '../src/shared/utils/filter';
 import {
+  BASEMAP_OPTIONS,
+  DEFAULT_BASEMAP,
+  DEFAULT_COLORS,
   DEFAULT_LEGEND,
   DEFAULT_TILE_URL,
-  OSM_ATTRIBUTION,
+  ESRI_DARK_REFERENCE_URL,
+  ESRI_DARK_TILE_URL,
+  MAP_ATTRIBUTION,
   STATUS_MESSAGES,
+  buildHaloSignature,
   collectRenderedKeys,
   computeViewportForState,
   resolveTileConfig,
@@ -255,16 +261,58 @@ describe('Map rendering deduplication, keys, styles, and OSM policy', () => {
 
     const confirmedStyle = styleForFeature(confirmedArea, 'area', false);
     const pendingStyle = styleForFeature(pendingSameCode, 'candidato_pendiente', false);
-    expect(confirmedStyle.color).toBe('#1A7F37');
-    expect(pendingStyle.color).toBe('#D97706');
-    expect(pendingStyle.dashArray).toBe('6 4');
+    expect(confirmedStyle.color).toBe(DEFAULT_COLORS.area);
+    expect(pendingStyle.color).toBe(DEFAULT_COLORS.candidato_pendiente);
+    expect(pendingStyle.dashArray).toBe('5 5');
 
-    expect(OSM_ATTRIBUTION).toContain('OpenStreetMap');
-    expect(DEFAULT_TILE_URL).toBe('https://tile.openstreetmap.org/{z}/{x}/{y}.png');
+    expect(MAP_ATTRIBUTION).toContain('OpenStreetMap');
+    expect(DEFAULT_BASEMAP).toBe('osm');
+    expect(DEFAULT_TILE_URL).toContain('openstreetmap.org');
     expect(resolveTileConfig({}).url).toBe(DEFAULT_TILE_URL);
+    expect(resolveTileConfig({}).referenceUrl).toBeNull();
     expect(DEFAULT_LEGEND.map((l) => l.capa)).toEqual(['area', 'edificio', 'punto_interes', 'via']);
     expect(STATUS_MESSAGES.LOCAL_MODE_FORBIDDEN_IN_PROD).toContain('producción');
     expect(new ApiError('GIS_FILES_MISSING').code).toBe('GIS_FILES_MISSING');
+  });
+
+  test('supports OSM default and Esri Dark Gray basemap selector without leaking Esri labels onto OSM', () => {
+    expect(BASEMAP_OPTIONS.map((b) => b.id)).toEqual(['osm', 'esri_dark']);
+
+    const osmCfg = resolveTileConfig({}, 'osm');
+    expect(osmCfg.url).toBe(DEFAULT_TILE_URL);
+    expect(osmCfg.referenceUrl).toBeNull();
+    expect(osmCfg.attribution).toContain('OpenStreetMap');
+    expect(osmCfg.maxNativeZoom).toBe(19);
+
+    const esriCfg = resolveTileConfig({}, 'esri_dark');
+    expect(esriCfg.url).toBe(ESRI_DARK_TILE_URL);
+    expect(esriCfg.referenceUrl).toBe(ESRI_DARK_REFERENCE_URL);
+    expect(esriCfg.attribution).toContain('Esri');
+    expect(esriCfg.maxNativeZoom).toBe(16);
+
+    const customCfg = resolveTileConfig(
+      {
+        VITE_TILE_URL: 'https://tiles.example.org/{z}/{x}/{y}.png',
+        VITE_TILE_ATTRIBUTION: 'Custom Tiles',
+      },
+      'osm'
+    );
+    expect(customCfg.url).toBe('https://tiles.example.org/{z}/{x}/{y}.png');
+    expect(customCfg.attribution).toBe('Custom Tiles');
+    expect(customCfg.referenceUrl).toBeNull();
+  });
+
+  test('generates distinct halo keys for equal-length filtered sets so halos never stay stale', () => {
+    const setA = [ORIGINAL_21_CANDIDATES[0], ORIGINAL_21_CANDIDATES[1]];
+    const setB = [ORIGINAL_21_CANDIDATES[2], ORIGINAL_21_CANDIDATES[3]];
+    expect(setA).toHaveLength(2);
+    expect(setB).toHaveLength(2);
+
+    const sigA = buildHaloSignature('area', 'osm', setA);
+    const sigB = buildHaloSignature('area', 'osm', setB);
+    const sigADark = buildHaloSignature('area', 'esri_dark', setA);
+    expect(sigA).not.toBe(sigB);
+    expect(sigA).not.toBe(sigADark);
   });
 });
 

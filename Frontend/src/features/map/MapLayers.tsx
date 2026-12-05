@@ -1,51 +1,107 @@
 import { GeoJSON } from 'react-leaflet';
 import L from 'leaflet';
-import { DEFAULT_COLORS, styleForFeature } from './mapConfig';
+import type { FeatureCollection, Geometry } from 'geojson';
+import {
+  DEFAULT_BASEMAP,
+  buildHaloSignature,
+  haloStyle,
+  layerAccentColor,
+  styleForFeature,
+  type BasemapId,
+} from './mapConfig';
 import { featureKey } from '../../shared/utils/filter';
-import type { LayerKind, SportsFeature } from '../sports/sports.types';
+import type {
+  LayerKind,
+  SportsFeature,
+  SportsProperties,
+} from '../sports/sports.types';
 
 type MapLayersProps = {
   features: SportsFeature[];
   layerKind: LayerKind;
+  basemap?: BasemapId;
   selectedKey?: string | null;
   showLabels?: boolean;
   onSelect: (feature: SportsFeature) => void;
 };
 
+const HALO_LAYERS: LayerKind[] = ['area', 'edificio', 'capa_importada'];
+const HALO_LIMIT = 180;
+
+function pointIcon(
+  feature: SportsFeature,
+  layerKind: LayerKind,
+  basemap: BasemapId,
+  isSelected: boolean
+) {
+  const isManual =
+    layerKind === 'candidato_pendiente' &&
+    feature.properties.origen_datos === 'digitalizacion_manual';
+  const color = layerAccentColor(layerKind, basemap, isManual);
+  const classes = [
+    'point-marker',
+    `point-marker--${layerKind}`,
+    isManual ? 'point-marker--manual' : '',
+    isSelected ? 'is-selected' : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+
+  return L.divIcon({
+    className: 'point-marker-wrap',
+    html: `<span class="${classes}" style="--dot:${color}"><span class="point-marker__dot"></span></span>`,
+    iconSize: [22, 22],
+    iconAnchor: [11, 11],
+    popupAnchor: [0, -12],
+  });
+}
+
 export default function MapLayers({
   features,
   layerKind,
+  basemap = DEFAULT_BASEMAP,
   selectedKey,
   showLabels = false,
   onSelect,
 }: MapLayersProps) {
+  if (features.length === 0) return null;
+
+  const collection: FeatureCollection<Geometry, SportsProperties> = {
+    type: 'FeatureCollection',
+    features,
+  };
+  const withHalo =
+    HALO_LAYERS.includes(layerKind) && features.length <= HALO_LIMIT;
+  // Deterministic content-based key prevents stale halo geometries when filter sets have equal lengths
+  const haloKey = withHalo
+    ? buildHaloSignature(layerKind, basemap, features)
+    : '';
+
   return (
     <>
+      {withHalo && (
+        <GeoJSON
+          key={haloKey}
+          data={collection}
+          style={() => haloStyle(layerKind, basemap)}
+          interactive={false}
+        />
+      )}
+
       {features.map((f) => {
         const key = featureKey(f);
         const isSelected = selectedKey === key;
-        const color = f.properties.color || DEFAULT_COLORS[layerKind];
         return (
           <GeoJSON
-            key={`${key}-${isSelected ? 'sel' : 'base'}-${showLabels ? 'lbl' : 'nolbl'}`}
+            key={`${key}-${basemap}-${isSelected ? 'sel' : 'base'}-${showLabels ? 'lbl' : 'nolbl'}`}
             data={f}
-            style={() => styleForFeature(f, layerKind, isSelected)}
+            style={() => styleForFeature(f, layerKind, isSelected, basemap)}
             pointToLayer={(_, latlng) =>
-              L.circleMarker(latlng, {
-                radius: isSelected ? 10 : layerKind === 'candidato_pendiente' ? 8 : 7,
-                color: isSelected ? '#0F172A' : color,
-                fillColor:
-                  layerKind === 'candidato_pendiente'
-                    ? '#F59E0B'
-                    : layerKind === 'capa_importada'
-                      ? '#14B8A6'
-                      : color,
-                fillOpacity: 0.88,
-                weight: isSelected ? 3 : 2,
-                dashArray:
-                  layerKind === 'candidato_pendiente' && !isSelected
-                    ? '3 2'
-                    : undefined,
+              L.marker(latlng, {
+                icon: pointIcon(f, layerKind, basemap, isSelected),
+                keyboard: true,
+                riseOnHover: true,
+                title: f.properties.nombre || f.properties.codigo,
               })
             }
             onEachFeature={(_, layer) => {
@@ -54,32 +110,47 @@ export default function MapLayers({
               const title = document.createElement('strong');
               title.textContent = labelText;
               const sub = document.createElement('div');
+              sub.className = 'popup-sub';
+
               const originBadge =
                 f.properties.origen_datos === 'digitalizacion_manual'
-                  ? 'PENDIENTE (digitalización manual)'
+                  ? 'Pendiente · digitalización manual'
                   : f.properties.origen_datos === 'levantamiento_campo'
-                    ? 'PENDIENTE (levantamiento de campo)'
-                    : 'PENDIENTE (candidato OSM)';
+                    ? 'Pendiente · levantamiento de campo'
+                    : 'Pendiente · candidato OSM';
+
               const displayCode = f.properties.codigo || f.properties.osm_id;
+              const secondaryOsm =
+                f.properties.osm_id && f.properties.osm_id !== displayCode
+                  ? `OSM ${f.properties.osm_id}`
+                  : null;
+
               const parts = [
                 displayCode,
+                secondaryOsm,
                 layerKind === 'capa_importada'
-                  ? f.properties.imported_layer_name || 'Capa importada (solo navegador)'
+                  ? f.properties.imported_layer_name ||
+                    'Capa importada (solo navegador)'
                   : f.properties.tipo_nombre ||
                     f.properties.categoria_nombre ||
                     f.properties.tipo,
                 layerKind === 'candidato_pendiente'
                   ? originBadge
                   : layerKind === 'limite_candidato'
-                    ? 'LÍMITE CANDIDATO (OSM)'
+                    ? 'Límite referencial OSM (no oficial)'
                     : layerKind === 'capa_importada'
-                      ? 'SOLO NAVEGADOR (NO BD)'
+                      ? 'Solo navegador · no guardado en BD'
                       : null,
               ].filter(Boolean);
+
               sub.textContent = parts.join(' · ');
               container.appendChild(title);
               container.appendChild(sub);
-              layer.bindPopup(container);
+              layer.bindPopup(container, {
+                closeButton: true,
+                autoPanPadding: L.point(24, 24),
+                className: 'sig-popup',
+              });
               if (showLabels && labelText) {
                 layer.bindTooltip(labelText, {
                   permanent: true,

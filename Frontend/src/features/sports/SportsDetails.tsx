@@ -11,18 +11,21 @@ import {
 } from '../../shared/utils/searchDictionary';
 
 const LAYER_TITLES: Record<LayerKind, string> = {
-  area: 'CAMPO DEPORTIVO CONFIRMADO',
-  edificio: 'EDIFICIO DEPORTIVO CONFIRMADO',
-  punto_interes: 'ACCESO / PUNTO DE INTERÉS',
-  via: 'SENDERO / VÍA DE ACCESO',
-  candidato_pendiente: 'REGISTRO PENDIENTE DE VERIFICACIÓN (LOCAL)',
-  limite_candidato: 'LÍMITE UNIVERSITARIO CANDIDATO (OSM)',
-  capa_importada: 'CAPA IMPORTADA EN NAVEGADOR (TEMPORAL)',
+  area: 'Campo deportivo confirmado',
+  edificio: 'Edificio deportivo confirmado',
+  punto_interes: 'Acceso o punto de interés',
+  via: 'Sendero o vía de acceso',
+  candidato_pendiente: 'Registro pendiente de verificación',
+  limite_candidato: 'Límite universitario referencial (OSM)',
+  capa_importada: 'Capa importada · solo navegador',
 };
 
 const VALID_OSM_ID_RE = /^(node|way|relation)\/[0-9]+$/;
 
-function formatOriginLabel(origin?: string | null, fallback?: string | null): string {
+function formatOriginLabel(
+  origin?: string | null,
+  fallback?: string | null
+): string {
   if (fallback) return fallback;
   switch (origin) {
     case 'digitalizacion_manual':
@@ -73,9 +76,9 @@ export default function SportsDetails({
 }) {
   if (!feature) {
     return (
-      <section>
+      <section className="details-body">
         <h2>Explora el mapa</h2>
-        <p>
+        <p className="dock-hint" style={{ marginTop: 6 }}>
           Selecciona una instalación, límite o candidato del mapa o de la tabla
           para consultar su ficha técnica y procedencia.
         </p>
@@ -98,11 +101,15 @@ export default function SportsDetails({
       : 'No registrado';
   const categoryCode = extractFeatureCategory(feature);
   const categoryText =
-    p.categoria_nombre || CATEGORY_LABELS[categoryCode] || p.tipo_nombre || 'No registrado';
+    p.categoria_nombre ||
+    CATEGORY_LABELS[categoryCode] ||
+    p.tipo_nombre ||
+    'No registrado';
 
   const isManualDigitized = p.origen_datos === 'digitalizacion_manual';
   const validDirectOsmId =
     p.osm_id && VALID_OSM_ID_RE.test(p.osm_id) ? p.osm_id : null;
+  // Never generate OpenStreetMap URLs for survey/... or manual codes
   const osmUrl =
     p.osm_url &&
     p.osm_url.startsWith('https://www.openstreetmap.org/') &&
@@ -127,18 +134,18 @@ export default function SportsDetails({
         : geomType === 'LineString'
           ? 'Sin superficie (geometría lineal)'
           : formatNumber(p.area_m2_preliminar, 'm²')
-            ? `${formatNumber(p.area_m2_preliminar, 'm²')} (${p.area_metodo || 'preliminar'})`
+            ? `${formatNumber(p.area_m2_preliminar, 'm²')} (${p.area_metodo || 'WGS84 Geod preliminar'})`
             : 'No calculada';
 
     const distStr = formatNumber(p.distance_m, 'm') || 'No aplica';
 
     rows.push(
-      ['Estado de verificación', 'Pendiente de verificación (NO oficial)'],
+      ['Estado', 'Pendiente de verificación (NO oficial)'],
       [
         'Fuente de geometría',
         formatOriginLabel(p.origen_datos, p.origen_datos_nombre),
       ],
-      ['Código', p.codigo || 'No registrado']
+      ['Código canónico', p.codigo || 'No registrado']
     );
 
     if (p.record_id && p.record_id !== p.codigo) {
@@ -221,17 +228,17 @@ export default function SportsDetails({
     ]);
   } else if (isBoundary) {
     rows.push(
-      ['Estado', 'Límite candidato OSM (no oficial)'],
+      ['Estado', 'Límite universitario referencial OSM (NO oficial)'],
       ['Identificador OSM', validDirectOsmId || 'No registrado'],
       ['Nombre registrado', p.nombre_registrado || p.nombre || 'No registrado'],
-      ['Código de referencia', p.codigo || 'No registrado'],
+      ['Código de sede', p.codigo || 'No registrado'],
       ['Procedencia', p.procedencia || 'OpenStreetMap (ODbL)']
     );
   } else if (isImported) {
     const attrs = p.imported_attributes || {};
     rows.push(
       ['Estado', 'Temporal en navegador (no guardado en BD)'],
-      ['Fuente', 'Archivo externo importado (independiente de filtros)'],
+      ['Alcance', 'Archivo externo independiente de los filtros principales'],
       ['Capa / archivo', p.imported_layer_name || 'Shapefile local'],
       ['Geometría', geomType]
     );
@@ -245,8 +252,8 @@ export default function SportsDetails({
     }
   } else {
     rows.push(
-      ['Estado de verificación', 'Confirmado'],
-      ['Código', p.codigo || 'No registrado'],
+      ['Estado', 'Confirmado'],
+      ['Código canónico', p.codigo || 'No registrado'],
       ['Identificador OSM', validDirectOsmId || 'No aplica'],
       [
         'Sede',
@@ -316,7 +323,7 @@ export default function SportsDetails({
   }
 
   return (
-    <section aria-label="Ficha de infraestructura">
+    <section className="details-body" aria-label="Ficha de infraestructura">
       <div
         className={`detail-pill ${
           isPending
@@ -332,26 +339,27 @@ export default function SportsDetails({
       >
         {isPending
           ? isManualDigitized
-            ? 'DIGITALIZACIÓN MANUAL PENDIENTE'
-            : 'CANDIDATO OSM PENDIENTE'
+            ? 'Digitalización manual · pendiente'
+            : 'Candidato OSM · pendiente'
           : LAYER_TITLES[layer]}
       </div>
       <h2>{p.nombre || p.codigo || 'No registrado'}</h2>
       {isPending && !isManualDigitized && !p.nombre_registrado && (
         <p className="caption-note">
-          Etiqueta descriptiva generada a partir de atributos OSM; no constituye un
-          nombre oficial universitario.
+          Etiqueta descriptiva generada a partir de atributos OSM; no constituye
+          un nombre oficial universitario.
         </p>
       )}
       {isPending && isManualDigitized && (
-        <p className="caption-note">
+        <p className="caption-note caption-note--manual">
           Geometría digitalizada manualmente en Google Earth Pro por Grupo 18;
-          requiere evidencia de campo y revisión de redistribución antes de publicarse.
+          requiere evidencia de campo y revisión de redistribución antes de
+          publicarse.
         </p>
       )}
       {isImported && isEditingImported && onUpdateImportedAttr ? (
         <div className="detail-edit-list">
-          <dl>
+          <dl className="detail-list">
             {rows.slice(0, 4).map(([label, value]) => (
               <div key={label}>
                 <dt>{label}</dt>
@@ -377,7 +385,7 @@ export default function SportsDetails({
           ))}
         </div>
       ) : (
-        <dl>
+        <dl className="detail-list">
           {rows.map(([label, value]) => (
             <div key={label}>
               <dt>{label}</dt>

@@ -1,6 +1,6 @@
 # Informe de consistencia: Aplicación Web vs. Exportaciones ArcGIS
 
-- **Fecha de verificación:** `2026-12-05T04:51:54Z`
+- **Fecha de verificación:** `2026-12-05T05:13:22Z`
 - **Fuente web evaluada:** API en vivo (http://backend:8000/api/mapa/geojson?fuente=conciliado)
 - **Estado global:** `CONSISTENTE (0 discrepancias)`
 - **Estado del inventario:** `PRELIMINAR` (`0` instalaciones confirmadas con evidencia; `30` instalaciones únicas conciliadas pendientes + `3` límites universitarios referenciales OSM).

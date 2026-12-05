@@ -1,11 +1,12 @@
+import { Compass, RotateCcw } from 'lucide-react';
 import type { LayerKind, SourceViewMode } from '../sports/sports.types';
 import type { FacetOption } from '../../shared/utils/filter';
 
 const BASE_LAYER_LABELS: { value: LayerKind; label: string }[] = [
-  { value: 'area', label: 'Campos deportivos confirmados' },
-  { value: 'edificio', label: 'Edificios deportivos confirmados' },
-  { value: 'punto_interes', label: 'Accesos y puntos de interés' },
-  { value: 'via', label: 'Senderos y vías' },
+  { value: 'area', label: 'Campos' },
+  { value: 'edificio', label: 'Edificios' },
+  { value: 'punto_interes', label: 'Accesos' },
+  { value: 'via', label: 'Senderos' },
 ];
 
 type FilterPanelProps = {
@@ -30,6 +31,7 @@ type FilterPanelProps = {
   onStatus: (status: '' | 'confirmado' | 'pendiente') => void;
   onSourceView: (sourceView: SourceViewMode) => void;
   onSede: (sede: string) => void;
+  onShowAllSedes: () => void;
   onCategoria: (categoria: string) => void;
   onSport: (sport: string) => void;
   onClear: () => void;
@@ -52,6 +54,7 @@ export default function FilterPanel({
   onStatus,
   onSourceView,
   onSede,
+  onShowAllSedes,
   onCategoria,
   onSport,
   onClear,
@@ -59,107 +62,258 @@ export default function FilterPanel({
   const layerOptions = isLocalMode
     ? [
         ...BASE_LAYER_LABELS,
-        {
-          value: 'candidato_pendiente' as LayerKind,
-          label: 'Candidatos y digitalizaciones pendientes (local)',
-        },
+        { value: 'candidato_pendiente' as LayerKind, label: 'Pendientes' },
       ]
     : BASE_LAYER_LABELS;
 
+  const hasSelection = Boolean(
+    layer ||
+      status ||
+      sede ||
+      categoria ||
+      sport ||
+      (isLocalMode && sourceView !== 'reconciled')
+  );
+
+  const sourceOptions: {
+    value: SourceViewMode;
+    label: string;
+    count?: number;
+    tone?: string;
+    title: string;
+  }[] = [
+    {
+      value: 'reconciled',
+      label: 'Conciliado',
+      count: sourceCounts?.reconciled,
+      tone: 'chip--source',
+      title: 'Inventario único conciliado (15 digitalizaciones + 15 OSM sin solapes)',
+    },
+    {
+      value: 'osm',
+      label: 'Solo OSM',
+      count: sourceCounts?.osm,
+      tone: 'chip--amber',
+      title: 'Registros de origen OpenStreetMap (Overpass API · ODbL)',
+    },
+    {
+      value: 'digitalizacion_manual',
+      label: 'Digitalización',
+      count: sourceCounts?.manual,
+      tone: 'chip--manual',
+      title: 'Digitalizaciones manuales (Google Earth Pro · Grupo 18)',
+    },
+    {
+      value: '',
+      label: 'Todos (origen)',
+      count: sourceCounts?.all,
+      tone: 'chip--ghost',
+      title: 'Todos los registros de origen sin conciliar (incluye solapes OSM)',
+    },
+  ];
+
   return (
-    <>
+    <div className="filter-stack">
       {isLocalMode && (
-        <label>
-          Fuente / Vista de inventario
-          <select
-            value={sourceView}
-            onChange={(e) => onSourceView(e.target.value as SourceViewMode)}
-          >
-            <option value="reconciled">
-              Conciliado único sin duplicados
-              {sourceCounts ? ` (${sourceCounts.reconciled})` : ''}
-            </option>
-            <option value="osm">
-              Solo OpenStreetMap (ODbL)
-              {sourceCounts ? ` (${sourceCounts.osm})` : ''}
-            </option>
-            <option value="digitalizacion_manual">
-              Solo Digitalización manual (Google Earth)
-              {sourceCounts ? ` (${sourceCounts.manual})` : ''}
-            </option>
-            <option value="">
-              Todos los registros de origen
-              {sourceCounts ? ` (${sourceCounts.all})` : ''}
-            </option>
-          </select>
-        </label>
+        <div
+          className="filter-section"
+          role="group"
+          aria-label="Filtrar por fuente de datos"
+        >
+          <span className="filter-label">
+            Fuente / Vista
+            {hasSelection && (
+              <button type="button" className="link-btn" onClick={onClear}>
+                <RotateCcw size={11} aria-hidden="true" />
+                Limpiar
+              </button>
+            )}
+          </span>
+          <div className="filter-row">
+            {sourceOptions.map((opt) => (
+              <button
+                key={opt.value || 'all'}
+                type="button"
+                className={`chip${opt.tone ? ` ${opt.tone}` : ''}`}
+                aria-pressed={sourceView === opt.value}
+                title={opt.title}
+                onClick={() => onSourceView(opt.value)}
+              >
+                {opt.label}
+                {typeof opt.count === 'number' && (
+                  <span className="chip__count">{opt.count}</span>
+                )}
+              </button>
+            ))}
+          </div>
+        </div>
       )}
 
-      <label>
-        Sede / Recinto
-        <select value={sede} onChange={(e) => onSede(e.target.value)}>
-          <option value="">Todas las sedes</option>
-          {sedes.map((s) => (
-            <option key={s.code} value={s.code}>
-              {s.label} ({s.count})
-            </option>
-          ))}
-        </select>
-      </label>
-
-      <label>
-        Deporte practicado
-        <select value={sport} onChange={(e) => onSport(e.target.value)}>
-          <option value="">Todos los deportes</option>
-          {sports.map((sp) => (
-            <option key={sp.code} value={sp.code}>
-              {sp.label} ({sp.count})
-            </option>
-          ))}
-        </select>
-      </label>
-
-      <label>
-        Categoría de instalación
-        <select value={categoria} onChange={(e) => onCategoria(e.target.value)}>
-          <option value="">Todas las categorías</option>
-          {categories.map((c) => (
-            <option key={c.code} value={c.code}>
-              {c.label} ({c.count})
-            </option>
-          ))}
-        </select>
-      </label>
-
-      <label>
-        Capa geográfica
-        <select
-          value={layer}
-          onChange={(e) => onLayer(e.target.value as LayerKind | '')}
+      {sedes.length > 0 && (
+        <div
+          className="filter-section"
+          role="group"
+          aria-label="Filtrar y centrar por sede universitaria"
         >
-          <option value="">Todas las capas</option>
+          <span className="filter-label">
+            <span className="filter-label__lead">
+              <Compass size={12} aria-hidden="true" />
+              Sede / Recinto
+            </span>
+            {!isLocalMode && hasSelection && (
+              <button type="button" className="link-btn" onClick={onClear}>
+                <RotateCcw size={11} aria-hidden="true" />
+                Limpiar
+              </button>
+            )}
+          </span>
+          <div className="filter-row">
+            <button
+              type="button"
+              className="chip chip--ghost"
+              aria-pressed={sede === ''}
+              onClick={onShowAllSedes}
+            >
+              Ver todas
+            </button>
+            {sedes.map((option) => (
+              <button
+                key={option.code}
+                type="button"
+                className="chip chip--ghost"
+                aria-pressed={sede === option.code}
+                title={option.label}
+                onClick={() => onSede(option.code)}
+              >
+                {option.code}
+                <span className="chip__count">{option.count}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {sports.length > 0 && (
+        <div
+          className="filter-section"
+          role="group"
+          aria-label="Filtrar por deporte"
+        >
+          <span className="filter-label">Deporte</span>
+          <div className="filter-scroll">
+            {sports.map((option) => {
+              const active = sport === option.code;
+              const isEmpty = option.count === 0 && !active;
+              return (
+                <button
+                  key={option.code}
+                  type="button"
+                  className={`chip${isEmpty ? ' chip--empty' : ''}`}
+                  aria-pressed={active}
+                  onClick={() => onSport(active ? '' : option.code)}
+                >
+                  {option.label}
+                  <span className="chip__count">{option.count}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {categories.length > 0 && (
+        <div
+          className="filter-section"
+          role="group"
+          aria-label="Filtrar por categoría"
+        >
+          <span className="filter-label">Categoría</span>
+          <div className="filter-row">
+            {categories.map((option) => {
+              const active = categoria === option.code;
+              const isEmpty = option.count === 0 && !active;
+              return (
+                <button
+                  key={option.code}
+                  type="button"
+                  className={`chip${isEmpty ? ' chip--empty' : ''}`}
+                  aria-pressed={active}
+                  onClick={() => onCategoria(active ? '' : option.code)}
+                >
+                  {option.label}
+                  <span className="chip__count">{option.count}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      <div className="filter-section" role="group" aria-label="Filtrar por capa">
+        <span className="filter-label">Capa geográfica</span>
+        <div className="filter-row">
+          <button
+            type="button"
+            className="chip"
+            aria-pressed={layer === ''}
+            onClick={() => onLayer('')}
+          >
+            Todas
+          </button>
           {layerOptions.map((item) => (
-            <option key={item.value} value={item.value}>
+            <button
+              key={item.value}
+              type="button"
+              className={`chip${
+                item.value === 'candidato_pendiente' ? ' chip--amber' : ''
+              }`}
+              aria-pressed={layer === item.value}
+              onClick={() => onLayer(layer === item.value ? '' : item.value)}
+            >
               {item.label}
-            </option>
+            </button>
           ))}
-        </select>
-      </label>
+        </div>
+      </div>
 
       {isLocalMode && (
-        <label>
-          Estado de verificación
-          <select
-            value={status}
-            onChange={(e) =>
-              onStatus(e.target.value as '' | 'confirmado' | 'pendiente')
-            }
-          >
-            <option value="">Todos los estados</option>
-            <option value="confirmado">Solo confirmados</option>
-            <option value="pendiente">Solo pendientes de revisión</option>
-          </select>
-        </label>
+        <div
+          className="filter-section"
+          role="group"
+          aria-label="Filtrar por estado de verificación"
+        >
+          <span className="filter-label">Estado de verificación</span>
+          <div className="filter-row">
+            <button
+              type="button"
+              className="chip"
+              aria-pressed={status === ''}
+              onClick={() => onStatus('')}
+            >
+              Todos
+            </button>
+            <button
+              type="button"
+              className="chip"
+              aria-pressed={status === 'confirmado'}
+              onClick={() =>
+                onStatus(status === 'confirmado' ? '' : 'confirmado')
+              }
+            >
+              Confirmados
+            </button>
+            <button
+              type="button"
+              className="chip chip--amber"
+              aria-pressed={status === 'pendiente'}
+              onClick={() =>
+                onStatus(status === 'pendiente' ? '' : 'pendiente')
+              }
+            >
+              Pendientes
+            </button>
+          </div>
+        </div>
       )}
 
       {notice && (
@@ -167,10 +321,6 @@ export default function FilterPanel({
           {notice}
         </p>
       )}
-
-      <button type="button" onClick={onClear}>
-        Limpiar filtros
-      </button>
-    </>
+    </div>
   );
 }

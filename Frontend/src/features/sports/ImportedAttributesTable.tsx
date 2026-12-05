@@ -61,7 +61,7 @@ export default function ImportedAttributesTable({
       {isEditing && (
         <div className="edit-toolbar">
           <span className="edit-mode-pill">
-            MODO EDICIÓN ACTIVO (cambios solo en memoria; descarga CSV/GeoJSON para guardar)
+            Edición en memoria · descarga CSV/GeoJSON para conservar los cambios
           </span>
           <form className="add-col-form" onSubmit={handleAddField}>
             <input
@@ -79,18 +79,20 @@ export default function ImportedAttributesTable({
           {colError && <span className="col-error">{colError}</span>}
         </div>
       )}
-      <table>
-        <caption>
+      <table className="data-table">
+        <caption className="sr-only">
           Tabla de atributos de capa local: {layerName} · {features.length}{' '}
           registro(s) (solo en navegador, no guardado en BD)
         </caption>
         <thead>
           <tr>
-            <th>Ubicación en mapa</th>
+            <th scope="col">Ubicación</th>
             {columns.map((col) => (
-              <th key={col}>{col}</th>
+              <th key={col} scope="col">
+                {col}
+              </th>
             ))}
-            {isEditing && <th>Acción</th>}
+            {isEditing && <th scope="col">Acción</th>}
           </tr>
         </thead>
         <tbody>
@@ -109,10 +111,14 @@ export default function ImportedAttributesTable({
               return (
                 <tr
                   key={key}
-                  className={isSelected ? 'selected-row' : undefined}
+                  className={isSelected ? 'is-selected' : undefined}
                 >
                   <td>
-                    <button type="button" onClick={() => onSelect(f)}>
+                    <button
+                      type="button"
+                      className="row-title"
+                      onClick={() => onSelect(f)}
+                    >
                       {f.properties.nombre || f.properties.codigo}
                     </button>
                   </td>

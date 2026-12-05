@@ -40,10 +40,15 @@
   - **Diagnóstico vivo Supabase (solo lectura):** conexión TLS activa (`PostgreSQL 17.12`), **PostGIS habilitado (`postgis: true`)**, `public` con **0 tablas** (`schema: "pending"`). **No se ejecutaron migraciones ni escrituras remotas.**
   - **Repositorios PostGIS e importador:** `transform.py` e `import_data.py` corregidos para no filtrar `survey/...` a `osm_id` y conservar `capacidad`/`alias`/`piso`; repositorios Backend en modo PostGIS ahora incluyen procedencia/evidencia/`osm_id` y `bbox` de sedes cuando exista geometría.
 
-- **Pruebas automatizadas ejecutadas (2026-12-05 — 43/43 en verde):**
+- **Integración visual Liquid Glass (`sebas` `0857277`) + funcionalidad (`Antony` `435cc14`) en `integracion-frontend-sebas`:**
+  - **Interfaz mapa a pantalla completa (`100dvh`) Liquid Glass oscura:** dock flotante colapsable, búsqueda Spotlight (`/` / `Ctrl+K`), chips de filtros, controles flotantes (`MapControls`), ficha flotante (`SportsDetails`), leyenda compacta (`MapLegend`) y panel desplegable inferior (`AttributesSheet`) con pestañas *Instalaciones* y *Datos locales*.
+  - **Selector de mapa base (`MapControls` + `mapConfig.ts`):** **OpenStreetMap predeterminado** (sin etiquetas Esri superpuestas) + alternativa **Esri Dark Gray** (con capa de referencia Esri), atribución sincronizada en leyenda/pie y contraste del cristal adaptado sobre OSM (`.basemap-osm`).
+  - **Estabilidad cartográfica:** clave de halos por contenido (`buildHaloSignature`) para evitar geometrías obsoletas cuando cambia el filtro con igual conteo; geolocalización sin saltos forzados a otra sede; estado único de sede + límites estrictos (`filterBoundariesBySede`) + `computeViewportForState` + doble exportación visible (*Descargar paquete ArcGIS (.zip)* y *Descargar Shapefile (.zip)* en *Datos locales*).
+
+- **Pruebas automatizadas ejecutadas (2026-12-05 — 45/45 en verde):**
   - **GIS (`pytest -v`):** **19/19 aprobadas** (incluyendo `sync_canonical`, verificación GeoPandas/consistencia, exportación definitiva con límites y ZIP, e `import-arcgis` con reproyección UTM 20S → WGS84).
   - **Backend (`pytest -v`):** **10/10 aprobadas** (incluyendo lectura canónica directa, `/api/cartografia/paquete-arcgis/{info,.zip}` preliminar/definitivo y bloqueo en producción).
-  - **Frontend (`tsc --noEmit && vite build` + `vitest run`):** **14/14 aprobadas**.
+  - **Frontend (`tsc --noEmit && vite build` + `vitest run`):** **16/16 aprobadas** (incluyendo regresión de selector de mapa base OSM/Esri sin fuga de etiquetas Esri y firma de halos sin geometrías obsoletas).
 
 ## 2. Conteos reales verificados (sin mezclar conceptos)
 

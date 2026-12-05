@@ -53,15 +53,15 @@ function formatMeasure(f: SportsFeature): string {
 function originShortTag(f: SportsFeature): { label: string; cls: string } {
   const origin = f.properties.origen_datos;
   if (origin === 'digitalizacion_manual') {
-    return { label: 'Digitalización', cls: 'tag-manual' };
+    return { label: 'Digitalización', cls: 'tag--manual' };
   }
   if (origin === 'levantamiento_campo') {
-    return { label: 'Campo', cls: 'tag-confirmed' };
+    return { label: 'Campo', cls: 'tag--ok' };
   }
   if (origin === 'institucional') {
-    return { label: 'Institucional', cls: 'tag-confirmed' };
+    return { label: 'Institucional', cls: 'tag--ok' };
   }
-  return { label: 'OSM', cls: 'tag-osm' };
+  return { label: 'OSM', cls: 'tag--osm' };
 }
 
 export default function SportsTable({
@@ -75,19 +75,19 @@ export default function SportsTable({
 
   return (
     <div className="table-wrap">
-      <table>
-        <caption>
+      <table className="data-table">
+        <caption className="sr-only">
           Tabla de infraestructura · {features.length} mostrados de{' '}
           {totalCount} en la vista actual
         </caption>
         <thead>
           <tr>
-            <th>Instalación</th>
-            <th>Estado / Categoría</th>
-            <th>Deportes</th>
-            <th>Código / Fuente</th>
-            <th>Sede</th>
-            <th>Superficie / Relación</th>
+            <th scope="col">Instalación</th>
+            <th scope="col">Estado / Categoría</th>
+            <th scope="col">Deportes</th>
+            <th scope="col">Código / Fuente</th>
+            <th scope="col">Sede</th>
+            <th scope="col">Superficie / Relación</th>
           </tr>
         </thead>
         <tbody>
@@ -116,40 +116,55 @@ export default function SportsTable({
                   ? sports.map(formatSportLabel).join(', ')
                   : 'No registrado';
               const origin = originShortTag(f);
-              const displayCode = p.codigo || p.osm_id || 'No registrado';
+              const displayCode = p.codigo || p.osm_id || '—';
               const secondaryOsm =
                 p.osm_id && p.osm_id !== displayCode ? p.osm_id : null;
 
               return (
                 <tr
                   key={key}
-                  className={isSelected ? 'selected-row' : undefined}
+                  className={isSelected ? 'is-selected' : undefined}
                 >
                   <td>
-                    <button type="button" onClick={() => onSelect(f)}>
+                    <button
+                      type="button"
+                      className="row-title"
+                      onClick={() => onSelect(f)}
+                      title={p.nombre || p.codigo || 'Instalación'}
+                    >
                       {p.nombre || p.codigo || 'No registrado'}
                     </button>
                     {p.alerta_revision && (
-                      <div className="sub-cell sub-cell-warn">
+                      <div className="sub-cell sub-cell--warn">
                         {p.alerta_revision}
                       </div>
                     )}
                   </td>
                   <td>
                     <span
-                      className={`tag ${isPending ? 'tag-pending' : 'tag-confirmed'}`}
+                      className={`tag ${isPending ? 'tag--pending' : 'tag--ok'}`}
                     >
+                      <span
+                        className={`dot ${isPending ? 'dot--local' : 'dot--live'}`}
+                        aria-hidden="true"
+                      />
                       {isPending ? 'Pendiente' : 'Confirmado'}
                     </span>
                     <div className="sub-cell">{catLabel}</div>
                   </td>
                   <td>{sportsText}</td>
                   <td>
-                    <div>{displayCode}</div>
-                    {secondaryOsm && <div className="sub-cell">{secondaryOsm}</div>}
-                    <span className={`tag ${origin.cls}`}>{origin.label}</span>
+                    <div className="code-cell">
+                      <span className="mono">{displayCode}</span>
+                      <span className={`tag ${origin.cls}`}>
+                        {origin.label}
+                      </span>
+                    </div>
+                    {secondaryOsm && (
+                      <div className="sub-cell mono">{secondaryOsm}</div>
+                    )}
                   </td>
-                  <td>{p.sede || 'No registrado'}</td>
+                  <td>{p.sede || '—'}</td>
                   <td>{formatMeasure(f)}</td>
                 </tr>
               );

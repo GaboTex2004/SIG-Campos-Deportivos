@@ -13,7 +13,7 @@ import {
   normalizeDbfFieldNames,
 } from '../src/shared/utils/shapefileExport';
 import { featureKey } from '../src/shared/utils/filter';
-import { styleForFeature } from '../src/features/map/mapConfig';
+import { DEFAULT_COLORS, styleForFeature } from '../src/features/map/mapConfig';
 import type { ShpGeoJson } from 'shpjs';
 
 describe('Client-side Shapefile import helpers', () => {
@@ -91,7 +91,7 @@ describe('Client-side Shapefile import helpers', () => {
     );
 
     const style = styleForFeature(feat, 'capa_importada', false);
-    expect(style.color).toBe('#0D9488');
+    expect(style.color).toBe(DEFAULT_COLORS.capa_importada);
   });
 
   test('warns when coordinates look projected (non-WGS84) and supports multi-layer bundles', () => {

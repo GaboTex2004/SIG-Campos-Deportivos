@@ -15,6 +15,7 @@ export const SPORT_LABELS: Record<string, string> = {
   fitness: 'Ejercicio',
   racquet: 'Raquetbol',
   swimming_pool: 'Natación',
+  swimming: 'Natación',
 };
 
 export const SPORT_SYNONYMS: Record<string, readonly string[]> = {
