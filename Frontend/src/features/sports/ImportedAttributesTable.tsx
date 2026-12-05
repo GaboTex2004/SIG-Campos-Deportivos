@@ -86,8 +86,7 @@ export default function ImportedAttributesTable({
         </caption>
         <thead>
           <tr>
-            <th>Elemento</th>
-            <th>Geometría</th>
+            <th>Ubicación en mapa</th>
             {columns.map((col) => (
               <th key={col}>{col}</th>
             ))}
@@ -97,7 +96,7 @@ export default function ImportedAttributesTable({
         <tbody>
           {features.length === 0 ? (
             <tr>
-              <td colSpan={columns.length + (isEditing ? 3 : 2)} className="empty-cell">
+              <td colSpan={columns.length + (isEditing ? 2 : 1)} className="empty-cell">
                 No quedan registros en esta tabla local.
               </td>
             </tr>
@@ -117,7 +116,6 @@ export default function ImportedAttributesTable({
                       {f.properties.nombre || f.properties.codigo}
                     </button>
                   </td>
-                  <td>{f.properties.geom_type || f.geometry.type}</td>
                   {columns.map((col) => (
                     <td key={col}>
                       {isEditing ? (

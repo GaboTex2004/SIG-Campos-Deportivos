@@ -1,13 +1,14 @@
-"""Genera una tabla consolidada (CSV + GeoJSON) estilo ArcGIS combinando los 15 polígonos
-digitalizados en Google Earth Pro con los atributos y candidatos espaciales de OpenStreetMap.
-
-No modifica archivos raw ni review_manifest.json, ni confirma pertenencia automáticamente.
+"""Genera una tabla cartográfica limpia (CSV + GeoJSON) estilo ArcGIS combinando
+los 15 polígonos digitalizados con los datos de OpenStreetMap, omitiendo columnas
+técnicas internas y usando nombres coherentes para etiquetas y leyenda.
 """
 
 from __future__ import annotations
 
+import argparse
 import csv
 import json
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,38 +22,146 @@ OSM_CANDIDATES_GEOJSON = ROOT / "data/review/qgis_work/spatial_candidates_work.g
 OUT_DIR = ROOT / "cartography/tabla_campos_deportivos"
 FRONTEND_PUBLIC_DATA = REPO_ROOT / "Frontend/public/data"
 
+# Columnas estrictamente SIG (<= 10 caracteres para compatibilidad directa con .dbf de ArcGIS)
 COLUMNS = [
     "CODIGO",
     "NOMBRE",
-    "SEDE",
-    "ENTIDAD",
-    "CATEGORIA",
+    "TIPO",
     "DEPORTE",
-    "MATERIAL",
+    "SUPERFICIE",
+    "SEDE",
+    "UBICACION",
     "AREA_M2",
-    "LON",
-    "LAT",
-    "ORIGEN",
-    "OSM_ID",
-    "REL_OSM",
-    "ESTADO",
-    "ARCHIVO",
-    "NOTA",
 ]
 
-SURFACE_TO_MATERIAL = {
-    "grass": "cesped_natural",
-    "artificial_turf": "cesped_sintetico",
-    "concrete": "cemento",
-    "asphalt": "pavimento",
-    "dirt": "tierra",
-    "gravel": "ripio",
+SURFACE_LABELS = {
+    "grass": "Césped natural",
+    "artificial_turf": "Césped sintético",
+    "concrete": "Cemento",
+    "asphalt": "Pavimento",
+    "dirt": "Tierra",
+    "gravel": "Ripio",
+}
+
+SEDE_LABELS = {
+    "CAMPUS": "Campus Universitario",
+    "CU": "Ciudadela Universitaria",
+    "VALLECITO": "El Vallecito",
 }
 
 BOUNDARY_TO_SEDE = {
     "Campus Universitario Universidad Autónoma Gabriel René Moreno": "CAMPUS",
     "Ciudadela Universitaria UAGRM": "CU",
     "UAGRM El Vallecito": "VALLECITO",
+}
+
+# Reajuste cartográfico coherente para las 15 instalaciones digitalizadas
+DIGITIZED_PROFILES: dict[str, dict[str, str]] = {
+    "CAMPUS-CANCHA01": {
+        "nombre": "Cancha de Fútbol Campus Central",
+        "tipo": "Cancha de Fútbol",
+        "deporte": "Fútbol",
+        "superficie": "Césped natural",
+        "ubicacion": "Campus Central",
+    },
+    "CAMPUS-CANCHA02": {
+        "nombre": "Cancha de Futsal Marcelo Quiroga",
+        "tipo": "Cancha de Futsal",
+        "deporte": "Futsal",
+        "superficie": "",
+        "ubicacion": "Módulo Marcelo Quiroga",
+    },
+    "CAMPUS-POLI01": {
+        "nombre": "Polideportivo Facultad de Derecho",
+        "tipo": "Polideportivo",
+        "deporte": "Fútbol, Básquetbol, Voleibol",
+        "superficie": "",
+        "ubicacion": "Facultad de Derecho",
+    },
+    "CU-ESTADIO01": {
+        "nombre": "Estadio Universitario UAGRM",
+        "tipo": "Estadio",
+        "deporte": "Fútbol",
+        "superficie": "Césped natural",
+        "ubicacion": "Complejo Estadio Universitario",
+    },
+    "CU-CANCHA01": {
+        "nombre": "Cancha de Futsal Parqueo 2",
+        "tipo": "Cancha Polifuncional",
+        "deporte": "Futsal, Básquetbol",
+        "superficie": "",
+        "ubicacion": "Sobre Parqueo 2",
+    },
+    "CU-CANCHA02": {
+        "nombre": "Cancha de Futsal Parqueo 1",
+        "tipo": "Cancha Polifuncional",
+        "deporte": "Futsal, Básquetbol",
+        "superficie": "",
+        "ubicacion": "Sobre Parqueo 1",
+    },
+    "CU-CANCHA03": {
+        "nombre": "Cancha Polifuncional Norte",
+        "tipo": "Cancha Polifuncional",
+        "deporte": "Futsal, Básquetbol",
+        "superficie": "",
+        "ubicacion": "Módulos Ciudadela Universitaria",
+    },
+    "CU-CANCHA04": {
+        "nombre": "Cancha Polifuncional Este",
+        "tipo": "Cancha Polifuncional",
+        "deporte": "Futsal, Básquetbol",
+        "superficie": "",
+        "ubicacion": "Módulos Ciudadela Universitaria",
+    },
+    "CU-CANCHA05": {
+        "nombre": "Cancha Sintética Contaduría Pública",
+        "tipo": "Cancha de Fútbol",
+        "deporte": "Fútbol",
+        "superficie": "Césped sintético",
+        "ubicacion": "Facultad de Contaduría Pública",
+    },
+    "CU-CANCHA06": {
+        "nombre": "Cancha Sintética Facultad de Tecnología",
+        "tipo": "Cancha de Fútbol",
+        "deporte": "Fútbol, Básquetbol",
+        "superficie": "Césped sintético",
+        "ubicacion": "Facultad de Tecnología",
+    },
+    "CU-CANCHA07": {
+        "nombre": "Cancha Sintética Veterinaria",
+        "tipo": "Cancha de Fútbol",
+        "deporte": "Fútbol",
+        "superficie": "Césped sintético",
+        "ubicacion": "Facultad de Veterinaria",
+    },
+    "CU-GIM01": {
+        "nombre": "Gimnasio Universitario UAGRM",
+        "tipo": "Gimnasio",
+        "deporte": "Acondicionamiento Físico",
+        "superficie": "",
+        "ubicacion": "Ciudadela Universitaria",
+    },
+    "CU-FITNESS01": {
+        "nombre": "Parque de Calistenia Norte",
+        "tipo": "Área de Calistenia",
+        "deporte": "Calistenia",
+        "superficie": "",
+        "ubicacion": "Ciudadela Universitaria",
+    },
+    "CU-FITNESS02": {
+        "nombre": "Parque de Calistenia Sur",
+        "tipo": "Área de Calistenia",
+        "deporte": "Calistenia",
+        "superficie": "",
+        "ubicacion": "Ciudadela Universitaria",
+    },
+    "CU-POLI01": {
+        "nombre": "Coliseo Polideportivo UAGRM",
+        "tipo": "Coliseo / Polideportivo",
+        "deporte": "Multideportivo",
+        "superficie": "",
+        "ubicacion": "Ciudadela Universitaria",
+    },
 }
 
 
@@ -65,51 +174,20 @@ def _to_multipolygon(geometry: dict) -> dict:
     raise ValueError(f"Se esperaba Polygon o MultiPolygon, recibido: {gtype}")
 
 
-def _polygon_centroid(geometry: dict) -> tuple[float | None, float | None]:
-    mp = _to_multipolygon(geometry)
-    rings = mp.get("coordinates", [])
-    if not rings or not rings[0] or not rings[0][0]:
-        return None, None
-    ring = rings[0][0]
-    area2 = 0.0
-    cx = 0.0
-    cy = 0.0
-    for i in range(len(ring) - 1):
-        x0, y0 = ring[i][0], ring[i][1]
-        x1, y1 = ring[i + 1][0], ring[i + 1][1]
-        cross = x0 * y1 - x1 * y0
-        area2 += cross
-        cx += (x0 + x1) * cross
-        cy += (y0 + y1) * cross
-    if abs(area2) < 1e-14:
-        xs = [pt[0] for pt in ring]
-        ys = [pt[1] for pt in ring]
-        return round(sum(xs) / len(xs), 7), round(sum(ys) / len(ys), 7)
-    factor = 1.0 / (3.0 * area2)
-    return round(cx * factor, 7), round(cy * factor, 7)
-
-
-def _derive_osm_category(props: dict) -> str:
+def _osm_classification(props: dict) -> tuple[str, str, str]:
     leisure = props.get("leisure")
     sport = (props.get("sport") or "").lower()
     if leisure == "swimming_pool":
-        return "PISCINA"
+        return "PISC", "Piscina", "Natación"
     if leisure == "sports_centre":
-        return "CENTRO_DEPORTIVO"
+        return "POLI", "Polideportivo", "Multideportivo"
     if leisure == "track":
-        return "PISTA_ATLETISMO"
+        return "PISTA", "Pista de Atletismo", "Atletismo"
     if sport == "soccer":
-        return "CANCHA_FUTBOL"
+        return "CANCHA", "Cancha de Fútbol", "Fútbol"
     if ";" in sport or sport == "multi":
-        return "CANCHA_MULTIPLE"
-    return "DEPORTIVO"
-
-
-def _derive_osm_name(props: dict, osm_id: str) -> str:
-    if props.get("name"):
-        return str(props["name"]).strip()
-    cat = _derive_osm_category(props).replace("_", " ").title()
-    return f"{cat} OSM ({osm_id})"
+        return "CANCHA", "Cancha Polifuncional", "Multideportivo"
+    return "DEPORTIVO", "Campo Deportivo", "Multideportivo"
 
 
 def build_combined_dataset() -> tuple[list[dict], dict]:
@@ -120,8 +198,9 @@ def build_combined_dataset() -> tuple[list[dict], dict]:
         dig_summary = {row["codigo"]: row for row in csv.DictReader(fh)}
 
     with RECONCILIATION_JSON.open(encoding="utf-8") as fh:
-        rec_data = json.load(fh)
-        rec_by_code = {r["codigo"]: r for r in rec_data.get("records", [])}
+        rec_by_code = {
+            r["codigo"]: r for r in json.load(fh).get("records", [])
+        }
 
     with OSM_CANDIDATES_GEOJSON.open(encoding="utf-8") as fh:
         osm_fc = json.load(fh)
@@ -131,61 +210,33 @@ def build_combined_dataset() -> tuple[list[dict], dict]:
     features: list[dict] = []
     matched_osm_ids: set[str] = set()
 
-    # 1. Los 15 polígonos digitalizados enriquecidos con atributos OSM coincidentes
+    # 1. Las 15 instalaciones digitalizadas con nombres y atributos SIG coherentes
     for feat in dig_fc.get("features", []):
         p = feat.get("properties", {})
         codigo = p["codigo"]
         summary = dig_summary.get(codigo, {})
         rec = rec_by_code.get(codigo, {})
-        best = rec.get("best_match") or {}
-
         osm_match = summary.get("osm_match") or ""
         if osm_match:
             matched_osm_ids.add(osm_match)
-        osm_feat = osm_by_id.get(osm_match) if osm_match else None
-        osm_props = (osm_feat or {}).get("properties", {})
+        osm_props = (osm_by_id.get(osm_match) or {}).get("properties", {})
 
-        sports = list(p.get("sports") or [])
-        if osm_props.get("sport"):
-            for sp in str(osm_props["sport"]).split(";"):
-                sp_clean = sp.strip()
-                if sp_clean and sp_clean not in sports:
-                    sports.append(sp_clean)
-
-        material = p.get("material") or SURFACE_TO_MATERIAL.get(
+        profile = DIGITIZED_PROFILES.get(codigo, {})
+        sede_code = p.get("sede") or summary.get("sede") or ""
+        superficie = profile.get("superficie") or SURFACE_LABELS.get(
             osm_props.get("surface") or "", ""
         )
-        rel_osm = best.get("relationship") or ("sin_coincidencia" if not osm_match else "coincide")
-
-        nota_parts = []
-        if osm_props.get("name"):
-            nota_parts.append(f"OSM: {osm_props['name']}")
-        if osm_props.get("operator"):
-            nota_parts.append(f"Operador OSM: {osm_props['operator']}")
-        if not nota_parts:
-            nota_parts.append("Digitalizado en Google Earth Pro; pendiente de verificación")
-
         area_val = summary.get("area_m2") or rec.get("digitized_area_m2")
-        lon_val = summary.get("centroid_lon")
-        lat_val = summary.get("centroid_lat")
 
         row = {
             "CODIGO": codigo,
-            "NOMBRE": p.get("nombre") or summary.get("nombre") or codigo,
-            "SEDE": p.get("sede") or summary.get("sede") or "",
-            "ENTIDAD": p.get("entity_type") or summary.get("entity_type") or "area",
-            "CATEGORIA": p.get("tipo") or summary.get("tipo") or "EDIFICIO_DEPORTIVO",
-            "DEPORTE": ";".join(sports),
-            "MATERIAL": material or "",
+            "NOMBRE": profile.get("nombre") or p.get("nombre") or codigo,
+            "TIPO": profile.get("tipo") or p.get("tipo") or "Campo Deportivo",
+            "DEPORTE": profile.get("deporte") or "",
+            "SUPERFICIE": superficie,
+            "SEDE": SEDE_LABELS.get(sede_code, sede_code),
+            "UBICACION": profile.get("ubicacion") or SEDE_LABELS.get(sede_code, sede_code),
             "AREA_M2": float(area_val) if area_val not in (None, "") else None,
-            "LON": float(lon_val) if lon_val not in (None, "") else None,
-            "LAT": float(lat_val) if lat_val not in (None, "") else None,
-            "ORIGEN": "Google Earth + OSM" if osm_match else "Google Earth",
-            "OSM_ID": osm_match,
-            "REL_OSM": rel_osm,
-            "ESTADO": p.get("status") or "pendiente",
-            "ARCHIVO": p.get("archivo_origen") or summary.get("archivo") or "",
-            "NOTA": " | ".join(nota_parts),
         }
         rows.append(row)
         features.append(
@@ -197,8 +248,9 @@ def build_combined_dataset() -> tuple[list[dict], dict]:
             }
         )
 
-    # 2. Candidatos poligonales OSM adicionales no cubiertos por los 15 digitalizados
-    osm_seq_by_sede: dict[str, int] = {}
+    # 2. Polígonos adicionales detectados en OSM (El Vallecito y zona aledaña)
+    used_codes = {r["CODIGO"] for r in rows}
+    seq_by_group: dict[str, int] = {}
     for feat in osm_fc.get("features", []):
         osm_props = feat.get("properties", {})
         osm_id = osm_props.get("osm_id", "")
@@ -207,34 +259,47 @@ def build_combined_dataset() -> tuple[list[dict], dict]:
         if feat.get("geometry", {}).get("type") not in {"Polygon", "MultiPolygon"}:
             continue
 
-        sede = BOUNDARY_TO_SEDE.get(osm_props.get("boundary_ref") or "", "EXT")
-        osm_seq_by_sede[sede] = osm_seq_by_sede.get(sede, 0) + 1
-        codigo = f"OSM-{sede}-{osm_seq_by_sede[sede]:02d}"
-        lon, lat = _polygon_centroid(feat["geometry"])
-        material = SURFACE_TO_MATERIAL.get(osm_props.get("surface") or "", "")
-        spatial_rel = osm_props.get("spatial_rel") or ""
-        dist = osm_props.get("distance_m")
-        rel_note = (
-            f"{spatial_rel} ({dist} m)" if dist not in (None, 0, 0.0) else spatial_rel
+        sede_code = BOUNDARY_TO_SEDE.get(osm_props.get("boundary_ref") or "", "EXT")
+        sede_label = SEDE_LABELS.get(sede_code, "Zona Universitaria")
+        short_prefix = {"CAMPUS": "CAMPUS", "CU": "CU", "VALLECITO": "VAL"}.get(
+            sede_code, "EXT"
         )
+        cat_code, tipo_label, deporte_label = _osm_classification(osm_props)
+        superficie = SURFACE_LABELS.get(osm_props.get("surface") or "", "")
+
+        is_inside = osm_props.get("spatial_rel") == "contenido"
+        code_suffix = cat_code if (is_inside or cat_code == "PISC") else f"EXT-{cat_code}"
+        group_key = f"{short_prefix}-{code_suffix}"
+        seq_by_group[group_key] = seq_by_group.get(group_key, 0) + 1
+        idx = seq_by_group[group_key]
+
+        codigo = f"{group_key}{idx:02d}"
+        while codigo in used_codes:
+            idx += 1
+            seq_by_group[group_key] = idx
+            codigo = f"{group_key}{idx:02d}"
+        used_codes.add(codigo)
+
+        if osm_props.get("name"):
+            nombre = str(osm_props["name"]).strip()
+        elif superficie == "Césped sintético" and tipo_label == "Cancha de Fútbol":
+            nombre = f"Cancha Sintética Aledaña {idx} ({short_prefix})"
+        elif is_inside:
+            nombre = f"{tipo_label} — {sede_label}"
+        else:
+            nombre = f"{tipo_label} Aledaña {idx} ({short_prefix})"
+
+        ubicacion = "Dentro del predio" if is_inside else "Zona aledaña"
 
         row = {
             "CODIGO": codigo,
-            "NOMBRE": _derive_osm_name(osm_props, osm_id),
-            "SEDE": sede,
-            "ENTIDAD": "area",
-            "CATEGORIA": _derive_osm_category(osm_props),
-            "DEPORTE": osm_props.get("sport") or "",
-            "MATERIAL": material,
+            "NOMBRE": nombre,
+            "TIPO": tipo_label,
+            "DEPORTE": deporte_label,
+            "SUPERFICIE": superficie,
+            "SEDE": sede_label,
+            "UBICACION": ubicacion,
             "AREA_M2": osm_props.get("area_m2_preliminar"),
-            "LON": lon,
-            "LAT": lat,
-            "ORIGEN": "OSM candidato",
-            "OSM_ID": osm_id,
-            "REL_OSM": rel_note,
-            "ESTADO": "pendiente",
-            "ARCHIVO": Path(osm_props.get("source_file") or "").name,
-            "NOTA": "Candidato espacial OSM; requiere confirmar si pertenece a UAGRM",
         }
         rows.append(row)
         features.append(
@@ -256,10 +321,40 @@ def build_combined_dataset() -> tuple[list[dict], dict]:
     return rows, geojson
 
 
+def export_shapefile(geojson_path: Path, out_dir: Path) -> tuple[Path, Path]:
+    import geopandas as gpd
+
+    shp_path = out_dir / "campos_deportivos_combinados.shp"
+    zip_path = out_dir / "campos_deportivos_combinados_arcgis.zip"
+
+    gdf = gpd.read_file(geojson_path)
+    if "id" in gdf.columns:
+        gdf = gdf.drop(columns=["id"])
+    gdf = gdf.set_crs("EPSG:4326", allow_override=True)
+    gdf.to_file(shp_path, engine="pyogrio", encoding="UTF-8")
+
+    with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        for ext in (".shp", ".dbf", ".shx", ".prj", ".cpg"):
+            companion = out_dir / f"campos_deportivos_combinados{ext}"
+            if companion.exists():
+                zf.write(companion, arcname=companion.name)
+
+    return shp_path, zip_path
+
+
 def main() -> None:
+    parser = argparse.ArgumentParser(
+        description="Genera tabla SIG combinada (CSV, GeoJSON y opcionalmente Shapefile .shp/.dbf/.prj/.zip)."
+    )
+    parser.add_argument(
+        "--with-shp",
+        action="store_true",
+        help="Generar además .shp, .dbf, .shx, .prj, .cpg y .zip usando GeoPandas/Pyogrio.",
+    )
+    args = parser.parse_args()
+
     rows, geojson = build_combined_dataset()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    FRONTEND_PUBLIC_DATA.mkdir(parents=True, exist_ok=True)
 
     csv_path = OUT_DIR / "campos_deportivos_combinados.csv"
     with csv_path.open("w", encoding="utf-8-sig", newline="") as fh:
@@ -271,21 +366,26 @@ def main() -> None:
     gj_out = OUT_DIR / "campos_deportivos_combinados.geojson"
     gj_out.write_text(gj_text, encoding="utf-8")
 
-    gj_public = FRONTEND_PUBLIC_DATA / "campos_deportivos_combinados.geojson"
-    gj_public.write_text(gj_text, encoding="utf-8")
+    summary = {
+        "status": "ok",
+        "total_rows": len(rows),
+        "columns": COLUMNS,
+        "csv": str(csv_path.relative_to(REPO_ROOT)),
+        "geojson": str(gj_out.relative_to(REPO_ROOT)),
+    }
 
-    print(
-        json.dumps(
-            {
-                "status": "ok",
-                "total_rows": len(rows),
-                "csv": str(csv_path.relative_to(REPO_ROOT)),
-                "geojson": str(gj_out.relative_to(REPO_ROOT)),
-                "frontend_public": str(gj_public.relative_to(REPO_ROOT)),
-            },
-            ensure_ascii=False,
-        )
-    )
+    if (REPO_ROOT / "Frontend/public").exists():
+        FRONTEND_PUBLIC_DATA.mkdir(parents=True, exist_ok=True)
+        gj_public = FRONTEND_PUBLIC_DATA / "campos_deportivos_combinados.geojson"
+        gj_public.write_text(gj_text, encoding="utf-8")
+        summary["frontend_public"] = str(gj_public.relative_to(REPO_ROOT))
+
+    if args.with_shp:
+        shp_path, zip_path = export_shapefile(gj_out, OUT_DIR)
+        summary["shp"] = str(shp_path.relative_to(REPO_ROOT))
+        summary["zip"] = str(zip_path.relative_to(REPO_ROOT))
+
+    print(json.dumps(summary, ensure_ascii=False))
 
 
 if __name__ == "__main__":
